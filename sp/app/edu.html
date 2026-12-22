@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v0.2">
-<title>結構型商品報酬函數教學 v0.2</title>
+<meta name="spc-app" content="edu v0.3">
+<title>結構型商品報酬函數教學 v0.3</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -199,11 +199,11 @@ table.kvt td:first-child{white-space:normal}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.2　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.3　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v0.2</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v0.3</span></h1>
   <nav aria-label="商品">
     <button data-tab="SB">Super Bull</button>
     <button data-tab="SU">Shooting UP</button>
@@ -246,13 +246,14 @@ table.kvt td:first-child{white-space:normal}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
+      <tbody><tr><td>v0.3</td><td>2026-12-22</td><td>修正換新版：瀏覽器記不住檔案時不會卡住（v0.2 只放上 GitHub，沒有給出去）。</td></tr>
+      <tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
       <tr><td>v0.1</td><td>2026-12-22</td><td>第一版：Super Bull、Shooting UP、FCN 的報酬函數、選擇權拆解、到期情境、走勢範例、波動率影響。</td></tr></tbody>
     </table></div>
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.2 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.3 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
@@ -801,7 +802,7 @@ if (typeof module !== 'undefined') module.exports = SPChart;
 </script>
 <script>// 結構型商品報酬函數教學頁：Super Bull、Shooting UP、FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart）；這裡只管畫面。
-const VERSION = 'v0.2';
+const VERSION = 'v0.3';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -1386,7 +1387,7 @@ const SPUpdateCore = (function () {
     const e = manifest && typeof manifest === 'object' ? manifest[app] : null;
     return checkEntry(e, app) === '' && cmpVer(e.version, current) === 1 ? e : null;
   }
-  function appMeta(html) {                                             // 網頁的身分：<meta name="spc-app" content="combiner v0.4">
+  function appMeta(html) {                                             // 網頁的身分：head 裡 name 是 spc-app 的 meta，內容像「combiner v0.4」
     const m = /<meta name="spc-app" content="([a-z]+) (v[0-9.]+)">/.exec(String(html || '').slice(0, 4000));
     return m ? { app: m[1], version: m[2] } : null;
   }
@@ -1442,9 +1443,11 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
         r.onupgradeneeded = () => r.result.createObjectStore('h');
         r.onerror = () => rej(r.error);
         r.onsuccess = () => {
-          const tx = r.result.transaction('h', mode), q = fn(tx.objectStore('h'));
-          tx.oncomplete = () => res(q && q.result);
-          tx.onerror = () => rej(tx.error);
+          try {                                                        // 存不進去（例如瀏覽器不讓存）要回報，不能卡住
+            const tx = r.result.transaction('h', mode), q = fn(tx.objectStore('h'));
+            tx.oncomplete = () => res(q && q.result);
+            tx.onerror = tx.onabort = () => rej(tx.error || new Error('瀏覽器沒有存'));
+          } catch (e) { rej(e); }
         };
       });
     }
