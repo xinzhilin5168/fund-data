@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
+<meta name="spc-app" content="edu v0.2">
+<title>結構型商品報酬函數教學 v0.2</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,fieldset,legend,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;white-space:nowrap;border:1px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);padding:6px 14px;font-weight:700}
+button:hover{background:#eaf2f8}
+button.main{background:var(--blue);color:#fff}
+button.main:hover{background:#275f82}
+button.danger{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.num{text-align:right}
+.hint{color:var(--mute);font-size:13px}
+.red{color:var(--red);font-weight:700}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;padding:9px 24px;background:var(--teal);color:#fff}
+.bar h1{font-size:18px;line-height:1.4}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.bar button{background:transparent;color:#fff;border-color:transparent;font-weight:400}
+.bar button:hover{background:rgba(255,255,255,.14)}
+.bar nav button[aria-current=page]{background:#fff;color:var(--teal);font-weight:700}
+.bar .ver{margin-left:.6em;font-size:13px;font-weight:400;opacity:.8}
+.wrap{max-width:1480px;margin:0 auto;padding:16px 24px 64px}
+.strip{margin:0 0 16px;padding:10px 16px;border-radius:8px;background:#e3eef6;color:#1d4a66}
+.strip.warn{background:#fbe9e7;color:#8c1d18}
+.strip button{margin-left:10px;padding:2px 10px;font-size:13px}
+.strip #data-status{margin-left:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card+.card{margin-top:18px}
+.card h2{font-size:17px;line-height:1.4;margin-bottom:12px}
+.card h3{font-size:15px;margin:18px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}
+.f>span:first-child{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.f .hint{display:block;margin-top:4px}
+.v{width:100%;min-width:0;min-height:36px;padding:5px 9px;border:1px solid var(--edge);border-radius:6px;background:var(--field)}
+.v.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.seg{display:flex;border:1px solid var(--edge);border-radius:6px;background:var(--field)}
+.seg label{flex:1;position:relative;cursor:pointer;text-align:center}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:5px 10px;border-radius:5px;line-height:24px;white-space:nowrap}
+.seg input:checked+span{background:var(--teal);color:#fff;font-weight:700}
+.msgs{margin-top:14px;display:grid;gap:4px;font-size:14px}
+.msgs .m1{color:var(--red);font-weight:700}
+.msgs .m2{color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row .grow{flex:1}
+
+.tw{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}
+table.t th,table.t td{border-bottom:1px solid #e3e8ec;padding:5px 8px;white-space:nowrap}
+table.t th{position:sticky;top:0;background:var(--pale);font-weight:700;text-align:center;z-index:1}
+table.t tbody tr:hover{background:#f6f9fb}
+table.t td.code{font-family:Consolas,"Menlo",monospace}
+table.t td.out{background:var(--green)}
+table.t th.sort{cursor:pointer}
+table.t th.sort:hover{background:#c9dbea}
+table.t td.why{color:var(--mute);white-space:normal;min-width:180px}
+table.t input,table.t select{min-height:30px;padding:2px 6px;border:1px solid var(--edge);border-radius:4px;background:var(--field);width:100%}
+table.t td.warn{color:var(--red);white-space:normal;min-width:260px}
+table.t td.ok{color:var(--teal);font-weight:700}
+.tall{max-height:70vh}
+.mkt td.na{color:#a0aab2}
+.note{margin-top:10px;color:var(--red);font-size:13.5px}
+textarea.v{min-height:120px;font-family:Consolas,"Menlo",monospace;font-size:13px}
+.kv{display:grid;grid-template-columns:minmax(260px,auto) 140px 1fr;gap:6px 14px;align-items:center}
+.kv>span:first-child{font-weight:700}
+.kv .hint{font-size:12.5px}
+.help h3{margin-top:20px}
+.help p,.help li{max-width:980px}
+.help ul,.help ol{margin:6px 0 0 1.2em;padding:0}
+.help li+li{margin-top:4px}
+.ver-table td,.ver-table th{white-space:normal}
+.foot{margin-top:28px;color:var(--mute);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:9px 18px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:20}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row .v.narrow{width:auto;max-width:220px}
+table.trial td{padding:3px 4px}
+table.trial input.code{width:92px;font-family:Consolas,"Menlo",monospace}
+table.trial input.num{width:58px;text-align:right}
+table.trial select{width:auto;min-width:84px}
+table.trial tr.res td{background:var(--green);border-bottom:2px solid var(--line);padding:4px 8px;white-space:normal}
+table.trial tr.res b{color:var(--teal)}
+table.trial tr.res .warn{color:var(--red);margin-left:12px}
+table.t td.nm{white-space:normal;min-width:180px;max-width:260px}
+
+/* 換新版提醒（web/updater.js） */
+.upd{padding:10px 18px;background:#fff6d6;border-bottom:1px solid #e8d48a;color:#3d3413;font-size:15px;line-height:1.55}
+.upd.done{background:#e4f4ea;border-color:#a9d5b7;color:#0a5731}
+.upd-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.upd-row b{font-size:16px}
+.upd-date{color:#6b5d2c}
+.upd button{font:inherit;font-size:14px;font-weight:700;padding:3px 14px;border-radius:6px;border:1px solid #1d5a8c;background:#fff;color:#1d5a8c;cursor:pointer}
+.upd button.main{background:#1d5a8c;color:#fff}
+.upd button:disabled{opacity:.55;cursor:default}
+.upd-notes,.upd-how{margin-top:4px;font-size:14px;color:#51462a}
+.upd-msg{margin-top:4px;font-weight:700}
+.upd-msg:empty{display:none}
+.upd-msg.ok{color:#0a5731}
+.upd-msg.bad{color:#8c1d18}
+@media print{.upd{display:none!important}}
+
+/* 報酬函數教學頁（跟組合器共用 style.css，這裡是教學頁多的部分） */
+.bar .edu-tag{margin-left:auto;font-size:13px;font-weight:700;color:#ffd9d4}
+.prod{--accent:#0e6b63;--soft:#dcefec}
+.prod .card h2{border-left:5px solid var(--accent);padding-left:10px}
+.prod .card h3{color:var(--accent)}
+.intro p{max-width:1060px}
+.intro .row{margin-top:10px}
+.presets button{border-color:var(--accent);color:var(--accent);font-weight:400}
+.presets button:hover{background:var(--soft)}
+.params{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rng{display:flex;gap:8px;align-items:center}
+.rng input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.rng .v{width:86px;flex:none;text-align:right}
+
+.fx{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px 18px;align-items:baseline;font-size:15.5px}
+.fx>.h{font-weight:700;color:var(--accent)}
+.fx ul{margin:4px 0 0 1.1em;padding:0}
+.fx li+li{margin-top:2px}
+.eq{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:17px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;line-height:1.25}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px 1px}
+.frac>span:last-child{padding:1px 5px 0}
+.pw{display:inline-flex;align-items:stretch;gap:8px;vertical-align:middle}
+.pw .br{width:11px;border:2px solid var(--ink);border-right:0;border-radius:11px 0 0 11px}
+.pw table{border-collapse:collapse}
+.pw td{padding:3px 18px 3px 0;white-space:nowrap}
+.pw td.c{color:var(--mute);font-size:14.5px}
+.ex{grid-column:1/-1;background:var(--soft);border-radius:8px;padding:7px 12px;font-size:14px}
+
+.charts2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.charts2 h3{margin:0 0 2px;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:2px 0 4px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed;border-top-width:2px}
+svg{display:block}
+svg .grid{stroke:#e3e9e8;stroke-width:1}
+svg .base{stroke:#9fb0ad;stroke-width:1}
+svg .ref{stroke:#b9c6c4;stroke-width:1;stroke-dasharray:3 3}
+svg .cur{stroke:#e0a100;stroke-width:1.6}
+svg .obs{stroke:#c3ceda;stroke-width:1;stroke-dasharray:2 3}
+svg .tk{font-size:11px;fill:#5d6f6d}
+svg .ax{font-size:11px;fill:#5d6f6d}
+svg .an{font-size:11.5px;fill:#1c2b2a;font-weight:600}
+.srow{display:flex;align-items:center;gap:12px;margin:12px 0 6px;flex-wrap:wrap}
+.srow .rng{flex:1;max-width:560px}
+.srow label{font-weight:700}
+table.lt td,table.lt th{white-space:normal}
+table.lt td.f{color:var(--mute);font-family:Consolas,"Menlo",monospace;font-size:13px}
+table.lt tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+table.lt tr.chk td{color:var(--accent);font-weight:700;background:var(--soft)}
+.explain{margin-top:10px;max-width:1060px}
+.explain li+li{margin-top:3px}
+.explain ul{margin:4px 0 0 1.2em;padding:0}
+
+table.sc td.sh{color:var(--red)}
+table.sc tr.key td{background:var(--soft)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.path{border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px}
+.path h4{margin:0 0 4px;font-size:14.5px}
+.path .out{font-size:14px;margin-top:6px}
+.path .out b{color:var(--accent)}
+
+.mcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin-top:14px;align-items:start}
+.mcgrid h3{margin-top:0}
+.busy{opacity:.45}
+.mcnote{margin-top:6px}
+table.t td.hi,table.t th.hi{background:var(--soft);font-weight:700}
+table.kvt td:first-child{white-space:normal}
+.foot .edu{color:var(--red);font-weight:700;letter-spacing:.04em}
+@media screen and (max-width:1100px){.params{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:900px){.charts2,.paths,.mcgrid{grid-template-columns:1fr}.fx{grid-template-columns:1fr}.params{grid-template-columns:1fr}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12.5px}
+  .bar{position:static;padding:0 0 6px;background:#fff;color:var(--ink);border-bottom:2px solid var(--teal)}
+  .bar nav,.no-print,.rng input[type=range]{display:none!important}
+  .bar .edu-tag{color:var(--red)}
+  .wrap{padding:8px 0 0;max-width:none}
+  .card{break-inside:avoid;padding:10px 12px;border-color:#d0d7dc}
+  .card.flow{break-inside:auto}
+  .card+.card{margin-top:10px}
+  .path{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  .mcgrid{grid-template-columns:1fr}
+  .paths{gap:10px}
+  .rng .v{border:0;background:none;padding:0;width:auto;min-height:0;text-align:left;font-weight:700}
+  select.v{appearance:none;border:0;background:none;padding:0;min-height:0;font-weight:700}
+  .foot{margin-top:12px}
+}
+</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.2　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}</style>
+</head>
+<body>
+<header class="bar">
+  <h1>結構型商品報酬函數教學<span class="ver">v0.2</span></h1>
+  <nav aria-label="商品">
+    <button data-tab="SB">Super Bull</button>
+    <button data-tab="SU">Shooting UP</button>
+    <button data-tab="FCN">FCN</button>
+    <button data-tab="help">說明</button>
+  </nav>
+  <span class="edu-tag">僅供教育訓練使用 請勿外流</span>
+</header>
+<div id="upd" hidden></div>
+<div class="wrap">
+<main id="main"></main>
+
+<section id="tab-help" class="help" hidden>
+  <div class="card">
+    <h2>這頁在做什麼</h2>
+    <p>用同一套算法，把三種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。參數都可以拉，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <h3>名詞</h3>
+    <ul>
+      <li><b>s</b>：最差那檔的期末價 ÷ 期初價（期初＝100%）。只有一檔標的時就是那一檔。</li>
+      <li><b>執行價／Put Strike</b>：跌破這個價格就交股，交「面額 ÷ 執行價」股（取整數股，零股以期末價付現），股票價值＝s ÷ 執行價。</li>
+      <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（FCN 是加當月配息）。</li>
+      <li><b>KI</b>（FCN 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。</li>
+      <li><b>參與率</b>（Shooting UP 的 Call Leverage）：期初以上的漲幅乘上這個倍數，不封頂。</li>
+      <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利。</li>
+    </ul>
+    <h3>到期公式的依據</h3>
+    <ul>
+      <li>Super Bull：東方匯理（Crédit Agricole CIB Financial Solutions）範本產品說明書 XS3356333933。沒提前出場時，期末價 ≥ 執行價拿現金「面額 × 期末價 ÷ 執行價」，低於執行價交「面額 ÷ 執行價」股，兩段價值都是 s ÷ 執行價。紅利一次付、每個觀察日一樣，觀察日從發行日起算，期末評價日不是提前出場日。</li>
+      <li>Shooting UP：同一家的範本產品說明書 XS3573193151。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
+      <li>FCN：照組合器的結構設定（保守／標準／積極）。實際條件以每一檔的產品說明書為準。</li>
+    </ul>
+    <h3>模型（第 ⑤ 段）怎麼算</h3>
+    <ul>
+      <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你拉的一個數字（組合器的「詢價圖卡」才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
+      <li>合理紅利（配息）＝讓這張票在發行日值 Reoffer 99% 的紅利。這個模型沒有算波動率微笑（價外賣權的波動率比較高）和發行商自己的資金成本，這兩項通常讓實際報價比模型高一點。</li>
+      <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
+    </ul>
+    <h3>換新版</h3>
+    <p>在自己電腦打開這個檔時，會到 GitHub 看有沒有新版（只讀取，不會送出你填的東西）。有新版最上面會提醒，按「更新」就直接蓋掉這個檔。第一次會跳出「另存新檔」：檔名不要改、位置選這個檔現在的資料夾、問要不要取代時按「是」；之後只要按一下。</p>
+    <h3>版本</h3>
+    <div class="tw"><table class="t ver-table">
+      <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
+      <tbody><tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
+      <tr><td>v0.1</td><td>2026-12-22</td><td>第一版：Super Bull、Shooting UP、FCN 的報酬函數、選擇權拆解、到期情境、走勢範例、波動率影響。</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.2 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+</div>
+<script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
+// 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
+// 測試：tests/payoff.test.mjs；蒙地卡羅跟 tests/payoff_ref.py（Python 參考版，分開寫）對答案。
+// 瀏覽器只多一個全域 SPPayoff；Node 用 module.exports。日期一律是 'YYYY-MM-DD' 字串，用 UTC 算，不受電腦時區影響。
+const SPPayoff = (function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- 日期
+  // 美股平日休市日 2025～2029（exchange_calendars XNYS，2026-12-22 產生；含 2025-01-09 卡特國喪日）
+  const HOL = '250101,250109,250120,250217,250418,250526,250619,250704,250901,251127,251225,260101,260119,260216,260403,260525,' +
+    '260619,260703,260907,261126,261225,270101,270118,270215,270326,270531,270618,270705,270906,271125,271224,280117,280221,' +
+    '280414,280529,280619,280704,280904,281123,281225,290101,290115,290219,290330,290528,290619,290704,290903,291122,291225';
+  const NYSE_HOL = new Set(HOL.split(',').map((s) => `20${s.slice(0, 2)}-${s.slice(2, 4)}-${s.slice(4, 6)}`));
+  const CAL_FROM = '2025-01-01', CAL_TO = '2029-12-31';
+
+  const toD = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const toIso = (dt) => dt.toISOString().slice(0, 10);
+  const addDays = (iso, n) => { const d = toD(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d); };
+  const weekday = (iso) => toD(iso).getUTCDay();             // 0＝週日
+  const daysBetween = (a, b) => Math.round((toD(b) - toD(a)) / 864e5);
+  const isIso = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && toIso(toD(s)) === s;
+
+  function inRange(iso) {
+    if (!isIso(iso)) throw new Error(`日期格式不對：${iso}`);
+    if (iso < CAL_FROM || iso > CAL_TO) throw new Error(`日期 ${iso} 超出內建的美股假日表（${CAL_FROM}～${CAL_TO}），要先更新假日表`);
+  }
+
+  // 美國銀行假日（Fed）：元旦、金恩、總統日、陣亡將士、六月節、獨立、勞動、哥倫布、退伍軍人、感恩、耶誕；遇週末照慣例挪
+  const FED = (() => {
+    const out = new Set();
+    for (let y = 2024; y <= 2030; y++) {
+      const nth = (m, wd, n) => {
+        let c = 0;
+        for (let d = 1; d <= 31; d++) {
+          const x = new Date(Date.UTC(y, m - 1, d));
+          if (x.getUTCMonth() !== m - 1) break;
+          if (x.getUTCDay() === wd && ++c === n) return toIso(x);
+        }
+        return null;
+      };
+      const obs = (m, d) => {
+        const x = new Date(Date.UTC(y, m - 1, d)), w = x.getUTCDay();
+        if (w === 0) x.setUTCDate(x.getUTCDate() + 1); else if (w === 6) x.setUTCDate(x.getUTCDate() - 1);
+        return toIso(x);
+      };
+      [obs(1, 1), nth(1, 1, 3), nth(2, 1, 3), obs(6, 19), obs(7, 4), nth(9, 1, 1), nth(10, 1, 2), obs(11, 11), nth(11, 4, 4), obs(12, 25)]
+        .forEach((d) => out.add(d));
+      const x = new Date(Date.UTC(y, 4, 31));
+      while (x.getUTCDay() !== 1) x.setUTCDate(x.getUTCDate() - 1);
+      out.add(toIso(x));
+    }
+    return out;
+  })();
+
+  function isTrading(iso) { inRange(iso); const w = weekday(iso); return w > 0 && w < 6 && !NYSE_HOL.has(iso); }
+  function isUsdBiz(iso) { return isTrading(iso) && !FED.has(iso); }       // 美元付款營業日：美股有開、也不是銀行假日
+
+  let TD = null;                                     // 日期 → 到這天（含）為止的美股交易日數
+  function tdIndex() {
+    if (TD) return TD;
+    TD = new Map();
+    let c = 0;
+    for (let d = CAL_FROM; d <= CAL_TO; d = addDays(d, 1)) { if (isTrading(d)) c++; TD.set(d, c); }
+    return TD;
+  }
+  function tradingDays(a, b) { inRange(a); inRange(b); const m = tdIndex(); return Math.max(0, m.get(b) - m.get(a)); }   // (a, b]
+
+  function addMonths(iso, n) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const mm = m - 1 + n, yy = y + Math.floor(mm / 12), m2 = ((mm % 12) + 12) % 12;
+    const last = new Date(Date.UTC(yy, m2 + 1, 0)).getUTCDate();
+    return toIso(new Date(Date.UTC(yy, m2, Math.min(d, last))));
+  }
+  function roll(iso) { while (!isTrading(iso)) iso = addDays(iso, 1); return iso; }          // 遇休市往後順延
+  function nextTrading(iso) { do iso = addDays(iso, 1); while (!isTrading(iso)); return iso; }
+  function addBiz(iso, n) { let k = 0; while (k < n) { iso = addDays(iso, 1); if (isUsdBiz(iso)) k++; } return iso; }
+
+  // 起算日：發行日前一天是平日、卻不是美元營業日時，發行日是被假日順延的，觀察日照前一天算
+  // （Super Bull 說明書：05-25 美國假日，發行日 05-26，觀察日 06-25、07-27…）
+  function nominalStart(issue) {
+    const p = addDays(issue, -1), w = weekday(p);
+    return w > 0 && w < 6 && !isUsdBiz(p) ? p : issue;
+  }
+
+  // 日期表：觀察日＝起算日＋n 個月（遇休市順延），付款＝觀察日後 payLag 個美元營業日；期末、到期沒給就推算
+  function schedule({ issue, tenor, obsMonths, final, maturity, payLag = 2 }) {
+    inRange(issue);
+    const start = nominalStart(issue);
+    const obs = (obsMonths || []).map((m) => { const date = roll(addMonths(start, m)); return { m, date, pay: addBiz(date, payLag) }; });
+    const fin = final || roll(addMonths(start, tenor));
+    const mat = maturity || addBiz(fin, payLag);
+    return { start, obs, final: fin, maturity: mat, inferred: { obs: true, final: !final, maturity: !maturity } };
+  }
+
+  // ---------------------------------------------------------------- 商品和到期公式
+  const KINDS = {
+    SB: { name: 'Super Bull', strikeLabel: '執行價', couponLabel: '提前出場紅利（一次付）', tenor: 6, ko: 1, strike: 0.9 },
+    SU: { name: 'Shooting UP', strikeLabel: 'Put Strike', couponLabel: '提前出場 coupon（一次付）', tenor: 2, ko: 1, strike: 1, leverage: 2 },
+    FCN: { name: 'FCN', strikeLabel: '執行價', couponLabel: '配息（年化）', tenor: 6, ko: 1, strike: 0.75, ki: 0.65,
+      kiFreq: '每日觀察', koFreq: '每日觀察', koStart: 1, memory: true },
+  };
+  const KI_FREQS = ['每日觀察', '每月觀察', '期末評價日觀察', '無'];
+  const KO_FREQS = ['每日觀察', '每月觀察'];
+
+  // 觀察日預設：Super Bull 每個月（期末不算）、Shooting UP 只看第 1 個月、FCN 每個月都是配息日
+  function defaultObsMonths(kind, tenor) {
+    const all = Array.from({ length: tenor }, (_, i) => i + 1);
+    if (kind === 'SU') return [1];
+    if (kind === 'FCN') return all;
+    return all.slice(0, -1);
+  }
+
+  // 沒提前出場時，到期拿回（面額的倍數）；s＝最差那檔的期末價 ÷ 期初價
+  function terminal(kind, p, s, kiHit) {
+    const k = p.strike;
+    if (kind === 'SB') return s / k;                                   // 低於執行價交「面額 ÷ 執行價」股，價值一樣是 s ÷ k
+    if (kind === 'SU') {
+      const L = p.leverage == null ? 2 : p.leverage;
+      return s >= 1 ? 1 + L * (s - 1) : (s >= k ? 1 : s / k);
+    }
+    if (kind === 'FCN') {
+      const hit = p.kiFreq === '無' ? true : (p.kiFreq === '期末評價日觀察' && kiHit === undefined ? s <= p.ki : !!kiHit);
+      return hit && s < k ? s / k : 1;
+    }
+    throw new Error(`不認得的商品：${kind}`);
+  }
+
+  // 拆成選擇權（到期那天的價值，期初＝1）：債券＋買權－賣權…，各條加起來＝terminal
+  function legs(kind, p) {
+    const k = p.strike;
+    const pc = (x) => `${+(x * 100).toFixed(2)}%`, q = (x) => +x.toFixed(4);
+    const bond = { type: 'bond', qty: 1, name: '債券：拿回本金 100%' };
+    if (kind === 'SB') {
+      return [bond, { type: 'call', K: k, qty: 1 / k, name: `買進買權 ${q(1 / k)} 個（履約價 ${pc(k)}）` },
+        { type: 'put', K: k, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）` }];
+    }
+    if (kind === 'SU') {
+      const L = p.leverage == null ? 2 : p.leverage;
+      return [bond, { type: 'call', K: 1, qty: L, name: `買進買權 ${q(L)} 個（履約價 100%）` },
+        { type: 'put', K: k, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）` }];
+    }
+    if (kind === 'FCN') {
+      if (p.kiFreq === '期末評價日觀察') {
+        const b = Math.min(p.ki, k);
+        const out = [bond, { type: 'put', K: b, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(b)}）` }];
+        if (k - b > 1e-12) out.push({ type: 'dput', K: b, qty: -(k - b) / k, name: `賣出數位賣權：跌到 ${pc(b)} 以下一次少 ${pc((k - b) / k)}` });
+        return out;
+      }
+      return [bond, { type: 'put', K: k, qty: -1 / k,
+        name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）${p.kiFreq === '無' ? '' : '，曾經跌破 KI 才生效'}` }];
+    }
+    throw new Error(`不認得的商品：${kind}`);
+  }
+  function legValue(l, s) {
+    if (l.type === 'bond') return l.qty;
+    if (l.type === 'call') return l.qty * Math.max(s - l.K, 0);
+    if (l.type === 'put') return l.qty * Math.max(l.K - s, 0);
+    if (l.type === 'dput') return s <= l.K ? l.qty : 0;
+    throw new Error(`不認得的選擇權：${l.type}`);
+  }
+
+  // 一條走勢（教學頁的情境範例）照規則算結果：path＝每個月月底最差那檔的價格 [{close, low}]（期初＝1，low＝這個月最低收盤，選填）
+  // 每日觀察的 KI 看 low（沒填就看月底），KO 一律用月底收盤示意。回傳什麼時候結束、拿回本金幾成、配息合計、有沒有跌破 KI／交股
+  function evalPath(kind, p, path) {
+    const tenor = p.tenor;
+    if (!Array.isArray(path) || path.length !== tenor) throw new Error(`走勢要有 ${tenor} 個月的價格`);
+    const ko = p.ko == null ? 1 : p.ko;
+    const end = (calledAt, principal, coupons, extra) => Object.assign({ calledAt, principal, coupons, total: principal + coupons }, extra);
+    if (kind === 'SB' || kind === 'SU') {
+      const obs = (p.obsMonths || defaultObsMonths(kind, tenor)).filter((m) => m < tenor);
+      for (const m of obs) if (path[m - 1].close >= ko) return end(m, 1, p.coupon / 100, { shares: false, kiHit: null });
+      const s = path[tenor - 1].close;
+      return end(null, terminal(kind, p, s), 0, { shares: s < p.strike, kiHit: null });
+    }
+    if (kind === 'FCN') {
+      const cpn = p.coupon / 100 / 12, start = p.koStart || 1;
+      for (let m = start; m < tenor; m++) if (path[m - 1].close >= ko) return end(m, 1, cpn * m, { shares: false, kiHit: null });
+      const s = path[tenor - 1].close;
+      const kiHit = p.kiFreq === '每日觀察' ? path.some((x) => Math.min(x.close, x.low == null ? x.close : x.low) <= p.ki)
+        : p.kiFreq === '每月觀察' ? path.some((x) => x.close <= p.ki)
+          : p.kiFreq === '期末評價日觀察' ? s <= p.ki : true;
+      const principal = terminal('FCN', p, s, kiHit);
+      return end(null, principal, cpn * tenor, { shares: principal < 1, kiHit: p.kiFreq === '無' ? null : kiHit });
+    }
+    throw new Error(`不認得的商品：${kind}`);
+  }
+
+  // ---------------------------------------------------------------- 波動率期限結構
+  // 回傳 f(日期)＝資料日到該日的總變異數（交易日 ÷ 252 年）。隱含波動率是 30／60／90／182／365 天（交易日時間），
+  // 中間用總變異數直線內插，兩端波動率不變（同 tools/market_data.py 的 term_iv）。
+  // 有財報日時把財報跳動拆出來，只算在財報日（盤後公布 → 下一個交易日）那一段，其他時間用財報前的基本波動率。
+  function varFn(row, dataDate, ivDays, earn) {
+    if (!row || !Array.isArray(row.iv) || row.iv.length !== ivDays.length || row.iv.some((v) => typeof v !== 'number' || !isFinite(v) || v <= 0)) {
+      throw new Error(`${(row && row.code) || '這檔'}沒有隱含波動率`);
+    }
+    const T = ivDays.map((n) => tradingDays(dataDate, addDays(dataDate, n)) / 252);
+    let w = row.iv.map((v, i) => (v / 100) ** 2 * T[i]);
+    let Te = null, J2 = 0;
+    const n = T.length;
+    if (earn) {
+      const te = tradingDays(dataDate, nextTrading(earn)) / 252;
+      if (te > 0 && te <= T[n - 1]) {
+        const k2 = T.findIndex((t) => t >= te);
+        if (k2 > 0) {
+          const vb = w[k2 - 1] / T[k2 - 1];
+          J2 = Math.max(0, w[k2] - w[k2 - 1] - vb * (T[k2] - T[k2 - 1]));
+        } else {
+          const vb = (w[1] - w[0]) / (T[1] - T[0]);
+          J2 = Math.max(0, w[0] - vb * T[0]);
+        }
+        Te = te;
+        w = w.map((x, i) => (T[i] >= te ? x - J2 : x));
+      }
+    }
+    const f = (iso) => {
+      const t = tradingDays(dataDate, iso) / 252;
+      if (t <= 0) return 0;
+      let base;
+      if (t <= T[0]) base = w[0] / T[0] * t;
+      else if (t >= T[n - 1]) base = w[n - 1] / T[n - 1] * t;
+      else {
+        let i = 0;
+        while (!(T[i] <= t && t <= T[i + 1])) i++;
+        base = w[i] + (w[i + 1] - w[i]) * (t - T[i]) / (T[i + 1] - T[i]);
+      }
+      return base + (Te !== null && t >= Te ? J2 : 0);
+    };
+    f.jump = Math.sqrt(J2);
+    f.jumpAt = Te;
+    return f;
+  }
+
+  // ---------------------------------------------------------------- 蒙地卡羅
+  function normCdf(x) {                              // erfc 近似（誤差約 1e-7）
+    const z = Math.abs(x) / Math.SQRT2, t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+      t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? 1 - r / 2 : r / 2;
+  }
+
+  function normals(seed) {                           // xoshiro128** ＋ Box-Muller，種子固定結果就固定
+    let x = seed >>> 0;
+    const sm = () => {
+      x = (x + 0x9e3779b9) >>> 0;
+      let z = x;
+      z = Math.imul(z ^ (z >>> 16), 0x85ebca6b) >>> 0;
+      z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35) >>> 0;
+      return (z ^ (z >>> 16)) >>> 0;
+    };
+    let s0 = sm(), s1 = sm(), s2 = sm(), s3 = sm();
+    const rotl = (v, k) => ((v << k) | (v >>> (32 - k))) >>> 0;
+    const next = () => {
+      const r = Math.imul(rotl(Math.imul(s1, 5) >>> 0, 7), 9) >>> 0;
+      const t = (s1 << 9) >>> 0;
+      s2 = (s2 ^ s0) >>> 0; s3 = (s3 ^ s1) >>> 0; s1 = (s1 ^ s2) >>> 0; s0 = (s0 ^ s3) >>> 0;
+      s2 = (s2 ^ t) >>> 0; s3 = rotl(s3, 11);
+      return r;
+    };
+    let spare = null;
+    return () => {
+      if (spare !== null) { const v = spare; spare = null; return v; }
+      const u1 = (next() + 0.5) / 4294967296, u2 = (next() + 0.5) / 4294967296;
+      const r = Math.sqrt(-2 * Math.log(u1));
+      spare = r * Math.sin(2 * Math.PI * u2);
+      return r * Math.cos(2 * Math.PI * u2);
+    };
+  }
+
+  // 核心：照 grid（每一步的時間、變異數、這一步是不是觀察日）模擬，回傳每一列報價的機率和合理 coupon
+  function runMC(grid, prod) {
+    const { steps, obsIdx, month, period, koOk, dfPay, dfMat, dfIssue, nCall, tenor } = grid;
+    const { kind, rows, ko, kiFreq, memory, r, q, reoffer } = prod;
+    const fcn = kind === 'FCN';
+    const nu = q.length, ns = steps.length;
+    const rho = nu > 1 ? Math.min(0.999, Math.max(0, prod.corr == null ? 0.6 : prod.corr)) : 0;
+    const per = ns * (nu > 1 ? nu + 1 : 1);
+    const nPaths = prod.nPaths || Math.min(200000, Math.max(20000, Math.floor(2.4e7 / per)));
+    const half = Math.max(1, Math.floor(nPaths / 2)), N = 2 * half;
+    const drift = steps.map((st) => st.dw.map((dw, i) => (r - q[i]) * st.dtc - 0.5 * dw));
+    const sd = steps.map((st) => st.dw.map((dw) => Math.sqrt(dw)));
+    const a = Math.sqrt(rho), b = Math.sqrt(1 - rho);
+    const lnKo = Math.log(ko);
+    const lnKi = rows.map((row) => (fcn && row.ki > 0 ? Math.log(row.ki) : -Infinity));
+    const normal = normals(prod.seed == null ? 1 : prod.seed);
+    const z = new Float64Array(ns * nu), logS = new Float64Array(nu), mem = new Uint8Array(nu);
+    const callCnt = new Float64Array(nCall);
+    const acc = rows.map(() => ({ pay: 0, gain: 0, gainSum: 0, par: 0, loss: 0, lossSum: 0, ki: 0 }));
+    let aliveCnt = 0;
+    for (let p = 0; p < half; p++) {
+      for (let j = 0; j < ns; j++) {
+        if (nu === 1) z[j] = normal();
+        else { const f = normal(); for (let i = 0; i < nu; i++) z[j * nu + i] = a * f + b * normal(); }
+      }
+      for (let sgn = 1; sgn >= -1; sgn -= 2) {
+        logS.fill(0); mem.fill(0);
+        let calledAt = -1, minD = Infinity, minM = Infinity, worst = 0;
+        for (let j = 0; j < ns; j++) {
+          worst = Infinity;
+          const dj = drift[j], sj = sd[j];
+          for (let i = 0; i < nu; i++) {
+            logS[i] += dj[i] + sj[i] * sgn * z[j * nu + i];
+            if (logS[i] < worst) worst = logS[i];
+          }
+          if (!fcn) {
+            if (obsIdx[j] >= 0 && worst >= lnKo) { calledAt = obsIdx[j]; break; }
+            continue;
+          }
+          if (worst < minD) minD = worst;
+          if (month[j] > 0 && worst < minM) minM = worst;
+          if (!koOk[j]) continue;
+          let hit;
+          if (memory) {
+            hit = true;
+            for (let i = 0; i < nu; i++) { if (logS[i] >= lnKo) mem[i] = 1; if (!mem[i]) hit = false; }
+          } else hit = worst >= lnKo;
+          if (hit) { calledAt = period[j]; break; }
+        }
+        if (calledAt >= 0) { callCnt[calledAt]++; continue; }
+        aliveCnt++;
+        const sF = Math.exp(worst);
+        for (let k = 0; k < rows.length; k++) {
+          let kiHit;
+          if (fcn) {
+            kiHit = kiFreq === '每日觀察' ? minD <= lnKi[k] : kiFreq === '每月觀察' ? minM <= lnKi[k]
+              : kiFreq === '期末評價日觀察' ? worst <= lnKi[k] : true;
+          }
+          const pay = terminal(kind, fcn ? Object.assign({}, rows[k], { kiFreq }) : rows[k], sF, kiHit);
+          const c = acc[k];
+          c.pay += pay;
+          if (fcn && kiHit) c.ki++;
+          if (pay > 1 + 1e-12) { c.gain++; c.gainSum += pay - 1; } else if (pay < 1 - 1e-12) { c.loss++; c.lossSum += 1 - pay; } else c.par++;
+        }
+      }
+    }
+    const pCall = Array.from(callCnt, (c) => c / N);
+    const out = rows.map((row, k) => {
+      const c = acc[k];
+      let A = 0, B = 0;
+      if (fcn) {
+        const dfC = dfPay.slice(0, tenor - 1).concat([dfMat]);           // 第 m 期的配息和叫回本金都在這天付（最後一期＝到期日）
+        let aliveStart = 1;
+        for (let m = 0; m < tenor; m++) { B += dfC[m] * aliveStart; A += dfC[m] * pCall[m]; aliveStart -= pCall[m]; }
+        B /= 12;
+        A += dfMat * c.pay / N;
+      } else {
+        for (let m = 0; m < nCall; m++) B += dfPay[m] * pCall[m];
+        A = B + dfMat * c.pay / N;
+      }
+      return {
+        pCall: pCall.slice(), pCallAll: pCall.reduce((s, x) => s + x, 0), pAlive: aliveCnt / N,
+        pGain: c.gain / N, avgGain: c.gain ? c.gainSum / c.gain : 0, pPar: c.par / N,
+        pLoss: c.loss / N, avgLoss: c.loss ? c.lossSum / c.loss : 0, pKi: fcn ? c.ki / N : null,
+        fair: 100 * (reoffer * dfIssue - A) / B, A, B, dfIssue,
+      };
+    });
+    return { n: N, steps: ns, rows: out };
+  }
+
+  // 用真的日期和市場資料（組合器的詢價圖卡）
+  // spec：{ kind, unders:[{code, iv:[5], q, earn}], dataDate, ivDays, r, corr, dates:{trade, issue, obs:[{date, pay}], final, maturity},
+  //         ko, rows:[{strike, coupon, leverage, ki}], tenor, kiFreq, koFreq, koStart, memory, reoffer, nPaths, seed }
+  function simulate(spec) {
+    const { kind, dates } = spec;
+    const fcn = kind === 'FCN';
+    if (!KINDS[kind]) throw new Error(`不認得的商品：${kind}`);
+    if (!spec.unders || !spec.unders.length) throw new Error('沒有連結標的');
+    const trade = dates.trade, final = dates.final;
+    [trade, dates.issue, final, dates.maturity].forEach(inRange);
+    const obs = dates.obs.map((o) => o.date);
+    obs.forEach((d, i) => {
+      inRange(d); inRange(dates.obs[i].pay);
+      if (d <= trade) throw new Error(`觀察日 ${d} 要在期初評價日 ${trade} 之後`);
+      if (d > final) throw new Error(`觀察日 ${d} 在期末評價日 ${final} 之後`);
+      if (i && d <= obs[i - 1]) throw new Error('觀察日要由早到晚、不能重複');
+    });
+    if (final <= trade) throw new Error('期末評價日要在期初評價日之後');
+    const tenor = spec.tenor || obs.length;
+    if (fcn && (obs.length !== tenor || obs[tenor - 1] !== final)) throw new Error('FCN 每個月都要有一個日期，最後一個＝期末評價日');
+    const daily = fcn && (spec.kiFreq === '每日觀察' || spec.koFreq === '每日觀察');
+    let nodes;
+    if (daily) { nodes = []; for (let d = nextTrading(trade); d <= final; d = nextTrading(d)) nodes.push(d); } else nodes = Array.from(new Set(obs.concat([final]))).sort();
+    const fns = spec.unders.map((u) => varFn(u, spec.dataDate, spec.ivDays, u.earn));
+    const pts = [trade].concat(nodes);
+    const W = fns.map((f) => pts.map((d) => f(d)));
+    const steps = nodes.map((d, j) => ({
+      dtc: daysBetween(pts[j], d) / 365,
+      dw: W.map((w) => { const x = w[j + 1] - w[j]; if (x < -1e-12) throw new Error('波動率期限結構算出來是負的'); return Math.max(x, 0); }),
+    }));
+    const obsPos = new Map(obs.map((d, i) => [d, i]));
+    const koStart = spec.koStart || 1;
+    const obsIdx = nodes.map((d) => (!fcn && d !== final && obsPos.has(d) ? obsPos.get(d) : -1));
+    const month = nodes.map((d) => (fcn && obsPos.has(d) ? obsPos.get(d) + 1 : 0));
+    const period = nodes.map((d) => (fcn ? obs.findIndex((o) => o >= d) : 0));
+    const koOk = nodes.map((d, j) => fcn && d !== final &&
+      (spec.koFreq === '每月觀察' ? month[j] > 0 && month[j] >= koStart : d >= obs[koStart - 1]));
+    const df = (d) => Math.exp(-spec.r * daysBetween(trade, d) / 365);
+    const grid = { steps, obsIdx, month, period, koOk, dfPay: dates.obs.map((o) => df(o.pay)), dfMat: df(dates.maturity),
+      dfIssue: df(dates.issue), nCall: fcn ? tenor : obs.length, tenor };
+    return runMC(grid, { kind, rows: spec.rows, ko: spec.ko == null ? 1 : spec.ko, kiFreq: spec.kiFreq, memory: !!spec.memory,
+      r: spec.r, q: spec.unders.map((u) => u.q || 0), corr: spec.corr, reoffer: spec.reoffer == null ? 0.99 : spec.reoffer,
+      nPaths: spec.nPaths, seed: spec.seed });
+  }
+
+  // 教學頁用的簡化版：時間用月數（每月 21 個交易日），固定波動率、多檔同一個波動率和相關係數，發行日＝期初
+  function simulateSimple(o) {
+    const kind = o.kind, fcn = kind === 'FCN', tenor = o.tenor, nu = o.nUnder || 1;
+    const vol = o.vol, r = o.r == null ? 0.04 : o.r;
+    const daily = fcn && (o.kiFreq === '每日觀察' || o.koFreq === '每日觀察');
+    const perM = daily ? 21 : 1, ns = tenor * perM, dt = 1 / (12 * perM);
+    const obsMonths = (o.obsMonths || defaultObsMonths(kind, tenor)).filter((m) => m < tenor || fcn);
+    const koStart = o.koStart || 1;
+    const steps = [], obsIdx = [], month = [], period = [], koOk = [];
+    for (let j = 0; j < ns; j++) {
+      const m = (j + 1) % perM === 0 ? (j + 1) / perM : 0;           // 這一步是第幾個月底（0＝月中）
+      steps.push({ dtc: dt, dw: Array(nu).fill(vol * vol * dt) });
+      obsIdx.push(!fcn && m && m < tenor ? obsMonths.indexOf(m) : -1);
+      month.push(fcn ? m : 0);
+      period.push(fcn ? Math.floor(j / perM) : 0);
+      koOk.push(fcn && j < ns - 1 && (o.koFreq === '每月觀察' ? m >= koStart : j + 1 >= koStart * perM));
+    }
+    const dfm = (mm) => Math.exp(-r * mm / 12);
+    const grid = { steps, obsIdx, month, period, koOk, dfPay: fcn ? Array.from({ length: tenor }, (_, i) => dfm(i + 1)) : obsMonths.map(dfm),
+      dfMat: dfm(tenor), dfIssue: 1, nCall: fcn ? tenor : obsMonths.length, tenor };
+    return runMC(grid, { kind, rows: o.rows, ko: o.ko == null ? 1 : o.ko, kiFreq: o.kiFreq, memory: !!o.memory, r,
+      q: Array(nu).fill(o.q || 0), corr: o.corr, reoffer: o.reoffer == null ? 0.99 : o.reoffer, nPaths: o.nPaths, seed: o.seed });
+  }
+
+  // 發行商另外拿多少（面額 %）：合理 coupon 比報價多的部分換成面額
+  const issuerExtra = (res, quote) => (res.fair - quote) * res.B / res.dfIssue;
+
+  return {
+    VERSION: '0.1', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
+    isIso, addDays, addMonths, daysBetween, weekday, isTrading, isUsdBiz, tradingDays, roll, nextTrading, addBiz, nominalStart, schedule,
+    defaultObsMonths, terminal, legs, legValue, evalPath, varFn, normCdf, simulate, simulateSimple, issuerExtra,
+  };
+})();
+
+if (typeof module !== 'undefined') module.exports = SPPayoff;
+</script>
+<script>// 報酬圖、路徑圖：回傳 SVG 字串（報酬函數教學頁和組合器「詢價圖卡」共用；純函式，不碰畫面）。
+// 樣式用 class（grid／base／tk／ax／an／ref），由各頁的 CSS 決定顏色字型；線條顏色由呼叫端給。
+const SPChart = (function () {
+  'use strict';
+  let uid = 0;
+  const n2 = (v) => (Math.round(v * 100) / 100).toString();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function frame(o) {
+    const W = o.w || 520, H = o.h || 300;
+    const ml = o.ml == null ? 46 : o.ml, mr = o.mr == null ? 14 : o.mr, mt = o.mt == null ? 14 : o.mt, mb = o.mb == null ? 38 : o.mb;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    return { W, H, ml, mr, mt, mb, pw, ph,
+      sx: (x) => ml + (x - o.x0) / (o.x1 - o.x0) * pw,
+      sy: (y) => mt + (o.y1 - y) / (o.y1 - o.y0) * ph };
+  }
+
+  function axes(o, F, g) {
+    const ny = Math.round((o.y1 - o.y0) / o.yStep), nx = Math.round((o.x1 - o.x0) / o.xStep);
+    for (let i = 0; i <= ny; i++) {
+      const y = o.y0 + i * o.yStep, py = n2(F.sy(y));
+      g.push(`<line x1="${F.ml}" x2="${F.W - F.mr}" y1="${py}" y2="${py}" class="grid"/>`);
+      g.push(`<text x="${F.ml - 6}" y="${n2(F.sy(y) + 3.5)}" text-anchor="end" class="tk">${esc(o.yFmt ? o.yFmt(y) : `${y}%`)}</text>`);
+    }
+    for (let i = 0; i <= nx; i++) {
+      const x = o.x0 + i * o.xStep;
+      g.push(`<text x="${n2(F.sx(x))}" y="${F.H - F.mb + 15}" text-anchor="middle" class="tk">${esc(o.xFmt ? o.xFmt(x) : x)}</text>`);
+    }
+    g.push(`<line x1="${F.ml}" x2="${F.W - F.mr}" y1="${F.H - F.mb}" y2="${F.H - F.mb}" class="base"/>`);
+    if (o.xLabel) g.push(`<text x="${n2(F.ml + F.pw / 2)}" y="${F.H - 5}" text-anchor="middle" class="ax">${esc(o.xLabel)}</text>`);
+  }
+
+  function vline(F, x, label, cls, row) {        // row：標籤往下排第幾行（兩條線很近時錯開）
+    const px = n2(F.sx(x));
+    let s = `<line x1="${px}" x2="${px}" y1="${F.mt}" y2="${F.H - F.mb}" class="${cls || 'ref'}"/>`;
+    if (label) {
+      s += `<text x="${px}" y="${F.mt - 3 + (row || 0) * 12}" text-anchor="middle" class="tk" paint-order="stroke" stroke="#fff" ` +
+        `stroke-width="3" stroke-linejoin="round">${esc(label)}</text>`;
+    }
+    return s;
+  }
+
+  function note(F, p, color) {
+    const cx = n2(F.sx(p.x)), cy = n2(F.sy(p.y));
+    let s = `<circle cx="${cx}" cy="${cy}" r="${p.r || 4.2}" fill="${p.color || color}" stroke="#fff" stroke-width="2"/>`;
+    if (p.text) {
+      s += `<text x="${n2(F.sx(p.x) + (p.dx || 0))}" y="${n2(F.sy(p.y) + (p.dy || 0))}" text-anchor="${p.anchor || 'start'}" class="an" ` +
+        `paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">${esc(p.text)}</text>`;
+    }
+    return s;
+  }
+
+  // 報酬圖：x＝期末價（期初＝100），y＝到期拿回（面額 %）
+  // o：{ x0, x1, xStep, y0, y1, yStep, xLabel, series:[{f:x→y, color, width, dash, opacity, from, to（只畫這一段 x）}], breaks:[x]（折點、跳點），
+  //      vlines:[{x, label}], points:[{x, y, text, dx, dy, anchor, color}], cursor:x, w, h }
+  function payoff(o) {
+    const F = frame(o), id = `spc${++uid}`, g = [];
+    axes(o, F, g);
+    (o.vlines || []).forEach((v) => g.push(vline(F, v.x, v.label, null, v.row)));
+    if (o.cursor != null) g.push(vline(F, o.cursor, null, 'cur'));
+    const xs = [];
+    const n = 480;
+    for (let i = 0; i <= n; i++) xs.push(o.x0 + (o.x1 - o.x0) * i / n);
+    (o.breaks || []).forEach((b) => { if (b > o.x0 && b < o.x1) xs.push(b - 1e-7, b); });
+    xs.sort((a, b) => a - b);
+    const lines = [];
+    (o.series || []).forEach((s) => {
+      const xx = s.from == null && s.to == null ? xs : xs.filter((x) => (s.from == null || x >= s.from) && (s.to == null || x <= s.to));
+      const pts = xx.map((x) => { const y = s.f(x); return `${n2(F.sx(x))},${n2(F.sy(Math.max(o.y0 - 50, Math.min(o.y1 + 50, y))))}`; });
+      lines.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}"` +
+        `${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}${s.opacity ? ` opacity="${s.opacity}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`);
+    });
+    g.push(`<clipPath id="${id}"><rect x="${F.ml}" y="${F.mt - 2}" width="${F.pw}" height="${F.ph + 4}"/></clipPath><g clip-path="url(#${id})">${lines.join('')}</g>`);
+    (o.points || []).forEach((p) => g.push(note(F, p, (o.series[0] || {}).color || '#333')));
+    return `<svg viewBox="0 0 ${F.W} ${F.H}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"${o.title ? ` aria-label="${esc(o.title)}"` : ''}>${g.join('')}</svg>`;
+  }
+
+  // 路徑圖：x＝第幾個月（0＝期初），y＝最差那檔的價格（期初＝100）
+  // o：{ tenor, y0, y1, yStep, obs:[月], refs:[{y, label, color, dash}], line:{pts:[[月, 價]], color}, lows:[[月, 價]],
+  //      marks:[{x, y, text, dx, dy, anchor, color}], endAt（提前出場的月份，之後畫淡色）, w, h }
+  function path(o) {
+    const opt = Object.assign({ x0: 0, x1: o.tenor, xStep: 1, xFmt: (m) => (m === 0 ? '期初' : `${m}`), ml: 38, mr: 24, mb: 30, mt: 10 }, o, { x0: 0, x1: o.tenor, xStep: 1 });
+    const F = frame(opt), g = [];
+    axes(opt, F, g);
+    (o.obs || []).forEach((m) => g.push(vline(F, m, null, 'obs')));
+    (o.refs || []).forEach((r) => {
+      const py = n2(F.sy(r.y));
+      g.push(`<line x1="${F.ml}" x2="${F.W - F.mr}" y1="${py}" y2="${py}" stroke="${r.color}" stroke-width="1.3"${r.dash ? ` stroke-dasharray="${r.dash}"` : ''}/>`);
+      g.push(`<text x="${F.W - F.mr - 2}" y="${n2(F.sy(r.y) - 3)}" text-anchor="end" class="tk" fill="${r.color}" style="fill:${r.color}">${esc(r.label)}</text>`);
+    });
+    const pts = o.line.pts, c = o.line.color;
+    const cut = o.endAt == null ? pts.length : pts.findIndex((p) => p[0] >= o.endAt) + 1;
+    const seg = (a) => a.map((p) => `${n2(F.sx(p[0]))},${n2(F.sy(p[1]))}`).join(' ');
+    g.push(`<polyline points="${seg(pts.slice(0, cut))}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`);
+    if (cut < pts.length) g.push(`<polyline points="${seg(pts.slice(cut - 1))}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.35"/>`);
+    pts.slice(0, cut).forEach((p) => g.push(`<circle cx="${n2(F.sx(p[0]))}" cy="${n2(F.sy(p[1]))}" r="2.6" fill="${c}"/>`));
+    (o.lows || []).forEach((p) => g.push(`<path d="M${n2(F.sx(p[0]) - 4)},${n2(F.sy(p[1]) + 4)} l4,-7 l4,7 z" fill="#b3261e"/>`));
+    (o.marks || []).forEach((p) => g.push(note(F, p, c)));
+    return `<svg viewBox="0 0 ${F.W} ${F.H}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${g.join('')}</svg>`;
+  }
+
+  return { payoff, path };
+})();
+
+if (typeof module !== 'undefined') module.exports = SPChart;
+</script>
+<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting UP、FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
+// 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart）；這裡只管畫面。
+const VERSION = 'v0.2';
+(function () {
+  'use strict';
+  const P = SPPayoff, C = SPChart;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LSK = 'spc.edu.v1';
+  const FACE = 10000;
+  const KINDS = ['SB', 'SU', 'FCN'];
+  const LOOK = {
+    SB: { name: 'Super Bull', accent: '#0e6b63', soft: '#dcefec' },
+    SU: { name: 'Shooting UP', accent: '#1757ac', soft: '#dde8f7' },
+    FCN: { name: 'FCN', accent: '#6a3d9a', soft: '#ebe3f4' },
+  };
+  const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00' };
+  const STOCK = '#8a9a97';
+
+  // ---------- 數字格式
+  function pct(x, nd = 1) {
+    if (!isFinite(x)) return '—';
+    let s = (Math.round(x * 100 * 10 ** nd) / 10 ** nd).toFixed(nd);
+    if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return `${s === '-0' ? '0' : s.replace('-', '−')}%`;
+  }
+  const sgn = (x, nd = 1) => { const s = pct(Math.abs(x), nd); return s === '0%' ? '0%' : (x > 0 ? '+' : '−') + s; };
+  const money = (x) => Math.round(x).toLocaleString('en-US');
+  const smoney = (x) => (Math.round(x) > 0 ? `+${money(x)}` : Math.round(x) < 0 ? `−${money(-x)}` : '0');
+  const pp = (x) => pct(x, 1);
+  // 紅利／coupon／配息：英文字前後要空格（s＝接數字，p＝接全形標點，m＝接中文）
+  const CWs = { SB: '紅利 ', SU: ' coupon ', FCN: '配息 ' }, CWp = { SB: '紅利', SU: ' coupon', FCN: '配息' }, CWm = { SB: '紅利', SU: ' coupon ', FCN: '配息' };
+
+  // ---------- 參數
+  const PRESETS = {
+    SB: [
+      { label: '2 個月、執行價 90%（示意）', v: { strike: 90, coupon: 5, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '2 個月、執行價 100%（示意）', v: { strike: 100, coupon: 14, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '6 個月、每月看（示意）', v: { strike: 90, coupon: 5, tenor: 6, obs: 'monthly', ko: 100, vol: 45, nUnder: '1', corr: 60 } },
+    ],
+    SU: [
+      { label: '2 個月、Put Strike 90%（示意）', v: { strike: 90, leverage: 200, coupon: 5, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '2 個月、Put Strike 100%（示意）', v: { strike: 100, leverage: 200, coupon: 11, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
+    ],
+    FCN: [
+      { label: '標準：執行價 75%、KI 65% 每日看、記憶式', v: { strike: 75, ki: 65, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', coupon: 12, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
+      { label: '保守：執行價 55%、KI 50% 期末看', v: { strike: 55, ki: 50, kiFreq: '期末評價日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'no', coupon: 8, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
+      { label: '積極：執行價 85%、KI 75% 每日看、記憶式', v: { strike: 85, ki: 75, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', coupon: 18, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
+    ],
+  };
+  const FIELDS = {
+    SB: ['strike', 'coupon', 'tenor', 'obs', 'ko'],
+    SU: ['strike', 'leverage', 'coupon', 'tenor', 'obs', 'ko'],
+    FCN: ['strike', 'ki', 'kiFreq', 'coupon', 'tenor', 'ko', 'koFreq', 'koStart', 'memory'],
+  };
+  const MC_FIELDS = ['vol', 'nUnder', 'corr'];
+  const DEF = {
+    strike: { label: (k) => (k === 'SU' ? 'Put Strike（%）' : '執行價（%）'), min: 50, max: 100, step: 1 },
+    leverage: { label: () => '參與率（%）', min: 100, max: 300, step: 10 },
+    coupon: { label: (k) => (k === 'FCN' ? '配息（年化 %）' : '提前出場紅利（%，一次付）'), min: 0, max: 40, step: 0.01 },
+    tenor: { label: () => '天期（月）', min: 2, max: 12, step: 1 },
+    obs: { label: () => '提前出場觀察', opts: [['first', '只看第 1 個月'], ['monthly', '每個月（期末不算）']] },
+    ko: { label: () => 'KO（%）', min: 80, max: 110, step: 1 },
+    ki: { label: () => 'KI（%）', min: 30, max: 100, step: 1 },
+    kiFreq: { label: () => 'KI 觀察', opts: P.KI_FREQS.map((x) => [x, x]) },
+    koFreq: { label: () => 'KO 觀察', opts: P.KO_FREQS.map((x) => [x, x]) },
+    koStart: { label: () => '第幾個月開始看 KO', min: 1, max: 11, step: 1 },
+    memory: { label: () => '記憶式 KO', opts: [['yes', '是'], ['no', '否']] },
+    vol: { label: () => '波動率（年化 %）', min: 10, max: 120, step: 1 },
+    nUnder: { label: () => '連結標的檔數', opts: [['1', '1 檔'], ['2', '2 檔'], ['3', '3 檔']] },
+    corr: { label: () => '相關係數（%）', min: 0, max: 95, step: 5 },
+    s: { min: 40, max: 160, step: 1 },
+  };
+
+  function clamp(key, val, v) {
+    const d = DEF[key];
+    if (d.opts) return d.opts.some((o) => o[0] === val) ? val : d.opts[0][0];
+    let x = typeof val === 'number' ? val : parseFloat(String(val).replace(/[,%]/g, ''));
+    if (!isFinite(x)) return null;
+    let max = d.max;
+    if (key === 'koStart' && v) max = Math.max(1, v.tenor - 1);
+    x = Math.min(max, Math.max(d.min, x));
+    const dec = String(d.step).includes('.') ? String(d.step).split('.')[1].length : 0;
+    return Math.round(x * 10 ** dec) / 10 ** dec;
+  }
+
+  function fresh() {
+    const st = { tab: 'SB' };
+    KINDS.forEach((k) => { st[k] = Object.assign({ s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
+    return st;
+  }
+  let state = fresh();
+  try {
+    const sv = JSON.parse(localStorage.getItem(LSK) || 'null');
+    if (sv && sv.v === 1) {
+      if (['SB', 'SU', 'FCN', 'help'].includes(sv.tab)) state.tab = sv.tab;
+      KINDS.forEach((k) => {
+        if (!sv[k]) return;
+        Object.keys(state[k]).forEach((key) => {
+          if (key === 'kiAssume') { if (sv[k][key] === 'yes' || sv[k][key] === 'no') state[k][key] = sv[k][key]; return; }
+          if (sv[k][key] == null) return;
+          const c = clamp(key, sv[k][key], sv[k]);
+          if (c !== null) state[k][key] = c;
+        });
+      });
+    }
+  } catch (e) { /* 存的東西壞掉就用預設 */ }
+  const save = () => { try { localStorage.setItem(LSK, JSON.stringify(Object.assign({ v: 1 }, state))); } catch (e) { /* 不能存就算了 */ } };
+
+  // 畫面上的參數 → 算法要的參數（比例）
+  function params(k) {
+    const v = state[k];
+    const p = { strike: v.strike / 100, coupon: v.coupon, ko: v.ko / 100, tenor: v.tenor };
+    if (k === 'SU') p.leverage = v.leverage / 100;
+    if (k !== 'FCN') p.obsMonths = v.obs === 'first' ? [1] : Array.from({ length: v.tenor - 1 }, (_, i) => i + 1);
+    else Object.assign(p, { ki: v.ki / 100, kiFreq: v.kiFreq, koFreq: v.koFreq, koStart: Math.min(v.koStart, v.tenor - 1), memory: v.memory === 'yes' });
+    return p;
+  }
+  const pathKI = (p) => p.kiFreq === '每日觀察' || p.kiFreq === '每月觀察';      // FCN：到期拿回要看走勢
+
+  // 沒提前出場時到期拿回（期初＝1）；FCN 每日／每月看 KI 時 hit 決定有沒有跌破過
+  function pay(k, p, s, hit) {
+    if (k !== 'FCN') return P.terminal(k, p, s);
+    if (pathKI(p)) return P.terminal('FCN', p, s, hit);
+    return P.terminal('FCN', p, s);
+  }
+
+  // ---------- 骨架
+  function field(k, key) {
+    const d = DEF[key], v = state[k][key], id = `${k}-${key}`;
+    if (d.opts) {
+      return `<label class="f"><span>${esc(d.label(k))}</span><select class="v" id="${id}" data-k="${k}" data-key="${key}">` +
+        d.opts.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o[1])}</option>`).join('') + '</select></label>';
+    }
+    return `<label class="f"><span>${esc(d.label(k))}</span><span class="rng"><input type="range" id="${id}-r" min="${d.min}" max="${d.max}" step="${d.step}" value="${v}" data-k="${k}" data-key="${key}" aria-label="${esc(d.label(k))}">` +
+      `<input class="v num" id="${id}" value="${v}" inputmode="decimal" data-k="${k}" data-key="${key}"></span></label>`;
+  }
+
+  const INTRO = {
+    SB: '觀察日最差那檔收在 KO（通常是期初價）以上就提前出場，拿回本金加紅利；沒提前出場，到期拿「期末價 ÷ 執行價」，等於用執行價（例如期初價的九折）買進股票：持平也有賺，跌破執行價就交股。',
+    SU: '觀察日最差那檔收在 KO 以上就提前出場，拿回本金加 coupon；沒提前出場，期初以上拿本金加參與率倍的漲幅（不封頂），Put Strike 到期初之間拿回本金，跌破 Put Strike 交股。',
+    FCN: '每個月固定配息；觀察日最差那檔收在 KO 以上就提前出場，拿回本金加當月配息；到期時，曾經跌破 KI 又低於執行價才交股，其他情況拿回本金。',
+  };
+
+  function buildSection(k) {
+    const L = LOOK[k];
+    const sec = document.createElement('section');
+    sec.id = `tab-${k}`;
+    sec.className = 'prod';
+    sec.hidden = true;
+    sec.style.setProperty('--accent', L.accent);
+    sec.style.setProperty('--soft', L.soft);
+    const presets = PRESETS[k].map((x, i) => `<button data-preset="${i}">${esc(x.label)}</button>`).join('');
+    sec.innerHTML = `
+<div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
+  <div class="row no-print"><span class="presets row" data-k="${k}"><span class="hint">範例：</span>${presets}</span><span class="grow"></span><button data-print="1">列印這一頁</button></div></div>
+<div class="card"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>
+  <p class="hint" style="margin-top:10px">價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。${k === 'FCN' ? '配息是年化，每月付 1/12。' : '紅利一次付，每個觀察日都一樣，不年化。'}</p></div>
+<div class="card"><h2>② 報酬函數</h2><div class="fx" id="${k}-fx"></div></div>
+<div class="card"><h2>③ 選擇權圖形：到期報酬怎麼拆</h2>
+  <div class="charts2"><div><h3>到期拿回（沒提前出場時）</h3><div id="${k}-ch1"></div></div><div><h3>拆成債券和選擇權</h3><div id="${k}-ch2"></div></div></div>
+  <div class="srow no-print"><label for="${k}-s">期末價 s（黃色線）</label><span class="rng"><input type="range" id="${k}-s-r" min="40" max="160" step="1" value="${state[k].s}" data-k="${k}" data-key="s" aria-label="期末價 s"><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s"></span>
+  ${k === 'FCN' ? `<label class="f" id="FCN-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="FCN-kiAssume" data-k="FCN" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}</div>
+  <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
+  <div class="explain" id="${k}-explain"></div></div>
+<div class="card flow"><h2>④ 情境分析</h2>
+  <h3>到期情境（沒提前出場時，每張面額 10,000 美元）</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>
+  <h3>走勢範例（每個點是月底收盤${k === 'FCN' ? '，紅色三角形是月中最低' : ''}；多檔時看表現最差那檔）</h3><div class="paths" id="${k}-paths"></div></div>
+<div class="card"><h2>⑤ 波動率、天期、相關係數怎麼影響（教學用模型）</h2>
+  <div class="grid params">${MC_FIELDS.map((f) => field(k, f)).join('')}</div>
+  <p class="hint" style="margin-top:8px">天期、執行價、KO 等條件在第 ① 段改。模型：風險中立、美元利率 4%、不配股利、波動率固定；只能看方向和大小，不是預測。</p>
+  <div class="mcgrid"><div id="${k}-mc"></div><div id="${k}-sweep"></div></div></div>`;
+    return sec;
+  }
+
+  // ---------- ② 報酬函數
+  function obsText(k, p) {
+    if (k === 'FCN') {
+      const from = p.koStart > 1 ? `第 ${p.koStart} 個月起` : '第 1 個月起';
+      return `${from}${p.koFreq === '每日觀察' ? '每個交易日' : '每個月的觀察日'}（期末評價日不算）`;
+    }
+    return p.obsMonths.length === 1 ? '第 1 個月觀察日（只看這一次）' : `第 1～${p.obsMonths.length} 個月每個月的觀察日（期末評價日不算）`;
+  }
+  function kiText(p) {
+    return { 每日觀察: '期間任何一個交易日收盤 ≤ KI', 每月觀察: '任何一個月的觀察日收盤 ≤ KI', 期末評價日觀察: '期末收盤 ≤ KI', 無: '沒有 KI' }[p.kiFreq];
+  }
+  const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  const piece = (rows) => `<span class="pw"><span class="br"></span><table>${rows.map((r) => `<tr><td>${r[0]}</td><td class="c">${r[1]}</td></tr>`).join('')}</table></span>`;
+
+  function renderFx(k, p) {
+    const K = pct(p.strike, 2), ko = pct(p.ko, 2), c = pct(p.coupon / 100, 2);
+    const ex = [1.2, 1.0, 0.95, 0.7].map((s) => `s ＝ ${pp(s)} → ${pp(pay(k, p, s, true))}`).join('｜');
+    let h = `<div class="h">s 是什麼</div><div>最差那檔的期末價 ÷ 期初價（期初＝100%）</div>`;
+    if (k === 'FCN') {
+      h += `<div class="h">每月配息</div><div>年化 ${c} ÷ 12 ＝ <b>${pct(p.coupon / 1200, 3)}</b>，每個月付一次，提前出場那個月也付，出場後就停。</div>`;
+      h += `<div class="h">提前出場</div><div>${obsText(k, p)}，最差那檔收盤 ≥ KO <b>${ko}</b> → 拿回 <b>100% ＋ 當月配息</b>，結束。` +
+        `${p.memory ? '<br>記憶式：每一檔各自曾經收在 KO 以上就記住，全部都記住就出場，不用同一天。' : ''}</div>`;
+      if (p.kiFreq === '無') {
+        h += `<div class="h">到期拿回</div><div>${piece([[`${frac('s', K)}（交股）`, `s ＜ ${K}`], ['100%', `s ≥ ${K}`]])}</div>`;
+      } else {
+        h += `<div class="h">到期拿回</div><div>${piece([[`${frac('s', K)}（交股）`, `曾經跌破 KI ${pct(p.ki, 2)}，而且 s ＜ ${K}`], ['100%', '其他情況']])}` +
+          `<div class="hint" style="margin-top:4px">跌破 KI 的意思：${kiText(p)}。交股＝每 10,000 美元交「10,000 ÷（${K} × 期初價）」股，價值＝s ÷ ${K}。</div></div>`;
+      }
+      const ex2 = [1.0, 0.8, 0.7, 0.6].map((s) => `s ＝ ${pp(s)}：沒跌破 ${pp(pay(k, p, s, false))}／跌破過 ${pp(pay(k, p, s, true))}`).join('｜');
+      h += `<div class="ex">例（不含配息）：${pathKI(p) ? ex2 : [1.0, 0.8, 0.7, 0.6].map((s) => `s ＝ ${pp(s)} → ${pp(pay(k, p, s))}`).join('｜')}</div>`;
+      return h;
+    }
+    h += `<div class="h">提前出場</div><div>${obsText(k, p)}，最差那檔收盤 ≥ KO <b>${ko}</b> → 拿回 <b>100% ＋ ${c}</b>（${k === 'SB' ? '紅利' : 'coupon'}一次付，每個觀察日一樣），結束。</div>`;
+    if (k === 'SB') {
+      h += `<div class="h">到期拿回</div><div><span class="eq">拿回 ＝ ${frac('期末價', '執行價')} ＝ ${frac('s', K)}</span><ul>` +
+        `<li>s ≥ ${K}：付現金 ＝ 面額 × s ÷ ${K}</li><li>s ＜ ${K}：交股 ＝ 每 10,000 美元交「10,000 ÷（${K} × 期初價）」股，價值一樣是 s ÷ ${K}</li></ul>` +
+        `${p.strike < 1 ? `<div class="hint">執行價 ${K} 等於用期初價的 ${pct(p.strike, 2)} 買進：持平也拿 ${pp(1 / p.strike)}，漲跌都從 ${K} 算。</div>` : '<div class="hint">執行價 100% 時到期跟直接持股一樣。</div>'}</div>`;
+    } else {
+      const L = p.leverage, rows = [[`100% ＋ ${pct(L, 0)} ×（s − 100%）`, 's ≥ 100%（不封頂）']];
+      if (p.strike < 1) rows.push(['100%', `${K} ≤ s ＜ 100%`]);
+      rows.push([`${frac('s', K)}（交股）`, `s ＜ ${K}`]);
+      h += `<div class="h">到期拿回</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">交股＝每 10,000 美元交「10,000 ÷（${K} × 期初價）」股。` +
+        `${p.strike < 1 ? `Put Strike ${K} 多了一段 ${pct(1 - p.strike, 2)} 的緩衝。` : 'Put Strike 100% 沒有緩衝，低於期初就一比一虧。'}</div></div>`;
+    }
+    h += `<div class="ex">例：${ex}</div>`;
+    return h;
+  }
+
+  // ---------- ③ 選擇權圖形
+  function activeLegs(k, p) {
+    const legs = P.legs(k, p);
+    if (k === 'FCN' && pathKI(p) && state.FCN.kiAssume === 'no') return legs.filter((l) => l.type === 'bond');
+    return legs;
+  }
+  function yRange(fs, lo, hi) {                   // y 軸範圍和刻度：0 一定在刻度上
+    let mn = Infinity, mx = -Infinity;
+    for (let x = 40; x <= 160; x += 1) fs.forEach((f) => { const y = f(x); if (isFinite(y)) { mn = Math.min(mn, y); mx = Math.max(mx, y); } });
+    mn = Math.max(lo, Math.min(mn, 20)); mx = Math.min(hi, Math.max(mx, 120));
+    const step = mx - mn > 200 ? 40 : 20;
+    return [Math.floor(mn / step) * step, Math.ceil(mx / step) * step, step];
+  }
+  function renderCharts(k, p) {
+    const A = LOOK[k].accent, s = state[k].s;
+    const K = p.strike * 100, brk = [K, 100];
+    if (k === 'FCN') brk.push(p.ki * 100);
+    const vl = [{ x: 100, label: '期初' }];
+    if (K !== 100) vl.push({ x: K, label: k === 'SU' ? 'Put Strike' : '執行價', row: 1 });
+    if (k === 'FCN' && p.kiFreq !== '無' && Math.abs(p.ki * 100 - K) > 0.5) vl.push({ x: p.ki * 100, label: 'KI', row: 2 });
+    const hit = state.FCN.kiAssume !== 'no';
+    const f = (x) => pay(k, p, x / 100, k === 'FCN' ? hit : undefined) * 100;
+    const series = [];
+    let legend;
+    if (k === 'FCN' && pathKI(p)) {
+      series.push({ f: (x) => pay(k, p, x / 100, true) * 100, color: A, width: 2.6 },
+        { f: (x) => pay(k, p, x / 100, false) * 100, color: A, width: 2, dash: '6 4', opacity: 0.7 });
+      legend = `<span><i style="border-color:${A}"></i>曾經跌破 KI</span><span><i class="d" style="border-color:${A}"></i>沒跌破 KI</span>`;
+    } else {
+      series.push({ f, color: A, width: 2.6 });
+      legend = `<span><i style="border-color:${A}"></i>${LOOK[k].name} 到期拿回</span>`;
+    }
+    series.push({ f: (x) => x, color: STOCK, width: 1.6, dash: '5 4' });
+    legend += `<span><i class="d" style="border-color:${STOCK}"></i>直接持股</span>`;
+    const [y0, y1, yStep] = yRange(series.map((x) => x.f), 0, 260);
+    const pts = (k === 'FCN' ? [60, 100] : [120, 100, 70]).map((x) => {
+      const y = series[0].f(x), lab = x === 100 ? `持平 ${pp(y / 100)}` : `${x > 100 ? '漲' : '跌'} ${Math.abs(x - 100)}% → ${pp(y / 100)}`;
+      return x < 100 ? { x, y, text: lab, dx: 9, dy: 22, anchor: 'start' } : { x, y, text: lab, dx: -9, dy: -10, anchor: 'end' };
+    });
+    const ch1 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0, y1, yStep, xLabel: '期末價 s（期初＝100）', series, breaks: brk, vlines: vl, points: pts, cursor: s, h: 300 });
+    $(`${k}-ch1`).innerHTML = `<div class="legend">${legend}</div>${ch1}`;
+
+    const legs = activeLegs(k, p);
+    const total = (x) => legs.reduce((a, l) => a + P.legValue(l, x / 100), 0) * 100;
+    const ls = legs.map((l) => ({ f: (x) => P.legValue(l, x / 100) * 100, color: LEG_COLOR[l.type], width: 1.8 }));
+    ls.push({ f: total, color: A, width: 2.8 });
+    const [z0, z1, zStep] = yRange(ls.map((x) => x.f), -160, 260);
+    const ch2 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0: z0, y1: z1, yStep: zStep, xLabel: '期末價 s（期初＝100）', series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
+    const lg = legs.map((l) => `<span><i style="border-color:${LEG_COLOR[l.type]}"></i>${esc(l.name.split('（')[0].replace(/ [\d.]+ 個$/, ''))}</span>`).join('') +
+      `<span><i style="border-color:${A}"></i>合計＝到期拿回</span>`;
+    $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
+  }
+
+  function legFormula(l) {
+    const q = Math.abs(l.qty), qs = +q.toFixed(4), K = pct(l.K, 2);
+    if (l.type === 'bond') return '100%';
+    if (l.type === 'call') return `${qs} × max(s − ${K}, 0)`;
+    if (l.type === 'put') return `${l.qty < 0 ? '−' : ''}${qs} × max(${K} − s, 0)`;
+    return `−${pct(q, 2)} × [s ≤ ${K}]`;
+  }
+  function renderLegs(k, p) {
+    const s = state[k].s / 100;
+    const legs = activeLegs(k, p);
+    let sum = 0;
+    const rows = legs.map((l) => { const v = P.legValue(l, s); sum += v; return `<tr><td>${esc(l.name)}</td><td class="f">${esc(legFormula(l))}</td><td class="num">${pp(v)}</td></tr>`; });
+    const want = pay(k, p, s, state.FCN.kiAssume !== 'no');
+    const ok = Math.abs(sum - want) < 1e-9;
+    $(`${k}-legs`).innerHTML = `<thead><tr><th>部位</th><th>到期價值的算法</th><th>s ＝ ${pp(s)} 時</th></tr></thead><tbody>${rows.join('')}` +
+      `<tr class="sum"><td>合計</td><td></td><td class="num">${pp(sum)}</td></tr>` +
+      `<tr class="chk"><td>對照：② 的到期公式</td><td></td><td class="num">${pp(want)} ${ok ? '✓ 一樣' : '✗ 不一樣'}</td></tr></tbody>`;
+    const wrap = $('FCN-ka-wrap');
+    if (k === 'FCN' && wrap) { wrap.hidden = !pathKI(p); $('FCN-kiAssume').value = state.FCN.kiAssume; }
+    $(`${k}-explain`).innerHTML = EXPLAIN[k](p);
+  }
+  const EXPLAIN = {
+    SB: (p) => `<ul><li>債券＋買權－賣權（同一個履約價 ${pct(p.strike, 2)}、各 ${+(1 / p.strike).toFixed(4)} 個）＝期末拿到 s ÷ ${pct(p.strike, 2)}，跟用 ${pct(p.strike, 2)} 的價格買股票一樣（買賣權平價）。</li>` +
+      '<li>提前出場的權利在發行商那邊：投資人等於把「觀察日漲回期初就結束」的權利賣給發行商，紅利就是這個權利換來的。漲得越多越容易被提前結束，所以上漲的好處有限，下跌的風險跟持股差不多。</li></ul>',
+    SU: (p) => `<ul><li>債券＋${pct(p.leverage, 0)} 個價平買權（期初以上的 ${pct(p.leverage, 0)} 漲幅）－${+(1 / p.strike).toFixed(4)} 個賣權（履約價 ${pct(p.strike, 2)}，跌破就交股）。</li>` +
+      `<li>Put Strike 越低，賣出的賣權越便宜（離現價越遠），換來的 coupon 越少，但到期多了一段拿回本金的緩衝。</li>` +
+      '<li>跟 Super Bull 一樣，提前出場的權利在發行商那邊，coupon 是這個權利加上賣權換來的。</li></ul>',
+    FCN: (p) => `<ul><li>${p.kiFreq === '期末評價日觀察' ? `期末才看 KI：債券－賣權（履約價 ${pct(Math.min(p.ki, p.strike), 2)}）${p.ki < p.strike ? '－一個「跌到 KI 以下一次少一段」的數位賣權' : ''}。` :
+      p.kiFreq === '無' ? `沒有 KI：債券－賣權（履約價 ${pct(p.strike, 2)}），低於執行價就交股。` :
+        `債券－「下跌生效」賣權（履約價 ${pct(p.strike, 2)}）：期間跌破過 KI ${pct(p.ki, 2)}，這個賣權才生效；沒跌破過就是單純的債券。上面可以切換「有沒有跌破 KI」看兩種情況。`}</li>` +
+      '<li>每月配息是投資人賣出這個賣權、再加上發行商可以提前出場的權利換來的。KI 越低、執行價越低，賣權越不值錢，配息越少。</li></ul>',
+  };
+
+  // ---------- ④ 情境分析
+  function renderScen(k, p) {
+    const T = state[k].tenor;
+    const xs = [...new Set([150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, Math.round(p.strike * 100)].concat(k === 'FCN' && p.kiFreq !== '無' ? [Math.round(p.ki * 100)] : []))].sort((a, b) => b - a);
+    let head, rows;
+    const cell = (v, s) => `${money(FACE * v)}<span class="hint"> ${sgn(v - 1)}</span>${v < 1 && s < p.strike ? ' <span class="sh">交股</span>' : ''}`;
+    if (k === 'FCN' && pathKI(p)) {
+      head = '<tr><th>期末價 s</th><th>沒跌破過 KI</th><th>曾經跌破 KI</th><th>直接持股</th></tr>';
+      rows = xs.map((x) => { const s = x / 100; return `<tr${x === Math.round(p.strike * 100) || x === Math.round(p.ki * 100) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(pay(k, p, s, false), s)}</td><td class="num">${cell(pay(k, p, s, true), s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td></tr>`; });
+    } else {
+      head = '<tr><th>期末價 s</th><th>到期拿回</th><th>直接持股</th><th>比持股多（少）</th></tr>';
+      rows = xs.map((x) => { const s = x / 100, v = pay(k, p, s); return `<tr${x === Math.round(p.strike * 100) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(v, s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td><td class="num">${smoney(FACE * (v - s))}</td></tr>`; });
+    }
+    $(`${k}-scen`).innerHTML = `<thead>${head}</thead><tbody>${rows.join('')}</tbody>`;
+    $(`${k}-scen-note`).textContent = (k === 'FCN' ? `另外加配息：${T} 個月共 ${pct(p.coupon * T / 1200, 2)}（每張 ${money(FACE * p.coupon * T / 1200)} 美元）。` :
+      `提前出場時一律拿回 ${money(FACE * (1 + p.coupon / 100))} 美元（本金＋${pct(p.coupon / 100, 2)}），跟後面漲跌無關。`) +
+      '交股時以期末價計算股票價值，未計申購手續費。';
+  }
+
+  const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * (i + 1) / n);
+  const PATHS = {
+    SB: [
+      { t: '第 1 個觀察日就漲過 KO', f: (T, p) => [p.ko * 100 + 3].concat(lin(p.ko * 100 + 3, 112, T - 1)) },
+      { t: '前面沒漲回來，後面才漲', f: (T) => (T >= 3 ? [96, 94].concat(lin(94, 104, T - 2)) : [96, 106]) },
+      { t: '一直在期初下面，期末小跌 4%', f: (T) => lin(97, 96, T).map((x, i) => (i % 2 && i < T - 1 ? x - 2 : x)) },
+      { t: '一路下跌 30%', f: (T) => lin(95, 70, T) },
+    ],
+    SU: [
+      { t: '第 1 個月就漲過 KO，後面大跌也沒關係', f: (T, p) => [p.ko * 100 + 3].concat(lin(p.ko * 100 + 3, 75, T - 1)) },
+      { t: '沒提前出場，期末大漲 20%', f: (T) => [97].concat(lin(97, 120, T - 1)) },
+      { t: '沒提前出場，期末小跌 7%', f: (T) => [95].concat(lin(95, 93, T - 1)) },
+      { t: '一路下跌 30%', f: (T) => [85].concat(lin(85, 70, T - 1)) },
+    ],
+    FCN: [
+      { t: '第一次能看 KO 就漲過', f: (T, p) => lin(96, 99, p.koStart - 1).concat([p.ko * 100 + 1]).concat(lin(p.ko * 100 + 1, 90, T - p.koStart)) },
+      { t: '一直在 KO 和 KI 中間', f: (T, p) => { const m = Math.min((p.ki * 100 + p.ko * 100) / 2, p.ko * 100 - 6), lo = Math.max(m, p.ki * 100 + 6); return Array.from({ length: T }, (_, i) => lo + (i % 2 ? -3 : 3)); } },
+      { t: '月中跌破 KI，期末回到執行價以上', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.ko * 100 - 2, Math.max(p.strike, p.ki) * 100 + 5), T - Math.max(1, Math.ceil(T / 2)))) }) },
+      { t: '跌破 KI，期末低於執行價', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.strike, p.ki) * 100 - 10, T - Math.max(1, Math.ceil(T / 2)))) }) },
+    ],
+  };
+  function makePath(k, i, T, p) {
+    const r = PATHS[k][i].f(T, p);
+    const closes = (Array.isArray(r) ? r : r.closes).map((x) => Math.round(x * 10) / 10);
+    const path = closes.map((c) => ({ close: c / 100 }));
+    if (!Array.isArray(r) && r.dip) {
+      const m = Math.max(1, Math.ceil(T / 2)) - 1;
+      path[m].low = Math.min(p.ki - 0.05, path[m].close - 0.05);
+    }
+    return path;
+  }
+  function outcome(k, p, path, r) {
+    const T = path.length, s = path[T - 1].close, K = pct(p.strike, 2);
+    const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
+    if (r.calledAt) {
+      const c = path[r.calledAt - 1].close;
+      if (k === 'FCN') return `第 ${r.calledAt} 個月觀察日 ${pp(c)} ≥ KO ${pct(p.ko, 2)} → <b>提前出場</b>：本金 100% ＋ ${r.calledAt} 個月配息 ${pct(r.coupons, 2)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}，後面怎麼走都沒關係。`;
+      return `第 ${r.calledAt} 個月觀察日 ${pp(c)} ≥ KO ${pct(p.ko, 2)} → <b>提前出場</b>：100% ＋ ${pct(r.coupons, 2)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}，後面怎麼走都沒關係。`;
+    }
+    const miss = k === 'FCN' ? '沒有提前出場。' : `沒有提前出場（${p.obsMonths.length === 1 ? '只看第 1 個月' : '每個觀察日都沒收在 KO 以上'}）。`;
+    if (k === 'SB') return `${miss}期末 ${pp(s)} → 到期拿 ${pp(s)} ÷ ${K} ＝ <b>${pp(r.total)}</b>，${r.shares ? '<b>交股</b>' : '付現金'}${tail(r.total)}。`;
+    if (k === 'SU') {
+      if (s >= 1) return `${miss}期末 ${pp(s)} 在期初以上 → 100% ＋ ${pct(p.leverage, 0)} × ${pp(s - 1)} ＝ <b>${pp(r.total)}</b>${tail(r.total)}。`;
+      if (s >= p.strike) return `${miss}期末 ${pp(s)} 在 Put Strike ${K} 和期初之間 → <b>拿回本金 100%</b>${tail(1)}。`;
+      return `${miss}期末 ${pp(s)} 低於 Put Strike ${K} → <b>交股</b>，價值 ${pp(s)} ÷ ${K} ＝ <b>${pp(r.total)}</b>${tail(r.total)}。`;
+    }
+    let kt;
+    if (p.kiFreq === '無') kt = '沒有 KI';
+    else if (p.kiFreq === '期末評價日觀察') kt = `期末 ${pp(s)} ${s <= p.ki ? '≤' : '＞'} KI ${pct(p.ki, 2)}（只看期末）`;
+    else {
+      const low = Math.min(...path.map((x) => (p.kiFreq === '每日觀察' && x.low != null ? Math.min(x.low, x.close) : x.close)));
+      kt = `期間${p.kiFreq === '每月觀察' ? '月底' : ''}最低 ${pp(low)}，${r.kiHit ? '<b>跌破</b>' : '沒跌破'} KI ${pct(p.ki, 2)}`;
+      if (p.kiFreq === '每月觀察' && path.some((x) => x.low != null && x.low <= p.ki) && !r.kiHit) kt += '（月中跌破不算，每月看只看觀察日）';
+    }
+    const pr = r.shares ? `期末 ${pp(s)} 低於執行價 ${K} → <b>交股</b>，值 ${pp(r.principal)}` : `期末 ${pp(s)} → 拿回本金 100%`;
+    return `${miss}${kt}；${pr}，加 ${T} 個月配息 ${pct(r.coupons, 2)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}。`;
+  }
+  function renderPaths(k, p) {
+    const T = state[k].tenor, A = LOOK[k].accent;
+    const obs = k === 'FCN' ? Array.from({ length: T - 1 }, (_, i) => i + 1).filter((m) => m >= p.koStart) : p.obsMonths;
+    $(`${k}-paths`).innerHTML = PATHS[k].map((def, i) => {
+      const path = makePath(k, i, T, p), r = P.evalPath(k, p, path);
+      const vals = path.map((x) => x.close * 100).concat(path.filter((x) => x.low != null).map((x) => x.low * 100), [100, p.ko * 100, p.strike * 100], k === 'FCN' && p.kiFreq !== '無' ? [p.ki * 100] : []);
+      const y0 = Math.floor((Math.min(...vals) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...vals) + 4) / 10) * 10;
+      const refs = [{ y: p.ko * 100, label: `KO ${pct(p.ko, 2)}`, color: A }];
+      if (Math.round(p.strike * 100) !== Math.round(p.ko * 100)) refs.push({ y: p.strike * 100, label: `${k === 'SU' ? 'Put Strike' : '執行價'} ${pct(p.strike, 2)}`, color: '#c62828', dash: '5 3' });
+      if (k === 'FCN' && p.kiFreq !== '無') refs.push({ y: p.ki * 100, label: `KI ${pct(p.ki, 2)}`, color: '#ef6c00', dash: '2 3' });
+      const pts = [[0, 100]].concat(path.map((x, m) => [m + 1, x.close * 100]));
+      const lows = path.map((x, m) => (x.low != null ? [m + 0.5, x.low * 100] : null)).filter(Boolean);
+      const end = r.calledAt || T;
+      const svg = C.path({ tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs, refs, line: { pts, color: A }, lows, endAt: r.calledAt || null,
+        marks: [{ x: end, y: path[end - 1].close * 100, r: 5, text: '', color: r.calledAt ? A : (r.total < 1 ? '#c62828' : A) }], h: 190, w: 460,
+        xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 });
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(def.t)}</h4>${svg}<div class="out">${outcome(k, p, path, r)}</div></div>`;
+    }).join('');
+  }
+
+  // ---------- ⑤ 模型
+  let gen = 0;
+  function mcOpts(k, p, vol, nPaths, seed) {
+    const v = state[k];
+    const o = { kind: k, tenor: v.tenor, nUnder: +v.nUnder, corr: v.corr / 100, vol: vol / 100, ko: p.ko, nPaths, seed,
+      rows: [{ strike: p.strike, coupon: v.coupon, leverage: p.leverage, ki: p.ki }] };
+    if (k !== 'FCN') o.obsMonths = p.obsMonths;
+    else Object.assign(o, { kiFreq: p.kiFreq, koFreq: p.koFreq, koStart: p.koStart, memory: p.memory });
+    return o;
+  }
+  function fairText(r, k) {
+    if (!(r.B > 1e-6) || !isFinite(r.fair)) return '—（幾乎不會提前出場，算不出紅利）';
+    return `${pct(r.fair / 100, 1)}${k === 'FCN' ? '（年化）' : ''}${r.fair < -0.05 ? `（負的：不給${CWm[k]}這張票也值超過 99%）` : ''}`;
+  }
+  function renderMain(k, p, res, n) {
+    const r = res.rows[0], v = state[k];
+    const calls = r.pCall.map((x, i) => ({ m: k === 'FCN' ? i + 1 : p.obsMonths[i], x })).filter((c) => c.x > 0.0005);
+    const callTxt = calls.length ? `${calls.slice(0, 4).map((c) => `第 ${c.m} 個月 ${pp(c.x)}`).join('、')}${calls.length > 4 ? '…' : ''}（合計 <b>${pp(r.pCallAll)}</b>）` : '幾乎不會';
+    const value = 100 * (r.A + v.coupon / 100 * r.B);
+    const rows = [
+      ['提前出場', callTxt],
+      ['沒出場，到期賺', r.pGain > 0.0005 ? `${pp(r.pGain)}（賺的時候平均 ${sgn(r.avgGain)}）` : '—'],
+      ['沒出場，到期拿回本金', r.pPar > 0.0005 ? pp(r.pPar) : '—'],
+      ['沒出場，到期虧', r.pLoss > 0.0005 ? `<b>${pp(r.pLoss)}</b>（虧的時候平均 ${sgn(-r.avgLoss)}）` : '—'],
+    ];
+    if (k === 'FCN') rows.splice(1, 0, ['發生 KI（沒出場時才算）', p.kiFreq === '無' ? '沒有 KI' : pp(r.pKi)]);
+    rows.push([`模型合理${CWp[k]}（讓這張票值 99%）`, `<b>${fairText(r, k)}</b>`]);
+    rows.push([`照第 ① 段的${CWs[k]}${pct(v.coupon / 100, 2)}，模型算這張票值`, `${pct(value / 100, 1)}（投資人付 100%）`]);
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%${+v.nUnder > 1 ? `、${v.nUnder} 檔、相關係數 ${v.corr}%` : ''}）</h3>` +
+      `<div class="tw"><table class="t kvt"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
+      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑，同一組條件每次結果一樣；模型沒有算波動率微笑和發行商的資金成本，實際報價通常會比模型合理值高一點。</p>`;
+  }
+  function renderSweep(k, vols, out, cur) {
+    const head = `<tr><th>波動率</th>${vols.map((x) => `<th class="${x === cur ? 'hi' : ''}">${x}%</th>`).join('')}</tr>`;
+    const row = (lab, fn) => `<tr><td>${lab}</td>${vols.map((x, i) => `<td class="num${x === cur ? ' hi' : ''}">${out[i] ? fn(out[i].rows[0]) : '…'}</td>`).join('')}</tr>`;
+    $(`${k}-sweep`).innerHTML = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
+      row(`合理${CWp[k]}${k === 'FCN' ? '（年化）' : ''}`, (r) => (r.B > 1e-6 && isFinite(r.fair) ? pct(r.fair / 100, 1) : '—')) +
+      row('提前出場機率', (r) => pp(r.pCallAll)) +
+      row('到期虧損機率', (r) => pp(r.pLoss)) +
+      row('虧的時候平均', (r) => (r.pLoss > 0.0005 ? sgn(-r.avgLoss) : '—')) +
+      (k === 'FCN' && state.FCN.kiFreq !== '無' ? row('發生 KI 機率', (r) => pp(r.pKi)) : '') +
+      '</tbody></table></div><p class="hint mcnote">波動率越高，投資人賣出的賣權越值錢，合理紅利（配息）越高；但跌很深的機率也越高，到期虧損的機率和幅度跟著變大。高 coupon 是用承擔更大的下跌風險換來的。</p>' +
+      (out.some((x) => x && x.rows[0].fair < -0.05) ? `<p class="hint mcnote">合理${CWm[k]}是負的：波動率低的時候，${k === 'SB' && state.SB.strike < 100 ? `執行價 ${state.SB.strike}% 等於用期初價打折買股，這個折扣本身` : `投資人賣出的賣權幾乎不值錢，這張票不給${CWm[k]}也`}就值超過 99%，發行商不會用這組條件發行，實務上會提高執行價或換波動大的標的。</p>` : '');
+  }
+  function scheduleMC(k) {
+    const my = ++gen;
+    const box = $(`${k}-mc`), sw = $(`${k}-sweep`);
+    box.classList.add('busy'); sw.classList.add('busy');
+    setTimeout(() => {
+      if (my !== gen) return;
+      const v = state[k], p = params(k);
+      const daily = k === 'FCN' && (v.kiFreq === '每日觀察' || v.koFreq === '每日觀察');
+      let main;
+      try {
+        const n = daily ? (+v.nUnder > 1 ? 24000 : 40000) : 100000;
+        main = P.simulateSimple(mcOpts(k, p, v.vol, n, 7));
+        renderMain(k, p, main, main.n);
+      } catch (e) { box.innerHTML = `<p class="red">算不出來：${esc(e.message)}</p>`; box.classList.remove('busy'); sw.innerHTML = ''; sw.classList.remove('busy'); return; }
+      box.classList.remove('busy');
+      const vols = [...new Set([20, 40, 60, 80, 100, v.vol])].sort((a, b) => a - b);
+      const out = vols.map(() => null);
+      let i = 0;
+      const step = () => {
+        if (my !== gen) return;
+        if (i >= vols.length) { sw.classList.remove('busy'); return; }
+        out[i] = vols[i] === v.vol ? main : P.simulateSimple(mcOpts(k, p, vols[i], daily ? 8000 : 30000, 11));
+        i++;
+        renderSweep(k, vols, out, v.vol);
+        setTimeout(step, 0);
+      };
+      renderSweep(k, vols, out, v.vol);
+      setTimeout(step, 0);
+    }, 150);
+  }
+
+  // ---------- 全部重畫
+  function render(k, opts = {}) {
+    const p = params(k);
+    $(`${k}-fx`).innerHTML = renderFx(k, p);
+    renderCharts(k, p);
+    renderLegs(k, p);
+    renderScen(k, p);
+    renderPaths(k, p);
+    const corrF = $(`${k}-corr`);
+    if (corrF) corrF.closest('.f').hidden = state[k].nUnder === '1';
+    const ks = $(`${k}-koStart`);
+    if (ks) { const mx = Math.max(1, state[k].tenor - 1); ks.max = mx; $(`${k}-koStart-r`).max = mx; }
+    if (!opts.cursorOnly) scheduleMC(k);
+  }
+  function syncInputs(k) {
+    Object.keys(state[k]).forEach((key) => {
+      const el = $(`${k}-${key}`), r = $(`${k}-${key}-r`);
+      if (el) el.value = state[k][key];
+      if (r) r.value = state[k][key];
+    });
+  }
+
+  function showTab(t) {
+    state.tab = t;
+    document.querySelectorAll('.bar nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
+    KINDS.forEach((k) => { $(`tab-${k}`).hidden = k !== t; });
+    $('tab-help').hidden = t !== 'help';
+    if (location.hash !== `#${t}`) { try { history.replaceState(null, '', `#${t}`); } catch (e) { /* 不能改網址就算了 */ } }
+    if (KINDS.includes(t)) render(t);
+    save();
+  }
+
+  function onInput(e) {
+    const el = e.target, k = el.dataset.k, key = el.dataset.key;
+    if (!k || !key) return;
+    if (key === 'kiAssume') { state.FCN.kiAssume = el.value === 'no' ? 'no' : 'yes'; render('FCN', { cursorOnly: true }); save(); return; }
+    const c = clamp(key, el.value, state[k]);
+    if (c === null) return;                        // 打到一半（空白、負號）先不動
+    if (el.type === 'range' || e.type === 'change' || el.tagName === 'SELECT') state[k][key] = c;
+    else if (String(c) === el.value.trim() || e.type === 'change') state[k][key] = c; else return;
+    if (key === 'tenor') state[k].koStart = clamp('koStart', state[k].koStart, state[k]) || 1;
+    const other = el.type === 'range' ? $(`${k}-${key}`) : $(`${k}-${key}-r`);
+    if (other) other.value = state[k][key];
+    if (e.type === 'change' && el.type !== 'range') el.value = state[k][key];
+    render(k, { cursorOnly: key === 's' });
+    save();
+  }
+
+  function init() {
+    const main = $('main');
+    KINDS.forEach((k) => main.appendChild(buildSection(k)));
+    main.addEventListener('input', onInput);
+    main.addEventListener('change', onInput);
+    main.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.print) { window.print(); return; }
+      if (b.dataset.preset != null) {
+        const k = b.closest('.presets').dataset.k;
+        Object.assign(state[k], PRESETS[k][+b.dataset.preset].v);
+        syncInputs(k); render(k); save();
+      }
+    });
+    document.querySelectorAll('.bar nav button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    KINDS.forEach(syncInputs);
+    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#help 可以直接開那一頁
+    showTab(['SB', 'SU', 'FCN', 'help'].includes(h) ? h : state.tab);
+    window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if (['SB', 'SU', 'FCN', 'help'].includes(x) && x !== state.tab) showTab(x); });
+  }
+  init();
+})();
+</script>
+<script>// 「按一下換新版」：在這台電腦打開檔案時，去 GitHub 看有沒有新版；有就在最上面提醒，按「更新」下載新版、核對 sha256，直接蓋掉這個檔。
+// 上半部 SPUpdateCore 是純函式（Node 也能跑，tests/updater.test.mjs）；下半部是畫面，只在瀏覽器跑。
+// GitHub 上公開的只有網頁本身和 sp/app/version.json（版本、日期、說明、大小、sha256）；這裡只讀取，不會送出任何資料。
+// 寫檔用瀏覽器的「原地覆蓋」（File System Access API），2026-12-22 公司電腦（Windows、Edge）測過：第一次選檔，之後按一下就好。
+const SPUpdateCore = (function () {
+  'use strict';
+  const BASES = ['https://raw.githubusercontent.com/xinzhilin5168/fund-data/main/', 'https://xinzhilin5168.github.io/fund-data/'];
+  const MANIFEST = 'sp/app/version.json';
+  const APPS = { combiner: '結構型商品組合器', edu: '結構型商品報酬函數教學' };
+
+  function parseVer(v) {
+    const m = /^v(\d+)\.(\d+)(?:\.(\d+))?$/.exec(typeof v === 'string' ? v : '');
+    return m ? [+m[1], +m[2], +(m[3] || 0)] : null;
+  }
+  function cmpVer(a, b) {                                              // 1＝a 比較新、0＝一樣、-1＝a 比較舊、NaN＝格式不對
+    const x = parseVer(a), y = parseVer(b);
+    if (!x || !y) return NaN;
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? 1 : -1;
+    return 0;
+  }
+  function checkEntry(e, app) {                                        // 版本資訊的一筆：格式都對回 ''，不對回原因
+    if (!APPS[app]) return `不認得的網頁：${app}`;
+    if (!e || typeof e !== 'object') return '版本資訊裡沒有這個網頁';
+    if (!parseVer(e.version)) return `版本號格式不對：${e.version}`;
+    if (typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return `日期格式不對：${e.date}`;
+    if (e.path !== `sp/app/${app}.html`) return `檔案位置不對：${e.path}`;
+    if (!(Number.isInteger(e.size) && e.size > 10000 && e.size < 20e6)) return `檔案大小不對：${e.size}`;
+    if (typeof e.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(e.sha256)) return 'sha256 格式不對';
+    if (!Array.isArray(e.notes) || e.notes.some((x) => typeof x !== 'string')) return '更新說明格式不對';
+    return '';
+  }
+  function newer(manifest, app, current) {                             // 比現在新、格式也對才回傳那一筆
+    const e = manifest && typeof manifest === 'object' ? manifest[app] : null;
+    return checkEntry(e, app) === '' && cmpVer(e.version, current) === 1 ? e : null;
+  }
+  function appMeta(html) {                                             // 網頁的身分：<meta name="spc-app" content="combiner v0.4">
+    const m = /<meta name="spc-app" content="([a-z]+) (v[0-9.]+)">/.exec(String(html || '').slice(0, 4000));
+    return m ? { app: m[1], version: m[2] } : null;
+  }
+  async function sha256Hex(bytes) {
+    const h = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(h), (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function verify(bytes, entry, app) {                           // 下載的新版：大小、sha256、身分都對回 ''
+    if (bytes.length !== entry.size) return `檔案大小 ${bytes.length} 跟版本資訊的 ${entry.size} 不一樣`;
+    if (await sha256Hex(bytes) !== entry.sha256) return '檔案內容跟版本資訊對不上';
+    const meta = appMeta(new TextDecoder().decode(bytes.subarray(0, 4000)));
+    if (!meta || meta.app !== app) return `下載到的不是${APPS[app] || app}`;
+    if (meta.version !== entry.version) return `下載到的是 ${meta.version}，不是 ${entry.version}`;
+    return '';
+  }
+  function fileName(pathname) {
+    const p = String(pathname || '');
+    let s = p.slice(p.lastIndexOf('/') + 1);
+    try { s = decodeURIComponent(s); } catch (e) { /* 照原樣 */ }
+    return s;
+  }
+  function localPath(pathname) {                                       // 給人看的路徑：Windows 寫成 C:\…
+    let s = String(pathname || '');
+    try { s = decodeURIComponent(s); } catch (e) { /* 照原樣 */ }
+    return /^\/[A-Za-z]:/.test(s) ? s.slice(1).replace(/\//g, '\\') : s;
+  }
+  function afterReload(pending, current) {                             // 換完重新整理後：'ok'＝成功、'wrong-file'＝存到別的檔
+    if (!pending || !parseVer(pending.to) || !parseVer(current)) return null;
+    const c = cmpVer(current, pending.to);
+    return c === 0 ? 'ok' : c < 0 ? 'wrong-file' : null;
+  }
+  return { BASES, MANIFEST, APPS, parseVer, cmpVer, checkEntry, newer, appMeta, sha256Hex, verify, fileName, localPath, afterReload };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = SPUpdateCore;
+
+// ==================================================================== 畫面（瀏覽器才跑）
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  window.SPUpdate = (function (U) {
+    'use strict';
+    const box = document.getElementById('upd');
+    const me = U.appMeta(document.documentElement.outerHTML.slice(0, 4000));
+    const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (!box || !me || !local) return null;                           // 放在網路上的那份本來就是最新的，不用提醒
+    const app = me.app, current = me.version, PK = `spc.update.pending.${app}`;
+    const cur = U.fileName(location.pathname) || `${U.APPS[app]}.html`;
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let entry = null, busy = false;
+
+    function idb(mode, fn) {                                           // 記住「這個檔」（之後更新不用再選）
+      return new Promise((res, rej) => {
+        const r = indexedDB.open('spc-update', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('h');
+        r.onerror = () => rej(r.error);
+        r.onsuccess = () => {
+          const tx = r.result.transaction('h', mode), q = fn(tx.objectStore('h'));
+          tx.oncomplete = () => res(q && q.result);
+          tx.onerror = () => rej(tx.error);
+        };
+      });
+    }
+    const getHandle = () => idb('readonly', (s) => s.get(app)).catch(() => null);
+    const putHandle = (h) => idb('readwrite', (s) => s.put(h, app)).catch(() => null);
+    const dropHandle = () => idb('readwrite', (s) => s.delete(app)).catch(() => null);
+    async function fetchT(url, ms) {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), ms);
+      try {
+        const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store', signal: ac.signal });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r;
+      } finally { clearTimeout(t); }
+    }
+    async function manifest() {
+      let last;
+      for (const b of U.BASES) {
+        try { return await (await fetchT(b + U.MANIFEST, 8000)).json(); } catch (e) { last = e; }
+      }
+      throw last;
+    }
+    async function download(e) {                                       // 兩個網址都試；核對不過也換下一個（可能 CDN 還沒更新）
+      let last;
+      for (const b of U.BASES) {
+        try {
+          const bytes = new Uint8Array(await (await fetchT(b + e.path, 60000)).arrayBuffer());
+          const why = await U.verify(bytes, e, app);
+          if (!why) return bytes;
+          last = new Error(why);
+        } catch (err) { last = err; }
+      }
+      throw last;
+    }
+    function say(t, cls) {
+      const m = box.querySelector('.upd-msg');
+      if (m) { m.textContent = t; m.className = `upd-msg ${cls || ''}`; }
+    }
+    function show(html, cls) {
+      box.className = `upd ${cls || ''}`;
+      box.innerHTML = html;
+      box.hidden = false;
+      const x = box.querySelector('[data-close]');
+      if (x) x.addEventListener('click', () => { box.hidden = true; });
+    }
+    async function render(e) {
+      entry = e;
+      const h = await getHandle();
+      const first = !h || h.name !== cur;
+      show(`<div class="upd-row"><b>有新版 ${esc(e.version)}</b><span class="upd-date">（${esc(e.date)}）</span>` +
+        `<button class="main" data-go>更新到 ${esc(e.version)}</button><button data-close>稍後</button></div>` +
+        (e.notes.length ? `<div class="upd-notes">${e.notes.map(esc).join('<br>')}</div>` : '') +
+        (first ? `<div class="upd-how">${typeof window.showSaveFilePicker === 'function'
+          ? `按下去會跳出「另存新檔」：檔名保持「${esc(cur)}」，位置選這個檔現在的資料夾（${esc(U.localPath(location.pathname).replace(/[\\/][^\\/]*$/, ''))}），問要不要取代時按「是」；之後更新就不用再選。`
+          : '這台電腦的瀏覽器不能直接蓋掉舊檔：按下去會下載新版，再把它移到這個檔的資料夾、蓋掉舊的。'}</div>`
+          : '<div class="upd-how">瀏覽器問「允許編輯這個檔案嗎」時，按「編輯檔案」或「允許」。</div>') +
+        '<div class="upd-msg" role="status"></div>');
+      box.querySelector('[data-go]').addEventListener('click', go);
+    }
+    async function go() {
+      if (busy || !entry) return;
+      busy = true;
+      const btn = box.querySelector('[data-go]');
+      if (btn) btn.disabled = true;
+      try {
+        if (typeof window.showSaveFilePicker !== 'function') {       // 不能原地覆蓋：改成下載
+          say('下載中…');
+          const bytes = await download(entry);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([bytes], { type: 'text/html' }));
+          a.download = cur;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+          say(`已下載新版「${cur}」：把它移到這個檔的資料夾、蓋掉舊的，再打開。`, 'ok');
+          return;
+        }
+        // 先拿到「這個檔」和寫入許可（要在按下去的當下做），再下載
+        let h = await getHandle();
+        if (h && h.name !== cur) h = null;                             // 改過檔名：重新選
+        if (h) {
+          let p = await h.queryPermission({ mode: 'readwrite' });
+          if (p !== 'granted') p = await h.requestPermission({ mode: 'readwrite' });
+          if (p !== 'granted') { say('沒有允許編輯，可以再按一次。', 'bad'); return; }
+        } else {
+          h = await window.showSaveFilePicker({ suggestedName: cur, startIn: 'downloads', types: [{ description: '網頁', accept: { 'text/html': ['.html', '.htm'] } }] });
+          if (h.name !== cur) { say(`選到的是「${h.name}」，要選這個檔「${cur}」蓋過去；可以再按一次。`, 'bad'); return; }
+          await putHandle(h);
+        }
+        say('下載中…');
+        const bytes = await download(entry);
+        const w = await h.createWritable();
+        await w.write(new Blob([bytes], { type: 'text/html' }));
+        await w.close();
+        try { localStorage.setItem(PK, JSON.stringify({ to: entry.version, at: Date.now() })); } catch (e) { /* 只是用來確認有沒有換成功 */ }
+        say('寫好了，重新整理中…', 'ok');
+        setTimeout(() => location.reload(), 400);
+      } catch (e) {
+        const name = e && e.name;
+        say(name === 'AbortError' ? '取消了，可以再按一次。' :
+          `沒有換成功：${e && e.message ? e.message : e}。網路不通或 GitHub 還在更新的話，過幾分鐘再按一次；舊檔沒有動。`, 'bad');
+      } finally {
+        busy = false;
+        if (btn) btn.disabled = false;
+      }
+    }
+    async function start() {
+      let pend = null;
+      try { pend = JSON.parse(localStorage.getItem(PK) || 'null'); localStorage.removeItem(PK); } catch (e) { pend = null; }
+      const r = U.afterReload(pend, current);
+      if (r === 'ok') {
+        show(`<div class="upd-row"><b>已經換成 ${esc(current)} ✅</b><button data-close>關掉</button></div>`, 'done');
+        setTimeout(() => { box.hidden = true; }, 8000);
+      } else if (r === 'wrong-file') {
+        await dropHandle();                                            // 剛剛寫到別的地方了：下次重新選檔
+      }
+      let m;
+      try { m = await manifest(); } catch (e) { return; }              // 連不上就算了，不影響使用
+      const e = U.newer(m, app, current);
+      if (!e) return;
+      await render(e);
+      if (r === 'wrong-file') say(`剛剛的新版存到別的檔了（這個檔還是 ${current}），再按一次「更新」會請你重新選這個檔。`, 'bad');
+    }
+    setTimeout(start, 1200);
+    return { check: start };
+  })(SPUpdateCore);
+}
+</script>
+</body>
+</html>

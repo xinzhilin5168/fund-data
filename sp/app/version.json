@@ -1,0 +1,25 @@
+{
+ "combiner": {
+  "version": "v0.4",
+  "date": "2026-12-22",
+  "path": "sp/app/combiner.html",
+  "size": 850753,
+  "sha256": "705da585c525f0bb2a0ddd933d7fb893d89e33697091b57790027d49e5eccc57",
+  "notes": [
+   "拿掉投顧推薦清單（清單本身、加分和「至少含幾檔」條件），組合器只用自己算的資料，換公司也能用",
+   "加「按一下換新版」（有新版時最上面會提醒，按一下就換）",
+   "詢價圖卡的範例改成示意數字。"
+  ]
+ },
+ "edu": {
+  "version": "v0.2",
+  "date": "2026-12-22",
+  "path": "sp/app/edu.html",
+  "size": 101686,
+  "sha256": "abb7c38158f3bb420c4bf9aa46011fc05d8a87dc1f275ecb1da90a4b7632fe24",
+  "notes": [
+   "加「按一下換新版」",
+   "Super Bull、Shooting UP 的範例按鈕改成示意數字。"
+  ]
+ }
+}
