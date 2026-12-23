@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v0.5">
-<title>結構型商品報酬函數教學 v0.5</title>
+<meta name="spc-app" content="edu v0.6">
+<title>結構型商品報酬函數教學 v0.6</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -198,20 +198,34 @@ table.sc tr.key td{background:var(--soft)}
 table.t td.hi,table.t th.hi{background:var(--soft);font-weight:700}
 table.kvt td:first-child{white-space:normal}
 .foot .edu{color:var(--red);font-weight:700;letter-spacing:.04em}
-/* 首頁：架構與適合時機表（版面照原圖：表頭和左欄淺灰、藍灰格線、置中；可以點的名稱藍色加底線） */
+/* 首頁：架構與適合時機表（版面照原圖：表頭和左欄淺灰、藍灰格線、置中）。報酬函數一律是按鈕：深色有教學、點了跳過去，淺色建置中 */
 .home .card h2{margin-top:0}
-table.home-t{width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.5}
+table.home-t{--bw:10.5em;width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.5}
 table.home-t th,table.home-t td{border:1px solid #8fa6c8;padding:8px 6px;text-align:center;vertical-align:middle;white-space:normal;word-break:normal;overflow-wrap:break-word}
 table.home-t thead th,table.home-t th.lbl{background:#eceeef;color:var(--ink);font-weight:400;font-size:15px}
-table.home-t thead th:nth-child(1){width:8%}table.home-t thead th:nth-child(2){width:18%}table.home-t thead th:nth-child(3){width:13%}
-table.home-t thead th:nth-child(n+4){width:15.25%}
+table.home-t thead th:nth-child(1){width:8%}table.home-t thead th:nth-child(2){width:15.75%}table.home-t thead th:nth-child(n+3){width:15.25%}   /* 五個市場欄一樣寬，按鈕才排得一樣大 */
 table.home-t td{height:58px}
-table.home-t .nm,a.go{white-space:nowrap}
-table.home-t .sep{color:#8fa6c8}
-a.go{display:inline-block;margin:2px 0;padding:1px 11px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-a.go::after{content:" ›"}
+a.go{display:inline-block;margin:2px 0;padding:1px 11px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+a.go::after{content:"›";margin-left:.35em}
 a.go:hover{background:var(--blue)}
 a.go:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+/* 按鈕格子：3 個以內一欄、4 個以上兩欄，每個按鈕一樣寬（--bw，最長的 Stepdown Snowball 也放得下；格子太窄才一起縮），單數時最後一個置中 */
+.nms{display:grid;gap:5px 6px;justify-content:center}
+.nms.c1{grid-template-columns:minmax(0,var(--bw))}
+.nms.c2{grid-template-columns:repeat(2,minmax(0,var(--bw)))}
+.nms.c2>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 3px)}
+table.home-t td>div+.nms,table.home-t .nms+div{margin-top:4px}
+table.home-t .nms+.nms{margin-top:8px}
+table.home-t .go{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:2em;margin:0;padding:2px 8px;border:1px solid var(--teal);border-radius:999px;line-height:1.2;white-space:normal}
+table.home-t a.go:hover{border-color:var(--blue)}
+table.home-t .go.wip{border-color:#b8c4d2;background:#f4f6f8;color:#51606f;font-weight:400;cursor:not-allowed}
+table.home-t .go.wip:hover{border-color:#8fa6c8}
+.go.wip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:2px 9px;border-radius:4px;background:#22313f;color:#fff;font-size:12px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.go.wip::before{content:"";position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);border:5px solid transparent;border-top-color:#22313f;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.go.wip:hover::after,.go.wip:focus::after{opacity:1}
+.go.wip:hover::before,.go.wip:focus::before{opacity:1}
+.go.wip:focus{outline:none}
+.go.wip:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
 ul.home-links{list-style:none;margin:10px 0 0;padding:0}
 ul.home-links li+li{margin-top:10px}
 ul.home-links li span{margin-left:10px}
@@ -233,6 +247,10 @@ ul.home-links li span{margin-left:10px}
   table.home-t td{height:auto}
   a.go{background:none;color:var(--ink);padding:0;margin:0;box-shadow:none;font-weight:400}
   a.go::after{content:none}
+  table.home-t .go,table.home-t .go.wip{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-weight:400;line-height:inherit;box-shadow:none}   /* 紙上不能點：按鈕印成一般字，格子照排 */
+  .go.wip::before,.go.wip::after{content:none}
+  .nms{gap:0 8px}
+  table.home-t td>div+.nms,table.home-t .nms+div,table.home-t .nms+.nms{margin-top:0}
   .card+.card{margin-top:10px}
   .path{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
@@ -245,11 +263,11 @@ ul.home-links li span{margin-left:10px}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.5　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.6　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v0.5</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v0.6</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -269,7 +287,7 @@ ul.home-links li span{margin-left:10px}
   <div class="card flow">
     <h2>這頁在做什麼</h2>
     <p>用同一套算法，把三種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
-    <p>打開先看到首頁：點有底色的報酬函數按鈕，直接跳到那個教學；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code> 可以直接開那一頁。</p>
+    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code> 可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
@@ -297,7 +315,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v0.5</td><td>2026-12-23</td><td>條件照詢價單的欄位順序排，名稱改成中文加詢價單上的英文，每個條件加名詞解釋（用產品說明書的名詞）和詢價單怎麼填；拿掉拉桿，數字直接輸入；Super Bull 的提前出場觀察改成 Autocall Freq（每幾個月看一次），Shooting Up 改成 Autocall Date（只看一次，可以選第幾個月），Regular FCN 多一欄配息頻率（固定每月）；提前出場價最高到 150%。</td></tr>
+      <tbody><tr><td>v0.6</td><td>2026-12-23</td><td>首頁還沒做好的報酬函數也做成按鈕（淺色），滑鼠移過去顯示「建置中」；所有報酬函數按鈕一樣寬、排成格子（名稱 3 個以內一欄、4 個以上兩欄），不再用｜隔開；五個市場欄改成一樣寬。</td></tr>
+      <tr><td>v0.5</td><td>2026-12-23</td><td>條件照詢價單的欄位順序排，名稱改成中文加詢價單上的英文，每個條件加名詞解釋（用產品說明書的名詞）和詢價單怎麼填；拿掉拉桿，數字直接輸入；Super Bull 的提前出場觀察改成 Autocall Freq（每幾個月看一次），Shooting Up 改成 Autocall Date（只看一次，可以選第幾個月），Regular FCN 多一欄配息頻率（固定每月）；提前出場價最高到 150%。</td></tr>
       <tr><td>v0.4</td><td>2026-12-23</td><td>加首頁：「境外結構型商品架構與適合時機」表，點有教學的報酬函數按鈕直接到那個教學；最上面改成首頁、報酬函數（下拉選單，照英文字母排）、說明，按上一頁回到前一頁；商品名稱跟首頁表格一樣（Regular FCN、Shooting Up、Super Bull）；首頁印成 A4 橫的。</td></tr>
       <tr><td>v0.3</td><td>2026-12-22</td><td>修正換新版：瀏覽器記不住檔案時不會卡住（v0.2 只放上 GitHub，沒有給出去）。</td></tr>
       <tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
@@ -306,7 +325,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.5 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.6 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
@@ -854,7 +873,7 @@ const SPChart = (function () {
 if (typeof module !== 'undefined') module.exports = SPChart;
 </script>
 <script id="home-table" type="application/json">{"title":"境外結構型商品架構與適合時機","header":["適合時機","任何時點","多頭市場","盤整市場","空頭市場","區間盤整市場","升息時點"],"rowLabel":"適合商品","rows":[[{"lines":["現金商品"]},{"lines":["定期觀察提前出場","固定配息連結股票",["Regular FCN","Stepdown FCN","Bullet FCN","Magnet FCN","FCN with Upside"],["Stepdown Snowball","Dispersion","Coupon Multiplier","Fusion Snowball"]],"colspan":2},{"lines":["看空型鯊魚鰭",["Bearish Shark-Fin"]]},{"lines":["多空績效參與型",["Twin Win"]]},{"lines":["保本型商品",["Steepener","Hybrid"]]}],[{"lines":["保本型商品",["Funding Note","Digital PGN"]]},{"lines":["定期觀察提前出場","區間觀察配息連結股票",["DRA"]],"colspan":2},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":["連結利率設有上下限商品",["Cap Floor"]]}],[{"lines":["區間觀察配息","多資產連結商品",["CMS"]]},{"lines":["紅利連結股票",["Recovery DCN"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["信用連結商品",["CLN"]]},{"lines":["紅利增強連結股票",["Regular BEN","KO BEN","Lookback BEN","Super Bull","Shooting Up","Booster"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["不保本短天期利率連結商品",["STAR"]]},{"lines":["看多型鯊魚鰭",["Bullish Shark-Fin"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["長年期不保本",["Hybrid"],"穩定債",["Stability Note"]]},{"lines":["基金連結商品",["不保本FLN"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["基金與指數連結商品",["保本FLN與QIS"]]},{"lines":["股權連結商品",["KO ELN"],"累計股權結構型商品",["Accumulator"]]},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":[]},{"lines":[]}]]}</script>
-<script>// 教學頁的首頁：表格資料檢查、畫成 HTML、有教學的名稱做成按鈕。純函式，Node 也能跑（tests/edu_home.test.mjs）。
+<script>// 教學頁的首頁：表格資料檢查、畫成 HTML、報酬函數名稱一律做成按鈕（有教學的可以點，其他顯示建置中）。純函式，Node 也能跑（tests/edu_home.test.mjs）。
 // 表格資料在包網頁時才放進 <script id="home-table">（tools/build_edu.py --home-table），沒放就畫三個教學的連結。
 const SPEduHome = (function () {
   'use strict';
@@ -875,7 +894,8 @@ const SPEduHome = (function () {
   // 每格的 lines：字串是中文類別（一行），陣列是報酬函數名稱（不加括號、頓號）
   const isName = (x) => typeof x === 'string' && x.trim() !== '';
   const lineOK = (x) => typeof x === 'string' || (Array.isArray(x) && x.length > 0 && x.every(isName));
-  const PAIR_FROM = 4;                                                // 名稱 4 個以上就兩個一行，中間用｜隔開
+  const PAIR_FROM = 4;                                                // 名稱 4 個以上排兩欄，3 個以內排一欄
+  const WIP = '建置中';                                               // 還沒有教學的按鈕，滑鼠移過去顯示這句
 
   // 格式都對才回傳原本的資料，不對回 null（每列的格子加起來要剛好 6 欄）
   function validate(t) {
@@ -902,20 +922,18 @@ const SPEduHome = (function () {
     return items.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || (a.tab < b.tab ? -1 : a.tab > b.tab ? 1 : 0));
   }
 
-  // 一個報酬函數名稱：有教學（分頁在 tabs 裡）就做成按鈕，其他照樣是字
+  // 一個報酬函數名稱：一律做成一樣大的按鈕。有教學（分頁在 tabs 裡）是深色，點了跳到那個教學；
+  // 還沒有教學的是淺色、不能點，滑鼠移過去（或用鍵盤移到）顯示「建置中」（字在 data-tip，edu.css 畫成小框）
   function nameHTML(n, tabs) {
     const tab = LINKS[n], s = esc(n);
-    return tab && tabs.includes(tab) ? `<a class="go" href="#${tab}" title="看 ${s} 的教學">${s}</a>` : `<span class="nm">${s}</span>`;
+    return tab && tabs.includes(tab)
+      ? `<a class="go" href="#${tab}" title="看 ${s} 的教學">${s}</a>`
+      : `<span class="go wip" role="button" tabindex="0" aria-disabled="true" aria-label="${s} ${WIP}" data-tip="${WIP}">${s}</span>`;
   }
 
-  // 一組名稱：3 個以內一個一行；4 個以上兩個一行，中間用｜隔開（單數時最後一個自己一行）
+  // 一組名稱排成按鈕格子：3 個以內一欄、4 個以上兩欄（單數時最後一個置中），每個按鈕一樣寬（edu.css 的 .nms）
   function namesHTML(list, tabs) {
-    if (list.length < PAIR_FROM) return list.map((n) => `<div>${nameHTML(n, tabs)}</div>`).join('');
-    const out = [];
-    for (let i = 0; i < list.length; i += 2) {
-      out.push(`<div>${nameHTML(list[i], tabs)}${i + 1 < list.length ? `<span class="sep">｜</span>${nameHTML(list[i + 1], tabs)}` : ''}</div>`);
-    }
-    return out.join('');
+    return `<div class="nms c${list.length >= PAIR_FROM ? 2 : 1}">${list.map((n) => nameHTML(n, tabs)).join('')}</div>`;
   }
 
   function render(t, tabs) {
@@ -924,7 +942,7 @@ const SPEduHome = (function () {
     const head = `<tr>${t.header.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>`;
     const body = t.rows.map((row, i) =>
       `<tr>${i === 0 ? `<th class="lbl" rowspan="${t.rows.length}">${esc(t.rowLabel)}</th>` : ''}${row.map(cell).join('')}</tr>`).join('');
-    return `${t.title ? `<h2>${esc(t.title)}</h2>` : ''}<p class="hint">點有底色的報酬函數按鈕，會跳到那個結構的教學；其他名稱還沒有教學。</p>` +
+    return `${t.title ? `<h2>${esc(t.title)}</h2>` : ''}<p class="hint">點深色的報酬函數按鈕，會跳到那個結構的教學；淺色的還在${WIP}，滑鼠移過去會顯示。</p>` +
       `<div class="tw"><table class="home-t"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }
 
@@ -1166,7 +1184,7 @@ if (typeof module !== 'undefined') module.exports = SPEduCore;
 </script>
 <script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
-const VERSION = 'v0.5';
+const VERSION = 'v0.6';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
