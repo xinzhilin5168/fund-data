@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v0.3">
-<title>結構型商品報酬函數教學 v0.3</title>
+<meta name="spc-app" content="edu v0.4">
+<title>結構型商品報酬函數教學 v0.4</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -111,6 +111,16 @@ table.t td.nm{white-space:normal;min-width:180px;max-width:260px}
 
 /* 報酬函數教學頁（跟組合器共用 style.css，這裡是教學頁多的部分） */
 .bar .edu-tag{margin-left:auto;font-size:13px;font-weight:700;color:#ffd9d4}
+/* 最上面的「報酬函數」下拉選單（edu.js 的 buildMenu；商品照 A～Z 排） */
+.bar .dd{position:relative}
+.bar .dd-caret{display:inline-block;margin-left:6px;font-size:11px;transition:transform .15s}
+.bar .dd-t[aria-expanded=true] .dd-caret{transform:rotate(180deg)}
+.bar .dd-t[aria-expanded=true]{background:rgba(255,255,255,.14)}
+.bar nav .dd-t.on{background:#fff;color:var(--teal);font-weight:700}
+.bar .dd-m{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:200px;display:flex;flex-direction:column;gap:2px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(16,42,51,.22)}
+.bar .dd-m button{color:var(--ink);text-align:left;font-weight:400;border-radius:6px;padding:7px 12px}
+.bar .dd-m button:hover,.bar .dd-m button:focus-visible{background:var(--pale)}
+.bar nav .dd-m button[aria-current=page]{background:#e6eef4;color:var(--teal);font-weight:700}
 .prod{--accent:#0e6b63;--soft:#dcefec}
 .prod .card h2{border-left:5px solid var(--accent);padding-left:10px}
 .prod .card h3{color:var(--accent)}
@@ -178,6 +188,23 @@ table.sc tr.key td{background:var(--soft)}
 table.t td.hi,table.t th.hi{background:var(--soft);font-weight:700}
 table.kvt td:first-child{white-space:normal}
 .foot .edu{color:var(--red);font-weight:700;letter-spacing:.04em}
+/* 首頁：架構與適合時機表（版面照原圖：表頭和左欄淺灰、藍灰格線、置中；可以點的名稱藍色加底線） */
+.home .card h2{margin-top:0}
+table.home-t{width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.5}
+table.home-t th,table.home-t td{border:1px solid #8fa6c8;padding:8px 6px;text-align:center;vertical-align:middle;white-space:normal;word-break:normal;overflow-wrap:break-word}
+table.home-t thead th,table.home-t th.lbl{background:#eceeef;color:var(--ink);font-weight:400;font-size:15px}
+table.home-t thead th:nth-child(1){width:8%}table.home-t thead th:nth-child(2){width:18%}table.home-t thead th:nth-child(3){width:13%}
+table.home-t thead th:nth-child(n+4){width:15.25%}
+table.home-t td{height:58px}
+table.home-t .nm,a.go{white-space:nowrap}
+table.home-t .sep{color:#8fa6c8}
+a.go{display:inline-block;margin:2px 0;padding:1px 11px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+a.go::after{content:" ›"}
+a.go:hover{background:var(--blue)}
+a.go:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+ul.home-links{list-style:none;margin:10px 0 0;padding:0}
+ul.home-links li+li{margin-top:10px}
+ul.home-links li span{margin-left:10px}
 @media screen and (max-width:1100px){.params{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:900px){.charts2,.paths,.mcgrid{grid-template-columns:1fr}.fx{grid-template-columns:1fr}.params{grid-template-columns:1fr}}
 @media print{
@@ -189,6 +216,13 @@ table.kvt td:first-child{white-space:normal}
   .wrap{padding:8px 0 0;max-width:none}
   .card{break-inside:avoid;padding:10px 12px;border-color:#d0d7dc}
   .card.flow{break-inside:auto}
+  body:has(#tab-home:not([hidden])){page:home}   /* 首頁那張表很寬：只有首頁橫印（edu.html 的 @page home） */
+  #tab-home .hint{display:none}
+  table.home-t{min-width:0;font-size:9pt;line-height:1.35}
+  table.home-t th,table.home-t td{padding:5px 4px}
+  table.home-t td{height:auto}
+  a.go{background:none;color:var(--ink);padding:0;margin:0;box-shadow:none;font-weight:400}
+  a.go::after{content:none}
   .card+.card{margin-top:10px}
   .path{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
@@ -199,41 +233,45 @@ table.kvt td:first-child{white-space:normal}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.3　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.4　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v0.3</span></h1>
-  <nav aria-label="商品">
-    <button data-tab="SB">Super Bull</button>
-    <button data-tab="SU">Shooting UP</button>
-    <button data-tab="FCN">FCN</button>
+  <h1>結構型商品報酬函數教學<span class="ver">v0.4</span></h1>
+  <nav aria-label="分頁">
+    <button data-tab="home">首頁</button>
+    <div class="dd">
+      <button type="button" id="dd-t" class="dd-t" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-menu">報酬函數<span class="dd-caret" aria-hidden="true">▾</span></button>
+      <div class="dd-m" id="dd-menu" role="menu" hidden></div>
+    </div>
     <button data-tab="help">說明</button>
   </nav>
   <span class="edu-tag">僅供教育訓練使用 請勿外流</span>
 </header>
 <div id="upd" hidden></div>
 <div class="wrap">
+<section id="tab-home" class="home" hidden><div class="card" id="home-body"></div></section>
 <main id="main"></main>
 
 <section id="tab-help" class="help" hidden>
-  <div class="card">
+  <div class="card flow">
     <h2>這頁在做什麼</h2>
     <p>用同一套算法，把三種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。參數都可以拉，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>打開先看到首頁：點有底色的報酬函數按鈕，直接跳到那個教學；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code> 可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>s</b>：最差那檔的期末價 ÷ 期初價（期初＝100%）。只有一檔標的時就是那一檔。</li>
       <li><b>執行價／Put Strike</b>：跌破這個價格就交股，交「面額 ÷ 執行價」股（取整數股，零股以期末價付現），股票價值＝s ÷ 執行價。</li>
-      <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（FCN 是加當月配息）。</li>
-      <li><b>KI</b>（FCN 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。</li>
-      <li><b>參與率</b>（Shooting UP 的 Call Leverage）：期初以上的漲幅乘上這個倍數，不封頂。</li>
+      <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（Regular FCN 是加當月配息）。</li>
+      <li><b>KI</b>（Regular FCN 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。</li>
+      <li><b>參與率</b>（Shooting Up 的 Call Leverage）：期初以上的漲幅乘上這個倍數，不封頂。</li>
       <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利。</li>
     </ul>
     <h3>到期公式的依據</h3>
     <ul>
       <li>Super Bull：東方匯理（Crédit Agricole CIB Financial Solutions）範本產品說明書 XS3356333933。沒提前出場時，期末價 ≥ 執行價拿現金「面額 × 期末價 ÷ 執行價」，低於執行價交「面額 ÷ 執行價」股，兩段價值都是 s ÷ 執行價。紅利一次付、每個觀察日一樣，觀察日從發行日起算，期末評價日不是提前出場日。</li>
-      <li>Shooting UP：同一家的範本產品說明書 XS3573193151。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
-      <li>FCN：照組合器的結構設定（保守／標準／積極）。實際條件以每一檔的產品說明書為準。</li>
+      <li>Shooting Up：同一家的範本產品說明書 XS3573193151。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
+      <li>Regular FCN：照組合器的結構設定（保守／標準／積極）。實際條件以每一檔的產品說明書為準。</li>
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
@@ -246,14 +284,15 @@ table.kvt td:first-child{white-space:normal}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v0.3</td><td>2026-12-22</td><td>修正換新版：瀏覽器記不住檔案時不會卡住（v0.2 只放上 GitHub，沒有給出去）。</td></tr>
+      <tbody><tr><td>v0.4</td><td>2026-12-23</td><td>加首頁：「境外結構型商品架構與適合時機」表，點有教學的報酬函數按鈕直接到那個教學；最上面改成首頁、報酬函數（下拉選單，照英文字母排）、說明，按上一頁回到前一頁；商品名稱跟首頁表格一樣（Regular FCN、Shooting Up、Super Bull）；首頁印成 A4 橫的。</td></tr>
+      <tr><td>v0.3</td><td>2026-12-22</td><td>修正換新版：瀏覽器記不住檔案時不會卡住（v0.2 只放上 GitHub，沒有給出去）。</td></tr>
       <tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
       <tr><td>v0.1</td><td>2026-12-22</td><td>第一版：Super Bull、Shooting UP、FCN 的報酬函數、選擇權拆解、到期情境、走勢範例、波動率影響。</td></tr></tbody>
     </table></div>
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.3 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.4 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
@@ -800,9 +839,97 @@ const SPChart = (function () {
 
 if (typeof module !== 'undefined') module.exports = SPChart;
 </script>
-<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting UP、FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
+<script id="home-table" type="application/json">{"title":"境外結構型商品架構與適合時機","header":["適合時機","任何時點","多頭市場","盤整市場","空頭市場","區間盤整市場","升息時點"],"rowLabel":"適合商品","rows":[[{"lines":["現金商品"]},{"lines":["定期觀察提前出場","固定配息連結股票",["Regular FCN","Stepdown FCN","Bullet FCN","Magnet FCN","FCN with Upside"],["Stepdown Snowball","Dispersion","Coupon Multiplier","Fusion Snowball"]],"colspan":2},{"lines":["看空型鯊魚鰭",["Bearish Shark-Fin"]]},{"lines":["多空績效參與型",["Twin Win"]]},{"lines":["保本型商品",["Steepener","Hybrid"]]}],[{"lines":["保本型商品",["Funding Note","Digital PGN"]]},{"lines":["定期觀察提前出場","區間觀察配息連結股票",["DRA"]],"colspan":2},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":["連結利率設有上下限商品",["Cap Floor"]]}],[{"lines":["區間觀察配息","多資產連結商品",["CMS"]]},{"lines":["紅利連結股票",["Recovery DCN"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["信用連結商品",["CLN"]]},{"lines":["紅利增強連結股票",["Regular BEN","KO BEN","Lookback BEN","Super Bull","Shooting Up","Booster"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["不保本短天期利率連結商品",["STAR"]]},{"lines":["看多型鯊魚鰭",["Bullish Shark-Fin"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["長年期不保本",["Hybrid"],"穩定債",["Stability Note"]]},{"lines":["基金連結商品",["不保本FLN"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["基金與指數連結商品",["保本FLN與QIS"]]},{"lines":["股權連結商品",["KO ELN"],"累計股權結構型商品",["Accumulator"]]},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":[]},{"lines":[]}]]}</script>
+<script>// 教學頁的首頁：表格資料檢查、畫成 HTML、有教學的名稱做成按鈕。純函式，Node 也能跑（tests/edu_home.test.mjs）。
+// 表格資料在包網頁時才放進 <script id="home-table">（tools/build_edu.py --home-table），沒放就畫三個教學的連結。
+const SPEduHome = (function () {
+  'use strict';
+  // 表格裡的名稱 → 教學分頁。名稱完全一樣才做成按鈕（Stepdown FCN 不會被當成 Regular FCN）；新教學做好再加
+  const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU' };
+  // 分頁 → 名稱：最上面選單、各頁標題、沒有表格時的連結都用這個，字眼跟首頁表格一樣（2026-12-23 定案）
+  const NAMES = Object.fromEntries(Object.entries(LINKS).map(([name, tab]) => [tab, name]));
+  const nameOf = (tab) => NAMES[tab] || tab;
+  const COLS = 6;                                                     // 左邊「適合商品」以外的欄數
+  const TABS = [
+    // 跟各頁開頭的說明（edu.js 的 INTRO）同一套說法；名稱用 nameOf
+    ['SB', '沒提前出場，到期拿「期末價 ÷ 執行價」，等於用執行價買進股票；觀察日最差那檔收在 KO 以上就提前出場，拿回本金加紅利。'],
+    ['SU', '期初以上拿本金加參與率倍的漲幅（不封頂），Put Strike 到期初之間拿回本金，跌破 Put Strike 交股；觀察日最差那檔收在 KO 以上就提前出場。'],
+    ['FCN', '每個月固定配息；觀察日最差那檔收在 KO 以上就提前出場；到期時，曾經跌破 KI 又低於執行價才交股。'],
+  ];
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const strs = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
+  // 每格的 lines：字串是中文類別（一行），陣列是報酬函數名稱（不加括號、頓號）
+  const isName = (x) => typeof x === 'string' && x.trim() !== '';
+  const lineOK = (x) => typeof x === 'string' || (Array.isArray(x) && x.length > 0 && x.every(isName));
+  const PAIR_FROM = 4;                                                // 名稱 4 個以上就兩個一行，中間用｜隔開
+
+  // 格式都對才回傳原本的資料，不對回 null（每列的格子加起來要剛好 6 欄）
+  function validate(t) {
+    if (!t || typeof t !== 'object' || Array.isArray(t)) return null;
+    if (!strs(t.header) || t.header.length !== COLS + 1 || typeof t.rowLabel !== 'string') return null;
+    if (t.title != null && typeof t.title !== 'string') return null;
+    if (!Array.isArray(t.rows) || t.rows.length < 1 || t.rows.length > 20) return null;
+    for (const row of t.rows) {
+      if (!Array.isArray(row) || !row.length) return null;
+      let w = 0;
+      for (const c of row) {
+        if (!c || typeof c !== 'object' || Array.isArray(c) || !Array.isArray(c.lines) || !c.lines.every(lineOK)) return null;
+        const span = c.colspan == null ? 1 : c.colspan;
+        if (!Number.isInteger(span) || span < 1 || span > COLS) return null;
+        w += span;
+      }
+      if (w !== COLS) return null;
+    }
+    return t;
+  }
+
+  // 照名稱 A～Z 排（不分大小寫）：最上面「報酬函數」選單和沒有表格時的連結都用這個順序，之後加的結構也自動排進去
+  function sortAZ(items) {
+    return items.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || (a.tab < b.tab ? -1 : a.tab > b.tab ? 1 : 0));
+  }
+
+  // 一個報酬函數名稱：有教學（分頁在 tabs 裡）就做成按鈕，其他照樣是字
+  function nameHTML(n, tabs) {
+    const tab = LINKS[n], s = esc(n);
+    return tab && tabs.includes(tab) ? `<a class="go" href="#${tab}" title="看 ${s} 的教學">${s}</a>` : `<span class="nm">${s}</span>`;
+  }
+
+  // 一組名稱：3 個以內一個一行；4 個以上兩個一行，中間用｜隔開（單數時最後一個自己一行）
+  function namesHTML(list, tabs) {
+    if (list.length < PAIR_FROM) return list.map((n) => `<div>${nameHTML(n, tabs)}</div>`).join('');
+    const out = [];
+    for (let i = 0; i < list.length; i += 2) {
+      out.push(`<div>${nameHTML(list[i], tabs)}${i + 1 < list.length ? `<span class="sep">｜</span>${nameHTML(list[i + 1], tabs)}` : ''}</div>`);
+    }
+    return out.join('');
+  }
+
+  function render(t, tabs) {
+    const tb = Array.isArray(tabs) ? tabs : [];
+    const cell = (c) => `<td${c.colspan > 1 ? ` colspan="${c.colspan}"` : ''}>${c.lines.map((l) => (Array.isArray(l) ? namesHTML(l, tb) : `<div>${esc(l)}</div>`)).join('')}</td>`;
+    const head = `<tr>${t.header.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>`;
+    const body = t.rows.map((row, i) =>
+      `<tr>${i === 0 ? `<th class="lbl" rowspan="${t.rows.length}">${esc(t.rowLabel)}</th>` : ''}${row.map(cell).join('')}</tr>`).join('');
+    return `${t.title ? `<h2>${esc(t.title)}</h2>` : ''}<p class="hint">點有底色的報酬函數按鈕，會跳到那個結構的教學；其他名稱還沒有教學。</p>` +
+      `<div class="tw"><table class="home-t"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  // 沒有表格時的首頁：有教學的結構各一句話
+  function renderLinks(tabs) {
+    const tb = Array.isArray(tabs) ? tabs : [];
+    const items = sortAZ(TABS.filter(([k]) => tb.includes(k)).map(([tab, s]) => ({ tab, name: nameOf(tab), s })))
+      .map(({ tab, name, s }) => `<li><a class="go" href="#${tab}" title="看 ${esc(name)} 的教學">${esc(name)}</a><span>${esc(s)}</span></li>`).join('');
+    return `<h2>選一個結構</h2><p class="hint">點按鈕會跳到那個結構的教學。</p><ul class="home-links">${items}</ul>`;
+  }
+
+  return { LINKS, nameOf, validate, render, renderLinks, sortAZ };
+})();
+
+if (typeof module !== 'undefined') module.exports = SPEduHome;
+</script>
+<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart）；這裡只管畫面。
-const VERSION = 'v0.3';
+const VERSION = 'v0.4';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -811,10 +938,12 @@ const VERSION = 'v0.3';
   const LSK = 'spc.edu.v1';
   const FACE = 10000;
   const KINDS = ['SB', 'SU', 'FCN'];
+  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、三個商品、說明
   const LOOK = {
-    SB: { name: 'Super Bull', accent: '#0e6b63', soft: '#dcefec' },
-    SU: { name: 'Shooting UP', accent: '#1757ac', soft: '#dde8f7' },
-    FCN: { name: 'FCN', accent: '#6a3d9a', soft: '#ebe3f4' },
+    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN
+    SB: { name: SPEduHome.nameOf('SB'), accent: '#0e6b63', soft: '#dcefec' },
+    SU: { name: SPEduHome.nameOf('SU'), accent: '#1757ac', soft: '#dde8f7' },
+    FCN: { name: SPEduHome.nameOf('FCN'), accent: '#6a3d9a', soft: '#ebe3f4' },
   };
   const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00' };
   const STOCK = '#8a9a97';
@@ -887,7 +1016,7 @@ const VERSION = 'v0.3';
   }
 
   function fresh() {
-    const st = { tab: 'SB' };
+    const st = { tab: 'home' };
     KINDS.forEach((k) => { st[k] = Object.assign({ s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
     return st;
   }
@@ -895,7 +1024,6 @@ const VERSION = 'v0.3';
   try {
     const sv = JSON.parse(localStorage.getItem(LSK) || 'null');
     if (sv && sv.v === 1) {
-      if (['SB', 'SU', 'FCN', 'help'].includes(sv.tab)) state.tab = sv.tab;
       KINDS.forEach((k) => {
         if (!sv[k]) return;
         Object.keys(state[k]).forEach((key) => {
@@ -1302,14 +1430,63 @@ const VERSION = 'v0.3';
     });
   }
 
+  // 首頁：包網頁時有放表格（tools/build_edu.py --home-table）就畫表格，沒有就列三個教學的連結
+  function homeHTML() {
+    let t = null;
+    try { const el = $('home-table'); t = el ? SPEduHome.validate(JSON.parse(el.textContent)) : null; } catch (e) { t = null; }
+    return t ? SPEduHome.render(t, KINDS) : SPEduHome.renderLinks(KINDS);
+  }
+
   function showTab(t) {
+    const moved = state.tab !== t;
     state.tab = t;
-    document.querySelectorAll('.bar nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
+    document.querySelectorAll('.bar nav [data-tab]').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
+    $('dd-t').classList.toggle('on', KINDS.includes(t));   // 在三個商品頁時，「報酬函數」選單本身也亮起來
+    $('dd-menu').hidden = true; $('dd-t').setAttribute('aria-expanded', 'false');
     KINDS.forEach((k) => { $(`tab-${k}`).hidden = k !== t; });
     $('tab-help').hidden = t !== 'help';
-    if (location.hash !== `#${t}`) { try { history.replaceState(null, '', `#${t}`); } catch (e) { /* 不能改網址就算了 */ } }
+    $('tab-home').hidden = t !== 'home';
     if (KINDS.includes(t)) render(t);
+    if (moved) window.scrollTo(0, 0);
     save();
+  }
+  // 換頁一律改網址後面的 #，瀏覽器的上一頁就能回到前一頁（首頁的連結本來就是 #SB 這類）
+  function go(t) { if (location.hash.slice(1) === t) showTab(t); else location.hash = t; }
+
+  // 最上面的「報酬函數」下拉選單：商品照名稱 A～Z 排（SPEduHome.sortAZ），之後加的結構也自動排進去。
+  // 點按鈕打開／關上；↓↑ 移動、Esc 關上回到按鈕；點選單外面或按 Tab 離開也會關上。回傳「關上」的函式。
+  function buildMenu() {
+    const menu = $('dd-menu'), tog = $('dd-t');
+    SPEduHome.sortAZ(KINDS.map((k) => ({ tab: k, name: LOOK[k].name }))).forEach(({ tab, name }) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.tab = tab; b.textContent = name;
+      menu.appendChild(b);
+    });
+    const items = () => [...menu.querySelectorAll('[role=menuitem]')];
+    const open = (i) => {
+      menu.hidden = false; tog.setAttribute('aria-expanded', 'true');
+      if (i != null) { const it = items(); it[(i + it.length) % it.length].focus(); }
+    };
+    const close = (back) => {
+      if (menu.hidden) return;
+      menu.hidden = true; tog.setAttribute('aria-expanded', 'false');
+      if (back) tog.focus();
+    };
+    tog.addEventListener('click', () => (menu.hidden ? open() : close(false)));
+    tog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(0); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); open(-1); }
+      else if (e.key === 'Escape') close(false);
+    });
+    menu.addEventListener('keydown', (e) => {
+      const it = items(), i = it.indexOf(document.activeElement);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: it.length - 1 }[e.key];
+      if (to != null) { e.preventDefault(); it[(to + it.length) % it.length].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') close(false);
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.dd')) close(false); });
+    return close;
   }
 
   function onInput(e) {
@@ -1343,11 +1520,16 @@ const VERSION = 'v0.3';
         syncInputs(k); render(k); save();
       }
     });
-    document.querySelectorAll('.bar nav button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    const closeMenu = buildMenu();                   // 先做好選單，下一行才接得到選單裡的按鈕
+    document.querySelectorAll('.bar nav [data-tab]').forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('role') === 'menuitem') closeMenu(true);   // 從選單挑的：關上選單，焦點回到「報酬函數」
+      go(b.dataset.tab);
+    }));
+    $('home-body').innerHTML = homeHTML();
     KINDS.forEach(syncInputs);
     const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#help 可以直接開那一頁
-    showTab(['SB', 'SU', 'FCN', 'help'].includes(h) ? h : state.tab);
-    window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if (['SB', 'SU', 'FCN', 'help'].includes(x) && x !== state.tab) showTab(x); });
+    showTab(TABS.includes(h) ? h : 'home');         // 打開一律先到首頁；網址有 #SB 這類就到那一頁
+    window.addEventListener('hashchange', () => { const x = location.hash.slice(1) || 'home'; if (TABS.includes(x) && x !== state.tab) showTab(x); });
   }
   init();
 })();
