@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v0.4">
-<title>結構型商品報酬函數教學 v0.4</title>
+<meta name="spc-app" content="edu v0.5">
+<title>結構型商品報酬函數教學 v0.5</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -128,10 +128,20 @@ table.t td.nm{white-space:normal;min-width:180px;max-width:260px}
 .intro .row{margin-top:10px}
 .presets button{border-color:var(--accent);color:var(--accent);font-weight:400}
 .presets button:hover{background:var(--soft)}
-.params{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rng{display:flex;gap:8px;align-items:center}
-.rng input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
-.rng .v{width:86px;flex:none;text-align:right}
+.params{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+/* 條件的名稱：中文一行、詢價單上的英文一行（edu_core.js 的 fieldHTML）；數字直接輸入 */
+.f .lb .zh{display:block}
+.f .lb .en{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+.f .lb .en b{color:var(--accent);font-weight:700}
+.params input.v{text-align:left}
+.v.ro{display:flex;align-items:center;background:#eef2f4;border-color:var(--line);color:var(--mute)}
+/* 名詞解釋（照條件的順序；英文是詢價單的欄位名稱） */
+.prod .card h3+.tw{margin-top:4px}
+table.gl th{text-align:left}
+table.gl td{white-space:normal;vertical-align:top;line-height:1.5}
+table.gl td.nm{min-width:150px;max-width:210px;white-space:normal}
+table.gl td.nm b{color:var(--accent)}
+table.gl td:nth-child(3){min-width:170px}
 
 .fx{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px 18px;align-items:baseline;font-size:15.5px}
 .fx>.h{font-weight:700;color:var(--accent)}
@@ -163,7 +173,7 @@ svg .tk{font-size:11px;fill:#5d6f6d}
 svg .ax{font-size:11px;fill:#5d6f6d}
 svg .an{font-size:11.5px;fill:#1c2b2a;font-weight:600}
 .srow{display:flex;align-items:center;gap:12px;margin:12px 0 6px;flex-wrap:wrap}
-.srow .rng{flex:1;max-width:560px}
+.srow .v{width:96px;text-align:right}
 .srow label{font-weight:700}
 table.lt td,table.lt th{white-space:normal}
 table.lt td.f{color:var(--mute);font-family:Consolas,"Menlo",monospace;font-size:13px}
@@ -211,7 +221,7 @@ ul.home-links li span{margin-left:10px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;font-size:12.5px}
   .bar{position:static;padding:0 0 6px;background:#fff;color:var(--ink);border-bottom:2px solid var(--teal)}
-  .bar nav,.no-print,.rng input[type=range]{display:none!important}
+  .bar nav,.no-print{display:none!important}
   .bar .edu-tag{color:var(--red)}
   .wrap{padding:8px 0 0;max-width:none}
   .card{break-inside:avoid;padding:10px 12px;border-color:#d0d7dc}
@@ -228,16 +238,18 @@ ul.home-links li span{margin-left:10px}
   h2,h3,h4{break-after:avoid}
   .mcgrid{grid-template-columns:1fr}
   .paths{gap:10px}
-  .rng .v{border:0;background:none;padding:0;width:auto;min-height:0;text-align:left;font-weight:700}
+  .params .v{border:0;background:none;padding:0;width:auto;min-height:0;text-align:left;font-weight:700;color:var(--ink)}
+  table.gl{font-size:11px}
+  table.gl tr{break-inside:avoid}
   select.v{appearance:none;border:0;background:none;padding:0;min-height:0;font-weight:700}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.4　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.5　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v0.4</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v0.5</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -256,10 +268,11 @@ ul.home-links li span{margin-left:10px}
 <section id="tab-help" class="help" hidden>
   <div class="card flow">
     <h2>這頁在做什麼</h2>
-    <p>用同一套算法，把三種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。參數都可以拉，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>用同一套算法，把三種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
     <p>打開先看到首頁：點有底色的報酬函數按鈕，直接跳到那個教學；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code> 可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
+      <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
       <li><b>s</b>：最差那檔的期末價 ÷ 期初價（期初＝100%）。只有一檔標的時就是那一檔。</li>
       <li><b>執行價／Put Strike</b>：跌破這個價格就交股，交「面額 ÷ 執行價」股（取整數股，零股以期末價付現），股票價值＝s ÷ 執行價。</li>
       <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（Regular FCN 是加當月配息）。</li>
@@ -275,7 +288,7 @@ ul.home-links li span{margin-left:10px}
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
-      <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你拉的一個數字（組合器的「詢價圖卡」才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
+      <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你填的一個數字（組合器的「詢價圖卡」才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
       <li>合理紅利（配息）＝讓這張票在發行日值 Reoffer 99% 的紅利。這個模型沒有算波動率微笑（價外賣權的波動率比較高）和發行商自己的資金成本，這兩項通常讓實際報價比模型高一點。</li>
       <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
     </ul>
@@ -284,7 +297,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v0.4</td><td>2026-12-23</td><td>加首頁：「境外結構型商品架構與適合時機」表，點有教學的報酬函數按鈕直接到那個教學；最上面改成首頁、報酬函數（下拉選單，照英文字母排）、說明，按上一頁回到前一頁；商品名稱跟首頁表格一樣（Regular FCN、Shooting Up、Super Bull）；首頁印成 A4 橫的。</td></tr>
+      <tbody><tr><td>v0.5</td><td>2026-12-23</td><td>條件照詢價單的欄位順序排，名稱改成中文加詢價單上的英文，每個條件加名詞解釋（用產品說明書的名詞）和詢價單怎麼填；拿掉拉桿，數字直接輸入；Super Bull 的提前出場觀察改成 Autocall Freq（每幾個月看一次），Shooting Up 改成 Autocall Date（只看一次，可以選第幾個月），Regular FCN 多一欄配息頻率（固定每月）；提前出場價最高到 150%。</td></tr>
+      <tr><td>v0.4</td><td>2026-12-23</td><td>加首頁：「境外結構型商品架構與適合時機」表，點有教學的報酬函數按鈕直接到那個教學；最上面改成首頁、報酬函數（下拉選單，照英文字母排）、說明，按上一頁回到前一頁；商品名稱跟首頁表格一樣（Regular FCN、Shooting Up、Super Bull）；首頁印成 A4 橫的。</td></tr>
       <tr><td>v0.3</td><td>2026-12-22</td><td>修正換新版：瀏覽器記不住檔案時不會卡住（v0.2 只放上 GitHub，沒有給出去）。</td></tr>
       <tr><td>v0.2</td><td>2026-12-22</td><td>加「按一下換新版」；Super Bull、Shooting UP 的範例按鈕改成示意數字。</td></tr>
       <tr><td>v0.1</td><td>2026-12-22</td><td>第一版：Super Bull、Shooting UP、FCN 的報酬函數、選擇權拆解、到期情境、走勢範例、波動率影響。</td></tr></tbody>
@@ -292,7 +306,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.4 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.5 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
@@ -927,9 +941,232 @@ const SPEduHome = (function () {
 
 if (typeof module !== 'undefined') module.exports = SPEduHome;
 </script>
+<script>// 教學頁的條件和範例（純函式，Node 也能跑；畫面在 edu.js）：
+// 條件照詢價單的欄位順序排，名稱是中文＋詢價單上的英文；數字直接輸入（沒有拉桿）；
+// 每個條件有名詞解釋（用產品說明書的名詞）和詢價單怎麼填；走勢範例照條件畫。
+const SPEduCore = (function (P) {
+  'use strict';
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- 範例按鈕（示意數字）
+  const PRESETS = {
+    SB: [
+      { label: '2 個月、執行價 90%（示意）', v: { tenor: 2, acFreq: 1, ko: 100, coupon: 5, strike: 90, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '2 個月、執行價 100%（示意）', v: { tenor: 2, acFreq: 1, ko: 100, coupon: 14, strike: 100, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '6 個月、每月看（示意）', v: { tenor: 6, acFreq: 1, ko: 100, coupon: 5, strike: 90, vol: 45, nUnder: '1', corr: 60 } },
+    ],
+    SU: [
+      { label: '2 個月、Put Strike 90%（示意）', v: { tenor: 2, acDate: 1, ko: 100, coupon: 5, leverage: 200, strike: 90, vol: 60, nUnder: '1', corr: 60 } },
+      { label: '2 個月、Put Strike 100%（示意）', v: { tenor: 2, acDate: 1, ko: 100, coupon: 11, leverage: 200, strike: 100, vol: 60, nUnder: '1', corr: 60 } },
+    ],
+    FCN: [
+      { label: '標準：執行價 75%、KI 65% 每日看、記憶式', v: { tenor: 6, coupon: 12, strike: 75, ki: 65, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', vol: 40, nUnder: '2', corr: 60 } },
+      { label: '保守：執行價 55%、KI 50% 期末看', v: { tenor: 6, coupon: 8, strike: 55, ki: 50, kiFreq: '期末評價日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'no', vol: 40, nUnder: '2', corr: 60 } },
+      { label: '積極：執行價 85%、KI 75% 每日看、記憶式', v: { tenor: 6, coupon: 18, strike: 85, ki: 75, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', vol: 40, nUnder: '2', corr: 60 } },
+    ],
+  };
+
+  // ---------- 條件：順序照詢價單（Regular FCN 照 FCN 報價單、加配息頻率；Super Bull、Shooting Up 照各自的報價單）
+  const FIELDS = {
+    SB: ['tenor', 'acFreq', 'ko', 'coupon', 'strike'],
+    SU: ['tenor', 'acDate', 'ko', 'coupon', 'leverage', 'strike'],
+    FCN: ['tenor', 'coupon', 'cpnFreq', 'strike', 'ki', 'kiFreq', 'ko', 'koFreq', 'koStart', 'memory'],
+  };
+  const MC_FIELDS = ['vol', 'nUnder', 'corr'];          // 第 ⑤ 段的模型設定（不是詢價單的欄位）
+  const DYNAMIC = ['koStart', 'acFreq', 'acDate'];      // 最多到天期 − 1：天期改了要跟著重算
+  const nm = (zh, en, unit) => ({ zh, en, unit: unit || '' });
+  const DEF = {
+    tenor: { name: () => nm('天期', 'Tenor', '月'), min: 2, max: 12, step: 1 },
+    acFreq: { name: () => nm('提前出場價觀察頻率', 'Autocall Freq', '每幾個月'), min: 1, max: 11, step: 1 },
+    acDate: { name: () => nm('提前出場價觀察日', 'Autocall Date', '只看一次，第幾個月'), min: 1, max: 11, step: 1 },
+    ko: { name: (k) => nm('提前出場價', k === 'FCN' ? 'KO' : 'Autocall Barrier', '%'), min: 80, max: 150, step: 1 },
+    coupon: { name: (k) => (k === 'FCN' ? nm('票息', 'Coupon', '年化 %') : nm('提前出場紅利', k === 'SU' ? 'Autocall Flat Coupon' : 'Bonus Coupon', '%，不年化')), min: 0, max: 40, step: 0.01 },
+    cpnFreq: { name: () => nm('配息頻率', 'Coupon Freq'), fixed: '每月' },
+    strike: { name: (k) => nm('執行價', k === 'SU' ? 'Put Strike' : 'Strike', '%'), min: 50, max: 100, step: 1 },
+    leverage: { name: () => nm('參與率', 'Call Leverage', '%'), min: 100, max: 300, step: 10 },
+    ki: { name: () => nm('下限價', 'KI', '%'), min: 30, max: 100, step: 1 },
+    kiFreq: { name: () => nm('下限價觀察頻率', 'KI Freq'), opts: P.KI_FREQS.map((x) => [x, x]) },
+    koFreq: { name: () => nm('提前出場價觀察頻率', 'KO Freq'), opts: P.KO_FREQS.map((x) => [x, x]) },
+    koStart: { name: () => nm('提前出場價觀察起始日', 'KO Start', '第幾個月'), min: 1, max: 11, step: 1 },
+    memory: { name: () => nm('記憶式提前出場', 'Memory KO'), opts: [['yes', '是 Yes'], ['no', '否 No']] },
+    vol: { label: '波動率（年化 %）', min: 10, max: 120, step: 1 },
+    nUnder: { label: '連結標的檔數', opts: [['1', '1 檔'], ['2', '2 檔'], ['3', '3 檔']] },
+    corr: { label: '相關係數（%）', min: 0, max: 95, step: 5 },
+    s: { min: 40, max: 160, step: 1 },
+  };
+  function labelText(k, key) {
+    const d = DEF[key];
+    if (!d.name) return d.label;
+    const { zh, en, unit } = d.name(k);
+    return `${zh} ${en}${unit ? `（${unit}）` : ''}`;
+  }
+
+  // ---------- 範圍
+  const maxOf = (key, v) => (DYNAMIC.includes(key) && v && isFinite(v.tenor) ? Math.max(1, v.tenor - 1) : DEF[key].max);
+  const rangeText = (key, v) => `可以填 ${DEF[key].min}～${maxOf(key, v)}`;
+  // 打的字 → 範圍內的數字（或選單裡的值）；打到一半（空白、負號）回 null。v＝這個商品目前的條件（天期決定 DYNAMIC 的上限）
+  function clamp(key, val, v) {
+    const d = DEF[key];
+    if (!d) return null;
+    if (d.fixed) return d.fixed;
+    if (d.opts) return d.opts.some((o) => o[0] === val) ? val : d.opts[0][0];
+    const x = typeof val === 'number' ? val : parseFloat(String(val).replace(/[,%]/g, ''));
+    if (!isFinite(x)) return null;
+    const y = Math.min(maxOf(key, v), Math.max(d.min, x));
+    const dec = String(d.step).includes('.') ? String(d.step).split('.')[1].length : 0;
+    return Math.round(y * 10 ** dec) / 10 ** dec;
+  }
+
+  // ---------- 畫面的條件 → 算法要的參數（比例）
+  // Super Bull：每 acFreq 個月看一次（期末評價日不算）；Shooting Up：只看第 acDate 個月
+  function obsMonths(k, v) {
+    const last = Math.max(1, v.tenor - 1);
+    if (k === 'SU') return [Math.min(Math.max(1, v.acDate || 1), last)];
+    const f = Math.min(Math.max(1, v.acFreq || 1), last), out = [];
+    for (let m = f; m < v.tenor; m += f) out.push(m);
+    return out;
+  }
+  function params(k, v) {
+    const p = { strike: v.strike / 100, coupon: v.coupon, ko: v.ko / 100, tenor: v.tenor };
+    if (k === 'SU') p.leverage = v.leverage / 100;
+    if (k !== 'FCN') p.obsMonths = obsMonths(k, v);
+    else Object.assign(p, { ki: v.ki / 100, kiFreq: v.kiFreq, koFreq: v.koFreq, koStart: Math.min(v.koStart, v.tenor - 1), memory: v.memory === 'yes' });
+    return p;
+  }
+  // 什麼時候看提前出場（② 報酬函數那段的字）
+  function obsText(k, p) {
+    if (k === 'FCN') {
+      const from = p.koStart > 1 ? `第 ${p.koStart} 個月起` : '第 1 個月起';
+      return `${from}${p.koFreq === '每日觀察' ? '每個交易日' : '每個月的觀察日'}（期末評價日不算）`;
+    }
+    const m = p.obsMonths;
+    if (m.length === 1) return `第 ${m[0]} 個月觀察日（只看這一次）`;
+    const f = m[1] - m[0];
+    if (f === 1) return `第 ${m[0]}～${m[m.length - 1]} 個月每個月的觀察日（期末評價日不算）`;
+    return `每 ${f} 個月看一次：第 ${m.join('、')} 個月的觀察日（期末評價日不算）`;
+  }
+
+  // ---------- 輸入框：名稱分兩行（中文一行、詢價單上的英文一行）；數字直接打，提示寫範圍
+  function labelHTML(k, key) {
+    const d = DEF[key];
+    if (!d.name) return `<span>${esc(d.label)}</span>`;
+    const { zh, en, unit } = d.name(k);
+    return `<span class="lb"><span class="zh">${esc(zh)}</span><span class="en"><b>${esc(en)}</b>${unit ? `（${esc(unit)}）` : ''}</span></span>`;
+  }
+  function fieldHTML(k, key, val, v) {
+    const d = DEF[key], id = `${k}-${key}`, data = `data-k="${k}" data-key="${key}"`;
+    if (d.fixed) return `<div class="f">${labelHTML(k, key)}<span class="v ro" id="${id}">${esc(d.fixed)}</span></div>`;
+    if (d.opts) {
+      return `<label class="f">${labelHTML(k, key)}<select class="v" id="${id}" ${data}>` +
+        d.opts.map((o) => `<option value="${esc(o[0])}"${o[0] === val ? ' selected' : ''}>${esc(o[1])}</option>`).join('') + '</select></label>';
+    }
+    return `<label class="f">${labelHTML(k, key)}<input class="v num" id="${id}" value="${esc(val)}" inputmode="decimal" ${data} title="${rangeText(key, v)}"></label>`;
+  }
+
+  // ---------- 名詞解釋：一個條件一列，順序跟條件一樣。mean＝意思（用產品說明書的名詞，自己的話寫），fill＝詢價單怎麼填
+  const TENOR_AC = { mean: '從發行日起算幾個月到期。最後一次看收盤價是期末訂價日（期末評價日），用來算到期拿回多少；這一天不算提前出場觀察日。', fill: '填月數，例如 2、6。' };
+  const GLOSS = {
+    SB: {
+      tenor: TENOR_AC,
+      acFreq: { mean: '多久看一次能不能提前出場。說明書會把每一個「自動提前出場觀察日」列出來，通常是發行日之後每隔這麼多個月的那一天；期末訂價日不算。',
+        fill: '填 1 ＝ 每個月看一次；填 2 ＝ 每 2 個月看一次。' },
+      ko: { mean: '說明書叫「自動提前出場價」，以期初訂價的百分比表示。觀察日收盤價 ≥ 這個價格就提前出場，拿回面額 ×（100% ＋ 提前出場紅利），之後不再付任何錢；多檔標的時每一檔都要 ≥ 才算。這一頁圖上的 KO 就是它。',
+        fill: '填 100 ＝ 期初價；填 130 ＝ 要比期初漲 30% 以上才出場。' },
+      coupon: { mean: '說明書叫「自動提前出場紅利」。提前出場時跟本金一起付一次；不管第幾個觀察日出場都是同一個數字，所以不年化（flat）。沒提前出場就沒有。',
+        fill: '通常空白，請上手報價。' },
+      strike: { mean: '以期初訂價的百分比表示。沒提前出場時看期末訂價：在執行價以上付現金，金額＝面額 × 期末價 ÷ 執行價；低於執行價就交股，股數＝面額 ÷（期初價 × 執行價），取整數，不足一股的付現金。',
+        fill: '填 90 ＝ 期初價的 90%（等於打九折買股）。' },
+    },
+    SU: {
+      tenor: TENOR_AC,
+      acDate: { mean: '只看一次能不能提前出場：發行日之後第幾個月的那一天（說明書列在「自動提前出場觀察日」）。過了這一天就等到期。',
+        fill: '填 1M ＝ 第 1 個月（這一頁填 1）。' },
+      ko: { mean: '說明書叫「自動提前出場價」，以期初訂價的百分比表示。觀察日所有連結標的收盤價都 ≥ 這個價格就提前出場，拿回面額 ×（100% ＋ 提前出場紅利），之後不再付任何錢。這一頁圖上的 KO 就是它。',
+        fill: '填 100 ＝ 期初價。' },
+      coupon: { mean: '說明書叫「自動提前出場紅利」。提前出場時跟本金一起付一次，不年化（flat）；沒提前出場就沒有。這一頁文字裡的 coupon 就是它。',
+        fill: '通常空白，請上手報價。' },
+      leverage: { mean: '說明書叫「參與率」。沒提前出場、最差表現在 100% 以上時，到期拿回 100% ＋ 參與率 ×（最差表現 − 100%），不封頂。最差表現＝每一檔的期末訂價 ÷ 期初訂價，取最低的那一檔。',
+        fill: '填 200 ＝ 漲幅的 2 倍。' },
+      strike: { mean: '說明書叫「執行價」，以期初訂價的百分比表示。沒提前出場時，最差那檔期末價在執行價和期初價之間拿回本金；低於執行價就交最差那檔的股票，股數＝面額 ÷（期初價 × 執行價），取整數，不足一股的付現金。',
+        fill: '填 100 ＝ 低於期初價就照跌幅虧；填 90 ＝ 多一段 10% 的緩衝。' },
+    },
+    FCN: {
+      tenor: { mean: '從發行日起算幾個月到期（說明書寫「存續期間」，例如 6 個月約 183 天）。最後一天是期末評價日，看收盤價決定拿回本金還是交股。',
+        fill: '填月數，例如 6。' },
+      coupon: { mean: '年化的配息率，每個月付 1/12（說明書寫「月配息率」，例如年化 12% ＝ 每月 1%）。每月配息＝面額 × 月配息率，提前出場後就停；提前出場那個月，有的說明書照天數比例付。',
+        fill: '通常空白，請上手報價（回的是年化數字）。' },
+      cpnFreq: { mean: '多久配一次息。說明書寫在「配息觀察期間」和「配息支付日」：每一期結束後幾個營業日付。這一頁固定每個月配一次。',
+        fill: '常見是每月；這一頁照每月算。' },
+      strike: { mean: '說明書叫「履約價」，以期初價格的百分比表示。到期時，曾經跌破下限價、而且最差那檔期末收盤價低於執行價，才交股，股數＝面額 ÷（期初價 × 執行價）；其他情況拿回本金。',
+        fill: '填 75 ＝ 期初價的 75%。' },
+      ki: { mean: '說明書叫「下限價」，以期初價格的百分比表示。觀察期間任一檔收盤價跌破下限價，就發生「觸及事件」（Knock-In，KI）；發生過觸及事件，到期才可能交股。',
+        fill: '填 65 ＝ 期初價的 65%；通常比執行價低，或一樣。' },
+      kiFreq: { mean: '什麼時候看有沒有跌破下限價：每日觀察＝每個交易日的收盤價；每月觀察＝每個月的觀察日；期末評價日觀察＝只看期末那天；無＝沒有下限價，期末低於執行價就交股。',
+        fill: '照這四種寫法填，例如「每日觀察」。' },
+      ko: { mean: '說明書叫「上限價」，以期初價格的百分比表示。觀察日每一檔收盤價都 ≥ 提前出場價就提前結束（說明書叫「自動提前贖回」），拿回本金加當期配息。',
+        fill: '填 100 ＝ 期初價。' },
+      koFreq: { mean: '多久看一次能不能提前出場：每日觀察＝每個交易日；每月觀察＝每個月的觀察日。期末評價日不算。',
+        fill: '照這兩種寫法填，例如「每日觀察」。' },
+      koStart: { mean: '從第幾個月開始看提前出場；在這之前漲過提前出場價也不算。常見是 1，也就是發行滿 1 個月後開始看（說明書寫在提前出場的觀察期間）。',
+        fill: '填 1 ＝ 第 1 個月起；填 3 ＝ 第 3 個月起才看。' },
+      memory: { mean: '說明書叫「記憶事件」：每一檔各自曾經在觀察日收在提前出場價以上就記住，全部都記住了就提前出場，不用同一天。選否就要同一天每一檔都在提前出場價以上；只有一檔標的時沒有差別。',
+        fill: '填 Yes 或 No。' },
+    },
+  };
+  function glossaryHTML(k) {
+    const rows = FIELDS[k].map((f) => {
+      const { zh, en, unit } = DEF[f].name(k), g = GLOSS[k][f];
+      return `<tr><td class="nm"><b>${esc(zh)}</b><br>${esc(en)}${unit ? `（${esc(unit)}）` : ''}</td><td>${esc(g.mean)}</td><td>${esc(g.fill)}</td></tr>`;
+    }).join('');
+    return `<div class="tw"><table class="t gl"><thead><tr><th>條件</th><th>意思</th><th>詢價單怎麼填</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  // ---------- 走勢範例（④）：每個點是月底收盤（期初＝100），FCN 有的範例標月中最低
+  // 第一個觀察日在第幾個月照條件算（Super Bull 每 acFreq 個月、Shooting Up 第 acDate 個月），標題寫的跟算出來的一樣
+  const lin = (a, b, n) => Array.from({ length: Math.max(0, n) }, (_, i) => a + (b - a) * (i + 1) / n);
+  const rep = (x, n) => Array.from({ length: Math.max(0, n) }, () => x);
+  const below = (p, x) => Math.min(x, p.ko * 100 - 3);   // 觀察日之前停在 KO 下面
+  const PATHS = {
+    SB: [
+      { t: '第 1 個觀察日就漲過 KO', f: (T, p) => { const m = p.obsMonths[0], hi = p.ko * 100 + 3; return rep(below(p, 97), m - 1).concat([hi], lin(hi, 112, T - m)); } },
+      { t: '前面沒漲回來，後面才漲', f: (T) => (T >= 3 ? [96, 94].concat(lin(94, 104, T - 2)) : [96, 106]) },
+      { t: '一直在期初下面，期末小跌 4%', f: (T) => lin(97, 96, T).map((x, i) => (i % 2 && i < T - 1 ? x - 2 : x)) },
+      { t: '一路下跌 30%', f: (T) => lin(95, 70, T) },
+    ],
+    SU: [
+      { t: (p) => `第 ${p.obsMonths[0]} 個月就漲過 KO，後面大跌也沒關係`, f: (T, p) => { const d = p.obsMonths[0], hi = p.ko * 100 + 3; return rep(below(p, 97), d - 1).concat([hi], lin(hi, 75, T - d)); } },
+      { t: '沒提前出場，期末大漲 20%', f: (T, p) => { const d = p.obsMonths[0], a = below(p, 97); return rep(a, d).concat(lin(a, 120, T - d)); } },
+      { t: '沒提前出場，期末小跌 7%', f: (T) => [95].concat(lin(95, 93, T - 1)) },
+      { t: '一路下跌 30%', f: (T) => [85].concat(lin(85, 70, T - 1)) },
+    ],
+    FCN: [
+      { t: '第一次能看 KO 就漲過', f: (T, p) => lin(96, 99, p.koStart - 1).concat([p.ko * 100 + 1]).concat(lin(p.ko * 100 + 1, 90, T - p.koStart)) },
+      { t: '一直在 KO 和 KI 中間', f: (T, p) => { const m = Math.min((p.ki * 100 + p.ko * 100) / 2, p.ko * 100 - 6), lo = Math.max(m, p.ki * 100 + 6); return Array.from({ length: T }, (_, i) => lo + (i % 2 ? -3 : 3)); } },
+      { t: '月中跌破 KI，期末回到執行價以上', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.ko * 100 - 2, Math.max(p.strike, p.ki) * 100 + 5), T - Math.max(1, Math.ceil(T / 2)))) }) },
+      { t: '跌破 KI，期末低於執行價', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.strike, p.ki) * 100 - 10, T - Math.max(1, Math.ceil(T / 2)))) }) },
+    ],
+  };
+  function makePath(def, T, p) {
+    const r = def.f(T, p);
+    const closes = (Array.isArray(r) ? r : r.closes).map((x) => Math.round(x * 10) / 10);
+    const path = closes.map((c) => ({ close: c / 100 }));
+    if (!Array.isArray(r) && r.dip) {
+      const m = Math.max(1, Math.ceil(T / 2)) - 1;
+      path[m].low = Math.min(p.ki - 0.05, path[m].close - 0.05);
+    }
+    return path;
+  }
+  // 回傳 [{ t: 標題, path: [{close, low}] }]，p＝params() 算出來的參數
+  const examplePaths = (k, p) => PATHS[k].map((def) => ({ t: typeof def.t === 'function' ? def.t(p) : def.t, path: makePath(def, p.tenor, p) }));
+
+  return { esc, PRESETS, FIELDS, MC_FIELDS, DYNAMIC, DEF, labelText, rangeText, clamp, params, obsText, fieldHTML, GLOSS, glossaryHTML, examplePaths };
+})(typeof SPPayoff !== 'undefined' ? SPPayoff : require('./payoff.js'));
+
+if (typeof module !== 'undefined') module.exports = SPEduCore;
+</script>
 <script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
-// 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart）；這裡只管畫面。
-const VERSION = 'v0.4';
+// 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
+const VERSION = 'v0.5';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -962,58 +1199,9 @@ const VERSION = 'v0.4';
   // 紅利／coupon／配息：英文字前後要空格（s＝接數字，p＝接全形標點，m＝接中文）
   const CWs = { SB: '紅利 ', SU: ' coupon ', FCN: '配息 ' }, CWp = { SB: '紅利', SU: ' coupon', FCN: '配息' }, CWm = { SB: '紅利', SU: ' coupon ', FCN: '配息' };
 
-  // ---------- 參數
-  const PRESETS = {
-    SB: [
-      { label: '2 個月、執行價 90%（示意）', v: { strike: 90, coupon: 5, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
-      { label: '2 個月、執行價 100%（示意）', v: { strike: 100, coupon: 14, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
-      { label: '6 個月、每月看（示意）', v: { strike: 90, coupon: 5, tenor: 6, obs: 'monthly', ko: 100, vol: 45, nUnder: '1', corr: 60 } },
-    ],
-    SU: [
-      { label: '2 個月、Put Strike 90%（示意）', v: { strike: 90, leverage: 200, coupon: 5, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
-      { label: '2 個月、Put Strike 100%（示意）', v: { strike: 100, leverage: 200, coupon: 11, tenor: 2, obs: 'first', ko: 100, vol: 60, nUnder: '1', corr: 60 } },
-    ],
-    FCN: [
-      { label: '標準：執行價 75%、KI 65% 每日看、記憶式', v: { strike: 75, ki: 65, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', coupon: 12, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
-      { label: '保守：執行價 55%、KI 50% 期末看', v: { strike: 55, ki: 50, kiFreq: '期末評價日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'no', coupon: 8, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
-      { label: '積極：執行價 85%、KI 75% 每日看、記憶式', v: { strike: 85, ki: 75, kiFreq: '每日觀察', ko: 100, koFreq: '每日觀察', koStart: 1, memory: 'yes', coupon: 18, tenor: 6, vol: 40, nUnder: '2', corr: 60 } },
-    ],
-  };
-  const FIELDS = {
-    SB: ['strike', 'coupon', 'tenor', 'obs', 'ko'],
-    SU: ['strike', 'leverage', 'coupon', 'tenor', 'obs', 'ko'],
-    FCN: ['strike', 'ki', 'kiFreq', 'coupon', 'tenor', 'ko', 'koFreq', 'koStart', 'memory'],
-  };
-  const MC_FIELDS = ['vol', 'nUnder', 'corr'];
-  const DEF = {
-    strike: { label: (k) => (k === 'SU' ? 'Put Strike（%）' : '執行價（%）'), min: 50, max: 100, step: 1 },
-    leverage: { label: () => '參與率（%）', min: 100, max: 300, step: 10 },
-    coupon: { label: (k) => (k === 'FCN' ? '配息（年化 %）' : '提前出場紅利（%，一次付）'), min: 0, max: 40, step: 0.01 },
-    tenor: { label: () => '天期（月）', min: 2, max: 12, step: 1 },
-    obs: { label: () => '提前出場觀察', opts: [['first', '只看第 1 個月'], ['monthly', '每個月（期末不算）']] },
-    ko: { label: () => 'KO（%）', min: 80, max: 110, step: 1 },
-    ki: { label: () => 'KI（%）', min: 30, max: 100, step: 1 },
-    kiFreq: { label: () => 'KI 觀察', opts: P.KI_FREQS.map((x) => [x, x]) },
-    koFreq: { label: () => 'KO 觀察', opts: P.KO_FREQS.map((x) => [x, x]) },
-    koStart: { label: () => '第幾個月開始看 KO', min: 1, max: 11, step: 1 },
-    memory: { label: () => '記憶式 KO', opts: [['yes', '是'], ['no', '否']] },
-    vol: { label: () => '波動率（年化 %）', min: 10, max: 120, step: 1 },
-    nUnder: { label: () => '連結標的檔數', opts: [['1', '1 檔'], ['2', '2 檔'], ['3', '3 檔']] },
-    corr: { label: () => '相關係數（%）', min: 0, max: 95, step: 5 },
-    s: { min: 40, max: 160, step: 1 },
-  };
-
-  function clamp(key, val, v) {
-    const d = DEF[key];
-    if (d.opts) return d.opts.some((o) => o[0] === val) ? val : d.opts[0][0];
-    let x = typeof val === 'number' ? val : parseFloat(String(val).replace(/[,%]/g, ''));
-    if (!isFinite(x)) return null;
-    let max = d.max;
-    if (key === 'koStart' && v) max = Math.max(1, v.tenor - 1);
-    x = Math.min(max, Math.max(d.min, x));
-    const dec = String(d.step).includes('.') ? String(d.step).split('.')[1].length : 0;
-    return Math.round(x * 10 ** dec) / 10 ** dec;
-  }
+  // ---------- 參數（條件的定義、範圍、範例按鈕、名詞解釋、走勢範例都在 edu_core.js 的 SPEduCore）
+  const E = SPEduCore;
+  const { PRESETS, FIELDS, MC_FIELDS, clamp } = E;
 
   function fresh() {
     const st = { tab: 'home' };
@@ -1037,15 +1225,7 @@ const VERSION = 'v0.4';
   } catch (e) { /* 存的東西壞掉就用預設 */ }
   const save = () => { try { localStorage.setItem(LSK, JSON.stringify(Object.assign({ v: 1 }, state))); } catch (e) { /* 不能存就算了 */ } };
 
-  // 畫面上的參數 → 算法要的參數（比例）
-  function params(k) {
-    const v = state[k];
-    const p = { strike: v.strike / 100, coupon: v.coupon, ko: v.ko / 100, tenor: v.tenor };
-    if (k === 'SU') p.leverage = v.leverage / 100;
-    if (k !== 'FCN') p.obsMonths = v.obs === 'first' ? [1] : Array.from({ length: v.tenor - 1 }, (_, i) => i + 1);
-    else Object.assign(p, { ki: v.ki / 100, kiFreq: v.kiFreq, koFreq: v.koFreq, koStart: Math.min(v.koStart, v.tenor - 1), memory: v.memory === 'yes' });
-    return p;
-  }
+  const params = (k) => E.params(k, state[k]);      // 畫面上的條件 → 算法要的參數（比例）
   const pathKI = (p) => p.kiFreq === '每日觀察' || p.kiFreq === '每月觀察';      // FCN：到期拿回要看走勢
 
   // 沒提前出場時到期拿回（期初＝1）；FCN 每日／每月看 KI 時 hit 決定有沒有跌破過
@@ -1056,15 +1236,7 @@ const VERSION = 'v0.4';
   }
 
   // ---------- 骨架
-  function field(k, key) {
-    const d = DEF[key], v = state[k][key], id = `${k}-${key}`;
-    if (d.opts) {
-      return `<label class="f"><span>${esc(d.label(k))}</span><select class="v" id="${id}" data-k="${k}" data-key="${key}">` +
-        d.opts.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o[1])}</option>`).join('') + '</select></label>';
-    }
-    return `<label class="f"><span>${esc(d.label(k))}</span><span class="rng"><input type="range" id="${id}-r" min="${d.min}" max="${d.max}" step="${d.step}" value="${v}" data-k="${k}" data-key="${key}" aria-label="${esc(d.label(k))}">` +
-      `<input class="v num" id="${id}" value="${v}" inputmode="decimal" data-k="${k}" data-key="${key}"></span></label>`;
-  }
+  const field = (k, key) => E.fieldHTML(k, key, state[k][key], state[k]);
 
   const INTRO = {
     SB: '觀察日最差那檔收在 KO（通常是期初價）以上就提前出場，拿回本金加紅利；沒提前出場，到期拿「期末價 ÷ 執行價」，等於用執行價（例如期初價的九折）買進股票：持平也有賺，跌破執行價就交股。',
@@ -1084,12 +1256,13 @@ const VERSION = 'v0.4';
     sec.innerHTML = `
 <div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
   <div class="row no-print"><span class="presets row" data-k="${k}"><span class="hint">範例：</span>${presets}</span><span class="grow"></span><button data-print="1">列印這一頁</button></div></div>
-<div class="card"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>
-  <p class="hint" style="margin-top:10px">價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。${k === 'FCN' ? '配息是年化，每月付 1/12。' : '紅利一次付，每個觀察日都一樣，不年化。'}</p></div>
+<div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>
+  <p class="hint" style="margin-top:10px">條件照詢價單的欄位順序排，英文就是詢價單上的欄位名稱，數字直接輸入。價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。${k === 'FCN' ? '票息是年化，每月付 1/12。' : '紅利一次付，每個觀察日都一樣，不年化。'}</p>
+  <h3>名詞解釋</h3>${E.glossaryHTML(k)}</div>
 <div class="card"><h2>② 報酬函數</h2><div class="fx" id="${k}-fx"></div></div>
 <div class="card"><h2>③ 選擇權圖形：到期報酬怎麼拆</h2>
   <div class="charts2"><div><h3>到期拿回（沒提前出場時）</h3><div id="${k}-ch1"></div></div><div><h3>拆成債券和選擇權</h3><div id="${k}-ch2"></div></div></div>
-  <div class="srow no-print"><label for="${k}-s">期末價 s（黃色線）</label><span class="rng"><input type="range" id="${k}-s-r" min="40" max="160" step="1" value="${state[k].s}" data-k="${k}" data-key="s" aria-label="期末價 s"><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s"></span>
+  <div class="srow no-print"><label for="${k}-s">期末價 s（黃色線）</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s')}"><span class="hint">%（期初＝100，${E.rangeText('s')}）</span>
   ${k === 'FCN' ? `<label class="f" id="FCN-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="FCN-kiAssume" data-k="FCN" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}</div>
   <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
   <div class="explain" id="${k}-explain"></div></div>
@@ -1104,13 +1277,7 @@ const VERSION = 'v0.4';
   }
 
   // ---------- ② 報酬函數
-  function obsText(k, p) {
-    if (k === 'FCN') {
-      const from = p.koStart > 1 ? `第 ${p.koStart} 個月起` : '第 1 個月起';
-      return `${from}${p.koFreq === '每日觀察' ? '每個交易日' : '每個月的觀察日'}（期末評價日不算）`;
-    }
-    return p.obsMonths.length === 1 ? '第 1 個月觀察日（只看這一次）' : `第 1～${p.obsMonths.length} 個月每個月的觀察日（期末評價日不算）`;
-  }
+  const obsText = E.obsText;
   function kiText(p) {
     return { 每日觀察: '期間任何一個交易日收盤 ≤ KI', 每月觀察: '任何一個月的觀察日收盤 ≤ KI', 期末評價日觀察: '期末收盤 ≤ KI', 無: '沒有 KI' }[p.kiFreq];
   }
@@ -1256,37 +1423,6 @@ const VERSION = 'v0.4';
       '交股時以期末價計算股票價值，未計申購手續費。';
   }
 
-  const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * (i + 1) / n);
-  const PATHS = {
-    SB: [
-      { t: '第 1 個觀察日就漲過 KO', f: (T, p) => [p.ko * 100 + 3].concat(lin(p.ko * 100 + 3, 112, T - 1)) },
-      { t: '前面沒漲回來，後面才漲', f: (T) => (T >= 3 ? [96, 94].concat(lin(94, 104, T - 2)) : [96, 106]) },
-      { t: '一直在期初下面，期末小跌 4%', f: (T) => lin(97, 96, T).map((x, i) => (i % 2 && i < T - 1 ? x - 2 : x)) },
-      { t: '一路下跌 30%', f: (T) => lin(95, 70, T) },
-    ],
-    SU: [
-      { t: '第 1 個月就漲過 KO，後面大跌也沒關係', f: (T, p) => [p.ko * 100 + 3].concat(lin(p.ko * 100 + 3, 75, T - 1)) },
-      { t: '沒提前出場，期末大漲 20%', f: (T) => [97].concat(lin(97, 120, T - 1)) },
-      { t: '沒提前出場，期末小跌 7%', f: (T) => [95].concat(lin(95, 93, T - 1)) },
-      { t: '一路下跌 30%', f: (T) => [85].concat(lin(85, 70, T - 1)) },
-    ],
-    FCN: [
-      { t: '第一次能看 KO 就漲過', f: (T, p) => lin(96, 99, p.koStart - 1).concat([p.ko * 100 + 1]).concat(lin(p.ko * 100 + 1, 90, T - p.koStart)) },
-      { t: '一直在 KO 和 KI 中間', f: (T, p) => { const m = Math.min((p.ki * 100 + p.ko * 100) / 2, p.ko * 100 - 6), lo = Math.max(m, p.ki * 100 + 6); return Array.from({ length: T }, (_, i) => lo + (i % 2 ? -3 : 3)); } },
-      { t: '月中跌破 KI，期末回到執行價以上', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.ko * 100 - 2, Math.max(p.strike, p.ki) * 100 + 5), T - Math.max(1, Math.ceil(T / 2)))) }) },
-      { t: '跌破 KI，期末低於執行價', f: (T, p) => ({ dip: true, closes: lin(92, p.ki * 100 + 4, Math.max(1, Math.ceil(T / 2))).concat(lin(p.ki * 100 + 4, Math.min(p.strike, p.ki) * 100 - 10, T - Math.max(1, Math.ceil(T / 2)))) }) },
-    ],
-  };
-  function makePath(k, i, T, p) {
-    const r = PATHS[k][i].f(T, p);
-    const closes = (Array.isArray(r) ? r : r.closes).map((x) => Math.round(x * 10) / 10);
-    const path = closes.map((c) => ({ close: c / 100 }));
-    if (!Array.isArray(r) && r.dip) {
-      const m = Math.max(1, Math.ceil(T / 2)) - 1;
-      path[m].low = Math.min(p.ki - 0.05, path[m].close - 0.05);
-    }
-    return path;
-  }
   function outcome(k, p, path, r) {
     const T = path.length, s = path[T - 1].close, K = pct(p.strike, 2);
     const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
@@ -1295,7 +1431,7 @@ const VERSION = 'v0.4';
       if (k === 'FCN') return `第 ${r.calledAt} 個月觀察日 ${pp(c)} ≥ KO ${pct(p.ko, 2)} → <b>提前出場</b>：本金 100% ＋ ${r.calledAt} 個月配息 ${pct(r.coupons, 2)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}，後面怎麼走都沒關係。`;
       return `第 ${r.calledAt} 個月觀察日 ${pp(c)} ≥ KO ${pct(p.ko, 2)} → <b>提前出場</b>：100% ＋ ${pct(r.coupons, 2)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}，後面怎麼走都沒關係。`;
     }
-    const miss = k === 'FCN' ? '沒有提前出場。' : `沒有提前出場（${p.obsMonths.length === 1 ? '只看第 1 個月' : '每個觀察日都沒收在 KO 以上'}）。`;
+    const miss = k === 'FCN' ? '沒有提前出場。' : `沒有提前出場（${p.obsMonths.length === 1 ? `只看第 ${p.obsMonths[0]} 個月` : '每個觀察日都沒收在 KO 以上'}）。`;
     if (k === 'SB') return `${miss}期末 ${pp(s)} → 到期拿 ${pp(s)} ÷ ${K} ＝ <b>${pp(r.total)}</b>，${r.shares ? '<b>交股</b>' : '付現金'}${tail(r.total)}。`;
     if (k === 'SU') {
       if (s >= 1) return `${miss}期末 ${pp(s)} 在期初以上 → 100% ＋ ${pct(p.leverage, 0)} × ${pp(s - 1)} ＝ <b>${pp(r.total)}</b>${tail(r.total)}。`;
@@ -1316,8 +1452,8 @@ const VERSION = 'v0.4';
   function renderPaths(k, p) {
     const T = state[k].tenor, A = LOOK[k].accent;
     const obs = k === 'FCN' ? Array.from({ length: T - 1 }, (_, i) => i + 1).filter((m) => m >= p.koStart) : p.obsMonths;
-    $(`${k}-paths`).innerHTML = PATHS[k].map((def, i) => {
-      const path = makePath(k, i, T, p), r = P.evalPath(k, p, path);
+    $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
+      const r = P.evalPath(k, p, path);
       const vals = path.map((x) => x.close * 100).concat(path.filter((x) => x.low != null).map((x) => x.low * 100), [100, p.ko * 100, p.strike * 100], k === 'FCN' && p.kiFreq !== '無' ? [p.ki * 100] : []);
       const y0 = Math.floor((Math.min(...vals) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...vals) + 4) / 10) * 10;
       const refs = [{ y: p.ko * 100, label: `KO ${pct(p.ko, 2)}`, color: A }];
@@ -1329,7 +1465,7 @@ const VERSION = 'v0.4';
       const svg = C.path({ tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs, refs, line: { pts, color: A }, lows, endAt: r.calledAt || null,
         marks: [{ x: end, y: path[end - 1].close * 100, r: 5, text: '', color: r.calledAt ? A : (r.total < 1 ? '#c62828' : A) }], h: 190, w: 460,
         xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 });
-      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(def.t)}</h4>${svg}<div class="out">${outcome(k, p, path, r)}</div></div>`;
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${svg}<div class="out">${outcome(k, p, path, r)}</div></div>`;
     }).join('');
   }
 
@@ -1418,16 +1554,11 @@ const VERSION = 'v0.4';
     renderPaths(k, p);
     const corrF = $(`${k}-corr`);
     if (corrF) corrF.closest('.f').hidden = state[k].nUnder === '1';
-    const ks = $(`${k}-koStart`);
-    if (ks) { const mx = Math.max(1, state[k].tenor - 1); ks.max = mx; $(`${k}-koStart-r`).max = mx; }
+    E.DYNAMIC.forEach((d) => { const el = $(`${k}-${d}`); if (el) el.title = E.rangeText(d, state[k]); });
     if (!opts.cursorOnly) scheduleMC(k);
   }
   function syncInputs(k) {
-    Object.keys(state[k]).forEach((key) => {
-      const el = $(`${k}-${key}`), r = $(`${k}-${key}-r`);
-      if (el) el.value = state[k][key];
-      if (r) r.value = state[k][key];
-    });
+    Object.keys(state[k]).forEach((key) => { const el = $(`${k}-${key}`); if (el && 'value' in el) el.value = state[k][key]; });
   }
 
   // 首頁：包網頁時有放表格（tools/build_edu.py --home-table）就畫表格，沒有就列三個教學的連結
@@ -1495,12 +1626,16 @@ const VERSION = 'v0.4';
     if (key === 'kiAssume') { state.FCN.kiAssume = el.value === 'no' ? 'no' : 'yes'; render('FCN', { cursorOnly: true }); save(); return; }
     const c = clamp(key, el.value, state[k]);
     if (c === null) return;                        // 打到一半（空白、負號）先不動
-    if (el.type === 'range' || e.type === 'change' || el.tagName === 'SELECT') state[k][key] = c;
-    else if (String(c) === el.value.trim() || e.type === 'change') state[k][key] = c; else return;
-    if (key === 'tenor') state[k].koStart = clamp('koStart', state[k].koStart, state[k]) || 1;
-    const other = el.type === 'range' ? $(`${k}-${key}`) : $(`${k}-${key}-r`);
-    if (other) other.value = state[k][key];
-    if (e.type === 'change' && el.type !== 'range') el.value = state[k][key];
+    // 打字時，打的字剛好是範圍內的數字才算；離開輸入框（change）時照範圍改好
+    if (el.tagName === 'SELECT' || e.type === 'change' || String(c) === el.value.trim()) state[k][key] = c; else return;
+    if (key === 'tenor') {                         // 觀察頻率、觀察日、起始月最多到天期 − 1，輸入框也跟著改
+      E.DYNAMIC.forEach((d) => {
+        if (!(d in state[k])) return;
+        state[k][d] = clamp(d, state[k][d], state[k]) || 1;
+        const x = $(`${k}-${d}`); if (x) x.value = state[k][d];
+      });
+    }
+    if (e.type === 'change') el.value = state[k][key];
     render(k, { cursorOnly: key === 's' });
     save();
   }
