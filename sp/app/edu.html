@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v0.7">
-<title>結構型商品報酬函數教學 v0.7</title>
+<meta name="spc-app" content="edu v1.2">
+<title>結構型商品報酬函數教學 v1.2</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -197,6 +197,7 @@ table.sc tr.key td{background:var(--soft)}
 .mcnote{margin-top:6px}
 table.t td.hi,table.t th.hi{background:var(--soft);font-weight:700}
 table.kvt td:first-child{white-space:normal}
+table.kvt.sfk td{white-space:normal}table.kvt.sfk td:first-child{width:56%}   /* 鯊魚鰭 ⑤ 的名稱和數值都比較長：名稱欄放寬、數值也可以換行 */
 .foot .edu{color:var(--red);font-weight:700;letter-spacing:.04em}
 /* 首頁：架構與適合時機表（版面照原圖：表頭和左欄淺灰、藍灰格線、置中）。報酬函數一律是按鈕：深色有教學、點了跳過去，淺色建置中 */
 .home .card h2{margin-top:0}
@@ -265,11 +266,11 @@ ul.home-links li span{margin-left:10px}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v0.7　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.2　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v0.7</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.2</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -288,17 +289,26 @@ ul.home-links li span{margin-left:10px}
 <section id="tab-help" class="help" hidden>
   <div class="card flow">
     <h2>這頁在做什麼</h2>
-    <p>用同一套算法，把四種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利和虧損機率。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
-    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code> 可以直接開那一頁。</p>
+    <p>用同一套算法，把十一種境外結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭是參與率、Twin Win 是上漲參與率）和虧損機率。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
-      <li><b>s</b>：最差那檔的期末價 ÷ 期初價（期初＝100%）。只有一檔標的時就是那一檔。</li>
+      <li><b>s</b>：最差那檔的期末價 ÷ 期初價（期初＝100%；Lookback BEN 是 ÷ 回顧期初價）。只有一檔標的時就是那一檔。</li>
       <li><b>執行價／Put Strike</b>：跌破這個價格就交股，交「面額 ÷ 執行價」股（取整數股，零股以期末價付現），股票價值＝s ÷ 執行價。</li>
-      <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（Regular FCN、Stepdown FCN 是加當月配息；Stepdown FCN 跟當期的 KO 比）。</li>
+      <li><b>KO</b>（提前出場價）：觀察日所有標的收盤都在 KO 以上就提前結束，拿回本金加紅利（Regular FCN、Stepdown FCN 是加當月配息；Stepdown FCN 跟當期的 KO 比）。Regular BEN、Lookback BEN、Recovery DCN 沒有 KO，不會提前出場。</li>
       <li><b>KO 每期調降</b>（Stepdown FCN 的 KO Step Down）：提前出場價每過一期少這麼多，例如 100%、96%、92%…，越後面越容易提前出場；填 0 就跟 Regular FCN 一樣。</li>
-      <li><b>KI</b>（Regular FCN、Stepdown FCN 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。</li>
-      <li><b>參與率</b>（Shooting Up 的 Call Leverage）：期初以上的漲幅乘上這個倍數，不封頂。</li>
+      <li><b>KI</b>（Regular FCN、Stepdown FCN、DRA 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。</li>
+      <li><b>配息界限</b>（DRA 的 Coupon Barrier）：每個交易日看最差那檔的收盤，在配息界限以上（含）那天才累計配息，每月配息＝年化配息率 ÷ 12 × 算配息的天數 ÷ 當月交易日數。通常跟執行價一樣；有的說明書叫「區間下限價」，跟會交股的下限價（KI）是兩回事。</li>
+      <li><b>參與率</b>（Shooting Up 的 Call Leverage、Regular BEN 和 Lookback BEN 的 Participation）：Shooting Up 是期初以上的漲幅乘上這個倍數，不封頂；Regular BEN、Lookback BEN 是漲幅乘上參與率跟紅利比，取多的，0% 叫 Digital BEN；看多型、看空型鯊魚鰭（Participation）是沒碰過障礙價時，漲幅（看空是跌幅）乘上這個倍數，最多算到障礙價。</li>
+      <li><b>紅利門檻</b>（Regular BEN、Lookback BEN 的 Coupon Barrier）：到期最差那檔在這個價格以上才拿得到紅利，通常跟執行價一樣；比執行價高時，中間那段只拿回本金。</li>
+      <li><b>回顧期初價</b>（Lookback BEN）：期初價和回顧期間每天收盤裡最低的那一個，每一檔各自算；執行價、紅利門檻、交股股數和漲跌都用它算，最差那檔也用它選。</li>
+      <li><b>紅利</b>（Regular BEN、Lookback BEN 的 Bonus Coupon、Recovery DCN 的 Coupon）：到期最差那檔在紅利門檻（Recovery DCN 是執行價）以上一次拿的比例，不年化。Regular BEN、Lookback BEN 漲幅乘上參與率比較多時拿漲幅；Recovery DCN 漲再多也只拿這筆（報酬封頂），期間跌多少都沒關係，只看期末。</li>
+      <li><b>保本比例</b>（鯊魚鰭的 Capital Protection）：到期至少拿回面額的這個比例，說明書可能叫「下限比率」。低於 100% 時最多虧 100% − 保本比例；這頁只做「到期至少拿回保本比例」這種寫法，另一種「沒碰過障礙價時照漲跌一比一虧、最多虧到保本比例」沒有做。</li>
+      <li><b>障礙價</b>（鯊魚鰭的 Barrier）：期間每個交易日看收盤，期末評價日也算；看多型收在障礙價以上（含）、看空型收在障礙價以下（含）就算碰到，漲幅（跌幅）那部分失效，到期只拿保本比例加補償。碰到以後不會提前結束，到期才付。說明書可能叫「觸碰失效定界」「界限」「敲出價」；有的寫「超過才算」（剛好等於障礙價時拿最高），也有盤中隨時看的，以說明書為準。</li>
+      <li><b>補償</b>（鯊魚鰭的 Rebate）：期間碰到障礙價時，到期多拿的固定比例，不年化，可以是 0；說明書可能叫「回扣金額」。</li>
+      <li><b>上漲參與率、下跌參與率</b>（Twin Win 的 Upside／Downside Participation）：期間沒跌破過下限價時，漲的時候拿 100% ＋ 上漲參與率 × 漲幅（不封頂），跌的時候拿 100% ＋ 下跌參與率 × 跌幅（跌幅變成收益）；跌破過下限價就都不算，跟直接持股一樣。</li>
+      <li><b>下限價</b>（Twin Win 的 KI）：期間每個交易日看最差那檔的收盤，期末評價日也算，收盤在下限價以下（含）就算跌破：跌也賺的部分失效，到期跟直接持股一樣。說明書可能叫「障礙價」「觸發價」；有的寫「低於才算」、有的盤中隨時看，也有只看期末一天的，以說明書為準。</li>
       <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利。</li>
     </ul>
     <h3>到期公式的依據</h3>
@@ -307,11 +317,22 @@ ul.home-links li span{margin-left:10px}
       <li>Shooting Up：同一家的範本產品說明書 XS3573193151。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
       <li>Regular FCN：照組合器的結構設定（保守／標準／積極）。實際條件以每一檔的產品說明書為準。</li>
       <li>Stepdown FCN：到期規則跟 Regular FCN 一樣，只差在提前出場價每期調降（說明書寫「自動提前到期贖回價格每期遞減」）；範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>Regular BEN：台灣一檔 Regular BEN 的產品說明書（到期最差那檔 ≥ 執行價領現金：面額 ×〔100% ＋ 最大值（紅利配息率，參與率 ×（期末 ÷ 期初 − 100%））〕；低於執行價用執行價換算股數實物交割），加上法國巴黎（BNP Paribas）香港的產品手冊（2026-01-20 版）的三段式寫法：紅利門檻可以高於執行價，中間那段只拿回面額。不配息、不提前出場、沒有下限價。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>Lookback BEN：同一份法國巴黎香港產品手冊：期初價換成回顧期初價（期初價和回顧期間每天收盤的最低價），每一檔各自算，執行價、紅利門檻、交股股數都用它算，最差那檔也用它選。各家寫法可能不一樣，以每一檔的產品說明書為準。</li>
+      <li>DRA：台灣四份區間累計配息（記憶式自動提前出場）股權連結商品的中文產品說明書（2024-12）、一份銀行的連結股權自動贖回結構型商品說明書範本，加上香港一份每日累計配息股票掛鈎投資的產品手冊（2026-07 版）和香港投資者及理財教育委員會的說明。每期配息＝面額 × 年化配息率 ÷ 12 ×（每一檔都收在配息界限以上的交易日數 ÷ 該期交易日數），週末假日不算；提前出場那一期只數到出場那天（含），分母照整期；記憶式出場是每一檔各自曾經收在出場價以上就記住，全部記住那天出場；到期規則跟 Regular FCN 一樣。說明書裡常見第 1 期固定配息（不看天數），這頁先照每期都看天數算；跌破下限價有的寫「小於」、有的寫「小於或等於」，這頁用「小於或等於」。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>看多型、看空型鯊魚鰭：香港一份零售產品手冊（2026-07 版）、瑞士幾份條款表和商品頁、瑞士結構型商品協會（SSPA）分類表的 1130「Capital Protection Note with Barrier」、美國 SEC 給投資人的說明，寫法都一樣：到期拿回＝保本比例 ＋（沒碰過障礙價：參與率 × 漲幅，沒漲就是 0；碰過：補償），看空型對稱（跌幅）。各家不一樣的地方，這頁先選一種：剛好等於障礙價算碰到（多數文件這樣寫）；每天看收盤（瑞士的條款表多是盤中隨時看，比較容易碰到）；保本比例低於 100% 用「到期至少拿回保本比例」的寫法；只連結一檔、履約價 100%、碰到障礙價也是到期才付。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>Twin Win：歐洲結構型投資產品協會（EUSIPA）和瑞士結構型商品協會（SSPA）分類表的 1340「Twin-Win Certificate」、德國一家銀行在義大利發行的兩份最終條款（2011、2012）、香港一份銀行的結構型商品手冊（2017-11）、瑞士一份條款表、美國 SEC 上一份「Dual Directional」定價補充文件（2026-12）。寫法都一樣：期間沒跌破過下限價，到期漲了拿 100% ＋ 上漲參與率 × 漲幅、跌了拿 100% ＋ 下跌參與率 × 跌幅；跌破過就跟直接持股一樣（1:1）。各家不一樣的地方，這頁先選一種：每天看收盤（有的盤中隨時看，也有只看期末一天的）；剛好等於下限價算跌破；沒有提前出場、上漲不封頂（香港那份手冊有每月看的提前出場，SEC 那份有上漲上限）；可以連結 1～3 檔看最差那檔。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>Recovery DCN：公開文件找不到這個名稱，沒有統一的公開定義。這頁照兩種公開寫法：香港一份銀行的結構型商品手冊裡的 Recovery Coupon Note（只看最後觀察日，期末 ≥ 期初拿 100% ＋ 紅利，低於期初以期初價換算股數交股，報酬封頂在紅利），和新加坡一家券商說明的 Digital Coupon Note（DCN：到期 ≥ 執行價拿 100% ＋ 紅利，低於執行價以執行價換算股數交股，例子的執行價是期初的 90%）。兩種都不配息、不提前出場，等於參與率 0%、紅利門檻＝執行價的 Regular BEN；同一本手冊另有漲超過紅利時拿漲幅的版本，就是 Regular BEN 參與率 100%。執行價 100% 時，以期初價或執行價換算股數是同一個數。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
       <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你填的一個數字（組合器的「詢價圖卡」才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
       <li>合理紅利（配息）＝讓這張票在發行日值 Reoffer 99% 的紅利。這個模型沒有算波動率微笑（價外賣權的波動率比較高）和發行商自己的資金成本，這兩項通常讓實際報價比模型高一點。</li>
+      <li>DRA：每天模擬一次，每月 21 個交易日；配息的部分是每天一個數位選擇權（最差那檔 ≥ 配息界限）的現值加總。對照列用同一組路徑、把每天都當成在配息界限以上，就是同條件 Regular FCN 的合理配息。</li>
+      <li>Regular BEN、Lookback BEN：到期只看一次，合理紅利用二分法找（紅利在 max 裡面）；Lookback BEN 的回顧期間每天模擬一次，對照列用同一組亂數算不回顧的 Regular BEN。合理紅利算出來 0% 以下，表示不給紅利這張票就值超過 99%：只連結一檔、參與率 100% 時一定這樣（不給紅利的到期拿回每個價位都不比直接持股少，模型不配股利），回顧期間長、波動率低的時候也常這樣。</li>
+      <li>看多型、看空型鯊魚鰭：每天模擬一次，每月 21 個交易日，只連結一檔。拆成債券（到期拿保本比例）＋失效選擇權（履約價 100%，碰到障礙價就失效）＋觸及給付（碰到才給補償）；合理參與率＝（99% − 保本的現值 − 補償 × 碰到時到期付 1 的現值）÷ 一個失效選擇權的現值。對照列用同一組路徑算沒有障礙的一般選擇權。失效選擇權的價值和碰到的機率跟公式解（連續觀察的公式，障礙價往外移一點換成每天看）對過答案。模型沒有算發行商的資金成本（會讓債券比較便宜、能買的選擇權多一點）和波動率微笑，實際報價會跟模型不一樣。</li>
+      <li>Twin Win：每天模擬一次，每月 21 個交易日，可以連結 1～3 檔看最差那檔。拆成直接持股（最差那檔，不含股利）＋（1 ＋ 下跌參與率）個向下失效賣權＋（上漲參與率 − 1）個向下失效買權（履約價都是 100%，跌破下限價就失效）；合理上漲參與率＝1 ＋（99% − 持股的現值 −（1 ＋ 下跌參與率）× 一個賣權的現值）÷ 一個買權的現值。只連結一檔時，失效選擇權的價值和跌破的機率跟公式解（連續觀察的公式，下限價往下移一點換成每天看）對過答案。模型不配股利：只連結一檔時持股就值 100%，合理上漲參與率會低於 100%。股利兩邊都有影響（持股比較便宜、賣權比較貴），不一定讓上漲參與率變高；實際報價還有發行商的資金成本，有的商品還有提前出場或上漲上限，模型都沒有算。</li>
+      <li>Recovery DCN：跟 Regular BEN 同一套（參與率 0%、紅利門檻＝執行價），到期只看一次。對照列用同一組路徑算漲超過紅利時拿漲幅（Regular BEN 參與率 100%）的合理紅利：每條路徑拿回都不比 Recovery DCN 少，所以一定比較低或一樣；只連結一檔時，漲幅也給的那種不給紅利就值 100% 以上（不比直接持股差，模型不配股利），對照列是 0% 以下。</li>
       <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
     </ul>
     <h3>換新版</h3>
@@ -319,7 +340,12 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v0.7</td><td>2026-12-24</td><td>加 Stepdown FCN：條件多一欄「提前出場價每期調降 KO Step Down」，② 列出每個月的 KO，走勢圖的 KO 畫成階梯線，多一個「Regular FCN 不會出場、KO 調降後出場」的範例，⑤ 多兩列跟 KO 不調降對照；首頁表格的 Stepdown FCN 按鈕可以點了；列印時第 ⑤ 段的表格名稱欄放寬、少折行，兩張表中間可以換頁。</td></tr>
+      <tbody><tr><td>v1.2</td><td>2026-12-25</td><td>加 Recovery DCN（首頁表格「紅利連結股票」那一格）：不配息、不提前出場、到期只看一次；條件是天期、執行價 Strike（預設 100%）、紅利 Coupon；到期最差那檔在執行價以上拿 100% ＋ 紅利（漲再多也一樣），低於執行價交股。公開文件找不到這個名稱，照 Recovery Coupon Note、Digital Coupon Note 的寫法做，等於參與率 0%、紅利門檻＝執行價的 Regular BEN，算法沒有改；④ 有一條「先跌破執行價、期末漲回來」的走勢（只看期末）；⑤ 多一列對照：漲超過紅利時拿漲幅（Regular BEN 參與率 100%）的合理紅利；首頁表格的 Recovery DCN 按鈕可以點了。其他十頁不變。</td></tr>
+      <tr><td>v1.1</td><td>2026-12-25</td><td>加 Twin Win：不配息、不提前出場、不保本；條件是天期、上漲參與率、下跌參與率、下限價（每日觀察）；② 到期公式分「沒跌破過／跌破過下限價」；③ 拆成直接持股＋向下失效賣權＋向下失效買權，可以切換有沒有跌破過下限價；④ 情境表分「沒跌破過／跌破過（＝直接持股）」兩欄，四條走勢範例是每天的收盤，跌破下限價那天標橘色；⑤ 跌破下限價的機率、持股和選擇權的現值、模型合理上漲參與率（可以連結 1～3 檔）；首頁表格的 Twin Win 按鈕可以點了。</td></tr>
+<tr><td>v1.0</td><td>2026-12-25</td><td>加看多型、看空型鯊魚鰭（Bullish／Bearish Shark-Fin）：只連結一檔、不配息、不提前結束；條件是天期、保本比例、參與率、障礙價（每日觀察）、碰到障礙的補償；② 到期公式分「碰過／沒碰過障礙價」；③ 拆成債券＋失效選擇權＋觸及給付，可以切換有沒有碰過障礙價，x 軸照障礙價放寬；④ 情境表分「沒碰過／碰過」兩欄，四條走勢範例是每天的收盤，碰到障礙價那天標橘色；⑤ 碰到障礙價的機率、模型合理參與率、同樣的錢買沒有障礙的選擇權的參與率（同一次模擬）；首頁表格的看多型、看空型鯊魚鰭按鈕可以點了。</td></tr>
+      <tr><td>v0.9</td><td>2026-12-25</td><td>加 DRA（區間累計配息）：條件跟 Regular FCN 一樣，多一欄配息界限 Coupon Barrier；② 每月配息照「在配息界限以上的交易日數 ÷ 當月交易日數」打折，提前出場那個月只數到出場那天；④ 四條走勢範例改成每天的收盤（圓點是月底），不算配息的交易日有紅色底色，每條都跟 Regular FCN 的配息對照；⑤ 多兩列：算配息的天數比例、同條件 Regular FCN 的合理配息（同一次模擬）；首頁表格的 DRA 按鈕可以點了。</td></tr>
+      <tr><td>v0.8</td><td>2026-12-25</td><td>加 Regular BEN、Lookback BEN（不配息、不提前出場、到期只看一次）：條件有紅利門檻 Coupon Barrier、參與率 Participation（0% 是 Digital BEN）、回顧期間 Lookback Period；③ 拆成債券、賣權、數位買權、買權；④ Lookback BEN 多一條「回顧期間先跌」的範例，走勢圖的回顧期間有底色；⑤ 算合理紅利和交股機率，Lookback BEN 多兩列跟不回顧對照；首頁表格的 Regular BEN、Lookback BEN 按鈕可以點了。</td></tr>
+      <tr><td>v0.7</td><td>2026-12-24</td><td>加 Stepdown FCN：條件多一欄「提前出場價每期調降 KO Step Down」，② 列出每個月的 KO，走勢圖的 KO 畫成階梯線，多一個「Regular FCN 不會出場、KO 調降後出場」的範例，⑤ 多兩列跟 KO 不調降對照；首頁表格的 Stepdown FCN 按鈕可以點了；列印時第 ⑤ 段的表格名稱欄放寬、少折行，兩張表中間可以換頁。</td></tr>
       <tr><td>v0.6</td><td>2026-12-23</td><td>首頁還沒做好的報酬函數也做成按鈕（淺色），滑鼠移過去顯示「建置中」；所有報酬函數按鈕一樣寬、排成格子（名稱 3 個以內一欄、4 個以上兩欄），不再用｜隔開；五個市場欄改成一樣寬。</td></tr>
       <tr><td>v0.5</td><td>2026-12-23</td><td>條件照詢價單的欄位順序排，名稱改成中文加詢價單上的英文，每個條件加名詞解釋（用產品說明書的名詞）和詢價單怎麼填；拿掉拉桿，數字直接輸入；Super Bull 的提前出場觀察改成 Autocall Freq（每幾個月看一次），Shooting Up 改成 Autocall Date（只看一次，可以選第幾個月），Regular FCN 多一欄配息頻率（固定每月）；提前出場價最高到 150%。</td></tr>
       <tr><td>v0.4</td><td>2026-12-23</td><td>加首頁：「境外結構型商品架構與適合時機」表，點有教學的報酬函數按鈕直接到那個教學；最上面改成首頁、報酬函數（下拉選單，照英文字母排）、說明，按上一頁回到前一頁；商品名稱跟首頁表格一樣（Regular FCN、Shooting Up、Super Bull）；首頁印成 A4 橫的。</td></tr>
@@ -330,12 +356,15 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v0.7 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.2 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
 // 測試：tests/payoff.test.mjs；蒙地卡羅跟 tests/payoff_ref.py（Python 參考版，分開寫）對答案。
 // KO 可以每期不同（0.2 起，Stepdown FCN 用）：FCN 的 ko 給陣列，ko[m-1]＝第 m 期的 KO；給一個數字時結果跟 0.1 逐位一樣。
+// BEN（0.3 起，教學頁 Regular BEN、Lookback BEN 用）：不配息、不提前出場，到期只看一次；lookback＝回顧月數（0＝不回顧）。模型只有教學頁的 simulateSimple 能算。
+// DRA（0.4 起）：到期、提前出場跟 FCN 一樣，配息照天數比例。SF 鯊魚鰭（0.5 起，教學頁看多型、看空型用）：碰到障礙價就失效改拿保本＋補償，模型也只有 simulateSimple。
+// TW Twin Win（0.6 起，教學頁用）：沒跌破下限價時漲跌都賺，跌破過就跟直接持股一樣；模型也只有 simulateSimple。
 // 瀏覽器只多一個全域 SPPayoff；Node 用 module.exports。日期一律是 'YYYY-MM-DD' 字串，用 UTC 算，不受電腦時區影響。
 const SPPayoff = (function () {
   'use strict';
@@ -433,6 +462,14 @@ const SPPayoff = (function () {
     SU: { name: 'Shooting UP', strikeLabel: 'Put Strike', couponLabel: '提前出場 coupon（一次付）', tenor: 2, ko: 1, strike: 1, leverage: 2 },
     FCN: { name: 'FCN', strikeLabel: '執行價', couponLabel: '配息（年化）', tenor: 6, ko: 1, strike: 0.75, ki: 0.65,
       kiFreq: '每日觀察', koFreq: '每日觀察', koStart: 1, memory: true },
+    BEN: { name: 'BEN', strikeLabel: '執行價', couponLabel: '紅利（到期一次給，不年化）', tenor: 3, strike: 0.95, barrier: 0.95, part: 1 },
+    // DRA：到期、提前出場跟 FCN 一樣，配息照天數比例（最差那檔收在配息界限 barrier 以上的交易日才算）
+    DRA: { name: 'DRA', strikeLabel: '執行價', couponLabel: '配息（年化，照天數比例）', tenor: 6, ko: 0.95, strike: 0.7, barrier: 0.7, ki: 0.6,
+      kiFreq: '每日觀察', koFreq: '每日觀察', koStart: 1, memory: true },
+    // 鯊魚鰭：看多（dir 1）收盤 ≥ 障礙價、看空（dir −1）收盤 ≤ 障礙價就算碰到（期末那天也看），碰到就改拿保本＋補償；履約價固定 100%（期初價）
+    SF: { name: 'Shark-Fin', couponLabel: '碰到障礙的補償（到期一次給，不年化）', tenor: 12, prot: 1, part: 1, bar: 1.3, rebate: 0.01 },
+    // Twin Win：最差那檔期間每天收盤（期末那天也看）≤ 下限價 ki 就算跌破，到期拿 s（跟直接持股一樣，不含股利）；沒跌破時漲跌都賺（上漲參與率 up、下跌參與率 dn）
+    TW: { name: 'Twin Win', couponLabel: '上漲參與率（不配息）', tenor: 12, up: 1, dn: 1, ki: 0.7 },
   };
   const KI_FREQS = ['每日觀察', '每月觀察', '期末評價日觀察', '無'];
   const KO_FREQS = ['每日觀察', '每月觀察'];
@@ -441,8 +478,40 @@ const SPPayoff = (function () {
   function defaultObsMonths(kind, tenor) {
     const all = Array.from({ length: tenor }, (_, i) => i + 1);
     if (kind === 'SU') return [1];
-    if (kind === 'FCN') return all;
+    if (kind === 'FCN' || kind === 'DRA') return all;
     return all.slice(0, -1);
+  }
+
+  // BEN（紅利增強）：x＝最差那檔「期末價 ÷ 期初價」（Lookback BEN 用回顧期初價）；k 執行價、c 紅利門檻、b 紅利、pr 參與率（都是比例）。
+  // x ≥ c 拿 1 ＋ max(b, pr ×（x − 1））；k ≤ x ＜ c 拿回 1；x ＜ k 交股，價值 x ÷ k
+  const benPay = (x, k, c, b, pr) => (x >= c ? 1 + Math.max(b, pr * (x - 1)) : x >= k ? 1 : x / k);
+  // BEN 的條件：紅利門檻沒給＝執行價，要在執行價和 100% 之間（「漲幅超過紅利」的起點 1 ＋ b ÷ pr 才一定在紅利門檻上面）；紅利、參與率不能是負的
+  function benTerms(p) {
+    const k = p.strike, c = p.barrier == null ? k : p.barrier, b = (p.coupon || 0) / 100, pr = p.part == null ? 1 : p.part;
+    if (!(k > 0 && k <= 1)) throw new Error('BEN 的執行價要在 0～100% 之間');
+    if (!(c >= k && c <= 1)) throw new Error('紅利門檻要在執行價和 100% 之間');
+    if (!(b >= 0 && pr >= 0)) throw new Error('紅利和參與率不能是負的');
+    return { k, c, b, pr };
+  }
+  // 鯊魚鰭的條件（都是比例）：dir 1 看多／−1 看空；prot 保本比例；part 參與率；bar 障礙價（看多高於 100%、看空 0～100%）；rebate 碰到障礙的補償（沒給＝0）
+  function sfTerms(p) {
+    const dir = p.dir, P0 = p.prot, pr = p.part, B = p.bar, R = p.rebate == null ? 0 : p.rebate;
+    if (dir !== 1 && dir !== -1) throw new Error('鯊魚鰭的方向要是 1（看多）或 −1（看空）');
+    if (!(P0 > 0)) throw new Error('保本比例要大於 0');
+    if (!(pr >= 0)) throw new Error('參與率不能是負的');
+    if (!(R >= 0)) throw new Error('補償不能是負的');
+    if (dir > 0 && !(B > 1)) throw new Error('看多的障礙價要高於 100%');
+    if (dir < 0 && !(B > 0 && B < 1)) throw new Error('看空的障礙價要在 0～100% 之間');
+    return { dir, P0, pr, B, R };
+  }
+  const sfOut = (dir, B, x) => (dir > 0 ? x >= B : x <= B);           // 這個收盤算不算碰到障礙價（等於也算）
+  // Twin Win 的條件（都是比例）：up 上漲參與率、dn 下跌參與率（0 以上）；ki 下限價（0～100% 之間，不含兩端）
+  function twTerms(p) {
+    const up = p.up, dn = p.dn, B = p.ki;
+    if (!(typeof up === 'number' && up >= 0)) throw new Error('上漲參與率要是 0 以上的數字');
+    if (!(typeof dn === 'number' && dn >= 0)) throw new Error('下跌參與率要是 0 以上的數字');
+    if (!(B > 0 && B < 1)) throw new Error('Twin Win 的下限價要在 0～100% 之間');
+    return { up, dn, B };
   }
 
   // 沒提前出場時，到期拿回（面額的倍數）；s＝最差那檔的期末價 ÷ 期初價
@@ -453,9 +522,18 @@ const SPPayoff = (function () {
       const L = p.leverage == null ? 2 : p.leverage;
       return s >= 1 ? 1 + L * (s - 1) : (s >= k ? 1 : s / k);
     }
-    if (kind === 'FCN') {
+    if (kind === 'FCN' || kind === 'DRA') {
       const hit = p.kiFreq === '無' ? true : (p.kiFreq === '期末評價日觀察' && kiHit === undefined ? s <= p.ki : !!kiHit);
       return hit && s < k ? s / k : 1;
+    }
+    if (kind === 'BEN') return benPay(s, k, p.barrier == null ? k : p.barrier, (p.coupon || 0) / 100, p.part == null ? 1 : p.part);
+    if (kind === 'SF') {                                               // kiHit＝期間有沒有碰過障礙價；沒給＝沒碰過（期末那天另外看）
+      const { dir, P0, pr, B, R } = sfTerms(p);
+      return kiHit || sfOut(dir, B, s) ? P0 + R : P0 + pr * Math.max(dir * (s - 1), 0);
+    }
+    if (kind === 'TW') {                                               // kiHit＝期間有沒有跌破過下限價；沒給＝沒跌破過（期末那天另外看：≤ 下限價也算跌破）
+      const { up, dn, B } = twTerms(p);
+      return kiHit || s <= B ? s : s >= 1 ? 1 + up * (s - 1) : 1 + dn * (1 - s);
     }
     throw new Error(`不認得的商品：${kind}`);
   }
@@ -474,7 +552,7 @@ const SPPayoff = (function () {
       return [bond, { type: 'call', K: 1, qty: L, name: `買進買權 ${q(L)} 個（履約價 100%）` },
         { type: 'put', K: k, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）` }];
     }
-    if (kind === 'FCN') {
+    if (kind === 'FCN' || kind === 'DRA') {                            // DRA 到期跟 FCN 一樣；配息另外算（每天一個數位選擇權）
       if (p.kiFreq === '期末評價日觀察') {
         const b = Math.min(p.ki, k);
         const out = [bond, { type: 'put', K: b, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(b)}）` }];
@@ -484,13 +562,42 @@ const SPPayoff = (function () {
       return [bond, { type: 'put', K: k, qty: -1 / k,
         name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）${p.kiFreq === '無' ? '' : '，曾經跌破 KI 才生效'}` }];
     }
+    if (kind === 'BEN') {
+      const { c, b, pr } = benTerms(p);
+      const out = [bond, { type: 'put', K: k, qty: -1 / k, name: `賣出賣權 ${q(1 / k)} 個（履約價 ${pc(k)}）` }];
+      if (b > 0) out.push({ type: 'dcall', K: c, qty: b, name: `買進數位買權（最差 ≥ ${pc(c)} 時一次多拿 ${pc(b)}）` });
+      if (pr > 0) out.push({ type: 'call', K: 1 + b / pr, qty: pr, name: `買進買權 ${q(pr)} 個（履約價 ${pc(1 + b / pr)}）` });
+      return out;
+    }
+    if (kind === 'SF') {                                               // 債券（保本）＋失效選擇權（碰到障礙價就失效）＋觸及給付（碰到才給補償）
+      const { dir, P0, pr, B, R } = sfTerms(p);
+      const out = [{ type: 'bond', qty: P0, name: `債券：到期拿回 ${pc(P0)}（保本）` }];
+      if (pr > 0) out.push(dir > 0 ? { type: 'uoc', K: 1, B, qty: pr, name: `買進向上失效買權 ${q(pr)} 個（履約價 100%，碰到 ${pc(B)} 就失效）` }
+        : { type: 'dop', K: 1, B, qty: pr, name: `買進向下失效賣權 ${q(pr)} 個（履約價 100%，碰到 ${pc(B)} 就失效）` });
+      if (R > 0) out.push({ type: 'touch', B, dir, qty: R, name: `觸及給付（碰到 ${pc(B)} 時到期多拿 ${pc(R)}）` });
+      return out;
+    }
+    if (kind === 'TW') {                                               // 直接持股（不含股利）＋（1 ＋ dn）個向下失效賣權 ＋（up − 1）個向下失效買權，履約價都是 100%，跌到下限價就失效
+      const { up, dn, B } = twTerms(p), u = up - 1;
+      const out = [{ type: 'stock', qty: 1, name: '直接持股（最差那檔，不含股利）' },
+        { type: 'dop', K: 1, B, qty: 1 + dn, name: `買進向下失效賣權 ${q(1 + dn)} 個（履約價 100%，跌到 ${pc(B)} 就失效）` }];
+      if (Math.abs(u) > 1e-12) out.push({ type: 'doc', K: 1, B, qty: u, name: `${u > 0 ? '買進' : '賣出'}向下失效買權 ${q(Math.abs(u))} 個（履約價 100%，跌到 ${pc(B)} 就失效）` });
+      return out;
+    }
     throw new Error(`不認得的商品：${kind}`);
   }
-  function legValue(l, s) {
+  // hit＝期間有沒有碰過障礙價（只有鯊魚鰭的 uoc、dop、touch 和 Twin Win 的 dop、doc 會看；期末價碰到也算）；stock＝直接持股（Twin Win），到期值 s
+  function legValue(l, s, hit) {
     if (l.type === 'bond') return l.qty;
     if (l.type === 'call') return l.qty * Math.max(s - l.K, 0);
     if (l.type === 'put') return l.qty * Math.max(l.K - s, 0);
     if (l.type === 'dput') return s <= l.K ? l.qty : 0;
+    if (l.type === 'dcall') return s >= l.K ? l.qty : 0;
+    if (l.type === 'uoc') return hit || s >= l.B ? 0 : l.qty * Math.max(s - l.K, 0);
+    if (l.type === 'dop') return hit || s <= l.B ? 0 : l.qty * Math.max(l.K - s, 0);
+    if (l.type === 'touch') return hit || sfOut(l.dir, l.B, s) ? l.qty : 0;
+    if (l.type === 'stock') return l.qty * s;
+    if (l.type === 'doc') return hit || s <= l.B ? 0 : l.qty * Math.max(s - l.K, 0);
     throw new Error(`不認得的選擇權：${l.type}`);
   }
 
@@ -502,6 +609,20 @@ const SPPayoff = (function () {
     if (ko.length !== tenor) throw new Error(`KO 每期一個值，要有 ${tenor} 個，實際 ${ko.length} 個`);
     if (!ko.every((x) => typeof x === 'number' && isFinite(x) && x > 0)) throw new Error('KO 每期的值都要是大於 0 的數字');
     return ko;
+  }
+
+  // 每天看收盤的走勢（鯊魚鰭、Twin Win）：每個月給每天的收盤 days（最後一天＝月底收盤 close），或只給月底收盤 close；每個交易日都看（期末那天也算）。
+  // 檢查格式，回傳第一次 out(收盤) 成立是第幾個月（at）、那個月第幾天（day），都沒有就是 null
+  function firstDay(path, tenor, who, out) {
+    if (!path.every((x) => x && (x.days == null || (Array.isArray(x.days) && x.days.length > 0 && x.days.every((d) => typeof d === 'number' && isFinite(d)))))) {
+      throw new Error(`${who}的走勢每天的收盤（days）要是數字`);
+    }
+    if (!path.every((x) => x.days == null || x.close === x.days[x.days.length - 1])) throw new Error(`${who}的月底收盤要等於那個月最後一天的收盤`);
+    for (let m = 0; m < tenor; m++) {
+      const d = path[m].days || [path[m].close];
+      for (let i = 0; i < d.length; i++) if (out(d[i])) return { at: m + 1, day: i + 1 };
+    }
+    return { at: null, day: null };
   }
 
   // 一條走勢（教學頁的情境範例）照規則算結果：path＝每個月月底最差那檔的價格 [{close, low}]（期初＝1，low＝這個月最低收盤，選填）
@@ -528,6 +649,58 @@ const SPPayoff = (function () {
           : p.kiFreq === '期末評價日觀察' ? s <= p.ki : true;
       const principal = terminal('FCN', p, s, kiHit);
       return end(null, principal, cpn * tenor, { shares: principal < 1, kiHit: p.kiFreq === '無' ? null : kiHit });
+    }
+    if (kind === 'DRA') {
+      // 每個月要給每天的收盤 days（最差那檔，期初＝1），最後一天＝月底收盤 close。
+      // 配息：每個月「收盤 ≥ 配息界限的天數 ÷ 當月天數」× 月配息；提前出場那個月算到出場那天（acc＝每個月算配息的天數，days＝每個月的天數）。
+      // 提前出場：每日看從第 KO Start 個月的月底起每天看，每月看只看月底，期末那天不算；KI 每日看用每天收盤，每月看用月底
+      if (!path.every((x) => x && Array.isArray(x.days) && x.days.length > 0 && x.days.every((d) => typeof d === 'number' && isFinite(d)))) {
+        throw new Error('DRA 的走勢每個月要有每天的收盤（days）');
+      }
+      if (!path.every((x) => x.close === x.days[x.days.length - 1])) throw new Error('DRA 的月底收盤要等於那個月最後一天的收盤');
+      const bar = p.barrier == null ? p.strike : p.barrier, cpn = p.coupon / 100 / 12, start = p.koStart || 1, daily = p.koFreq !== '每月觀察';
+      const acc = [], days = [];
+      let coupons = 0, kiHit = false;
+      for (let m = 0; m < tenor; m++) {
+        const d = path[m].days, last = d.length - 1;
+        let n = 0, called = 0;
+        for (let i = 0; i <= last && !called; i++) {
+          if (d[i] >= bar) n++;
+          if (p.kiFreq === '每日觀察' && d[i] <= p.ki) kiHit = true;
+          const obs = !(m === tenor - 1 && i === last) && (daily ? m + 1 > start || (m + 1 === start && i === last) : i === last && m + 1 >= start);
+          if (obs && d[i] >= ko) called = i + 1;
+        }
+        acc.push(n); days.push(d.length);
+        coupons += cpn * n / d.length;
+        if (called) return end(m + 1, 1, coupons, { shares: false, kiHit: null, calledDay: called, acc, days });
+        if (p.kiFreq === '每月觀察' && d[last] <= p.ki) kiHit = true;
+      }
+      const s = path[tenor - 1].close;
+      if (p.kiFreq === '期末評價日觀察') kiHit = s <= p.ki;
+      const principal = terminal('DRA', p, s, kiHit);
+      return end(null, principal, coupons, { shares: principal < 1, kiHit: p.kiFreq === '無' ? null : kiHit, calledDay: null, acc, days });
+    }
+    if (kind === 'BEN') {
+      benTerms(p);
+      const lb = p.lookback || 0;
+      if (!Number.isInteger(lb) || lb < 0 || lb >= tenor) throw new Error(`回顧期間要是 0～${tenor - 1} 個月的整數`);
+      // 回顧期初價＝期初價（1）和回顧期間每天收盤的最低價；走勢範例每個月只有月底收盤和這個月最低收盤（low，選填）
+      let L = 1;
+      for (let m = 0; m < lb; m++) L = Math.min(L, path[m].close, path[m].low == null ? Infinity : path[m].low);
+      const x = path[tenor - 1].close / L;
+      return end(null, terminal('BEN', p, x), 0, { shares: x < p.strike, kiHit: null, lbInit: L, perf: x });
+    }
+    if (kind === 'SF') {                                               // 記第一次碰到障礙價是第幾個月第幾天
+      const { dir, B } = sfTerms(p);
+      const { at: touchedAt, day: touchDay } = firstDay(path, tenor, '鯊魚鰭', (x) => sfOut(dir, B, x));
+      const touched = touchedAt !== null;
+      return end(null, terminal('SF', p, path[tenor - 1].close, touched), 0, { shares: false, kiHit: null, touched, touchedAt, touchDay });
+    }
+    if (kind === 'TW') {                                               // 最差那檔每天的收盤；記第一次跌破下限價（≤ 也算）是第幾個月第幾天
+      const { B } = twTerms(p);
+      const { at: kiAt, day: kiDay } = firstDay(path, tenor, 'Twin Win ', (x) => x <= B);
+      const kiHit = kiAt !== null;
+      return end(null, terminal('TW', p, path[tenor - 1].close, kiHit), 0, { shares: false, kiHit, kiAt, kiDay });
     }
     throw new Error(`不認得的商品：${kind}`);
   }
@@ -617,7 +790,7 @@ const SPPayoff = (function () {
   function runMC(grid, prod) {
     const { steps, obsIdx, month, period, koOk, dfPay, dfMat, dfIssue, nCall, tenor } = grid;
     const { kind, rows, ko, kiFreq, memory, r, q, reoffer } = prod;
-    const fcn = kind === 'FCN';
+    const dra = kind === 'DRA', fcn = kind === 'FCN' || dra;           // DRA 提前出場、KI、到期跟 FCN 一樣，只有配息照天數比例
     const nu = q.length, ns = steps.length;
     const rho = nu > 1 ? Math.min(0.999, Math.max(0, prod.corr == null ? 0.6 : prod.corr)) : 0;
     const per = ns * (nu > 1 ? nu + 1 : 1);
@@ -631,6 +804,15 @@ const SPPayoff = (function () {
     if (Array.isArray(ko)) for (let j = 0; j < ns; j++) lnKo[j] = Math.log(ko[period[j]]);
     else lnKo.fill(Math.log(ko));
     const lnKi = rows.map((row) => (fcn && row.ki > 0 ? Math.log(row.ki) : -Infinity));
+    // DRA：每一列的 log 配息界限（沒給＝執行價）、每一期幾步（天）；每條路徑這一期在配息界限以上的天數 cnt，
+    // accSum[k][m]＝第 m 期「配息天數 ÷ 這一期天數」加總（還沒出場的路徑；出場那一期算到出場那天），inDays／aliveDays＝還沒出場的日子裡在配息界限以上的比例
+    const nr = rows.length;
+    const lnBar = dra ? rows.map((row) => Math.log(row.barrier == null ? row.strike : row.barrier)) : null;
+    const perLen = dra ? new Float64Array(tenor) : null;
+    if (dra) for (let j = 0; j < ns; j++) perLen[period[j]]++;
+    const cnt = dra ? new Float64Array(nr) : null, inDays = dra ? new Float64Array(nr) : null;
+    const accSum = dra ? rows.map(() => new Float64Array(tenor)) : null;
+    let aliveDays = 0;
     const normal = normals(prod.seed == null ? 1 : prod.seed);
     const z = new Float64Array(ns * nu), logS = new Float64Array(nu), mem = new Uint8Array(nu);
     const callCnt = new Float64Array(nCall);
@@ -643,6 +825,7 @@ const SPPayoff = (function () {
       }
       for (let sgn = 1; sgn >= -1; sgn -= 2) {
         logS.fill(0); mem.fill(0);
+        if (dra) cnt.fill(0);
         let calledAt = -1, minD = Infinity, minM = Infinity, worst = 0;
         for (let j = 0; j < ns; j++) {
           worst = Infinity;
@@ -657,12 +840,15 @@ const SPPayoff = (function () {
           }
           if (worst < minD) minD = worst;
           if (month[j] > 0 && worst < minM) minM = worst;
-          if (!koOk[j]) continue;
-          let hit;
-          if (memory) {
-            hit = true;
-            for (let i = 0; i < nu; i++) { if (logS[i] >= lnKo[j]) mem[i] = 1; if (!mem[i]) hit = false; }
-          } else hit = worst >= lnKo[j];
+          if (dra) { aliveDays++; for (let k = 0; k < nr; k++) if (worst >= lnBar[k]) { cnt[k]++; inDays[k]++; } }
+          let hit = false;
+          if (koOk[j]) {
+            if (memory) {
+              hit = true;
+              for (let i = 0; i < nu; i++) { if (logS[i] >= lnKo[j]) mem[i] = 1; if (!mem[i]) hit = false; }
+            } else hit = worst >= lnKo[j];
+          }
+          if (dra && (hit || month[j] > 0)) { const m = period[j]; for (let k = 0; k < nr; k++) { accSum[k][m] += cnt[k] / perLen[m]; cnt[k] = 0; } }
           if (hit) { calledAt = period[j]; break; }
         }
         if (calledAt >= 0) { callCnt[calledAt]++; continue; }
@@ -685,23 +871,25 @@ const SPPayoff = (function () {
     const pCall = Array.from(callCnt, (c) => c / N);
     const out = rows.map((row, k) => {
       const c = acc[k];
-      let A = 0, B = 0;
+      let A = 0, B = 0, Bfull = null;
       if (fcn) {
         const dfC = dfPay.slice(0, tenor - 1).concat([dfMat]);           // 第 m 期的配息和叫回本金都在這天付（最後一期＝到期日）
         let aliveStart = 1;
         for (let m = 0; m < tenor; m++) { B += dfC[m] * aliveStart; A += dfC[m] * pCall[m]; aliveStart -= pCall[m]; }
         B /= 12;
         A += dfMat * c.pay / N;
+        // DRA：每期配息乘上那一期算配息的天數比例；Bfull＝每天都算（同條件的 FCN）
+        if (dra) { Bfull = B; B = 0; for (let m = 0; m < tenor; m++) B += dfC[m] * accSum[k][m] / N; B /= 12; }
       } else {
         for (let m = 0; m < nCall; m++) B += dfPay[m] * pCall[m];
         A = B + dfMat * c.pay / N;
       }
-      return {
+      return Object.assign({
         pCall: pCall.slice(), pCallAll: pCall.reduce((s, x) => s + x, 0), pAlive: aliveCnt / N,
         pGain: c.gain / N, avgGain: c.gain ? c.gainSum / c.gain : 0, pPar: c.par / N,
         pLoss: c.loss / N, avgLoss: c.loss ? c.lossSum / c.loss : 0, pKi: fcn ? c.ki / N : null,
         fair: 100 * (reoffer * dfIssue - A) / B, A, B, dfIssue,
-      };
+      }, dra ? { fairFull: 100 * (reoffer * dfIssue - A) / Bfull, Bfull, pAcc: aliveDays ? inDays[k] / aliveDays : 0 } : {});
     });
     return { n: N, steps: ns, rows: out };
   }
@@ -713,6 +901,10 @@ const SPPayoff = (function () {
     const { kind, dates } = spec;
     const fcn = kind === 'FCN';
     if (!KINDS[kind]) throw new Error(`不認得的商品：${kind}`);
+    if (kind === 'BEN') throw new Error('BEN 只有教學頁的簡化版（simulateSimple）');
+    if (kind === 'DRA') throw new Error('DRA 只有教學頁的簡化版（simulateSimple）');
+    if (kind === 'SF') throw new Error('鯊魚鰭只有教學頁的簡化版（simulateSimple）');
+    if (kind === 'TW') throw new Error('Twin Win 只有教學頁的簡化版（simulateSimple）');
     if (!spec.unders || !spec.unders.length) throw new Error('沒有連結標的');
     const trade = dates.trade, final = dates.final;
     [trade, dates.issue, final, dates.maturity].forEach(inRange);
@@ -755,9 +947,12 @@ const SPPayoff = (function () {
 
   // 教學頁用的簡化版：時間用月數（每月 21 個交易日），固定波動率、多檔同一個波動率和相關係數，發行日＝期初
   function simulateSimple(o) {
-    const kind = o.kind, fcn = kind === 'FCN', tenor = o.tenor, nu = o.nUnder || 1;
+    if (o.kind === 'BEN') return simulateBEN(o);
+    if (o.kind === 'SF') return simulateSF(o);
+    if (o.kind === 'TW') return simulateTW(o);
+    const kind = o.kind, dra = kind === 'DRA', fcn = kind === 'FCN' || dra, tenor = o.tenor, nu = o.nUnder || 1;
     const vol = o.vol, r = o.r == null ? 0.04 : o.r;
-    const daily = fcn && (o.kiFreq === '每日觀察' || o.koFreq === '每日觀察');
+    const daily = dra || (fcn && (o.kiFreq === '每日觀察' || o.koFreq === '每日觀察'));   // DRA 每天都要看配息界限
     const perM = daily ? 21 : 1, ns = tenor * perM, dt = 1 / (12 * perM);
     const obsMonths = (o.obsMonths || defaultObsMonths(kind, tenor)).filter((m) => m < tenor || fcn);
     const koStart = o.koStart || 1;
@@ -779,11 +974,179 @@ const SPPayoff = (function () {
       q: Array(nu).fill(o.q || 0), corr: o.corr, reoffer: o.reoffer == null ? 0.99 : o.reoffer, nPaths: o.nPaths, seed: o.seed });
   }
 
+  // 教學頁的 BEN：不配息、不提前出場，到期只看一次（固定波動率，多檔同一個波動率和相關係數，發行日＝期初）。
+  // lookback＝回顧月數：每一檔的期初價換成 min（期初價，回顧期間每天收盤），漲跌和最差那檔都用它算。
+  // 前 dailyMonths 個月（至少 lookback）每天一步（每月 21 天），之後每月一步。Lookback 和不回顧的對照給同一個 dailyMonths，用的亂數就一樣：
+  // 回顧越長，每條路徑的 x 只會變大、到期拿回只會變多或一樣，所以合理紅利、交股次數只會變少或一樣（逐條路徑成立）。
+  // 回傳每一列：fair（讓這張票值 reoffer 的紅利，%；不給紅利就值 reoffer 以上時 fair＝0、fairLow＝true；超過 300% 是 NaN）、
+  // value（照這一列的紅利，這張票值多少）、value0（紅利 0% 時）、pShares（交股）、avgLoss（交股時平均少幾成）、pPar（只拿回本金）、pBonus（拿到紅利）、pUp（漲幅比紅利多）
+  function simulateBEN(o) {
+    const tenor = o.tenor, nu = o.nUnder || 1, vol = o.vol, r = o.r == null ? 0.04 : o.r, q = o.q || 0;
+    const reoffer = o.reoffer == null ? 0.99 : o.reoffer;
+    if (!Number.isInteger(tenor) || tenor < 1) throw new Error('天期要是 1 個月以上的整數');
+    const lb = o.lookback || 0, dm = o.dailyMonths == null ? lb : o.dailyMonths;
+    if (!Number.isInteger(lb) || lb < 0 || lb >= tenor) throw new Error(`回顧期間要是 0～${tenor - 1} 個月的整數`);
+    if (!Number.isInteger(dm) || dm < lb || dm > tenor) throw new Error(`每天模擬的月數要是 ${lb}～${tenor} 的整數`);
+    if (!Array.isArray(o.rows) || !o.rows.length) throw new Error('沒有條件');
+    const terms = o.rows.map(benTerms);
+    const steps = [];
+    for (let m = 1; m <= tenor; m++) {
+      const per = m <= dm ? 21 : 1, dt = 1 / (12 * per);
+      for (let j = 0; j < per; j++) steps.push({ drift: (r - q - 0.5 * vol * vol) * dt, sd: vol * Math.sqrt(dt), lb: m <= lb });
+    }
+    const ns = steps.length;
+    const rho = nu > 1 ? Math.min(0.999, Math.max(0, o.corr == null ? 0.6 : o.corr)) : 0;
+    const a = Math.sqrt(rho), b1 = Math.sqrt(1 - rho);
+    const half = Math.max(1, Math.floor((o.nPaths || 20000) / 2)), N = 2 * half;
+    const normal = normals(o.seed == null ? 1 : o.seed);
+    const z = new Float64Array(ns * nu), logS = new Float64Array(nu), low = new Float64Array(nu), xs = new Float64Array(N);
+    let n = 0;
+    for (let p = 0; p < half; p++) {
+      for (let j = 0; j < ns; j++) {
+        if (nu === 1) z[j] = normal();
+        else { const f = normal(); for (let i = 0; i < nu; i++) z[j * nu + i] = a * f + b1 * normal(); }
+      }
+      for (let sgn = 1; sgn >= -1; sgn -= 2) {
+        logS.fill(0); low.fill(0);
+        for (let j = 0; j < ns; j++) {
+          const st = steps[j];
+          for (let i = 0; i < nu; i++) {
+            logS[i] += st.drift + st.sd * sgn * z[j * nu + i];
+            if (st.lb && logS[i] < low[i]) low[i] = logS[i];
+          }
+        }
+        let w = Infinity;
+        for (let i = 0; i < nu; i++) if (logS[i] - low[i] < w) w = logS[i] - low[i];
+        xs[n++] = Math.exp(w);
+      }
+    }
+    const df = Math.exp(-r * tenor / 12);
+    const rows = terms.map(({ k, c, pr }, idx) => {
+      const b0 = (o.rows[idx].coupon || 0) / 100;
+      const val = (b) => { let s = 0; for (let i = 0; i < N; i++) s += benPay(xs[i], k, c, b, pr); return df * s / N; };
+      const value0 = val(0);
+      let fair, fairLow = false;
+      if (value0 >= reoffer) { fair = 0; fairLow = true; }
+      else if (val(3) < reoffer) fair = NaN;
+      else {
+        let lo = 0, hi = 3;
+        for (let it = 0; it < 50; it++) { const md = (lo + hi) / 2; if (val(md) >= reoffer) hi = md; else lo = md; }
+        fair = 100 * (lo + hi) / 2;
+      }
+      let sh = 0, lossSum = 0, par = 0, bon = 0, up = 0;
+      for (let i = 0; i < N; i++) {
+        const x = xs[i];
+        if (x < k) { sh++; lossSum += 1 - x / k; } else if (x < c) par++;
+        else { bon++; if (pr * (x - 1) > b0) up++; }
+      }
+      return { fair, fairLow, value: val(b0), value0, pShares: sh / N, avgLoss: sh ? lossSum / sh : 0, pPar: par / N, pBonus: bon / N, pUp: up / N };
+    });
+    return { n: N, steps: ns, rows };
+  }
+
+  // 教學頁的鯊魚鰭：只連結一檔，每天一步（每月 21 個交易日），固定波動率，發行日＝期初；不配息、不提前出場，到期才付。
+  // 每條路徑記最高、最低收盤和期末價（期末那天也看），一次可以算好幾列、障礙價可以不同。參與率跟價值是直線關係，合理參與率直接算、不用二分法。
+  // 回傳每一列：pTouch（碰到障礙價）、pGain（沒碰到、到期往有利方向走）、avgMove（那時平均漲跌幅）、pFlat（沒碰到、只拿回保本）、pLoss（到期拿回不到 100%）、avgPay（平均拿回）、
+  // bondPV（保本的現值）、touchPV（碰到時到期付 1 的現值）、optUnit（一個失效選擇權的現值）、vanUnit（同履約價、沒有障礙的一般選擇權的現值）、
+  // fair（讓這張票值 reoffer 的參與率，%；fairLow＝保本加補償就值 reoffer 以上，fair 是負的）、fairVan（沒有障礙也沒有補償時的合理參與率，%）、value（照這一列的參與率，這張票值多少）
+  function simulateSF(o) {
+    const tenor = o.tenor, vol = o.vol, r = o.r == null ? 0.04 : o.r, q = o.q || 0, reoffer = o.reoffer == null ? 0.99 : o.reoffer;
+    if (!Number.isInteger(tenor) || tenor < 1) throw new Error('天期要是 1 個月以上的整數');
+    if ((o.nUnder || 1) !== 1) throw new Error('鯊魚鰭只做一檔連結標的');
+    if (!Array.isArray(o.rows) || !o.rows.length) throw new Error('沒有條件');
+    const terms = o.rows.map(sfTerms);
+    const ns = tenor * 21, dt = 1 / 252, drift = (r - q - 0.5 * vol * vol) * dt, sd = vol * Math.sqrt(dt);
+    const half = Math.max(1, Math.floor((o.nPaths || 40000) / 2)), N = 2 * half;
+    const normal = normals(o.seed == null ? 1 : o.seed);
+    const z = new Float64Array(ns), hi = new Float64Array(N), lo = new Float64Array(N), fin = new Float64Array(N);
+    let n = 0;
+    for (let i = 0; i < half; i++) {
+      for (let j = 0; j < ns; j++) z[j] = normal();
+      for (let sgn = 1; sgn >= -1; sgn -= 2) {
+        let x = 0, mx = 0, mn = 0;
+        for (let j = 0; j < ns; j++) { x += drift + sd * sgn * z[j]; if (x > mx) mx = x; if (x < mn) mn = x; }
+        hi[n] = Math.exp(mx); lo[n] = Math.exp(mn); fin[n] = Math.exp(x); n++;
+      }
+    }
+    const df = Math.exp(-r * tenor / 12);
+    const rows = terms.map(({ dir, P0, pr, B, R }) => {
+      let nT = 0, nG = 0, mv = 0, nL = 0, opt = 0, van = 0, pay = 0;
+      for (let i = 0; i < N; i++) {
+        const g = Math.max(dir * (fin[i] - 1), 0);
+        let v;
+        van += g;
+        if (dir > 0 ? hi[i] >= B : lo[i] <= B) { nT++; v = P0 + R; }
+        else { opt += g; if (g > 0) { nG++; mv += g; } v = P0 + pr * g; }
+        pay += v;
+        if (v < 1 - 1e-12) nL++;
+      }
+      const optUnit = df * opt / N, vanUnit = df * van / N, bondPV = df * P0, touchPV = df * nT / N, num = reoffer - bondPV - R * touchPV;
+      return { prot: P0, part: pr, rebate: R, pTouch: nT / N, pGain: nG / N, avgMove: nG ? mv / nG : 0, pFlat: (N - nT - nG) / N, pLoss: nL / N, avgPay: pay / N,
+        bondPV, touchPV, optUnit, vanUnit, fair: optUnit > 1e-12 ? 100 * num / optUnit : NaN, fairLow: num <= 0,
+        fairVan: vanUnit > 1e-12 ? 100 * (reoffer - bondPV) / vanUnit : NaN, value: bondPV + R * touchPV + pr * optUnit };
+    });
+    return { n: N, steps: ns, df, rows };
+  }
+
+  // 教學頁的 Twin Win：1～3 檔，多檔同一個波動率和相關係數（單因子，跟 BEN 一樣），每天一步（每月 21 個交易日），固定波動率，發行日＝期初；不配息、不提前出場，到期才付。
+  // 每條路徑記最差那檔的期末價 w 和整段期間所有標的最低的收盤（期末那天也算，等於最差那檔每天收盤的最低），一次可以算好幾列、下限價可以不同。
+  // 到期拿回＝w ＋（1 ＋ dn）× max(1 − w, 0) ＋（up − 1）× max(w − 1, 0)，跌破過下限價後面兩項沒有：價值跟上漲參與率是直線關係，合理上漲參與率直接算、不用二分法。
+  // 回傳每一列：pKI（跌破下限價）、avgKI（那時平均拿回，就是平均 w）、pUp（沒跌破、期末 ≥ 期初）、avgUp（那時平均漲幅）、pDn（沒跌破、期末低於期初：跌也賺）、avgDn（那時平均跌幅）、
+  // pLoss（到期拿回不到 100%）、avgLoss（那時平均少幾成）、avgPay（平均拿回）、stockPV（直接持股的現值：最差那檔、不配股利，一檔時約 1）、
+  // putUnit（一個向下失效賣權的現值）、callUnit（一個向下失效買權的現值）、value1（上漲、下跌參與率都 100% 時這張票值多少）、
+  // fair（讓這張票值 reoffer 的上漲參與率，%；fairLow＝上漲參與率 0% 也值 reoffer 以上，fair ≤ 0）、value（照這一列的參與率，這張票值多少）
+  function simulateTW(o) {
+    const tenor = o.tenor, nu = o.nUnder || 1, vol = o.vol, r = o.r == null ? 0.04 : o.r, q = o.q || 0, reoffer = o.reoffer == null ? 0.99 : o.reoffer;
+    if (!Number.isInteger(tenor) || tenor < 1) throw new Error('天期要是 1 個月以上的整數');
+    if (!Number.isInteger(nu) || nu < 1 || nu > 3) throw new Error('Twin Win 連結 1～3 檔');
+    if (!Array.isArray(o.rows) || !o.rows.length) throw new Error('沒有條件');
+    const terms = o.rows.map(twTerms);
+    const ns = tenor * 21, dt = 1 / 252, drift = (r - q - 0.5 * vol * vol) * dt, sd = vol * Math.sqrt(dt);
+    const rho = nu > 1 ? Math.min(0.999, Math.max(0, o.corr == null ? 0.6 : o.corr)) : 0, a = Math.sqrt(rho), b1 = Math.sqrt(1 - rho);
+    const half = Math.max(1, Math.floor((o.nPaths || 40000) / 2)), N = 2 * half;
+    const normal = normals(o.seed == null ? 1 : o.seed);
+    const z = new Float64Array(ns * nu), x = new Float64Array(nu), fin = new Float64Array(N), lo = new Float64Array(N);
+    let n = 0;
+    for (let i = 0; i < half; i++) {
+      for (let j = 0; j < ns; j++) {
+        if (nu === 1) z[j] = normal();
+        else { const f = normal(); for (let u = 0; u < nu; u++) z[j * nu + u] = a * f + b1 * normal(); }
+      }
+      for (let sgn = 1; sgn >= -1; sgn -= 2) {
+        x.fill(0);
+        let mn = 0, w = Infinity;
+        for (let j = 0; j < ns; j++) for (let u = 0; u < nu; u++) { const y = x[u] += drift + sd * sgn * z[j * nu + u]; if (y < mn) mn = y; }
+        for (let u = 0; u < nu; u++) if (x[u] < w) w = x[u];
+        fin[n] = Math.exp(w); lo[n] = Math.exp(mn); n++;
+      }
+    }
+    const df = Math.exp(-r * tenor / 12);
+    const rows = terms.map(({ up, dn, B }) => {
+      let nK = 0, sK = 0, nU = 0, sU = 0, nD = 0, sD = 0, nL = 0, sL = 0, stock = 0, put = 0, call = 0, pay = 0;
+      for (let i = 0; i < N; i++) {
+        const w = fin[i];
+        let v;
+        stock += w;
+        if (lo[i] <= B) { nK++; sK += w; v = w; }
+        else if (w >= 1) { nU++; sU += w - 1; call += w - 1; v = 1 + up * (w - 1); }
+        else { nD++; sD += 1 - w; put += 1 - w; v = 1 + dn * (1 - w); }
+        pay += v;
+        if (v < 1 - 1e-12) { nL++; sL += 1 - v; }
+      }
+      const stockPV = df * stock / N, putUnit = df * put / N, callUnit = df * call / N;
+      const fair = callUnit > 1e-12 ? 100 * (1 + (reoffer - stockPV - (1 + dn) * putUnit) / callUnit) : NaN;
+      return { up, dn, ki: B, pKI: nK / N, avgKI: nK ? sK / nK : 0, pUp: nU / N, avgUp: nU ? sU / nU : 0, pDn: nD / N, avgDn: nD ? sD / nD : 0,
+        pLoss: nL / N, avgLoss: nL ? sL / nL : 0, avgPay: pay / N, stockPV, putUnit, callUnit, value1: stockPV + 2 * putUnit,
+        fair, fairLow: fair <= 0, value: stockPV + (1 + dn) * putUnit + (up - 1) * callUnit };
+    });
+    return { n: N, steps: ns, df, rows };
+  }
+
   // 發行商另外拿多少（面額 %）：合理 coupon 比報價多的部分換成面額
   const issuerExtra = (res, quote) => (res.fair - quote) * res.B / res.dfIssue;
 
   return {
-    VERSION: '0.2', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
+    VERSION: '0.6', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
     isIso, addDays, addMonths, daysBetween, weekday, isTrading, isUsdBiz, tradingDays, roll, nextTrading, addBiz, nominalStart, schedule,
     defaultObsMonths, terminal, legs, legValue, evalPath, varFn, normCdf, simulate, simulateSimple, issuerExtra,
   };
@@ -869,18 +1232,25 @@ const SPChart = (function () {
   }
 
   // 路徑圖：x＝第幾個月（0＝期初），y＝最差那檔的價格（期初＝100）
-  // o：{ tenor, y0, y1, yStep, obs:[月], refs:[{y, label, color, dash}], line:{pts:[[月, 價]], color}, lows:[[月, 價]],
+  // o：{ tenor, y0, y1, yStep, obs:[月], refs:[{y, label, color, dash, lx, below}], line:{pts:[[月, 價]], color, dots:[月]（只在這幾個 x 畫圓點，沒給每個點都畫）}, lows:[[月, 價]],
+  //      （refs 的標籤預設右端對齊最右邊、放在線上面；lx＝標籤右端改放在第幾個月，below＝放在線下面；Lookback BEN 用來避開最後一段下跌）
   //      stairs:[{segs:[[x0, x1, y]], color, label, dash}]（階梯線：每段一條水平線、段和段之間直線接起來；Stepdown FCN 每期的 KO），
+  //      bands:[{x0, x1, label, color}]（底色區段：x0～x1 個月畫一塊淡色底，標籤在上緣；Lookback BEN 的回顧期間），
   //      marks:[{x, y, text, dx, dy, anchor, color}], endAt（提前出場的月份，之後畫淡色）, w, h }
   function path(o) {
     const opt = Object.assign({ x0: 0, x1: o.tenor, xStep: 1, xFmt: (m) => (m === 0 ? '期初' : `${m}`), ml: 38, mr: 24, mb: 30, mt: 10 }, o, { x0: 0, x1: o.tenor, xStep: 1 });
     const F = frame(opt), g = [];
     axes(opt, F, g);
+    (o.bands || []).forEach((b) => {               // 底色區段：在格線上面、走勢下面，標籤放上緣
+      g.push(`<rect x="${n2(F.sx(b.x0))}" y="${F.mt}" width="${n2(F.sx(b.x1) - F.sx(b.x0))}" height="${n2(F.ph)}" fill="${b.color || '#8a9a97'}" opacity="0.13"/>`);
+      if (b.label) g.push(`<text x="${n2(F.sx((b.x0 + b.x1) / 2))}" y="${F.mt + 11}" text-anchor="middle" class="tk">${esc(b.label)}</text>`);
+    });
     (o.obs || []).forEach((m) => g.push(vline(F, m, null, 'obs')));
     (o.refs || []).forEach((r) => {
       const py = n2(F.sy(r.y));
       g.push(`<line x1="${F.ml}" x2="${F.W - F.mr}" y1="${py}" y2="${py}" stroke="${r.color}" stroke-width="1.3"${r.dash ? ` stroke-dasharray="${r.dash}"` : ''}/>`);
-      g.push(`<text x="${F.W - F.mr - 2}" y="${n2(F.sy(r.y) - 3)}" text-anchor="end" class="tk" fill="${r.color}" style="fill:${r.color}">${esc(r.label)}</text>`);
+      const lx = r.lx == null ? F.W - F.mr - 2 : n2(F.sx(r.lx)), ly = n2(F.sy(r.y) + (r.below ? 11 : -3));
+      g.push(`<text x="${lx}" y="${ly}" text-anchor="end" class="tk" fill="${r.color}" style="fill:${r.color}">${esc(r.label)}</text>`);
     });
     (o.stairs || []).forEach((s) => {
       if (!s.segs || !s.segs.length) return;
@@ -897,7 +1267,8 @@ const SPChart = (function () {
     const seg = (a) => a.map((p) => `${n2(F.sx(p[0]))},${n2(F.sy(p[1]))}`).join(' ');
     g.push(`<polyline points="${seg(pts.slice(0, cut))}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`);
     if (cut < pts.length) g.push(`<polyline points="${seg(pts.slice(cut - 1))}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.35"/>`);
-    pts.slice(0, cut).forEach((p) => g.push(`<circle cx="${n2(F.sx(p[0]))}" cy="${n2(F.sy(p[1]))}" r="2.6" fill="${c}"/>`));
+    const dot = o.line.dots ? (p) => o.line.dots.some((x) => Math.abs(x - p[0]) < 1e-9) : () => true;   // dots：只在這幾個 x 畫圓點（每天的走勢只標月底）
+    pts.slice(0, cut).forEach((p) => { if (dot(p)) g.push(`<circle cx="${n2(F.sx(p[0]))}" cy="${n2(F.sy(p[1]))}" r="2.6" fill="${c}"/>`); });
     (o.lows || []).forEach((p) => g.push(`<path d="M${n2(F.sx(p[0]) - 4)},${n2(F.sy(p[1]) + 4)} l4,-7 l4,7 z" fill="#b3261e"/>`));
     (o.marks || []).forEach((p) => g.push(note(F, p, c)));
     return `<svg viewBox="0 0 ${F.W} ${F.H}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${g.join('')}</svg>`;
@@ -910,11 +1281,12 @@ if (typeof module !== 'undefined') module.exports = SPChart;
 </script>
 <script id="home-table" type="application/json">{"title":"境外結構型商品架構與適合時機","header":["適合時機","任何時點","多頭市場","盤整市場","空頭市場","區間盤整市場","升息時點"],"rowLabel":"適合商品","rows":[[{"lines":["現金商品"]},{"lines":["定期觀察提前出場","固定配息連結股票",["Regular FCN","Stepdown FCN","Bullet FCN","Magnet FCN","FCN with Upside"],["Stepdown Snowball","Dispersion","Coupon Multiplier","Fusion Snowball"]],"colspan":2},{"lines":["看空型鯊魚鰭",["Bearish Shark-Fin"]]},{"lines":["多空績效參與型",["Twin Win"]]},{"lines":["保本型商品",["Steepener","Hybrid"]]}],[{"lines":["保本型商品",["Funding Note","Digital PGN"]]},{"lines":["定期觀察提前出場","區間觀察配息連結股票",["DRA"]],"colspan":2},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":["連結利率設有上下限商品",["Cap Floor"]]}],[{"lines":["區間觀察配息","多資產連結商品",["CMS"]]},{"lines":["紅利連結股票",["Recovery DCN"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["信用連結商品",["CLN"]]},{"lines":["紅利增強連結股票",["Regular BEN","KO BEN","Lookback BEN","Super Bull","Shooting Up","Booster"]],"colspan":2},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["不保本短天期利率連結商品",["STAR"]]},{"lines":["看多型鯊魚鰭",["Bullish Shark-Fin"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["長年期不保本",["Hybrid"],"穩定債",["Stability Note"]]},{"lines":["基金連結商品",["不保本FLN"]]},{"lines":[]},{"lines":[]},{"lines":[]},{"lines":[]}],[{"lines":["基金與指數連結商品",["保本FLN與QIS"]]},{"lines":["股權連結商品",["KO ELN"],"累計股權結構型商品",["Accumulator"]]},{"lines":["累計認售結構型商品",["Decumulator"]]},{"lines":[]},{"lines":[]},{"lines":[]}]]}</script>
 <script>// 教學頁的首頁：表格資料檢查、畫成 HTML、報酬函數名稱一律做成按鈕（有教學的可以點，其他顯示建置中）。純函式，Node 也能跑（tests/edu_home.test.mjs）。
-// 表格資料在包網頁時才放進 <script id="home-table">（tools/build_edu.py --home-table），沒放就畫三個教學的連結。
+// 表格資料在包網頁時才放進 <script id="home-table">（tools/build_edu.py --home-table），沒放就畫有教學的連結。
 const SPEduHome = (function () {
   'use strict';
   // 表格裡的名稱 → 教學分頁。名稱完全一樣才做成按鈕（Stepdown Snowball 不會被當成 Stepdown FCN）；新教學做好再加
-  const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU', 'Stepdown FCN': 'SD' };
+  const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU', 'Stepdown FCN': 'SD', 'Regular BEN': 'BEN', 'Lookback BEN': 'LB', DRA: 'DRA',
+    'Bullish Shark-Fin': 'SFU', 'Bearish Shark-Fin': 'SFD', 'Twin Win': 'TW', 'Recovery DCN': 'RD' };
   // 分頁 → 名稱：最上面選單、各頁標題、沒有表格時的連結都用這個，字眼跟首頁表格一樣（2026-12-23 定案）
   const NAMES = Object.fromEntries(Object.entries(LINKS).map(([name, tab]) => [tab, name]));
   const nameOf = (tab) => NAMES[tab] || tab;
@@ -925,6 +1297,13 @@ const SPEduHome = (function () {
     ['SU', '期初以上拿本金加參與率倍的漲幅（不封頂），Put Strike 到期初之間拿回本金，跌破 Put Strike 交股；觀察日最差那檔收在 KO 以上就提前出場。'],
     ['FCN', '每個月固定配息；觀察日最差那檔收在 KO 以上就提前出場；到期時，曾經跌破 KI 又低於執行價才交股。'],
     ['SD', '跟 Regular FCN 一樣每個月固定配息、到期規則也一樣；提前出場價每期調降，越後面越容易提前出場。'],
+    ['BEN', '不配息、不提前出場，到期只看一次：最差那檔在紅利門檻以上拿本金加紅利（漲幅比紅利多就拿漲幅），低於執行價交股。'],
+    ['LB', '跟 Regular BEN 一樣到期只看一次；期初價換成回顧期間最低的收盤（回顧期初價），先跌時執行價和紅利門檻跟著往下移。'],
+    ['DRA', '跟 Regular FCN 一樣有 KO、KI、執行價，到期規則也一樣；配息照天數算：最差那檔收在配息界限以上的交易日才算配息。'],
+    ['SFU', '到期保本，再加參與率倍的漲幅，最多算到障礙價；期間有一天收在障礙價以上，漲幅就失效，只拿保本加補償。'],
+    ['SFD', '跟看多型對稱：到期保本，再加參與率倍的跌幅，最多算到障礙價；期間有一天收在障礙價以下，跌幅就失效，只拿保本加補償。'],
+    ['TW', '不配息、不提前出場；期間沒跌破下限價時漲跌都賺（漲拿上漲參與率倍的漲幅，跌也拿跌幅），跌破過就跟直接持股一樣。'],
+    ['RD', '不配息、不提前出場，到期只看一次：最差那檔在執行價（常見是期初）以上拿本金加紅利，漲再多也只拿紅利；低於執行價交股。'],
   ];
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const strs = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
@@ -1000,11 +1379,20 @@ if (typeof module !== 'undefined') module.exports = SPEduHome;
 // 條件照詢價單的欄位順序排，名稱是中文＋詢價單上的英文；數字直接輸入（沒有拉桿）；
 // 每個條件有名詞解釋（用產品說明書的名詞）和詢價單怎麼填；走勢範例照條件畫。
 // Stepdown FCN（SD）照 Regular FCN 的規則，只多「提前出場價每期調降」：fcnLike() 兩個都算，kindOf() 給共用算法用（SD 當 FCN）。
+// Regular BEN（BEN）和 Lookback BEN（LB）共用一套（isBen）：不配息、不提前出場；Lookback 多「回顧期間」，傳給算法時當 BEN（kindOf）。
+// DRA 照 Regular FCN 的規則（fcnLike），只多「配息界限」：每天看收盤，在配息界限以上的交易日才算配息（isDra）；傳給算法就是 DRA。
+// 看多型（SFU）、看空型（SFD）鯊魚鰭共用一套（isSf）：只連結一檔、不配息、不提前出場；傳給算法都當 SF，用 dir 分方向（看多 1、看空 −1）。
+// Twin Win（TW，isTw）：不配息、不提前出場；沒跌破過下限價時漲跌都賺（上漲、下跌參與率），跌破過就跟直接持股一樣；傳給算法就是 TW。
+// Recovery DCN（RD）也用 Regular BEN 這套（isBen）：參與率固定 0%、紅利門檻固定等於執行價（第 ① 段沒有這兩格），只看期末、漲再多也只拿紅利；傳給算法當 BEN。
 const SPEduCore = (function (P) {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fcnLike = (k) => k === 'FCN' || k === 'SD';
-  const kindOf = (k) => (k === 'SD' ? 'FCN' : k);       // 共用算法 payoff.js 只認得 SB、SU、FCN
+  const fcnLike = (k) => k === 'FCN' || k === 'SD' || k === 'DRA';
+  const isBen = (k) => k === 'BEN' || k === 'LB' || k === 'RD';
+  const isDra = (k) => k === 'DRA';
+  const isSf = (k) => k === 'SFU' || k === 'SFD';
+  const isTw = (k) => k === 'TW';
+  const kindOf = (k) => (k === 'SD' ? 'FCN' : k === 'LB' || k === 'RD' ? 'BEN' : isSf(k) ? 'SF' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW
 
   // ---------- 範例按鈕（示意數字）
   const PRESETS = {
@@ -1027,6 +1415,45 @@ const SPEduCore = (function (P) {
       { label: '起點低：KO 95% 每期降 5%、執行價 70%、KI 60% 每日看', v: { tenor: 6, coupon: 5, strike: 70, ki: 60, kiFreq: '每日觀察', ko: 95, koStep: 5, koFreq: '每日觀察', koStart: 1, memory: 'yes', vol: 40, nUnder: '2', corr: 60 } },
       { label: '每月看：第 3 個月起、KO 100% 每期降 2%、12 個月、不記憶', v: { tenor: 12, coupon: 12, strike: 75, ki: 65, kiFreq: '每日觀察', ko: 100, koStep: 2, koFreq: '每月觀察', koStart: 3, memory: 'no', vol: 40, nUnder: '2', corr: 60 } },
     ],
+    // BEN：紅利是同一套模型（第 ⑤ 段）算出來的合理紅利去掉小數
+    BEN: [
+      { label: '3 個月、執行價 95%（示意）', v: { tenor: 3, strike: 95, barrier: 95, coupon: 15, part: 100, vol: 40, nUnder: '2', corr: 60 } },
+      { label: '1 個月、執行價 100%（示意）', v: { tenor: 1, strike: 100, barrier: 100, coupon: 16, part: 100, vol: 40, nUnder: '2', corr: 60 } },
+      { label: 'Digital：參與率 0%、1 檔（示意）', v: { tenor: 3, strike: 95, barrier: 95, coupon: 9, part: 0, vol: 40, nUnder: '1', corr: 60 } },
+    ],
+    LB: [
+      { label: '6 個月、回顧 1 個月、執行價 95%、3 檔（示意）', v: { tenor: 6, strike: 95, barrier: 95, coupon: 18, part: 100, lookback: 1, vol: 40, nUnder: '3', corr: 60 } },
+      { label: '6 個月、回顧 1 個月、執行價 100%（示意）', v: { tenor: 6, strike: 100, barrier: 100, coupon: 14, part: 100, lookback: 1, vol: 40, nUnder: '2', corr: 60 } },
+    ],
+    // DRA：配息是同一套模型（第 ⑤ 段）算出來的合理配息去掉小數；波動率 50%（DRA 常連結波動大的股票）
+    DRA: [
+      { label: '標準：執行價和配息界限 70%、KI 60% 每日看、KO 95% 記憶式', v: { tenor: 6, coupon: 17, strike: 70, cpnBar: 70, ki: 60, kiFreq: '每日觀察', ko: 95, koFreq: '每日觀察', koStart: 1, memory: 'yes', vol: 50, nUnder: '2', corr: 60 } },
+      { label: '沒有 KI：12 個月、執行價和配息界限 60%、第 3 個月起看 KO', v: { tenor: 12, coupon: 14, strike: 60, cpnBar: 60, ki: 50, kiFreq: '無', ko: 95, koFreq: '每日觀察', koStart: 3, memory: 'yes', vol: 50, nUnder: '2', corr: 60 } },
+      { label: '期末看 KI：執行價和配息界限 80%、KI 65%', v: { tenor: 6, coupon: 31, strike: 80, cpnBar: 80, ki: 65, kiFreq: '期末評價日觀察', ko: 95, koFreq: '每日觀察', koStart: 1, memory: 'yes', vol: 50, nUnder: '2', corr: 60 } },
+    ],
+    // 鯊魚鰭：參與率是同一套模型（第 ⑤ 段）算出來的合理參與率去掉小數；波動率 20%（鯊魚鰭多連指數、黃金、匯率）；只連結一檔，沒有檔數、相關係數
+    SFU: [
+      { label: '12 個月、保本 100%、障礙 130%、補償 1%（示意）', v: { tenor: 12, prot: 100, sfPart: 77, barUp: 130, rebate: 1, vol: 20 } },
+      { label: '12 個月、部分保本 95%、障礙 150%、補償 5%（示意）', v: { tenor: 12, prot: 95, sfPart: 100, barUp: 150, rebate: 5, vol: 20 } },
+      { label: '6 個月、保本 98%、障礙 125%、沒有補償（示意）', v: { tenor: 6, prot: 98, sfPart: 82, barUp: 125, rebate: 0, vol: 20 } },
+    ],
+    SFD: [
+      { label: '12 個月、保本 100%、障礙 75%、補償 1%（示意）', v: { tenor: 12, prot: 100, sfPart: 89, barDn: 75, rebate: 1, vol: 20 } },
+      { label: '12 個月、部分保本 95%、障礙 70%、補償 5%（示意）', v: { tenor: 12, prot: 95, sfPart: 170, barDn: 70, rebate: 5, vol: 20 } },
+      { label: '6 個月、保本 98%、障礙 80%、沒有補償（示意）', v: { tenor: 6, prot: 98, sfPart: 104, barDn: 80, rebate: 0, vol: 20 } },
+    ],
+    // Twin Win：上漲參與率＝第 ⑤ 段同一套模型（波動率 30%、相關係數 60%）算出來的合理上漲參與率去掉小數
+    TW: [
+      { label: '12 個月、下限價 70%、連結 2 檔（示意）', v: { tenor: 12, twUp: 124, twDn: 100, twKi: 70, vol: 30, nUnder: '2', corr: 60 } },
+      { label: '12 個月、下限價 80%、只連結 1 檔（示意）', v: { tenor: 12, twUp: 77, twDn: 100, twKi: 80, vol: 30, nUnder: '1', corr: 60 } },
+      { label: '12 個月、下限價 65%、連結 3 檔（示意）', v: { tenor: 12, twUp: 120, twDn: 100, twKi: 65, vol: 30, nUnder: '3', corr: 60 } },
+    ],
+    // Recovery DCN：紅利是第 ⑤ 段同一套模型（波動率 40%、相關係數 60%）算出來的合理紅利去掉小數；第一個跟公開手冊的例子同類（6 個月、單一股票、執行價 100%）
+    RD: [
+      { label: '6 個月、執行價 100%、1 檔（示意）', v: { tenor: 6, strike: 100, coupon: 24, vol: 40, nUnder: '1', corr: 60 } },
+      { label: '3 個月、執行價 100%、2 檔（示意）', v: { tenor: 3, strike: 100, coupon: 32, vol: 40, nUnder: '2', corr: 60 } },
+      { label: '6 個月、執行價 90%、2 檔（示意）', v: { tenor: 6, strike: 90, coupon: 22, vol: 40, nUnder: '2', corr: 60 } },
+    ],
   };
 
   // ---------- 條件：順序照詢價單（Regular FCN 照 FCN 報價單、加配息頻率；Super Bull、Shooting Up 照各自的報價單）
@@ -1035,20 +1462,60 @@ const SPEduCore = (function (P) {
     SU: ['tenor', 'acDate', 'ko', 'coupon', 'leverage', 'strike'],
     FCN: ['tenor', 'coupon', 'cpnFreq', 'strike', 'ki', 'kiFreq', 'ko', 'koFreq', 'koStart', 'memory'],
     SD: ['tenor', 'coupon', 'cpnFreq', 'strike', 'ki', 'kiFreq', 'ko', 'koStep', 'koFreq', 'koStart', 'memory'],
+    // Regular BEN、Lookback BEN：照常見的 BEN 報價表順序；參與率放紅利後面，回顧期間放最後
+    BEN: ['tenor', 'strike', 'barrier', 'coupon', 'part'],
+    LB: ['tenor', 'strike', 'barrier', 'coupon', 'part', 'lookback'],
+    // DRA：Regular FCN 的條件，執行價後面多配息界限
+    DRA: ['tenor', 'coupon', 'cpnFreq', 'strike', 'cpnBar', 'ki', 'kiFreq', 'ko', 'koFreq', 'koStart', 'memory'],
+    // 鯊魚鰭：照常見條款表的順序；看多、看空只差障礙價（高於／低於期初）
+    SFU: ['tenor', 'prot', 'sfPart', 'barUp', 'barObs', 'rebate'],
+    SFD: ['tenor', 'prot', 'sfPart', 'barDn', 'barObs', 'rebate'],
+    // Twin Win：照常見條款表的順序（上漲參與率、下跌參與率、下限價）
+    TW: ['tenor', 'twUp', 'twDn', 'twKi', 'twKiObs'],
+    // Recovery DCN：紅利門檻固定＝執行價、參與率固定 0%，只剩天期、執行價、紅利
+    RD: ['tenor', 'strike', 'coupon'],
   };
   const MC_FIELDS = ['vol', 'nUnder', 'corr'];          // 第 ⑤ 段的模型設定（不是詢價單的欄位）
-  const DYNAMIC = ['koStart', 'acFreq', 'acDate'];      // 最多到天期 − 1：天期改了要跟著重算
+  const mcFieldsOf = (k) => (isSf(k) ? ['vol'] : MC_FIELDS);   // 鯊魚鰭只連結一檔：沒有檔數、相關係數
+  // 鯊魚鰭 ⑤「只改波動率」：合理參與率照波動率由低到高排好傳進來，回傳形狀（up 一直升、down 一直降、dip 先降後升、mixed 其他）
+  // 和最低點在第幾個（一樣低取第一個）；前後差 1e-9 以內當一樣。障礙價離期初很遠時很少碰得到，參與率可能先降後升，說明要照形狀寫
+  function sweepShape(fs) {
+    const mono = (a, d) => a.every((x, i) => !i || d * (x - a[i - 1]) >= -1e-9);
+    const iMin = fs.indexOf(Math.min(...fs));
+    const shape = fs.length < 2 || mono(fs, 1) ? 'up' : mono(fs, -1) ? 'down' : mono(fs.slice(0, iMin + 1), -1) && mono(fs.slice(iMin), 1) ? 'dip' : 'mixed';
+    return { shape, iMin };
+  }
+  const DYNAMIC = ['koStart', 'acFreq', 'acDate', 'lookback'];   // 最多到天期 − 1（回顧期間最多 3）：天期改了要跟著重算
   const nm = (zh, en, unit) => ({ zh, en, unit: unit || '' });
   const DEF = {
-    tenor: { name: () => nm('天期', 'Tenor', '月'), min: 2, max: 12, step: 1 },
+    tenor: { name: () => nm('天期', 'Tenor', '月'), min: 2, max: 12, step: 1, minBy: { BEN: 1, RD: 1 } },   // Regular BEN、Recovery DCN 最短 1 個月
     acFreq: { name: () => nm('提前出場價觀察頻率', 'Autocall Freq', '每幾個月'), min: 1, max: 11, step: 1 },
     acDate: { name: () => nm('提前出場價觀察日', 'Autocall Date', '只看一次，第幾個月'), min: 1, max: 11, step: 1 },
     ko: { name: (k) => nm('提前出場價', fcnLike(k) ? 'KO' : 'Autocall Barrier', '%'), min: 80, max: 150, step: 1 },
     // 每期調降每格 0.5、最多 7：KO 最低 80%、最多降 10 次（12 個月、第 1 個月起看），最低還有 10%
     koStep: { name: () => nm('提前出場價每期調降', 'KO Step Down', '%'), min: 0, max: 7, step: 0.5, snap: true },
-    coupon: { name: (k) => (fcnLike(k) ? nm('票息', 'Coupon', '年化 %') : nm('提前出場紅利', k === 'SU' ? 'Autocall Flat Coupon' : 'Bonus Coupon', '%，不年化')), min: 0, max: 40, step: 0.01 },
+    coupon: { name: (k) => (fcnLike(k) ? nm('票息', 'Coupon', '年化 %') : isBen(k) ? nm('紅利', k === 'RD' ? 'Coupon' : 'Bonus Coupon', '%，不年化')
+      : nm('提前出場紅利', k === 'SU' ? 'Autocall Flat Coupon' : 'Bonus Coupon', '%，不年化')), min: 0, max: 40, step: 0.01 },
     cpnFreq: { name: () => nm('配息頻率', 'Coupon Freq'), fixed: '每月' },
-    strike: { name: (k) => nm('執行價', k === 'SU' ? 'Put Strike' : 'Strike', '%'), min: 50, max: 100, step: 1 },
+    strike: { name: (k) => nm('執行價', k === 'SU' || (isBen(k) && k !== 'RD') ? 'Put Strike' : 'Strike', '%'), min: 50, max: 100, step: 1 },
+    // BEN：紅利門檻最低到執行價（minKey）、最高 100%；參與率 0～100%（0%＝Digital BEN）；回顧期間 1～3 個月，比天期短
+    barrier: { name: () => nm('紅利門檻', 'Coupon Barrier', '%'), min: 50, max: 100, step: 1, minKey: 'strike' },
+    part: { name: () => nm('參與率', 'Participation', '%'), min: 0, max: 100, step: 1 },
+    lookback: { name: () => nm('回顧期間', 'Lookback Period', '月'), min: 1, max: 3, step: 1 },
+    // DRA：配息界限 30～100%，常見跟執行價一樣（不限定比執行價高或低）
+    cpnBar: { name: () => nm('配息界限', 'Coupon Barrier', '%'), min: 30, max: 100, step: 1 },
+    // 鯊魚鰭：保本比例 70～105%；參與率 10～300%；障礙價看多 101～200%、看空 30～99%；補償 0～50%（到期一次給）；障礙價固定每天看收盤
+    prot: { name: () => nm('保本比例', 'Capital Protection', '%'), min: 70, max: 105, step: 0.01 },
+    sfPart: { name: () => nm('參與率', 'Participation', '%'), min: 10, max: 300, step: 1 },
+    barUp: { name: () => nm('障礙價', 'Barrier', '%'), min: 101, max: 200, step: 0.01 },
+    barDn: { name: () => nm('障礙價', 'Barrier', '%'), min: 30, max: 99, step: 0.01 },
+    barObs: { name: () => nm('障礙價觀察頻率', 'Barrier Obs'), fixed: '每日觀察' },
+    rebate: { name: () => nm('碰到障礙的補償', 'Rebate', '%，不年化'), min: 0, max: 50, step: 0.01 },
+    // Twin Win：上漲參與率 0～400%、下跌參與率 0～200%；下限價 30～99%（低於期初才有「跌也賺」的那一段）；下限價固定每天看收盤
+    twUp: { name: () => nm('上漲參與率', 'Upside Participation', '%'), min: 0, max: 400, step: 1 },
+    twDn: { name: () => nm('下跌參與率', 'Downside Participation', '%'), min: 0, max: 200, step: 1 },
+    twKi: { name: () => nm('下限價', 'KI', '%'), min: 30, max: 99, step: 0.01 },
+    twKiObs: { name: () => nm('下限價觀察頻率', 'KI Freq'), fixed: '每日觀察' },
     leverage: { name: () => nm('參與率', 'Call Leverage', '%'), min: 100, max: 300, step: 10 },
     ki: { name: () => nm('下限價', 'KI', '%'), min: 30, max: 100, step: 1 },
     kiFreq: { name: () => nm('下限價觀察頻率', 'KI Freq'), opts: P.KI_FREQS.map((x) => [x, x]) },
@@ -1067,18 +1534,24 @@ const SPEduCore = (function (P) {
     return `${zh} ${en}${unit ? `（${unit}）` : ''}`;
   }
 
-  // ---------- 範圍
-  const maxOf = (key, v) => (DYNAMIC.includes(key) && v && isFinite(v.tenor) ? Math.max(1, v.tenor - 1) : DEF[key].max);
-  const rangeText = (key, v) => `可以填 ${DEF[key].min}～${maxOf(key, v)}`;
-  // 打的字 → 範圍內的數字（或選單裡的值）；打到一半（空白、負號）回 null。v＝這個商品目前的條件（天期決定 DYNAMIC 的上限）
-  function clamp(key, val, v) {
+  // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy 照商品改下限（Regular BEN 天期最短 1 個月）；minKey 的下限是另一個條件（紅利門檻 ≥ 執行價）
+  const maxOf = (key, v) => (DYNAMIC.includes(key) && v && isFinite(v.tenor) ? Math.min(DEF[key].max, Math.max(1, v.tenor - 1)) : DEF[key].max);
+  function minOf(key, v, k) {
+    const d = DEF[key];
+    let m = d.minBy && k in d.minBy ? d.minBy[k] : d.min;
+    if (d.minKey && v && v[d.minKey] != null) { const x = clamp(d.minKey, v[d.minKey], v, k); if (x !== null) m = Math.max(m, x); }
+    return m;
+  }
+  const rangeText = (key, v, k) => `可以填 ${minOf(key, v, k)}～${maxOf(key, v)}`;
+  // 打的字 → 範圍內的數字（或選單裡的值）；打到一半（空白、負號）回 null。v＝這個商品目前的條件（天期決定 DYNAMIC 的上限），k＝商品代號（選填）
+  function clamp(key, val, v, k) {
     const d = DEF[key];
     if (!d) return null;
     if (d.fixed) return d.fixed;
     if (d.opts) return d.opts.some((o) => o[0] === val) ? val : d.opts[0][0];
     const x = typeof val === 'number' ? val : parseFloat(String(val).replace(/[,%]/g, ''));
     if (!isFinite(x)) return null;
-    let y = Math.min(maxOf(key, v), Math.max(d.min, x));
+    let y = Math.min(maxOf(key, v), Math.max(minOf(key, v, k), x));
     if (d.snap) y = Math.round(y / d.step) * d.step;     // 每格 d.step（例如每期調降 4.25 → 4.5）
     const dec = String(d.step).includes('.') ? String(d.step).split('.')[1].length : 0;
     return Math.round(y * 10 ** dec) / 10 ** dec;
@@ -1098,11 +1571,23 @@ const SPEduCore = (function (P) {
     return Array.from({ length: tenor }, (_, i) => (i + 1 < koStart ? ko : ko - step * (i + 1 - koStart)) / 100);
   }
   function params(k, v) {
+    if (isTw(k)) return { up: v.twUp / 100, dn: v.twDn / 100, ki: v.twKi / 100, tenor: v.tenor, strike: 1 };
+    if (isSf(k)) {
+      const up = k === 'SFU';
+      return { dir: up ? 1 : -1, prot: v.prot / 100, part: v.sfPart / 100, bar: (up ? v.barUp : v.barDn) / 100, rebate: v.rebate / 100, tenor: v.tenor, strike: 1 };
+    }
+    if (k === 'RD') return { strike: v.strike / 100, barrier: v.strike / 100, coupon: v.coupon, part: 0, tenor: v.tenor };   // 紅利門檻＝執行價、參與率 0%
+    if (isBen(k)) {
+      const p = { strike: v.strike / 100, barrier: Math.max(v.barrier, v.strike) / 100, coupon: v.coupon, part: v.part / 100, tenor: v.tenor };
+      if (k === 'LB') p.lookback = Math.min(v.lookback, v.tenor - 1);
+      return p;
+    }
     const p = { strike: v.strike / 100, coupon: v.coupon, ko: v.ko / 100, tenor: v.tenor };
     if (k === 'SU') p.leverage = v.leverage / 100;
     if (!fcnLike(k)) p.obsMonths = obsMonths(k, v);
     else Object.assign(p, { ki: v.ki / 100, kiFreq: v.kiFreq, koFreq: v.koFreq, koStart: Math.min(v.koStart, v.tenor - 1), memory: v.memory === 'yes' });
     if (k === 'SD') Object.assign(p, { koStep: v.koStep / 100, koSched: koSchedule(v.ko, v.koStep, p.koStart, v.tenor) });
+    if (k === 'DRA') p.barrier = v.cpnBar / 100;
     return p;
   }
   // 什麼時候看提前出場（② 報酬函數那段的字）
@@ -1132,7 +1617,7 @@ const SPEduCore = (function (P) {
       return `<label class="f">${labelHTML(k, key)}<select class="v" id="${id}" ${data}>` +
         d.opts.map((o) => `<option value="${esc(o[0])}"${o[0] === val ? ' selected' : ''}>${esc(o[1])}</option>`).join('') + '</select></label>';
     }
-    return `<label class="f">${labelHTML(k, key)}<input class="v num" id="${id}" value="${esc(val)}" inputmode="decimal" ${data} title="${rangeText(key, v)}"></label>`;
+    return `<label class="f">${labelHTML(k, key)}<input class="v num" id="${id}" value="${esc(val)}" inputmode="decimal" ${data} title="${rangeText(key, v, k)}"></label>`;
   }
 
   // ---------- 名詞解釋：一個條件一列，順序跟條件一樣。mean＝意思（用產品說明書的名詞，自己的話寫），fill＝詢價單怎麼填
@@ -1193,6 +1678,85 @@ const SPEduCore = (function (P) {
       fill: '填 4 ＝ 每期少 4%（這一頁每格 0.5）。' },
   };
   GLOSS.SD = Object.fromEntries(FIELDS.SD.map((f) => [f, SD_GLOSS[f] || GLOSS.FCN[f]]));
+  // Regular BEN：用說明書的名詞（紅利配息率、參與率、實物交割）
+  GLOSS.BEN = {
+    tenor: { mean: '從發行日起算幾個月到期。Regular BEN 不配息、也不會提前出場，到期那天看一次最差那檔的期末價，決定拿回多少；常見是 1～6 個月。', fill: '填月數，例如 3。' },
+    strike: { mean: '說明書叫「執行價」，以期初價格的百分比表示。到期時最差那檔的期末價低於執行價，就實物交割那一檔的股票，股數＝面額 ÷（期初價 × 執行價），取整數，不足一股的付現金；股票價值約是面額 × 期末價 ÷（期初價 × 執行價）。',
+      fill: '填 95 ＝ 期初價的 95%，跌超過 5% 就交股。' },
+    barrier: { mean: '紅利門檻：拿得到紅利的門檻，以期初價格的百分比表示。到期最差那檔的期末價在紅利門檻以上才拿得到紅利；台灣的說明書幾乎都跟執行價一樣。比執行價高時，中間那一段（執行價以上、紅利門檻以下）只拿回面額。',
+      fill: '通常填跟執行價一樣，例如 95；這一頁可以填執行價～100。' },
+    coupon: { mean: '說明書叫「紅利配息率」。到期最差那檔在紅利門檻以上，至少拿回面額 ×（100% ＋ 紅利）；漲幅乘上參與率比紅利多，就拿漲幅。到期一次給，不年化。', fill: '通常空白，請上手報價。' },
+    part: { mean: '說明書叫「參與率」。最差那檔漲超過期初價時，漲幅 × 參與率跟紅利比，取多的那一個；100% 就是漲多少拿多少（不封頂）。0% 叫 Digital BEN：漲再多也只拿紅利，同條件下紅利比較高。',
+      fill: '填 100 ＝ 漲幅全拿；填 0 ＝ 只拿紅利（Digital）。' },
+  };
+  // Lookback BEN：期初價換成回顧期初價，其他跟 Regular BEN 一樣；多一個回顧期間
+  GLOSS.LB = {
+    tenor: { mean: '從發行日起算幾個月到期，要比回顧期間長。跟 Regular BEN 一樣不配息、不提前出場，到期那天看一次最差那檔的期末價 ÷ 回顧期初價，決定拿回多少。', fill: '填月數，例如 6。' },
+    strike: { mean: '說明書叫「執行價」，以回顧期初價的百分比表示。到期時最差那檔的期末價低於「回顧期初價 × 執行價」，就實物交割那一檔的股票，股數＝面額 ÷（回顧期初價 × 執行價），取整數，不足一股的付現金。回顧期間先跌，執行價跟著往下移。',
+      fill: '填 95 ＝ 回顧期初價的 95%。' },
+    barrier: { mean: '紅利門檻：拿得到紅利的門檻，以回顧期初價的百分比表示。到期最差那檔的期末價在「回顧期初價 × 紅利門檻」以上才拿得到紅利；通常跟執行價一樣。', fill: '通常填跟執行價一樣，例如 95；這一頁可以填執行價～100。' },
+    coupon: { mean: '說明書叫「紅利配息率」。到期最差那檔（漲跌用回顧期初價算）在紅利門檻以上，至少拿回面額 ×（100% ＋ 紅利）；漲幅乘上參與率比紅利多，就拿漲幅。到期一次給，不年化。', fill: '通常空白，請上手報價。' },
+    part: { mean: '說明書叫「參與率」。漲幅從回顧期初價算：期末價 ÷ 回顧期初價 − 100%，乘上參與率跟紅利比，取多的那一個；0% 就只拿紅利。', fill: '填 100 ＝ 漲幅全拿；填 0 ＝ 只拿紅利。' },
+    lookback: { mean: '說明書叫「回顧期間」。交易日後這段期間（通常 1 個月）每天看收盤價，每一檔各自取期初價和回顧期間每天收盤裡最低的那一個，叫「回顧期初價」；執行價、紅利門檻、交股股數和漲跌都用它算，最差那檔也用它選。回顧期間結束才知道這些價格。',
+      fill: '填 1 ＝ 回顧 1 個月；這一頁可以填 1～3，要比天期短。' },
+  };
+  // DRA：票息照天數比例、多一個配息界限，其他條件跟 Regular FCN 一樣（順序照 FIELDS.DRA）
+  const DRA_GLOSS = {
+    coupon: { mean: '年化的配息率，每個月配一次，但要照天數打折：每月配息＝面額 × 年化配息率 ÷ 12 ×（配息界限以上的交易日數 ÷ 當月交易日數）。每天都在配息界限以上才拿滿 1/12；提前出場那個月只數到出場那天，分母還是整個月的交易日數。有的商品第 1 期固定配息（不看天數），以說明書為準。',
+      fill: GLOSS.FCN.coupon.fill },
+    cpnBar: { mean: '說明書叫「配息界限」，也有的叫「區間下限價」（跟會交股的下限價 KI 是兩回事），以期初價格的百分比表示。每個交易日看收盤：每一檔都在配息界限以上（含），也就是最差那檔 ≥ 配息界限，那一天才累計配息；有一檔低於，那一天就不算。',
+      fill: '通常填跟執行價一樣，例如 70。' },
+  };
+  GLOSS.DRA = Object.fromEntries(FIELDS.DRA.map((f) => [f, DRA_GLOSS[f] || GLOSS.FCN[f]]));
+  // 鯊魚鰭：用說明書可能的叫法（保本比例／下限比率、障礙價／觸碰失效定界、補償／回扣金額）；看多、看空只差參與率和障礙價的方向
+  const SF_COMMON = {
+    tenor: { mean: '從發行日起算幾個月到期。鯊魚鰭不配息、也不會提前結束：期間每個交易日看收盤價有沒有碰到障礙價，到期那天（期末評價日）看期末價，決定拿回多少，到期才一起付。',
+      fill: '填月數，例如 12。' },
+    prot: { mean: '說明書叫「保本比例」，也有的叫「下限比率」「保本率」。到期至少拿回面額 × 保本比例：100% 是到期保本（要發行機構沒有違約，而且持有到期；提前賣掉不一定拿得回）；低於 100% 是部分保本，最多虧 100% − 保本比例。台灣的規定是賣給非專業投資人的封閉式商品，到期保本率至少 100%，低於 100% 的要看是不是賣給專業投資人，以說明書為準。',
+      fill: '填 100 ＝ 到期保本；填 95 ＝ 最多虧 5%。' },
+    barObs: { mean: '多久看一次有沒有碰到障礙價。這一頁固定每日觀察：每個交易日看收盤價，期末評價日也算。有的商品是盤中隨時看（比較容易碰到），也有的只看期末那一天，以說明書為準。',
+      fill: '常見是每日觀察；這一頁照每日觀察算。' },
+    rebate: { mean: '碰到障礙價以後拿的補償，說明書叫「回扣金額」「敲出收益率」或「固定票息」。碰到過障礙價，到期就拿回保本比例 ＋ 補償，不管期末價是多少；到期一次給，不年化。沒碰到就沒有。',
+      fill: '填 1 ＝ 碰到時多拿 1%；填 0 ＝ 沒有補償。' },
+  };
+  GLOSS.SFU = {
+    tenor: SF_COMMON.tenor, prot: SF_COMMON.prot,
+    sfPart: { mean: '說明書叫「參與率」。沒碰過障礙價時，到期拿回保本比例 ＋ 參與率 × 漲幅（期末價 ÷ 期初價 − 100%，跌了就算 0）；漲幅最多到障礙價為止，所以最高拿回保本比例 ＋ 參與率 ×（障礙價 − 100%）。100% 就是漲多少拿多少。',
+      fill: '通常空白，請上手報價。' },
+    barUp: { mean: '說明書叫「障礙價」，也有的叫「觸碰失效定界」「界限」「敲出價」，以期初價格的百分比表示。期間只要有一天收盤價 ≥ 障礙價（期末評價日也算），漲幅那部分就失效，到期改拿保本比例 ＋ 補償。有的說明書寫「超過才算」，剛好等於時不一樣，以說明書為準。',
+      fill: '填 130 ＝ 漲到期初價的 130% 就失效。' },
+    barObs: SF_COMMON.barObs, rebate: SF_COMMON.rebate,
+  };
+  GLOSS.SFD = {
+    tenor: SF_COMMON.tenor, prot: SF_COMMON.prot,
+    sfPart: { mean: '說明書叫「參與率」。沒碰過障礙價時，到期拿回保本比例 ＋ 參與率 × 跌幅（100% − 期末價 ÷ 期初價，漲了就算 0）；跌幅最多到障礙價為止，所以最高拿回保本比例 ＋ 參與率 ×（100% − 障礙價）。100% 就是跌多少拿多少。',
+      fill: '通常空白，請上手報價。' },
+    barDn: { mean: '說明書叫「障礙價」，也有的叫「觸碰失效定界」「界限」「敲出價」，以期初價格的百分比表示。期間只要有一天收盤價 ≤ 障礙價（期末評價日也算），跌幅那部分就失效，到期改拿保本比例 ＋ 補償。有的說明書寫「跌破才算」，剛好等於時不一樣，以說明書為準。',
+      fill: '填 80 ＝ 跌到期初價的 80% 就失效。' },
+    barObs: SF_COMMON.barObs, rebate: SF_COMMON.rebate,
+  };
+  // Twin Win：用說明書可能的叫法（下限價／障礙價／觸發價、上漲／下跌參與率）；這一頁照每日觀察、收盤 ≤ 下限價算跌破
+  GLOSS.TW = {
+    tenor: { mean: '從發行日起算幾個月到期。這一頁的 Twin Win 不配息、也不會提前出場：期間每個交易日看收盤價有沒有跌破下限價，到期那天（期末評價日）看期末價，決定拿回多少，到期才一起付。有的 Twin Win 另外有自動提前出場（Autocall），以說明書為準。',
+      fill: '填月數，例如 12。' },
+    twUp: { mean: '說明書叫「上漲參與率」。期末價 ≥ 期初價時，到期拿回 100% ＋ 上漲參與率 × 漲幅（期末價 ÷ 期初價 − 100%）。這一頁漲多少都照算、不封頂；有的商品有上限（Cap），以說明書為準。期間跌破過下限價就不照上漲參與率算，改成跟直接持股一樣（漲多少拿多少）；上漲參與率不是 100% 時，跌破過以後漲的部分怎麼算，以說明書為準。',
+      fill: '通常空白，請上手報價。' },
+    twDn: { mean: '說明書叫「下跌參與率」，也有的叫「絕對報酬參與率」。期末價比期初低、期間又一直沒跌破下限價時，跌幅變成收益：到期拿回 100% ＋ 下跌參與率 × 跌幅（100% − 期末價 ÷ 期初價）。100% 就是跌多少賺多少；期間跌破過下限價，這部分就失效。',
+      fill: '常見是 100（跌多少賺多少）。' },
+    twKi: { mean: '說明書叫「下限價」，也有的叫「障礙價」「觸發價」「Knock-in Level」，以期初價格的百分比表示。期間只要有一天收盤價 ≤ 下限價（期末評價日也算），跌也賺的那部分就失效，到期改成跟直接持股一樣：拿回期末價 ÷ 期初價，跌多少虧多少。有的說明書寫「低於才算」，剛好等於時不一樣，以說明書為準。',
+      fill: '填 70 ＝ 跌到期初價的 70% 就失效。' },
+    twKiObs: { mean: '多久看一次有沒有跌破下限價。這一頁固定每日觀察：每個交易日看收盤價，期末評價日也算。有的商品是盤中隨時看（比較容易跌破），也有的只看期末那一天（期間跌破又漲回來不算），以說明書為準。',
+      fill: '常見是每日觀察；這一頁照每日觀察算。' },
+  };
+  // Recovery DCN：公開文件找不到這個名稱，照 Recovery Coupon Note、Digital Coupon Note 的寫法；沒有紅利門檻、參與率兩格
+  GLOSS.RD = {
+    tenor: { mean: '從發行日起算幾個月到期。Recovery DCN 不配息、也不會提前出場，到期那天只看一次最差那檔的期末價，期間跌多少都沒關係；公開文件的例子多是 6～12 個月。',
+      fill: '填月數，例如 6。' },
+    strike: { mean: '說明書叫「執行價」，以期初價格的百分比表示。到期最差那檔的期末價在執行價以上（含），拿回面額加紅利；低於執行價就實物交割那一檔的股票，股數＝面額 ÷（期初價 × 執行價），取整數，不足一股的付現金，股票價值約是面額 × 期末價 ÷（期初價 × 執行價）。公開文件的例子多是期初的 100%（期末回到期初以上就拿紅利），也有 90% 的；交股的股數有的用期初價算，以說明書為準。',
+      fill: '常見填 100 ＝ 期末不低於期初就拿紅利；填 90 ＝ 跌超過 10% 才交股。' },
+    coupon: { mean: '到期最差那檔在執行價以上，拿回面額 ×（100% ＋ 紅利）；漲再多也只拿這筆（報酬封頂），期間不配息。到期一次給，不年化。公開文件叫 Recovery Coupon 或 Digital Coupon；有的商品漲超過紅利時拿漲幅，那就是 Regular BEN（參與率 100%）。',
+      fill: '通常空白，請上手報價。' },
+  };
   function glossaryHTML(k) {
     const rows = FIELDS[k].map((f) => {
       const { zh, en, unit } = DEF[f].name(k), g = GLOSS[k][f];
@@ -1254,28 +1818,180 @@ const SPEduCore = (function (P) {
     { t: '月中跌破 KI，期末回到執行價以上', f: (T, p) => ({ dip: true, closes: capKO(p, lin(92, p.ki * 100 + 4, half(T)).concat(lin(p.ki * 100 + 4, Math.max(p.strike, p.ki) * 100 + 5, T - half(T)))) }) },
     { t: '跌破 KI，期末低於執行價', f: (T, p) => ({ dip: true, closes: capKO(p, lin(92, p.ki * 100 + 4, half(T)).concat(lin(p.ki * 100 + 4, Math.min(p.strike, p.ki) * 100 - 10, T - half(T)))) }) },
   ];
+  // Regular BEN、Lookback BEN 的走勢範例：前 min(3, 天期 − 1) 個月都在期初以上（Lookback 的回顧期初價＝期初價，①②③ 兩頁一樣）。
+  // ① 大漲（漲過「100% ＋ 紅利 ÷ 參與率」再 5%；超過 155% 或參與率 0% 就漲 30%）、② 小漲小跌（紅利門檻（至少 96%）和「漲幅超過紅利」那一點（最多 110%）的中間）、③ 跌破執行價 10%；
+  // Lookback 多 ④：第 1 個月（一定在回顧期間）最低收盤跌到 期末 ÷（紅利門檻 ＋ 0.7%），期末＝執行價 − 7%：Lookback 不交股，Regular BEN 交股
+  const upAt = (p) => (p.part > 0 ? 100 + p.coupon / p.part : Infinity);           // 漲到這裡（%），漲幅 × 參與率開始比紅利多
+  const hold = (T, fin) => { const h = Math.min(3, T - 1); return Array.from({ length: h }, (_, i) => (i % 2 ? 103 : 101)).concat(lin(101, fin, T - h)); };
+  PATHS.BEN = [
+    { t: (p) => (p.part === 0 ? '大漲：參與率 0%，漲再多也只拿紅利' : upAt(p) <= 155 ? '大漲：漲幅比紅利多，拿漲幅' : '大漲 30%：漲幅還沒超過紅利，拿紅利'),
+      f: (T, p) => hold(T, upAt(p) <= 155 ? Math.max(115, upAt(p) + 5) : 130) },
+    { t: (p) => (p.coupon > 0 ? '小漲小跌：在紅利門檻以上，拿紅利' : '小漲小跌：紅利 0%，拿回本金'), f: (T, p) => hold(T, (Math.max(p.barrier * 100, 96) + Math.min(upAt(p), 110)) / 2) },
+    { t: '跌破執行價：交股', f: (T, p) => hold(T, p.strike * 100 - 10) },
+  ];
+  // Recovery DCN 的走勢範例（3 條，每月一個收盤）：① 大漲只拿紅利；② 先跌破執行價、期末漲回執行價以上（只看期末，這條是 Recovery 的重點）；③ 跌破執行價交股
+  PATHS.RD = [
+    { t: '大漲：漲再多也只拿紅利', f: (T) => hold(T, 130) },
+    { t: (p) => `${p.tenor >= 2 ? '先跌破執行價，期末漲回執行價以上' : '期末在執行價以上'}：${p.coupon > 0 ? '拿紅利' : '紅利 0%，拿回本金'}`,
+      f: (T, p) => { const K = p.strike * 100, lo = K - 12, fin = K + 3, m = Math.ceil(T / 2); return T < 2 ? [fin] : lin(100, lo, m).concat(lin(lo, fin, T - m)); } },
+    { t: '跌破執行價：交股', f: (T, p) => hold(T, p.strike * 100 - 10) },
+  ];
+  PATHS.LB = PATHS.BEN.concat([{
+    t: (p) => (p.coupon > 0 ? '回顧期間先跌：期末低於執行價也拿得到紅利' : '回顧期間先跌：期末低於執行價也不用交股'),
+    f: (T, p) => { const fin = p.strike * 100 - 7, L = fin / (p.barrier + 0.007); return { low: [0, L], closes: [L + 3].concat(lin(L + 3, 99, T - 2), [fin]) }; },
+  }]);
+  // DRA、鯊魚鰭的走勢範例：每天的收盤（每月 21 個交易日）。轉折點 [第幾天, 價格（%）]（第 0 天＝期初 100）之間接直線，再加一點固定的小波動；
+  // 離 lv 裡的價位越近波動越小（至少留 0.3%），所以只會在轉折點安排好的地方穿過去。DRA 的 lv 是 KO、配息界限、KI、執行價；鯊魚鰭是障礙價和期初。
+  // pin（鯊魚鰭用）：最後 5 天波動漸漸收掉，期末價剛好落在最後一個轉折點（標題寫的期末價才會一樣）
+  // DRA 的 4 條：
+  // ① 一直在配息界限以上，第一次能看 KO 那天（第 KO Start 個月的月底）漲過 KO；② 第 2、4 個月中間有 8 天跌到配息界限下面（最後兩個月不跌，右邊留給參考線的標籤；天期 3 個月以內改成第 1 個月）；
+  // ③ 跌到配息界限下面（看走勢的 KI 也跌破）一段時間，期末漲回執行價以上；④ 一路下跌到執行價（有 KI 時取 KI 和執行價低的那個）下面 10%。
+  // 能看 KO 的日子（第 KO Start 個月的月底起）壓在 KO 下面 2%；② 在配息界限和 KO 中間擠不下時，標題照算出來的寫第幾個月出場
+  const DPM = 21;
+  const wig = (t) => 0.6 * Math.sin(t * 1.9) + 0.4 * Math.sin(t * 0.7 + 1);
+  function wiggleDays(T, knots, lv, pin) {
+    const out = [];
+    let i = 0;
+    for (let t = 1; t <= T * DPM; t++) {
+      const fade = pin ? Math.min(1, (T * DPM - t) / 5) : 1;
+      while (i < knots.length - 2 && knots[i + 1][0] < t) i++;
+      const [t0, y0] = knots[i], [t1, y1] = knots[i + 1];
+      const base = t1 <= t0 ? y1 : y0 + (y1 - y0) * Math.min(1, (t - t0) / (t1 - t0));
+      const room = Math.min(...lv.map((x) => Math.abs(base - x))) - 0.3;
+      out.push(base + Math.max(0, Math.min(1.2, room)) * wig(t) * fade);
+    }
+    return { daily: out };
+  }
+  const draDays = (T, knots, p) => wiggleDays(T, knots, [p.ko, p.barrier, p.ki, p.strike].map((x) => x * 100));
+  const kiPath = (p) => p.kiFreq === '每日觀察' || p.kiFreq === '每月觀察';
+  const draUp = (p) => Math.max(p.barrier * 100 + 1, Math.min(p.barrier * 100 + 8, p.ko * 100 - 2));
+  function draDn(p) {
+    const B = p.barrier * 100;
+    const d = kiPath(p) && B - 4 <= p.ki * 100 + 1 ? Math.max(B - 4, p.ki * 100 + 1.5) : B - 4;
+    return d >= B - 0.5 ? B - 3 : d;
+  }
+  PATHS.DRA = [
+    { t: '一直在配息界限以上，第一次能看 KO 就出場',
+      f: (T, p) => { const B = p.barrier * 100, KO = p.ko * 100, d = p.koStart * DPM, hit = Math.max(KO, B) + 2;
+        return draDays(T, [[0, 100], [d - 1, Math.max(B + 3, Math.min(97, KO - 3))], [d, hit], [T * DPM, hit - 8]], p); } },
+    { t: (p) => { const r = P.evalPath('DRA', p, makePath(PATHS.DRA[1], p.tenor, p)); return r.calledAt ? `有幾天跌破配息界限，第 ${r.calledAt} 個月出場` : '有幾天跌破配息界限：那幾天不算配息'; },
+      f: (T, p) => {
+        const up = draUp(p), dn = draDn(p), ms = [2, 4].filter((m) => m <= T - 2), dips = ms.length ? ms : [1];
+        const k = [[0, 100], [dips[0] === 1 ? 5 : 10, up]];
+        dips.forEach((m) => { const s = (m - 1) * DPM; k.push([s + 6, up], [s + 8, dn], [s + 14, dn], [s + 16, up]); });
+        k.push([T * DPM, up]);
+        return draDays(T, k, p);
+      } },
+    { t: (p) => (kiPath(p) ? '跌破配息界限和 KI，期末漲回執行價以上：配息很少，拿回本金' : '跌破配息界限一段時間，期末漲回執行價以上：配息很少，拿回本金'),
+      f: (T, p) => {
+        const B = p.barrier * 100, D = T * DPM, low = kiPath(p) ? Math.min(B, p.ki * 100) - 5 : B - 8, fin = Math.max(p.strike, p.barrier) * 100 + 3;
+        return draDays(T, [[0, 100], [6, draUp(p)], [Math.round(D * 0.3), low], [D - 6, low], [D - 1, Math.min(fin, p.ko * 100 - 2)], [D, fin]], p);
+      } },
+    { t: (p) => (p.kiFreq === '無' ? '一路下跌、期末低於執行價：配息越來越少，到期交股' : '一路下跌、跌破 KI：配息越來越少，到期交股'),
+      f: (T, p) => { const top = Math.min(97, p.ko * 100 - 3), fin = Math.min((p.kiFreq === '無' ? p.strike : Math.min(p.strike, p.ki)) * 100 - 10, top - 5);   // KO 比執行價低時也要一路往下
+        return draDays(T, [[0, 100], [DPM - 1, top], [T * DPM, fin]], p); } },
+  ];
+  // 鯊魚鰭的走勢範例（4 條，看空是鏡像：「漲」換成「跌」）；g＝障礙價離期初幾 %，sfAt(p, x)＝往有利方向走 x%（看多是漲、看空是跌）
+  // ① 慢慢往有利方向走、一直沒碰到：期末 ＝ 期初 ＋ 0.8g；② 第 0.4 × 天期那天走到障礙價外面 2%，再回到 ＋ 0.5g（碰過，只拿保本＋補償）；
+  // ③ 在期初附近來回（往有利方向最多 min(0.4g, 3%)），期末往不利方向 4%：只拿回保本；④ 一路走過障礙價再多 10%：碰過，只拿保本＋補償
+  const sfDays = (T, knots, p) => wiggleDays(T, knots, [p.bar * 100, 100], true);
+  const sfGap = (p) => p.dir * (p.bar * 100 - 100);
+  const sfAt = (p, x) => 100 + p.dir * x;
+  const sfTouch = (p) => (p.rebate > 0 ? '只拿保本＋補償' : '只拿回保本（沒有補償）');
+  const sfPaths = (up) => [
+    { t: up ? '慢慢漲、一直沒碰到障礙價：拿接近最高的收益' : '慢慢跌、一直沒碰到障礙價：拿接近最高的收益',
+      f: (T, p) => sfDays(T, [[0, 100], [T * DPM, sfAt(p, 0.8 * sfGap(p))]], p) },
+    { t: (p) => (up ? '漲過障礙價一次又跌回來：' : '跌破障礙價一次又漲回來：') + sfTouch(p),
+      f: (T, p) => { const D = T * DPM; return sfDays(T, [[0, 100], [Math.round(D * 0.4), sfAt(p, sfGap(p) + 2)], [D, sfAt(p, 0.5 * sfGap(p))]], p); } },
+    { t: up ? '小漲小跌、期末比期初低 4%：只拿回保本' : '小跌小漲、期末比期初高 4%：只拿回保本',
+      f: (T, p) => { const D = T * DPM; return sfDays(T, [[0, 100], [Math.round(D * 0.3), sfAt(p, Math.min(0.4 * sfGap(p), 3))], [Math.round(D * 0.6), sfAt(p, -2)], [D, sfAt(p, -4)]], p); } },
+    { t: (p) => (up ? '大漲超過障礙價：漲最多，反而' : '大跌超過障礙價：跌最多，反而') + sfTouch(p),
+      f: (T, p) => sfDays(T, [[0, 100], [T * DPM, sfAt(p, sfGap(p) + 10)]], p) },
+  ];
+  PATHS.SFU = sfPaths(true);
+  PATHS.SFD = sfPaths(false);
+  // Twin Win 的走勢範例（4 條，每天的收盤；多檔時畫最差那檔）：lv 是下限價和期初；g＝期初離下限價幾 %
+  // ① 慢慢漲到 115%、一直沒跌破；② 第 1 天先小跌一點，再慢慢跌到期初和下限價的中間（一直沒跌破，跌也賺）；
+  // ③ 第 0.4 × 天期那天跌到下限價下面 3%，再漲回 max(96%, 期初和下限價的中間)：跌破過，跟直接持股一樣虧；④ 一路跌到下限價下面 10%
+  const twDays = (T, knots, p) => wiggleDays(T, knots, [p.ki * 100, 100], true);
+  PATHS.TW = [
+    { t: '慢慢漲、一直沒跌破下限價：拿 100% ＋ 上漲參與率 × 漲幅', f: (T, p) => twDays(T, [[0, 100], [T * DPM, 115]], p) },
+    { t: (p) => (p.dn > 0 ? '小跌、一直沒跌破下限價：跌也賺' : '小跌、一直沒跌破下限價：下跌參與率 0%，只拿回 100%'),
+      f: (T, p) => { const g = 100 - p.ki * 100; return twDays(T, [[0, 100], [1, 100 - Math.min(0.1 * g, 0.5)], [T * DPM, 100 - g / 2]], p); } },
+    { t: '跌破下限價後漲回來，期末還是比期初低：跟直接持股一樣虧',
+      f: (T, p) => { const D = T * DPM, K = p.ki * 100; return twDays(T, [[0, 100], [Math.round(D * 0.4), K - 3], [D, Math.max(96, (100 + K) / 2)]], p); } },
+    { t: '一路下跌、跌破下限價：跟直接持股一樣虧', f: (T, p) => twDays(T, [[0, 100], [T * DPM, p.ki * 100 - 10]], p) },
+  ];
   function makePath(def, T, p) {
     const r = def.f(T, p);
+    if (r && r.daily) {                                 // DRA、鯊魚鰭、Twin Win：每天的收盤 → 每個月一格 { close: 月底, days: [21 天] }
+      const d = r.daily.map((x) => Math.round(x * 10) / 10 / 100);
+      return Array.from({ length: T }, (_, m) => { const days = d.slice(m * DPM, (m + 1) * DPM); return { close: days[DPM - 1], days }; });
+    }
     const closes = (Array.isArray(r) ? r : r.closes).map((x) => Math.round(x * 10) / 10);
     const path = closes.map((c) => ({ close: c / 100 }));
     if (!Array.isArray(r) && r.dip) {
       const m = Math.max(1, Math.ceil(T / 2)) - 1;
       path[m].low = Math.min(p.ki - 0.05, path[m].close - 0.05);
     }
+    if (!Array.isArray(r) && r.low) path[r.low[0]].low = Math.round(r.low[1] * 10) / 10 / 100;   // Lookback BEN：回顧期間最低的收盤
     return path;
   }
   // 回傳 [{ t: 標題, path: [{close, low}] }]，p＝params() 算出來的參數
   const examplePaths = (k, p) => PATHS[k].map((def) => ({ t: typeof def.t === 'function' ? def.t(p) : def.t, path: makePath(def, p.tenor, p) }));
 
-  return { esc, fcnLike, kindOf, PRESETS, FIELDS, MC_FIELDS, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML, examplePaths };
+  // DRA 走勢圖（edu.js 的 renderPathsDRA）參考線的標籤：每天的走勢比較密，照順序試幾個位置（右邊線上、右邊線下、往左一點、中間、左邊），挑第一個不會壓到走勢、終點和其他標籤的；
+  // 每個位置都會壓到，就挑壓到最少的。o 是傳給 SPChart.path 的設定（座標換算跟 spchart.js 的 frame 一樣：左 38、右 24、上 10）
+  function placeLabels(refs, pts, o) {
+    const pw = o.w - 38 - 24, ph = o.h - 10 - o.mb, T = o.tenor;
+    const sx = (x) => 38 + x / T * pw, sy = (y) => 10 + (o.y1 - y) / (o.y1 - o.y0) * ph;
+    const width = (t) => [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 11 : 7.4), 0);   // 字 11px：中文一個字 11、英數約 7.4
+    const xy = pts.map(([x, y]) => [sx(x), sy(y)]), taken = (o.marks || []).map((m) => [sx(m.x) - 7, sy(m.y) - 7, sx(m.x) + 7, sy(m.y) + 7]);
+    // 走勢壓到框框幾次（線段每 1px 取一點，框框外擴 2px）＋ 跟已經放好的標籤、終點太近（間隔不到 3px）一個算 10000 次：寧可壓到走勢，也不要字疊在一起
+    const cost = (b) => {
+      let c = 0;
+      xy.forEach(([x0, y0], i) => {
+        if (!i) return;
+        const [xa, ya] = xy[i - 1], n = Math.max(1, Math.ceil(Math.max(Math.abs(x0 - xa), Math.abs(y0 - ya))));
+        for (let j = 0; j <= n; j++) {
+          const x = xa + (x0 - xa) * j / n, y = ya + (y0 - ya) * j / n;
+          if (x >= b[0] - 2 && x <= b[2] + 2 && y >= b[1] - 2 && y <= b[3] + 2) c++;
+        }
+      });
+      return c + 10000 * taken.filter((q) => b[0] - 3 < q[2] && q[0] < b[2] + 3 && b[1] - 3 < q[3] && q[1] < b[3] + 3).length;
+    };
+    const spots = [null, T - 0.5, T * 0.85, T * 0.7, T * 0.55, T * 0.4, T * 0.25];
+    return refs.map((r) => {
+      const w = width(r.label), y = sy(r.y);
+      let best = null;
+      search: for (const lx of spots) for (const below of [false, true]) {
+        const xr = lx == null ? o.w - 24 - 2 : sx(lx);
+        const b = below ? [xr - w, y + 0.5, xr, y + 12.5] : [xr - w, y - 13.5, xr, y - 1.5];   // 字的範圍：基線上 10.5、下 1.5（線上的基線在 y − 3，線下的在 y + 11）
+        if (b[0] < 38 || b[1] < 0 || b[3] > o.h) continue;
+        const c = cost(b);
+        if (!best || c < best.c) best = { c, b, lx, below };
+        if (!c) break search;
+      }
+      if (!best) return r;
+      taken.push(best.b);
+      return Object.assign({}, r, best.lx == null ? {} : { lx: best.lx }, { below: best.below });
+    });
+  }
+  return { esc, fcnLike, isBen, isDra, isSf, isTw, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML,
+    examplePaths, placeLabels };
 })(typeof SPPayoff !== 'undefined' ? SPPayoff : require('./payoff.js'));
 
 if (typeof module !== 'undefined') module.exports = SPEduCore;
 </script>
-<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
+<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
 // Stepdown FCN（SD）跟 Regular FCN 共用畫面（fcnLike）；傳給算法時當成 FCN（kindOf），KO 換成每期一個值（p.koSched）。
-const VERSION = 'v0.7';
+// Regular BEN（BEN）和 Lookback BEN（LB）共用畫面（isBen）：不配息、不提前出場，②～⑤ 另外寫；LB 傳給算法時當 BEN，多回顧月數（p.lookback）。
+// DRA 跟 Regular FCN 共用畫面（fcnLike），配息照天數算（isDra）：② 的每月配息、④ 的走勢（每天的收盤）、⑤ 的對照列另外寫；傳給算法就是 DRA（p.barrier＝配息界限）。
+// 看多型（SFU）、看空型（SFD）鯊魚鰭共用畫面（isSf）：只連結一檔、不配息、不提前結束，②～⑤ 另外寫；③ 的切換是「期間有沒有碰到障礙價」（state.kiAssume）；傳給算法當 SF（p.dir 分方向）。
+// Twin Win（TW，isTw）：不配息、不提前出場、不保本，②～⑤ 另外寫；③ 拆成持股和向下失效選擇權，切換是「期間有沒有跌破下限價」（state.kiAssume）；傳給算法就是 TW。
+// Recovery DCN（RD）跟 Regular BEN 共用畫面（isBen）：參與率 0%、紅利門檻＝執行價；②④⑤ 的說法另外寫幾句，⑤ 同一次模擬多算一列「漲超過紅利拿漲幅」（參與率 100%）當對照。
+const VERSION = 'v1.2';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -1283,16 +1999,24 @@ const VERSION = 'v0.7';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LSK = 'spc.edu.v1';
   const FACE = 10000;
-  const KINDS = ['SB', 'SU', 'FCN', 'SD'];
-  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、四個商品、說明
+  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD'];
+  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、十個商品、說明
   const LOOK = {
-    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN
+    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN
     SB: { name: SPEduHome.nameOf('SB'), accent: '#0e6b63', soft: '#dcefec' },
     SU: { name: SPEduHome.nameOf('SU'), accent: '#1757ac', soft: '#dde8f7' },
     FCN: { name: SPEduHome.nameOf('FCN'), accent: '#6a3d9a', soft: '#ebe3f4' },
     SD: { name: SPEduHome.nameOf('SD'), accent: '#8e3b6e', soft: '#f3e2ec' },
+    BEN: { name: SPEduHome.nameOf('BEN'), accent: '#a0522d', soft: '#f5e6dc' },
+    LB: { name: SPEduHome.nameOf('LB'), accent: '#5b6b16', soft: '#ecf0d9' },
+    DRA: { name: SPEduHome.nameOf('DRA'), accent: '#86620a', soft: '#f5ecd5' },
+    SFU: { accent: '#1b6e8f', soft: '#ddedf3', name: SPEduHome.nameOf('SFU') },
+    SFD: { accent: '#a33b55', soft: '#f5e1e7', name: SPEduHome.nameOf('SFD') },
+    TW: { accent: '#4a4aa8', soft: '#e4e4f5', name: SPEduHome.nameOf('TW') },
+    RD: { accent: '#2d7a4b', soft: '#dff0e6', name: SPEduHome.nameOf('RD') },
   };
-  const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00' };
+  // uoc 向上失效買權、dop 向下失效賣權、touch 觸及給付（鯊魚鰭用）；stock 直接持股、doc 向下失效買權（Twin Win 用，dop 也用）
+  const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00', dcall: '#1565c0', uoc: '#2e7d32', dop: '#6a1b9a', touch: '#ef6c00', stock: '#455a64', doc: '#2e7d32' };
   const STOCK = '#8a9a97';
 
   // ---------- 數字格式
@@ -1307,15 +2031,19 @@ const VERSION = 'v0.7';
   const smoney = (x) => (Math.round(x) > 0 ? `+${money(x)}` : Math.round(x) < 0 ? `−${money(-x)}` : '0');
   const pp = (x) => pct(x, 1);
   // 紅利／coupon／配息：英文字前後要空格（s＝接數字，p＝接全形標點，m＝接中文）
-  const CWs = { SB: '紅利 ', SU: ' coupon ', FCN: '配息 ', SD: '配息 ' }, CWp = { SB: '紅利', SU: ' coupon', FCN: '配息', SD: '配息' }, CWm = { SB: '紅利', SU: ' coupon ', FCN: '配息', SD: '配息' };
+  const CWs = { SB: '紅利 ', SU: ' coupon ', FCN: '配息 ', SD: '配息 ', BEN: '紅利 ', LB: '紅利 ', DRA: '配息 ', SFU: '參與率 ', SFD: '參與率 ', TW: '上漲參與率 ', RD: '紅利 ' },
+    CWp = { SB: '紅利', SU: ' coupon', FCN: '配息', SD: '配息', BEN: '紅利', LB: '紅利', DRA: '配息', SFU: '參與率', SFD: '參與率', TW: '上漲參與率', RD: '紅利' },
+    CWm = { SB: '紅利', SU: ' coupon ', FCN: '配息', SD: '配息', BEN: '紅利', LB: '紅利', DRA: '配息', SFU: '參與率', SFD: '參與率', TW: '上漲參與率', RD: '紅利' };
 
   // ---------- 參數（條件的定義、範圍、範例按鈕、名詞解釋、走勢範例都在 edu_core.js 的 SPEduCore）
   const E = SPEduCore;
-  const { PRESETS, FIELDS, MC_FIELDS, clamp, fcnLike, kindOf } = E;
+  const { PRESETS, FIELDS, clamp, fcnLike, isBen, isDra, isSf, isTw, kindOf } = E;
 
+  // 鯊魚鰭：③ 的期末價預設在沒碰到障礙價的那一段（看多 115%、看空 85%），切換預設「沒碰過障礙價」，看得到鰭的形狀；
+  // Twin Win：期末價預設 90%、沒跌破過下限價，看得到「跌也賺」
   function fresh() {
     const st = { tab: 'home' };
-    KINDS.forEach((k) => { st[k] = Object.assign({ s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
+    KINDS.forEach((k) => { st[k] = Object.assign(isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isTw(k) ? { s: 90, kiAssume: 'no' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
     return st;
   }
   let state = fresh();
@@ -1327,7 +2055,7 @@ const VERSION = 'v0.7';
         Object.keys(state[k]).forEach((key) => {
           if (key === 'kiAssume') { if (sv[k][key] === 'yes' || sv[k][key] === 'no') state[k][key] = sv[k][key]; return; }
           if (sv[k][key] == null) return;
-          const c = clamp(key, sv[k][key], sv[k]);
+          const c = clamp(key, sv[k][key], sv[k], k);
           if (c !== null) state[k][key] = c;
         });
       });
@@ -1341,9 +2069,11 @@ const VERSION = 'v0.7';
   const engKo = (p) => p.koSched || p.ko;
   const engP = (p) => (p.koSched ? Object.assign({}, p, { ko: p.koSched }) : p);
 
-  // 沒提前出場時到期拿回（期初＝1）；FCN 每日／每月看 KI 時 hit 決定有沒有跌破過
+  // 沒提前出場時到期拿回（期初＝1）；FCN 每日／每月看 KI 時 hit 決定有沒有跌破過；鯊魚鰭的 hit 是期間有沒有碰過障礙價、Twin Win 是有沒有跌破過下限價（期末價碰到也算）
   function pay(k, p, s, hit) {
-    if (!fcnLike(k)) return P.terminal(k, p, s);
+    if (isSf(k)) return P.terminal('SF', p, s, hit);
+    if (isTw(k)) return P.terminal('TW', p, s, hit);
+    if (!fcnLike(k)) return P.terminal(kindOf(k), p, s);
     if (pathKI(p)) return P.terminal('FCN', p, s, hit);
     return P.terminal('FCN', p, s);
   }
@@ -1356,10 +2086,17 @@ const VERSION = 'v0.7';
     SU: '觀察日最差那檔收在 KO 以上就提前出場，拿回本金加 coupon；沒提前出場，期初以上拿本金加參與率倍的漲幅（不封頂），Put Strike 到期初之間拿回本金，跌破 Put Strike 交股。',
     FCN: '每個月固定配息；觀察日最差那檔收在 KO 以上就提前出場，拿回本金加當月配息；到期時，曾經跌破 KI 又低於執行價才交股，其他情況拿回本金。',
     SD: '跟 Regular FCN 一樣每個月固定配息、到期規則也一樣；差在提前出場價（KO）每期調降，越後面越容易提前出場：觀察日最差那檔收在當期 KO 以上就提前出場，拿回本金加當月配息。',
+    BEN: '不配息、不提前出場，到期只看一次最差那檔的期末價：在紅利門檻（通常等於執行價）以上，拿回本金加紅利，漲幅比紅利多就拿漲幅；低於執行價就交股。紅利是投資人賣出賣權換來的。',
+    LB: '跟 Regular BEN 一樣不配息、不提前出場、到期只看一次；差在期初價換成「回顧期初價」：交易日後的回顧期間每天看收盤，每一檔各自取最低的那一個。回顧期間先跌，執行價和紅利門檻跟著往下移，比較不容易交股，紅利也比較少。',
+    DRA: '跟 Regular FCN 一樣有 KO、KI、執行價，到期規則也一樣；差在配息照天數算：每個交易日看最差那檔的收盤，在配息界限以上那天才累計配息。每天都在配息界限以上就跟 Regular FCN 一樣每月拿滿 1/12，跌到配息界限下面的日子就沒有，所以票息比同條件的 Regular FCN 高。',
+    SFU: '到期保本，再加上漲幅：期間每個交易日看收盤，一直沒碰到障礙價（例如期初的 130%），到期拿回保本比例 ＋ 參與率 × 漲幅，漲幅最多算到障礙價為止；只要有一天收在障礙價以上，漲幅就失效，到期只拿保本比例 ＋ 補償。不配息、不提前結束。到期拿回的圖形像鯊魚的背鰭，所以叫鯊魚鰭；適合看小漲、不看大漲的時候。',
+    SFD: '跟看多型鯊魚鰭對稱：到期保本，再加上跌幅。期間每個交易日看收盤，一直沒碰到障礙價（例如期初的 75%），到期拿回保本比例 ＋ 參與率 × 跌幅，跌幅最多算到障礙價為止；只要有一天收在障礙價以下，跌幅就失效，到期只拿保本比例 ＋ 補償。不配息、不提前結束；適合看小跌、不看大跌的時候。',
+    TW: '沒跌破過下限價時，漲跌都賺：期間每個交易日看最差那檔的收盤，一直沒跌破下限價（例如期初的 70%），到期漲了拿 100% ＋ 上漲參與率 × 漲幅，跌了也拿 100% ＋ 下跌參與率 × 跌幅（跌幅變成收益）；只要有一天收在下限價以下，跌也賺的那部分就失效，到期跟直接持股一樣，跌多少虧多少。不配息、不提前出場、不保本。到期拿回的圖形像一個 V；適合看漲、或看小跌但不會跌破下限價的時候。',
+    RD: '不配息、不提前出場，到期只看一次最差那檔的期末價：在執行價（常見是期初的 100%）以上，拿回本金加紅利，漲再多也只拿紅利；低於執行價就交股。期間跌多少都沒關係，期末漲回執行價以上就拿得到紅利。紅利是投資人賣出賣權換來的。公開文件找不到「Recovery DCN」這個名稱，這頁照 Recovery Coupon Note、Digital Coupon Note（DCN）的寫法。',
   };
 
   function buildSection(k) {
-    const L = LOOK[k];
+    const L = LOOK[k], ben = isBen(k), lb = k === 'LB', base = lb ? '回顧期初價' : '期初', sf = isSf(k), tw = isTw(k);
     const sec = document.createElement('section');
     sec.id = `tab-${k}`;
     sec.className = 'prod';
@@ -1371,21 +2108,29 @@ const VERSION = 'v0.7';
 <div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
   <div class="row no-print"><span class="presets row" data-k="${k}"><span class="hint">範例：</span>${presets}</span><span class="grow"></span><button data-print="1">列印這一頁</button></div></div>
 <div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>
-  <p class="hint" style="margin-top:10px">條件照詢價單的欄位順序排，英文就是詢價單上的欄位名稱，數字直接輸入。價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。${fcnLike(k) ? '票息是年化，每月付 1/12。' : '紅利一次付，每個觀察日都一樣，不年化。'}</p>
+  <p class="hint" style="margin-top:10px">${sf ? '條件照常見的鯊魚鰭條款表順序排，英文是條款表上的名稱，數字直接輸入。價格都以期初＝100% 表示；只連結一檔。補償到期一次給，不年化；不配息、不提前結束。'
+    : tw ? '條件照常見的 Twin Win 條款表順序排，英文是條款表上的名稱，數字直接輸入。價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。不配息、不提前出場，到期才付；不保本，跌破過下限價就跟直接持股一樣。'
+    : `條件照詢價單的欄位順序排，英文就是詢價單上的欄位名稱，數字直接輸入。價格都以${base}＝100% 表示；多檔標的時看表現最差的那一檔。${isDra(k) ? '票息是年化，每月最多付 1/12，照最差那檔收在配息界限以上的交易日數打折。' : fcnLike(k) ? '票息是年化，每月付 1/12。' : ben ? '紅利到期一次給，不年化；不配息、不提前出場。' : '紅利一次付，每個觀察日都一樣，不年化。'}`}</p>
   <h3>名詞解釋</h3>${E.glossaryHTML(k)}</div>
 <div class="card"><h2>② 報酬函數</h2><div class="fx" id="${k}-fx"></div></div>
 <div class="card"><h2>③ 選擇權圖形：到期報酬怎麼拆</h2>
-  <div class="charts2"><div><h3>到期拿回（沒提前出場時）</h3><div id="${k}-ch1"></div></div><div><h3>拆成債券和選擇權</h3><div id="${k}-ch2"></div></div></div>
-  <div class="srow no-print"><label for="${k}-s">期末價 s（黃色線）</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s')}"><span class="hint">%（期初＝100，${E.rangeText('s')}）</span>
-  ${fcnLike(k) ? `<label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}</div>
+  <div class="charts2"><div><h3>${ben || sf || tw ? '到期拿回' : '到期拿回（沒提前出場時）'}</h3><div id="${k}-ch1"></div></div><div><h3>${tw ? '拆成持股和選擇權' : '拆成債券和選擇權'}</h3><div id="${k}-ch2"></div></div></div>
+  <div class="srow no-print"><label for="${k}-s">${lb ? 's ＝ 期末價 ÷ 回顧期初價' : '期末價 s'}（黃色線）</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s')}"><span class="hint">%（${base}＝100，${E.rangeText('s')}）</span>
+  ${fcnLike(k) ? `<label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}${sf ? `
+  <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有碰到障礙價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒碰過障礙價</option><option value="yes">碰過障礙價</option></select></label>` : ''}${tw ? `
+  <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破下限價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒跌破過</option><option value="yes">跌破過</option></select></label>` : ''}</div>
   <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
   <div class="explain" id="${k}-explain"></div></div>
 <div class="card flow"><h2>④ 情境分析</h2>
-  <h3>到期情境（沒提前出場時，每張面額 10,000 美元）</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>
-  <h3>走勢範例（每個點是月底收盤${fcnLike(k) ? '，紅色三角形是月中最低' : ''}${k === 'SD' ? '，階梯線是每個月的 KO' : ''}；多檔時看表現最差那檔）</h3><div class="paths" id="${k}-paths"></div></div>
-<div class="card"><h2>⑤ 波動率、天期、相關係數怎麼影響（教學用模型）</h2>
-  <div class="grid params">${MC_FIELDS.map((f) => field(k, f)).join('')}</div>
-  <p class="hint" style="margin-top:8px">天期、執行價、KO 等條件在第 ① 段改。模型：風險中立、美元利率 4%、不配股利、波動率固定；只能看方向和大小，不是預測。</p>
+  <h3>到期情境（${ben || sf || tw ? '' : '沒提前出場時，'}每張面額 10,000 美元）</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>
+  <h3>走勢範例（${sf ? '線是每天的收盤、圓點是月底；碰到障礙價那天標橘色大圓點，之後畫淡色：之後怎麼走都不影響拿回多少，但要到期才付；每月 21 個交易日'
+    : tw ? '線是每天的收盤、圓點是月底；跌破下限價那天標橘色大圓點，之後照常畫：跌破以後到期跟直接持股一樣，還要看期末價；每月 21 個交易日；多檔時看表現最差那檔'
+    : isDra(k) ? '線是每天的收盤、圓點是月底，紅色底色是最差那檔低於配息界限、不算配息的交易日；每月 21 個交易日；多檔時看表現最差那檔'
+    : `每個點是月底收盤${fcnLike(k) ? '，紅色三角形是月中最低' : ''}${lb ? '，底色是回顧期間，紅色三角形是回顧期間最低的收盤' : ''}${k === 'SD' ? '，階梯線是每個月的 KO' : ''}；多檔時看表現最差那檔${lb ? '（用回顧期初價算）' : ''}`}）</h3><div class="paths" id="${k}-paths"></div></div>
+<div class="card"><h2>⑤ 波動率、${sf ? '天期、障礙價' : '天期、相關係數'}怎麼影響（教學用模型）</h2>
+  <div class="grid params">${E.mcFieldsOf(k).map((f) => field(k, f)).join('')}</div>
+  <p class="hint" style="margin-top:8px">${sf ? '天期、保本比例、障礙價、補償等條件在第 ① 段改。模型：只連結一檔、每天看收盤（每月 21 個交易日）、'
+    : tw ? '天期、上漲參與率、下跌參與率、下限價等條件在第 ① 段改。模型：每天看收盤（每月 21 個交易日）、' : `天期、執行價、${ben ? '紅利等' : 'KO 等'}條件在第 ① 段改。模型：`}風險中立、美元利率 4%、不配股利、波動率固定；只能看方向和大小，不是預測。</p>
   <div class="mcgrid"><div id="${k}-mc"></div><div id="${k}-sweep"></div></div></div>`;
     return sec;
   }
@@ -1409,12 +2154,82 @@ const VERSION = 'v0.7';
   }
   const piece = (rows) => `<span class="pw"><span class="br"></span><table>${rows.map((r) => `<tr><td>${r[0]}</td><td class="c">${r[1]}</td></tr>`).join('')}</table></span>`;
 
+  // Regular BEN、Lookback BEN、Recovery DCN 的 ②：不配息、不提前出場；到期公式三段（紅利門檻＝執行價時兩段，Recovery DCN 一定是兩段）
+  function renderFxBEN(k, p) {
+    const K = pct(p.strike, 2), C = pct(p.barrier, 2), B = pct(p.coupon / 100, 2), lb = k === 'LB', base = lb ? '回顧期初價' : '期初價';
+    const up = p.part > 0 ? 1 + p.coupon / 100 / p.part : Infinity;
+    let h = `<div class="h">s 是什麼</div><div>最差那檔的期末價 ÷ ${base}${lb ? `。回顧期初價＝期初價和回顧期間（交易日後 ${p.lookback} 個月）每天收盤裡最低的那一個，每一檔各自算；最差那檔也用回顧期初價選，回顧期間結束才知道。` : '（期初＝100%）'}</div>`;
+    h += '<div class="h">配息、提前出場</div><div>都沒有：不配息、不提前出場，到期只看這一次。</div>';
+    const rows = [[p.part > 0 ? `100% ＋ max(${B}, ${pct(p.part, 0)} ×（s − 100%））` : `100% ＋ ${B}（漲再多也一樣）`, `s ≥ ${C}`]];
+    if (p.barrier > p.strike) rows.push(['100%', `${K} ≤ s ＜ ${C}`]);
+    rows.push([`${frac('s', K)}（交股）`, `s ＜ ${K}`]);
+    const jump = !(p.coupon > 0) ? '' : p.barrier > p.strike ? `紅利門檻 ${C} 那一點跳一階（多 ${B}）。`
+      : `執行價那一點跳一階：s 剛好 ${K} 拿 ${pp(pay(k, p, p.strike))}，差一點點就交股（價值約 100%）。`;
+    h += `<div class="h">到期拿回</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">交股＝每 10,000 美元交「10,000 ÷（${K} × ${base}）」股，價值＝s ÷ ${K}。` +
+      `${p.part > 0 ? `漲幅從${base}算，不是從執行價算；s 超過 ${pct(up, 2)}，${pct(p.part, 0)} × 漲幅比紅利多，開始拿漲幅。` : k === 'RD' ? `漲再多也只拿紅利（報酬封頂）；期間跌多少都沒關係，只看期末這一次。${p.strike === 1 ? '執行價 100%：跌破時拿回 s，跟直接持股一樣。' : ''}`
+      : '參與率 0%（Digital BEN）：漲再多也只拿紅利。'}${jump}</div></div>`;
+    const xs = [...new Set([1.3, 1.0, p.barrier, p.strike, Math.round((p.strike - 0.01) * 1e6) / 1e6, 0.7])].filter((s) => s > 0).sort((a, b) => b - a);
+    h += `<div class="ex">例：${xs.map((s) => `s ＝ ${pp(s)} → ${pp(pay(k, p, s))}`).join('｜')}</div>`;
+    if (lb) h += `<div class="ex">回顧期間先跌，例如最低收盤 92%、期末 88%：s ＝ 88 ÷ 92 ＝ ${pp(0.88 / 0.92)} → ${pp(pay(k, p, 0.88 / 0.92))}；同一條走勢在 Regular BEN 是 s ＝ 88% → ${pp(pay(k, p, 0.88))}。</div>`;
+    return h;
+  }
+
+  // 看多型、看空型鯊魚鰭的 ②：只連結一檔、不配息、不提前結束；期間碰過障礙價拿保本＋補償，沒碰過拿保本＋參與率 × 漲幅（看空是跌幅）
+  function renderFxSF(k, p) {
+    const up = p.dir > 0, B = pct(p.bar, 2), P0 = pct(p.prot, 2), R = pct(p.rebate, 2), pr = pct(p.part, 0), word = up ? '漲' : '跌';
+    const gap = up ? p.bar - 1 : 1 - p.bar, top = p.prot + p.part * gap, mv = up ? 's − 100%' : '100% − s';
+    let h = '<div class="h">s 是什麼</div><div>連結標的的期末價 ÷ 期初價（期初＝100%）。這一頁只做連結一檔。</div>';
+    h += `<div class="h">碰到障礙價</div><div>期間每個交易日看收盤，期末評價日也算：收盤 ${up ? '≥' : '≤'} <b>${B}</b> 就算碰到。碰到以後不會提前結束，到期才付。</div>`;
+    const rows = [[p.rebate > 0 ? `${P0} ＋ ${R}` : `${P0}（沒有補償）`, '期間碰過障礙價（不管 s 是多少）'],
+      [`${P0} ＋ ${pr} ×（${mv}）`, up ? `沒碰過，100% ≤ s ＜ ${B}` : `沒碰過，${B} ＜ s ≤ 100%`],
+      [P0, up ? '沒碰過，s ＜ 100%' : '沒碰過，s ＞ 100%']];
+    const need = (1 - p.prot) / p.part;
+    let note = `最高拿回 ${P0} ＋ ${pr} × ${pct(gap, 2)} ＝ <b>${pp(top)}</b>：s 差一點點就碰到障礙價的時候；碰到障礙價就${p.prot + p.rebate < top ? '掉到' : '變成'} ${pct(p.prot + p.rebate, 2)}。`;
+    if (p.prot < 1) {
+      note += `保本比例 ${P0}：最多虧 ${pct(1 - p.prot, 2)}；沒碰過障礙價時，${need < gap ? `要${word}超過 ${pct(need, 2)} 才拿得回 100%` : `就算${word}到差一點碰到障礙價，也拿不回 100%`}` +
+        `${p.prot + p.rebate < 1 ? `；碰過障礙價拿 ${pct(p.prot + p.rebate, 2)}，也是虧` : ''}。` +
+        '保本比例低於 100% 還有另一種寫法「一比一虧到保本比例」：沒碰過障礙價、往不利方向走時照漲跌幅虧，最多虧到保本比例，碰過障礙價拿 100% ＋ 補償。這一頁只做「到期至少拿回保本比例」這一種，以說明書為準。';
+    } else if (p.prot > 1) note += `保本比例 ${P0}：最差也多拿 ${pct(p.prot - 1, 2)}。`;
+    h += `<div class="h">到期拿回</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">${note}</div></div>`;
+    const xs = [...new Set([p.bar + p.dir * 0.1, p.bar, p.bar - p.dir * 0.0001, 1 + p.dir * gap / 2, 1, 1 - p.dir * 0.1].map((x) => Math.round(x * 1e6) / 1e6))].filter((x) => x > 0);
+    h += `<div class="ex">例：${xs.map((s) => ((up ? s >= p.bar : s <= p.bar) ? `s ＝ ${pct(s, 2)}：期末就碰到 → ${pct(pay(k, p, s, true), 2)}`
+      : `s ＝ ${pct(s, 2)}：沒碰過 ${pct(pay(k, p, s, false), 2)}／碰過 ${pct(pay(k, p, s, true), 2)}`)).join('｜')}</div>`;
+    return h;
+  }
+
+  // Twin Win 的 ②：不配息、不提前出場；沒跌破過下限價時漲跌都賺，跌破過就跟直接持股一樣（期末收在下限價以下也算跌破）
+  function renderFxTW(k, p) {
+    const B = pct(p.ki, 2), U = pct(p.up, 0), D = pct(p.dn, 0), top = 1 + p.dn * (1 - p.ki);
+    let h = '<div class="h">s 是什麼</div><div>最差那檔的期末價 ÷ 期初價（期初＝100%）</div>';
+    h += '<div class="h">配息、提前出場</div><div>都沒有：不配息、不提前出場，到期才付。</div>';
+    h += `<div class="h">跌破下限價</div><div>期間每個交易日看最差那檔的收盤，期末評價日也算：收盤 ≤ <b>${B}</b> 就算跌破。跌破以後不會提前結束，到期還是看期末價。</div>`;
+    const rows = [[`100% ＋ ${U} ×（s − 100%）`, '沒跌破過，s ≥ 100%（不封頂）'],
+      [p.dn > 0 ? `100% ＋ ${D} ×（100% − s）` : '100%（下跌參與率 0%）', `沒跌破過，${B} ＜ s ＜ 100%`],
+      ['s（跟直接持股一樣）', '期間跌破過下限價（不管 s 是多少）']];
+    let note = `下限價那一點跳很大：s 差一點點到 ${B} 拿 <b>${pp(top)}</b>${p.dn > 0 ? '（跌的那一段跌越多拿越多，這裡最多）' : ''}，跌破就只拿 ${B}，一次少 ${pct(top - p.ki, 1)}。`;
+    note += p.up < 1 ? `上漲參與率 ${U} 低於 100%：漲的時候拿得比直接持股少，等於用一部分上漲換「跌也賺」。`
+      : p.up > 1 ? `上漲參與率 ${U}：沒跌破過時，漲的時候比直接持股多拿。` : '上漲參與率 100%：沒跌破過時，漲的時候跟直接持股一樣。';
+    note += '跌破過以後，期末漲回期初以上也只拿 s（1:1，不再乘上漲參與率）；上漲參與率不是 100% 時，跌破過以後漲的部分怎麼算，以說明書為準。';
+    h += `<div class="h">到期拿回</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">${note}</div></div>`;
+    const xs = [...new Set([1.2, 1, (1 + p.ki) / 2, p.ki + 0.0001, p.ki, p.ki - 0.1].map((x) => Math.round(x * 1e6) / 1e6))].filter((x) => x > 0).sort((a, b) => b - a);
+    h += `<div class="ex">例：${xs.map((s) => (s <= p.ki ? `s ＝ ${pct(s, 2)}：期末就跌破 → ${pct(pay(k, p, s, true), 2)}`
+      : `s ＝ ${pct(s, 2)}：沒跌破過 ${pct(pay(k, p, s, false), 2)}／跌破過 ${pct(pay(k, p, s, true), 2)}`)).join('｜')}</div>`;
+    return h;
+  }
+
   function renderFx(k, p) {
+    if (isSf(k)) return renderFxSF(k, p);
+    if (isTw(k)) return renderFxTW(k, p);
+    if (isBen(k)) return renderFxBEN(k, p);
     const K = pct(p.strike, 2), ko = pct(p.ko, 2), c = pct(p.coupon / 100, 2);
     const ex = [1.2, 1.0, 0.95, 0.7].map((s) => `s ＝ ${pp(s)} → ${pp(pay(k, p, s, true))}`).join('｜');
     let h = `<div class="h">s 是什麼</div><div>最差那檔的期末價 ÷ 期初價（期初＝100%）</div>`;
     if (fcnLike(k)) {
-      h += `<div class="h">每月配息</div><div>年化 ${c} ÷ 12 ＝ <b>${pct(p.coupon / 1200, 3)}</b>，每個月付一次，提前出場那個月也付，出場後就停。</div>`;
+      if (isDra(k)) {                                  // DRA：每月配息照天數打折（說明書：分子算到出場那天，分母是整期的交易日數）
+        const B = pct(p.barrier, 2), full = p.coupon / 1200;
+        h += `<div class="h">每月配息</div><div>年化 ${c} ÷ 12 × ${frac('在配息界限以上的交易日數', '當月交易日數')}（配息界限 <b>${B}</b>，看最差那檔每天的收盤）：每天都在配息界限以上才拿滿 <b>${pct(full, 3)}</b>，有一天低於就少一天。每個月付一次；提前出場那個月只數到出場那天，分母還是整個月的交易日數，出場後就停。</div>`;
+        h += `<div class="ex">例：當月 21 個交易日，有 15 天最差那檔在 ${B} 以上 → ${pct(full, 3)} × 15 ÷ 21 ＝ ${pct(full * 15 / 21, 3)}；每天都在以上 → ${pct(full, 3)}；每天都在下面 → 0%。</div>`;
+      } else h += `<div class="h">每月配息</div><div>年化 ${c} ÷ 12 ＝ <b>${pct(p.coupon / 1200, 3)}</b>，每個月付一次，提前出場那個月也付，出場後就停。</div>`;
       h += `<div class="h">提前出場</div><div>${obsText(k, p)}，最差那檔收盤 ≥ ${k === 'SD' ? '當期 KO' : `KO <b>${ko}</b>`} → 拿回 <b>100% ＋ 當月配息</b>，結束。` +
         `${k === 'SD' ? `<br>${koSchedText(p)}` : ''}` +
         `${p.memory ? `<br>記憶式：每一檔各自曾經收在${k === 'SD' ? '當期 ' : ' '}KO 以上就記住，全部都記住就出場，不用同一天。` : ''}</div>`;
@@ -1450,19 +2265,81 @@ const VERSION = 'v0.7';
     if (fcnLike(k) && pathKI(p) && state[k].kiAssume === 'no') return legs.filter((l) => l.type === 'bond');
     return legs;
   }
-  function yRange(fs, lo, hi) {                   // y 軸範圍和刻度：0 一定在刻度上
+  function yRange(fs, lo, hi, xa = 40, xb = 160) {   // y 軸範圍和刻度：0 一定在刻度上；xa～xb＝x 軸範圍（鯊魚鰭照障礙價放寬）
     let mn = Infinity, mx = -Infinity;
-    for (let x = 40; x <= 160; x += 1) fs.forEach((f) => { const y = f(x); if (isFinite(y)) { mn = Math.min(mn, y); mx = Math.max(mx, y); } });
+    for (let x = xa; x <= xb; x += 1) fs.forEach((f) => { const y = f(x); if (isFinite(y)) { mn = Math.min(mn, y); mx = Math.max(mx, y); } });
     mn = Math.max(lo, Math.min(mn, 20)); mx = Math.min(hi, Math.max(mx, 120));
     const step = mx - mn > 200 ? 40 : 20;
     return [Math.floor(mn / step) * step, Math.ceil(mx / step) * step, step];
   }
+  // 鯊魚鰭的 ③：實線是沒碰過障礙價（障礙價那一點跳下來），虛線是碰過；x 軸照障礙價放寬（看多到障礙價外面 20%、看空到障礙價下面 20%）
+  // 跳點：看多在障礙價（≥ 算碰到），看空要多放障礙價 ＋ 0.0000001（≤ 算碰到），兩邊都畫成直線
+  function renderChartsSF(k, p) {
+    const A = LOOK[k].accent, s = state[k].s, B = p.bar * 100, up = p.dir > 0, hit = state[k].kiAssume === 'yes';
+    const x0 = up ? 40 : Math.max(0, Math.min(40, Math.floor((B - 20) / 20) * 20)), x1 = up ? Math.max(160, Math.ceil((B + 20) / 20) * 20) : 160, xStep = x1 - x0 > 200 ? 40 : 20;
+    const brk = up ? [100, B] : [100, B, B + 1e-7], vl = [{ x: 100, label: '期初' }, { x: B, label: '障礙價', row: 1 }], xLabel = '期末價 s（期初＝100）';
+    const no = (x) => pay(k, p, x / 100, false) * 100, yes = (x) => pay(k, p, x / 100, true) * 100;
+    const series = [{ f: no, color: A, width: 2.6 }, { f: yes, color: A, width: 2, dash: '6 4', opacity: 0.7 }, { f: (x) => x, color: STOCK, width: 1.6, dash: '5 4' }];
+    const legend = `<span><i style="border-color:${A}"></i>沒碰過障礙價</span><span><i class="d" style="border-color:${A}"></i>碰過障礙價</span><span><i class="d" style="border-color:${STOCK}"></i>直接持股</span>`;
+    const nearX = B - p.dir * 0.01, topY = no(nearX), flat = 100 - p.dir * 20;
+    let [y0, y1, yStep] = yRange(series.map((x) => x.f), 0, 420, x0, x1);
+    if (y1 < topY + 10) y1 += yStep;
+    const pts = [{ x: nearX, y: topY, text: `差一點碰到 → ${pp(topY / 100)}`, dx: up ? -9 : 9, dy: -10, anchor: up ? 'end' : 'start' },
+      // 看多型的直接持股虛線在 80～100 是往下的，字放線上面；看空型在 100～120 是往上的，字放線下面，都不壓到虛線
+      { x: flat, y: no(flat), text: `${up ? '跌' : '漲'} 20% → ${pp(no(flat) / 100)}`, dx: up ? 9 : -9, dy: up ? -10 : 22, anchor: up ? 'start' : 'end' }];
+    const ch1 = C.payoff({ x0, x1, xStep, y0, y1, yStep, xLabel, series, breaks: brk, vlines: vl, points: pts, cursor: s, h: 300 });
+    $(`${k}-ch1`).innerHTML = `<div class="legend">${legend}</div>${ch1}`;
+    const legs = activeLegs(k, p);
+    const total = (x) => legs.reduce((a, l) => a + P.legValue(l, x / 100, hit), 0) * 100;
+    const ls = legs.map((l) => ({ f: (x) => P.legValue(l, x / 100, hit) * 100, color: LEG_COLOR[l.type], width: 1.8 }));
+    ls.push({ f: total, color: A, width: 2.8 });
+    let [z0, z1, zStep] = yRange(ls.map((x) => x.f), -160, 420, x0, x1);
+    if (!hit && z1 < topY + 10) z1 += zStep;
+    const ch2 = C.payoff({ x0, x1, xStep, y0: z0, y1: z1, yStep: zStep, xLabel, series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
+    const lg = legs.map((l) => `<span><i style="border-color:${LEG_COLOR[l.type]}"></i>${esc(l.name.split('（')[0].replace(/ [\d.]+ 個$/, ''))}</span>`).join('') +
+      `<span><i style="border-color:${A}"></i>合計＝到期拿回（${hit ? '碰過' : '沒碰過'}障礙價）</span>`;
+    $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
+  }
+  // Twin Win 的 ③：實線是沒跌破過下限價（下限價那一點跳下來），虛線是跌破過＝直接持股；x 軸照下限價放寬（下限價下面 20%）
+  // 跳點：收盤 ≤ 下限價算跌破，要多放下限價 ＋ 0.0000001，畫成直線（跟看空型鯊魚鰭一樣）
+  function renderChartsTW(k, p) {
+    const A = LOOK[k].accent, s = state[k].s, B = p.ki * 100, hit = state[k].kiAssume === 'yes';
+    const x0 = Math.max(0, Math.min(40, Math.floor((B - 20) / 20) * 20)), x1 = 160, xStep = x1 - x0 > 200 ? 40 : 20;
+    const brk = [100, B, B + 1e-7], vl = [{ x: 100, label: '期初' }, { x: B, label: '下限價', row: 1 }], xLabel = '期末價 s（期初＝100）';
+    const no = (x) => pay(k, p, x / 100, false) * 100;
+    const series = [{ f: no, color: A, width: 2.6 }, { f: (x) => x, color: STOCK, width: 1.8, dash: '5 4' }];
+    const legend = `<span><i style="border-color:${A}"></i>沒跌破過下限價</span><span><i class="d" style="border-color:${STOCK}"></i>跌破過＝直接持股</span>`;
+    const nearX = B + 0.01, topY = no(nearX);
+    let [y0, y1, yStep] = yRange(series.map((x) => x.f), 0, 420, x0, x1);
+    if (y1 < topY + 10) y1 += yStep;
+    // 「差一點跌破」的字：下限價左邊夠寬（40 以上）就放左上（左邊的線是持股，低很多），不然放右上（右邊的線往下走）；「漲 20%」放點的右下（右邊的線往上走）
+    const left = B - x0 >= 40;
+    const pts = [{ x: nearX, y: topY, text: `差一點跌破 → ${pp(topY / 100)}`, dx: left ? -9 : 9, dy: -10, anchor: left ? 'end' : 'start' },
+      { x: 120, y: no(120), text: `漲 20% → ${pp(no(120) / 100)}`, dx: 9, dy: 22, anchor: 'start' }];
+    const ch1 = C.payoff({ x0, x1, xStep, y0, y1, yStep, xLabel, series, breaks: brk, vlines: vl, points: pts, cursor: s, h: 300 });
+    $(`${k}-ch1`).innerHTML = `<div class="legend">${legend}</div>${ch1}`;
+    const legs = activeLegs(k, p);
+    const total = (x) => legs.reduce((a, l) => a + P.legValue(l, x / 100, hit), 0) * 100;
+    const ls = legs.map((l) => ({ f: (x) => P.legValue(l, x / 100, hit) * 100, color: LEG_COLOR[l.type], width: 1.8 }));
+    ls.push({ f: total, color: A, width: 2.8 });
+    let [z0, z1, zStep] = yRange(ls.map((x) => x.f), -160, 420, x0, x1);
+    if (!hit && z1 < topY + 10) z1 += zStep;
+    const ch2 = C.payoff({ x0, x1, xStep, y0: z0, y1: z1, yStep: zStep, xLabel, series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
+    const lg = legs.map((l) => `<span><i style="border-color:${LEG_COLOR[l.type]}"></i>${esc(l.name.split('（')[0].replace(/ [\d.]+ 個$/, ''))}</span>`).join('') +
+      `<span><i style="border-color:${A}"></i>合計＝到期拿回（${hit ? '跌破過' : '沒跌破過'}下限價）</span>`;
+    $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
+  }
   function renderCharts(k, p) {
+    if (isSf(k)) { renderChartsSF(k, p); return; }
+    if (isTw(k)) { renderChartsTW(k, p); return; }
     const A = LOOK[k].accent, s = state[k].s;
     const K = p.strike * 100, brk = [K, 100];
     if (fcnLike(k)) brk.push(p.ki * 100);
-    const vl = [{ x: 100, label: '期初' }];
+    if (isBen(k)) { brk.push(p.barrier * 100); if (p.part > 0) brk.push(100 + p.coupon / p.part); }
+    const vl = [{ x: 100, label: k === 'LB' ? '回顧期初' : '期初' }];
     if (K !== 100) vl.push({ x: K, label: k === 'SU' ? 'Put Strike' : '執行價', row: 1 });
+    if (isBen(k) && Math.abs(p.barrier * 100 - K) > 0.5 && Math.abs(p.barrier * 100 - 100) > 0.5) vl.push({ x: p.barrier * 100, label: '紅利門檻', row: 2 });
+    const xLabel = k === 'LB' ? 's ＝ 期末價 ÷ 回顧期初價（%）' : '期末價 s（期初＝100）';
     if (fcnLike(k) && p.kiFreq !== '無' && Math.abs(p.ki * 100 - K) > 0.5) vl.push({ x: p.ki * 100, label: 'KI', row: 2 });
     const hit = state[k].kiAssume !== 'no';
     const f = (x) => pay(k, p, x / 100, fcnLike(k) ? hit : undefined) * 100;
@@ -1479,11 +2356,12 @@ const VERSION = 'v0.7';
     series.push({ f: (x) => x, color: STOCK, width: 1.6, dash: '5 4' });
     legend += `<span><i class="d" style="border-color:${STOCK}"></i>直接持股</span>`;
     const [y0, y1, yStep] = yRange(series.map((x) => x.f), 0, 260);
-    const pts = (fcnLike(k) ? [60, 100] : [120, 100, 70]).map((x) => {
+    // 標幾個點：BEN 在期初和漲 20% 拿回只差一點（都在紅利附近），上漲點改標 130%，兩個標籤才不會疊在一起
+    const pts = (fcnLike(k) ? [60, 100] : isBen(k) ? [130, 100, 70] : [120, 100, 70]).map((x) => {
       const y = series[0].f(x), lab = x === 100 ? `持平 ${pp(y / 100)}` : `${x > 100 ? '漲' : '跌'} ${Math.abs(x - 100)}% → ${pp(y / 100)}`;
       return x < 100 ? { x, y, text: lab, dx: 9, dy: 22, anchor: 'start' } : { x, y, text: lab, dx: -9, dy: -10, anchor: 'end' };
     });
-    const ch1 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0, y1, yStep, xLabel: '期末價 s（期初＝100）', series, breaks: brk, vlines: vl, points: pts, cursor: s, h: 300 });
+    const ch1 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0, y1, yStep, xLabel, series, breaks: brk, vlines: vl, points: pts, cursor: s, h: 300 });
     $(`${k}-ch1`).innerHTML = `<div class="legend">${legend}</div>${ch1}`;
 
     const legs = activeLegs(k, p);
@@ -1491,31 +2369,39 @@ const VERSION = 'v0.7';
     const ls = legs.map((l) => ({ f: (x) => P.legValue(l, x / 100) * 100, color: LEG_COLOR[l.type], width: 1.8 }));
     ls.push({ f: total, color: A, width: 2.8 });
     const [z0, z1, zStep] = yRange(ls.map((x) => x.f), -160, 260);
-    const ch2 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0: z0, y1: z1, yStep: zStep, xLabel: '期末價 s（期初＝100）', series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
+    const ch2 = C.payoff({ x0: 40, x1: 160, xStep: 20, y0: z0, y1: z1, yStep: zStep, xLabel, series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
     const lg = legs.map((l) => `<span><i style="border-color:${LEG_COLOR[l.type]}"></i>${esc(l.name.split('（')[0].replace(/ [\d.]+ 個$/, ''))}</span>`).join('') +
       `<span><i style="border-color:${A}"></i>合計＝到期拿回</span>`;
     $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
   }
 
-  function legFormula(l) {
-    const q = Math.abs(l.qty), qs = +q.toFixed(4), K = pct(l.K, 2);
-    if (l.type === 'bond') return '100%';
+  function legFormula(l, k) {
+    const q = Math.abs(l.qty), qs = +q.toFixed(4), K = pct(l.K, 2), no = isTw(k) ? '沒跌破過' : '沒碰過';   // 失效選擇權：鯊魚鰭寫「沒碰過」、Twin Win 寫「沒跌破過」
+    if (l.type === 'bond') return l.qty === 1 ? '100%' : pct(l.qty, 2);     // 鯊魚鰭的債券是保本比例
+    if (l.type === 'stock') return l.qty === 1 ? 's' : `${qs} × s`;          // Twin Win 的直接持股
+    if (l.type === 'uoc') return `${qs} × max(s − ${K}, 0)，${no} ${pct(l.B, 2)} 才有`;
+    if (l.type === 'dop') return `${qs} × max(${K} − s, 0)，${no} ${pct(l.B, 2)} 才有`;
+    if (l.type === 'doc') return `${l.qty < 0 ? '−' : ''}${qs} × max(s − ${K}, 0)，${no} ${pct(l.B, 2)} 才有`;
+    if (l.type === 'touch') return `碰過 ${pct(l.B, 2)} 才有 ${pct(q, 2)}`;
     if (l.type === 'call') return `${qs} × max(s − ${K}, 0)`;
     if (l.type === 'put') return `${l.qty < 0 ? '−' : ''}${qs} × max(${K} − s, 0)`;
+    if (l.type === 'dcall') return `${pct(q, 2)} × [s ≥ ${K}]`;
     return `−${pct(q, 2)} × [s ≤ ${K}]`;
   }
   function renderLegs(k, p) {
-    const s = state[k].s / 100;
-    const legs = activeLegs(k, p);
+    // 鯊魚鰭：hit＝期間有沒有碰過障礙價；Twin Win：有沒有跌破過下限價（其他商品的選擇權不看這個）
+    const s = state[k].s / 100, sf = isSf(k), tw = isTw(k), hit = sf || tw ? state[k].kiAssume === 'yes' : undefined;
+    const legs = activeLegs(k, p), fm = sf || tw ? (x) => pct(x, 2) : pp;   // 鯊魚鰭、Twin Win 用兩位小數，跟 ② 的例子一樣，各列加起來也對得上
     let sum = 0;
-    const rows = legs.map((l) => { const v = P.legValue(l, s); sum += v; return `<tr><td>${esc(l.name)}</td><td class="f">${esc(legFormula(l))}</td><td class="num">${pp(v)}</td></tr>`; });
-    const want = pay(k, p, s, state[k].kiAssume !== 'no');
+    const rows = legs.map((l) => { const v = P.legValue(l, s, hit); sum += v; return `<tr><td>${esc(l.name)}</td><td class="f">${esc(legFormula(l, k))}</td><td class="num">${fm(v)}</td></tr>`; });
+    const want = sf || tw ? pay(k, p, s, hit) : pay(k, p, s, state[k].kiAssume !== 'no');
     const ok = Math.abs(sum - want) < 1e-9;
-    $(`${k}-legs`).innerHTML = `<thead><tr><th>部位</th><th>到期價值的算法</th><th>s ＝ ${pp(s)} 時</th></tr></thead><tbody>${rows.join('')}` +
-      `<tr class="sum"><td>合計</td><td></td><td class="num">${pp(sum)}</td></tr>` +
-      `<tr class="chk"><td>對照：② 的到期公式</td><td></td><td class="num">${pp(want)} ${ok ? '✓ 一樣' : '✗ 不一樣'}</td></tr></tbody>`;
+    $(`${k}-legs`).innerHTML = `<thead><tr><th>部位</th><th>到期價值的算法</th><th>${sf ? `s ＝ ${pp(s)}、${hit ? '碰過' : '沒碰過'}障礙價時` : tw ? `s ＝ ${pp(s)}、${hit ? '跌破過' : '沒跌破過'}下限價時` : `s ＝ ${pp(s)} 時`}</th></tr></thead><tbody>${rows.join('')}` +
+      `<tr class="sum"><td>合計</td><td></td><td class="num">${fm(sum)}</td></tr>` +
+      `<tr class="chk"><td>對照：② 的到期公式</td><td></td><td class="num">${fm(want)} ${ok ? '✓ 一樣' : '✗ 不一樣'}</td></tr></tbody>`;
     const wrap = $(`${k}-ka-wrap`);
     if (fcnLike(k) && wrap) { wrap.hidden = !pathKI(p); $(`${k}-kiAssume`).value = state[k].kiAssume; }
+    if ((sf || tw) && wrap) $(`${k}-kiAssume`).value = state[k].kiAssume;
     $(`${k}-explain`).innerHTML = EXPLAIN[k](p);
   }
   const EXPLAIN = {
@@ -1530,28 +2416,175 @@ const VERSION = 'v0.7';
       '<li>每月配息是投資人賣出這個賣權、再加上發行商可以提前出場的權利換來的。KI 越低、執行價越低，賣權越不值錢，配息越少。</li></ul>',
     // Stepdown FCN：到期拆法跟 Regular FCN 一樣，多一點講 KO 調降
     SD: (p) => EXPLAIN.FCN(p).replace(/<\/ul>$/, '<li>KO 每期調降：越後面越容易提前出場，比較早拿回本金、比較不會碰到後面的下跌，但能領的配息月數也變少；第 ⑤ 段的「對照」列算給你看同條件下差多少。</li></ul>'),
+    // DRA：到期拆法跟 Regular FCN 一樣，多一點講每天一個數位選擇權的配息
+    DRA: (p) => EXPLAIN.FCN(p).replace(/<\/ul>$/, `<li>配息照天數算，等於每個交易日一個數位選擇權：最差那檔當天收盤 ≥ 配息界限 ${pct(p.barrier, 2)}，那天就累計「年化配息率 ÷ 12 ÷ 當月交易日數」，低於就沒有。` +
+      '跌到配息界限下面的日子不配息，同樣賣出的賣權換來的錢要分給比較少的日子，所以同條件下 DRA 的票息比 Regular FCN 高；配息界限越高、波動率越高，不配息的日子越多。第 ⑤ 段的「對照」列算給你看差多少。</li></ul>'),
+    BEN: (p) => `<ul><li>債券－${+(1 / p.strike).toFixed(4)} 個賣權（履約價 ${pct(p.strike, 2)}，跌破就交股）` +
+      `${p.coupon > 0 ? `＋數位買權（最差 ≥ ${pct(p.barrier, 2)} 時一次多拿 ${pct(p.coupon / 100, 2)}）` : ''}` +
+      `${p.part > 0 ? `＋${+p.part.toFixed(4)} 個買權（履約價 ${pct(1 + p.coupon / 100 / p.part, 2)}，漲過這裡開始拿漲幅）` : ''}。</li>` +
+      '<li>紅利主要是賣出賣權換來的：執行價越高、波動率越高、連結的檔數越多，賣權越值錢，紅利越高，交股的機率也越高。</li>' +
+      `<li>${p.part > 0 ? '參與率越高，要買的買權越多越貴，紅利越少；參與率 0%（Digital BEN）不用買買權，紅利比較高，但漲再多也只拿紅利。' : '參與率 0%（Digital BEN）：沒有買權，漲再多也只拿紅利；同條件下紅利比參與率 100% 的高。'}</li></ul>`,
+    // Lookback BEN：拆法跟 Regular BEN 一樣（s 換成期末 ÷ 回顧期初價），多一點講回顧
+    LB: (p) => EXPLAIN.BEN(p).replace(/<\/ul>$/, '<li>回顧期初價：回顧期間先跌時，執行價、紅利門檻跟著往下移，漲幅也從低點算，等於投資人多拿一個「回顧期間跌越多、條件越好」的權利，同條件下紅利比 Regular BEN 少；第 ⑤ 段的「對照」列算給你看差多少。</li></ul>'),
+    // Recovery DCN：拆法跟 Regular BEN 參與率 0% 一樣（沒有買權），第三點改講封頂、漲幅也給的版本
+    RD: (p) => `<ul><li>債券－${+(1 / p.strike).toFixed(4)} 個賣權（履約價 ${pct(p.strike, 2)}，跌破就交股）` +
+      `${p.coupon > 0 ? `＋數位買權（最差 ≥ ${pct(p.strike, 2)} 時一次多拿 ${pct(p.coupon / 100, 2)}）` : ''}。</li>` +
+      '<li>紅利主要是賣出賣權換來的：執行價越高、波動率越高、連結的檔數越多，賣權越值錢，紅利越高，交股的機率也越高。</li>' +
+      '<li>沒有買權：漲再多也只拿紅利（報酬封頂）。有的商品漲超過紅利時拿漲幅（就是 Regular BEN 參與率 100%），要多買買權，同條件下紅利比較少；第 ⑤ 段的「對照」列算給你看差多少。</li></ul>',
+    SFU: (p) => sfExplain(p, '向上失效買權', '漲'),
+    SFD: (p) => sfExplain(p, '向下失效賣權', '跌'),
+    // Twin Win：持股＋（1 ＋ 下跌參與率）個向下失效賣權＋（上漲參與率 − 1）個向下失效買權（負的就是賣出），履約價都是 100%
+    TW: (p) => {
+      const B = pct(p.ki, 2), u = p.up - 1, qp = +(1 + p.dn).toFixed(4), many = +state.TW.nUnder > 1;
+      return `<ul><li>直接持股（最差那檔，拿不到股利）＋${qp} 個向下失效賣權（履約價 100%，跌到 ${B} 就失效）` +
+        `${Math.abs(u) > 1e-12 ? `${u > 0 ? '＋' : '－'}${+Math.abs(u).toFixed(4)} 個向下失效買權（履約價 100%，跌到 ${B} 就失效；${u > 0 ? '上漲參與率超過 100% 的部分' : '上漲參與率不到 100%，等於賣出一部分上漲'}）` : ''}。` +
+        '上面可以切換「有沒有跌破下限價」看兩種情況：跌破過，選擇權都失效，只剩持股。</li>' +
+        (p.dn > 0 ? `<li>賣權為什麼是 ${qp} 個：1 個把持股的下跌補回到 100%，另外 ${+p.dn.toFixed(4)} 個讓跌幅變成收益（下跌參與率 ${pct(p.dn, 0)}）。</li>`
+          : '<li>賣權為什麼是 1 個：把持股的下跌補回到 100%；下跌參與率 0%，跌了只拿回 100%，沒有跌也賺。</li>') +
+        `<li>錢從哪裡來：投資人付 100%，換到持股加上這些選擇權。${many ? '連結好幾檔只拿最差那檔，持股那部分值不到 100%，省下來的錢拿去買選擇權' : '只連結一檔時，模型裡持股那部分就值 100%（模型不配股利），跌也賺的部分只能用一部分上漲去換，所以模型的合理上漲參與率會低於 100%'}。實際商品還有發行商的資金成本、投資人拿不到的股利（股利讓持股便宜，但也讓賣權變貴）、提前出場或上漲上限，第 ⑤ 段的模型沒有算這些。</li>` +
+        '<li>下限價越高，選擇權越容易失效、越便宜，上漲參與率可以給越高；但也越容易跌破、變成跟直接持股一樣虧。第 ⑤ 段的模型算給你看。</li></ul>';
+    },
   };
+  // 鯊魚鰭：債券（保本）＋失效選擇權（碰到障礙價就失效）＋觸及給付（碰到才給補償）；投資人是買方，參與率是用剩下的錢買得到的選擇權個數
+  function sfExplain(p, opt, word) {
+    const B = pct(p.bar, 2);
+    return `<ul><li>債券（到期 ${pct(p.prot, 2)}）＋${+p.part.toFixed(4)} 個${opt}（履約價 100%，期間碰到 ${B} 就失效）${p.rebate > 0 ? `＋觸及給付（碰到 ${B} 時到期多拿 ${pct(p.rebate, 2)}）` : ''}。上面可以切換「有沒有碰到障礙價」看兩種情況。</li>` +
+      `<li>保本那部分就是債券：投資人付的錢先買一張到期值 ${pct(p.prot, 2)} 的債券，剩下的錢拿去買選擇權。保本比例越高，債券越貴，能買的選擇權越少，參與率越低；利率越高、天期越長，債券越便宜，能買的越多。</li>` +
+      `<li>障礙價越近，${opt}越便宜（${word}一點就失效），同樣的錢買得越多，參與率越高，但也越容易碰到障礙價、只拿保本${p.rebate > 0 ? '＋補償' : ''}。補償也要花錢買，補償越高，參與率越低。第 ⑤ 段的「對照」列算給你看同樣的錢買沒有障礙的選擇權，參與率差多少。</li></ul>`;
+  }
 
   // ---------- ④ 情境分析
+  // 鯊魚鰭：沒碰過、碰過障礙價兩欄；期末價在障礙價外面（看多 ≥、看空 ≤）時期末那天就算碰到，「沒碰過」那格寫「—」
+  function renderScenSF(k, p) {
+    const up = p.dir > 0, B = Math.round(p.bar * 10000) / 100, out = (x) => (up ? x >= B : x <= B), r2 = (x) => Math.round(x * 100) / 100;
+    const near = r2(B - p.dir), xs = [...new Set([150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, B, near, r2(B + p.dir * 10)])].filter((x) => x > 0).sort((a, b) => b - a);
+    const cell = (v) => `${money(FACE * v)}<span class="hint"> ${sgn(v - 1)}</span>`;
+    const rows = xs.map((x) => {
+      const s = x / 100, key = x === 100 || x === B || x === near;
+      return `<tr${key ? ' class="key"' : ''}><td>${x}%</td><td class="num">${out(x) ? '—' : cell(pay(k, p, s, false))}</td><td class="num">${cell(pay(k, p, s, true))}</td>` +
+        `<td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td></tr>`;
+    });
+    $(`${k}-scen`).innerHTML = `<thead><tr><th>期末價 s</th><th>沒碰過障礙價</th><th>碰過障礙價</th><th>直接持股</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    $(`${k}-scen-note`).textContent = `期末價${up ? ' ≥ ' : ' ≤ '}障礙價 ${pct(p.bar, 2)} 時，期末那天就算碰到，所以「沒碰過」那格是「—」；${near}% 是差一點碰到的價位：越接近障礙價拿越多，${p.prot + p.rebate < pay(k, p, near / 100, false) ? '碰到就掉下來' : '但補償比這還多，碰到反而拿比較多'}。` +
+      `碰過障礙價一律拿 ${pct(p.prot + p.rebate, 2)}（每張 ${money(FACE * (p.prot + p.rebate))} 美元），不管期末價多少；不配息、不提前結束，到期才付。` +
+      `${p.prot < 1 ? `保本比例 ${pct(p.prot, 2)}：最多虧 ${pct(1 - p.prot, 2)}（每張最少拿回 ${money(FACE * p.prot)} 美元）。` : ''}直接持股那欄沒有算股利；未計申購手續費。`;
+  }
+  // Twin Win：沒跌破過、跌破過（＝直接持股）兩欄，再加差多少；期末價 ≤ 下限價時期末那天就算跌破，「沒跌破過」那格寫「—」
+  function renderScenTW(k, p) {
+    const B = Math.round(p.ki * 10000) / 100, r2 = (x) => Math.round(x * 100) / 100, near = r2(B + 1);
+    const xs = [...new Set([150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, B, near, r2(B - 10)])].filter((x) => x > 0).sort((a, b) => b - a);
+    const cell = (v) => `${money(FACE * v)}<span class="hint"> ${sgn(v - 1)}</span>`;
+    const rows = xs.map((x) => {
+      const s = x / 100, key = x === 100 || x === B || x === near, out = x <= B, v = pay(k, p, s, false);
+      return `<tr${key ? ' class="key"' : ''}><td>${x}%</td><td class="num">${out ? '—' : cell(v)}</td><td class="num">${cell(s)}</td><td class="num">${out ? '—' : smoney(FACE * (v - s))}</td></tr>`;
+    });
+    $(`${k}-scen`).innerHTML = `<thead><tr><th>期末價 s</th><th>沒跌破過下限價</th><th>跌破過下限價（＝直接持股）</th><th>沒跌破過比持股多（少）</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    $(`${k}-scen-note`).textContent = `期末價 ≤ 下限價 ${pct(p.ki, 2)} 時，期末那天就算跌破，所以「沒跌破過」那格是「—」；${near}% 是差一點跌破的價位：沒跌破過時${p.dn > 0 ? '跌越多拿越多' : '跌了也拿回 100%'}（拿 ${pp(pay(k, p, near / 100, false))}），跌破就變成跟直接持股一樣。` +
+      `期間只要有一天跌破過，期末漲回來也一樣只拿 s（跌破過那欄）；不配息、不提前出場，到期才付。直接持股那欄沒有算股利；未計申購手續費。`;
+  }
   function renderScen(k, p) {
-    const T = state[k].tenor;
-    const xs = [...new Set([150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, Math.round(p.strike * 100)].concat(fcnLike(k) && p.kiFreq !== '無' ? [Math.round(p.ki * 100)] : []))].sort((a, b) => b - a);
+    if (isSf(k)) { renderScenSF(k, p); return; }
+    if (isTw(k)) { renderScenTW(k, p); return; }
+    const T = state[k].tenor, ben = isBen(k), up = ben && p.part > 0 ? 100 + p.coupon / p.part : Infinity;
+    const extra = fcnLike(k) && p.kiFreq !== '無' ? [Math.round(p.ki * 100)]
+      : ben ? [Math.round(p.strike * 100) - 1, Math.round(p.barrier * 100)].concat(up <= 160 ? [Math.round(up * 100) / 100] : []) : [];
+    const xs = [...new Set([150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, Math.round(p.strike * 100)].concat(extra))].sort((a, b) => b - a);
+    // 重點列：執行價；FCN 要看走勢的 KI（ki）；BEN 的紅利門檻
+    const key = (x, ki) => x === Math.round(p.strike * 100) || (ki && x === Math.round(p.ki * 100)) || (ben && x === Math.round(p.barrier * 100));
+    const sLab = k === 'LB' ? 's（期末 ÷ 回顧期初價）' : '期末價 s';
     let head, rows;
     const cell = (v, s) => `${money(FACE * v)}<span class="hint"> ${sgn(v - 1)}</span>${v < 1 && s < p.strike ? ' <span class="sh">交股</span>' : ''}`;
     if (fcnLike(k) && pathKI(p)) {
       head = '<tr><th>期末價 s</th><th>沒跌破過 KI</th><th>曾經跌破 KI</th><th>直接持股</th></tr>';
-      rows = xs.map((x) => { const s = x / 100; return `<tr${x === Math.round(p.strike * 100) || x === Math.round(p.ki * 100) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(pay(k, p, s, false), s)}</td><td class="num">${cell(pay(k, p, s, true), s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td></tr>`; });
+      rows = xs.map((x) => { const s = x / 100; return `<tr${key(x, true) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(pay(k, p, s, false), s)}</td><td class="num">${cell(pay(k, p, s, true), s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td></tr>`; });
     } else {
-      head = '<tr><th>期末價 s</th><th>到期拿回</th><th>直接持股</th><th>比持股多（少）</th></tr>';
-      rows = xs.map((x) => { const s = x / 100, v = pay(k, p, s); return `<tr${x === Math.round(p.strike * 100) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(v, s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td><td class="num">${smoney(FACE * (v - s))}</td></tr>`; });
+      head = `<tr><th>${sLab}</th><th>到期拿回</th><th>直接持股</th><th>比持股多（少）</th></tr>`;
+      rows = xs.map((x) => { const s = x / 100, v = pay(k, p, s); return `<tr${key(x, false) ? ' class="key"' : ''}><td>${x}%</td><td class="num">${cell(v, s)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td><td class="num">${smoney(FACE * (v - s))}</td></tr>`; });
     }
     $(`${k}-scen`).innerHTML = `<thead>${head}</thead><tbody>${rows.join('')}</tbody>`;
-    $(`${k}-scen-note`).textContent = (fcnLike(k) ? `另外加配息：${T} 個月共 ${pct(p.coupon * T / 1200, 2)}（每張 ${money(FACE * p.coupon * T / 1200)} 美元）。` :
-      `提前出場時一律拿回 ${money(FACE * (1 + p.coupon / 100))} 美元（本金＋${pct(p.coupon / 100, 2)}），跟後面漲跌無關。`) +
+    $(`${k}-scen-note`).textContent = (isDra(k) ? `另外加配息：每天都在配息界限以上時，${T} 個月共 ${pct(p.coupon * T / 1200, 2)}（每張 ${money(FACE * p.coupon * T / 1200)} 美元）；最差那檔低於配息界限 ${pct(p.barrier, 2)} 的交易日不配息，期末跌到配息界限下面的情境，前面通常也有不少日子在下面，配息會少很多。`
+      : fcnLike(k) ? `另外加配息：${T} 個月共 ${pct(p.coupon * T / 1200, 2)}（每張 ${money(FACE * p.coupon * T / 1200)} 美元）。`
+      : ben ? `不配息、不提前出場，到期只看這一次${k === 'LB' ? '；s ＝ 期末價 ÷ 回顧期初價，「直接持股」那欄假設回顧期間沒跌破期初價（回顧期初價＝期初價）' : ''}。`
+        : `提前出場時一律拿回 ${money(FACE * (1 + p.coupon / 100))} 美元（本金＋${pct(p.coupon / 100, 2)}），跟後面漲跌無關。`) +
       '交股時以期末價計算股票價值，未計申購手續費。';
   }
 
+  // Regular BEN、Lookback BEN、Recovery DCN 的走勢結果：r 是 evalPath('BEN') 的結果（lbInit＝回顧期初價，perf＝期末 ÷ 回顧期初價）；
+  // Recovery DCN 的紅利門檻就是執行價，期間跌破執行價、期末漲回來的走勢多寫一句「只看期末」
+  function outcomeBEN(k, p, path, r) {
+    const fin = path[path.length - 1].close, K = pct(p.strike, 2), C = pct(p.barrier, 2), x = r.perf;
+    const tail = (v) => `（每 10,000 美元拿回 ${money(FACE * v)} 美元）`;
+    let h = `期末 ${pp(fin)}：`;
+    if (k === 'LB') {
+      const win = p.lookback === 1 ? '第 1 個月' : `前 ${p.lookback} 個月`;
+      h = r.lbInit < 1 ? `回顧期間（${win}）最低收盤 ${pp(r.lbInit)}，回顧期初價就是 ${pp(r.lbInit)}；期末 ${pp(fin)}，s ＝ ${pp(fin)} ÷ ${pp(r.lbInit)} ＝ ${pp(x)}：`
+        : `回顧期間（${win}）收盤都沒低於期初，回顧期初價＝期初價；期末 ${pp(fin)}：`;
+    }
+    if (k === 'RD') {
+      const lo = Math.min(...path.map((y) => y.close));
+      if (x >= p.strike && lo < p.strike) h = `期間最低收盤 ${pp(lo)}，低於執行價也沒關係（只看期末）；期末 ${pp(fin)}：`;
+    }
+    if (x >= p.barrier) {
+      if (p.part * (x - 1) > p.coupon / 100) return `${h}在紅利門檻 ${C} 以上，${pct(p.part, 0)} × 漲幅 ${pp(x - 1)} 比紅利 ${pct(p.coupon / 100, 2)} 多 → 拿 <b>${pp(r.total)}</b>${tail(r.total)}。`;
+      return `${h}在${k === 'RD' ? '執行價' : '紅利門檻'} ${C} 以上 → 拿回 100% ＋ 紅利 ${pct(p.coupon / 100, 2)} ＝ <b>${pp(r.total)}</b>${tail(r.total)}。`;
+    }
+    if (x >= p.strike) return `${h}在執行價 ${K} 和紅利門檻 ${C} 之間 → <b>拿回本金 100%</b>${tail(1)}。`;
+    return `${h}低於執行價 ${K} → <b>交股</b>：每 10,000 美元交「10,000 ÷（${K} × ${k === 'LB' && r.lbInit < 1 ? '回顧期初價' : '期初價'}）」股，價值 ${pp(x)} ÷ ${K} ＝ <b>${pp(r.total)}</b>${tail(r.total)}。`;
+  }
+  // DRA 的走勢結果：r 是 evalPath('DRA') 的結果（acc＝每個月算配息的天數，days＝每個月的交易日數，calledDay＝出場那個月的第幾個交易日）
+  function outcomeDRA(k, p, path, r) {
+    const T = path.length, s = path[T - 1].close, K = pct(p.strike, 2);
+    const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
+    const nIn = r.acc.reduce((a, x) => a + x, 0), nAll = r.days.reduce((a, x) => a + x, 0) - (r.calledAt ? r.days[r.calledAt - 1] - r.calledDay : 0);
+    const cpn = `配息 ${pct(r.coupons, 2)}（${nAll} 個交易日裡 ${nIn} 天在配息界限以上）`;
+    if (r.calledAt) {
+      const m = r.calledAt, d = r.calledDay, c = path[m - 1].days[d - 1];
+      return `第 ${m} 個月${d === r.days[m - 1] ? '最後一個交易日' : `第 ${d} 個交易日`} ${pp(c)} ≥ KO ${pct(p.ko, 2)} → <b>提前出場</b>：本金 100% ＋ ${cpn} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}，後面怎麼走都沒關係。`;
+    }
+    let kt;
+    if (p.kiFreq === '無') kt = '沒有 KI';
+    else if (p.kiFreq === '期末評價日觀察') kt = `期末 ${pp(s)} ${s <= p.ki ? '≤' : '＞'} KI ${pct(p.ki, 2)}（只看期末）`;
+    else {
+      const all = path.flatMap((x) => x.days), low = Math.min(...(p.kiFreq === '每月觀察' ? path.map((x) => x.close) : all));
+      kt = `期間${p.kiFreq === '每月觀察' ? '月底' : ''}最低 ${pp(low)}，${r.kiHit ? '<b>跌破</b>' : '沒跌破'} KI ${pct(p.ki, 2)}`;
+      if (p.kiFreq === '每月觀察' && all.some((x) => x <= p.ki) && !r.kiHit) kt += '（月中跌破不算，每月看只看觀察日）';
+    }
+    const pr = r.shares ? `期末 ${pp(s)} 低於執行價 ${K} → <b>交股</b>，值 ${pp(r.principal)}` : `期末 ${pp(s)} → 拿回本金 100%`;
+    return `沒有提前出場。${kt}；${pr}，加${cpn} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}。`;
+  }
+  // 鯊魚鰭的走勢結果：r 是 evalPath('SF') 的結果（touched、touchedAt＝第幾個月、touchDay＝那個月第幾個交易日）
+  function outcomeSF(k, p, path, r) {
+    const T = path.length, s = path[T - 1].close, up = p.dir > 0, B = pct(p.bar, 2);
+    const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
+    if (r.touched) {
+      const m = r.touchedAt, d = r.touchDay, c = path[m - 1].days[d - 1], free = pay(k, p, s, false);
+      let h = `第 ${m} 個月第 ${d} 個交易日收盤 ${pp(c)} ${up ? '≥' : '≤'} 障礙價 ${B} → <b>碰到障礙價</b>：${up ? '漲' : '跌'}幅那部分失效，${p.rebate > 0 ? `到期拿保本 ${pct(p.prot, 2)} ＋ 補償 ${pct(p.rebate, 2)} ＝ ` : '到期只拿回保本 '}<b>${pct(r.total, 2)}</b>${tail(r.total)}，之後怎麼走都一樣，但要到期才付。`;
+      if (up ? s < p.bar : s > p.bar) h += `<br>如果期間沒碰過障礙價，期末 ${pp(s)} 可以拿 ${pct(free, 2)}${free > r.total + 5e-5 ? `，比現在多 ${pct(free - r.total, 2)}` : ''}。`;
+      else h += `<br>期末 ${pp(s)}，直接持股${s >= 1 ? '賺' : '虧'} ${pct(Math.abs(s - 1), 1)}，這張票只拿 ${pct(r.total, 2)}：${up ? '漲' : '跌'}最多反而拿最少。`;
+      return h;
+    }
+    const mv = p.dir * (s - 1);
+    if (mv > 0) return `期間每天的收盤都${up ? '低於' : '高於'}障礙價 ${B}，沒碰過；期末 ${pp(s)}，${up ? '漲' : '跌'} ${pct(mv, 1)} → ${pct(p.prot, 2)} ＋ ${pct(p.part, 0)} × ${pct(mv, 1)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}。`;
+    return `期間沒碰過障礙價；期末 ${pp(s)}，${up ? '沒有漲' : '沒有跌'} → 只拿回保本 <b>${pct(r.total, 2)}</b>${tail(r.total)}${r.total < 1 ? `，虧 ${pct(1 - r.total, 2)}` : ''}。`;
+  }
+  // Twin Win 的走勢結果：r 是 evalPath('TW') 的結果（kiHit、kiAt＝第幾個月、kiDay＝那個月第幾個交易日）
+  function outcomeTW(k, p, path, r) {
+    const T = path.length, s = path[T - 1].close, B = pct(p.ki, 2);
+    const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
+    if (r.kiHit) {
+      const m = r.kiAt, d = r.kiDay, c = path[m - 1].days[d - 1], free = pay(k, p, s, false);
+      let h = `第 ${m} 個月第 ${d} 個交易日收盤 ${pct(c, 2)} ≤ 下限價 ${B} → <b>跌破下限價</b>：跌也賺的部分失效，到期跟直接持股一樣；期末 ${pp(s)} → 拿回 <b>${pct(r.total, 2)}</b>${tail(r.total)}${r.total < 1 ? `，虧 ${pct(1 - r.total, 2)}` : ''}。`;
+      if (s > p.ki && Math.abs(free - r.total) > 5e-5) h += `<br>如果期間沒跌破過，期末 ${pp(s)} 可以拿 ${pct(free, 2)}${free > r.total ? `，比現在多 ${pct(free - r.total, 2)}` : `，比現在少 ${pct(r.total - free, 2)}`}。`;
+      return h;
+    }
+    if (s >= 1) return `期間每天的收盤都在下限價 ${B} 以上，沒跌破過；期末 ${pp(s)}，漲 ${pct(s - 1, 1)} → 100% ＋ ${pct(p.up, 0)} × ${pct(s - 1, 1)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}。`;
+    return `期間每天的收盤都在下限價 ${B} 以上，沒跌破過；期末 ${pp(s)}，跌 ${pct(1 - s, 1)} → 100% ＋ ${pct(p.dn, 0)} × ${pct(1 - s, 1)} ＝ <b>${pct(r.total, 2)}</b>${tail(r.total)}${p.dn > 0 ? '：跌了也賺' : '：下跌參與率 0%，只拿回 100%'}。`;
+  }
   function outcome(k, p, path, r) {
+    if (isSf(k)) return outcomeSF(k, p, path, r);
+    if (isTw(k)) return outcomeTW(k, p, path, r);
+    if (isBen(k)) return outcomeBEN(k, p, path, r);
+    if (isDra(k)) return outcomeDRA(k, p, path, r);
     const T = path.length, s = path[T - 1].close, K = pct(p.strike, 2);
     const tail = (x) => `（每 10,000 美元拿回 ${money(FACE * x)} 美元）`;
     if (r.calledAt) {
@@ -1579,30 +2612,125 @@ const VERSION = 'v0.7';
   }
   // Stepdown FCN：同一條走勢在 Regular FCN（KO 一直是起點 KO）結果不一樣時補一句；KO 只會往下調，Regular FCN 只會比較晚出場或不出場
   function vsRegular(k, p, path, r) {
+    if (k === 'LB') {                                  // Lookback BEN：同一條走勢不回顧（Regular BEN）結果不一樣時補一句
+      const g = P.evalPath('BEN', Object.assign({}, p, { lookback: 0 }), path);
+      if (Math.abs(g.total - r.total) < 1e-12) return '';
+      return `<br>同一條走勢在 Regular BEN（期初價 100%，不回顧）s ＝ ${pp(g.perf)}，${g.shares ? `<b>交股</b>，價值 ${pp(g.total)}` : `拿 ${pp(g.total)}`}。`;
+    }
+    if (isDra(k)) {                                    // DRA：同一條走勢如果每天都算配息（Regular FCN，出場那個月也配滿）差多少
+      const full = p.coupon / 1200 * (r.calledAt || path.length);
+      if (full - r.coupons < 5e-5) return '';
+      return `<br>同一條走勢在 Regular FCN（每天都算配息${r.calledAt ? '，出場那個月也配滿' : ''}）配息 ${pct(full, 2)}，合計 ${pct(r.total - r.coupons + full, 2)}。`;
+    }
     if (k !== 'SD') return '';
     const g = P.evalPath('FCN', p, path);
     if (g.calledAt === r.calledAt) return '';
     return `<br>同一條走勢在 Regular FCN（KO 一直是 ${pct(p.ko, 2)}）${g.calledAt ? `第 ${g.calledAt} 個月才提前出場` : '不會提前出場'}，合計 ${pct(g.total, 2)}。`;
   }
-  function renderPaths(k, p) {
+  // DRA 的走勢範例：每天一個點（每月 21 個交易日）、月底畫圓點；最差那檔低於配息界限的交易日畫紅色底色（出場以後的不畫）
+  function renderPathsDRA(k, p) {
     const T = state[k].tenor, A = LOOK[k].accent;
-    const obs = fcnLike(k) ? Array.from({ length: T - 1 }, (_, i) => i + 1).filter((m) => m >= p.koStart) : p.obsMonths;
+    const obs = Array.from({ length: T - 1 }, (_, i) => i + 1).filter((m) => m >= p.koStart);
+    $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
+      const r = P.evalPath('DRA', p, path);
+      const endAt = r.calledAt ? r.calledAt - 1 + r.calledDay / path[r.calledAt - 1].days.length : null;
+      const pts = [[0, 100]], bands = [];
+      path.forEach((mo, m) => mo.days.forEach((d, j) => {
+        const n = mo.days.length, x = m + (j + 1) / n;
+        pts.push([x, d * 100]);
+        if (d >= p.barrier || (endAt != null && x > endAt + 1e-9)) return;
+        const last = bands[bands.length - 1];
+        if (last && Math.abs(last.x1 - (x - 1 / n)) < 1e-9) last.x1 = x; else bands.push({ x0: x - 1 / n, x1: x, color: '#c62828' });
+      }));
+      const all = path.flatMap((x) => x.days.map((d) => d * 100));
+      const lvls = [100, p.ko * 100, p.strike * 100, p.barrier * 100].concat(p.kiFreq !== '無' ? [p.ki * 100] : []);
+      const y0 = Math.floor((Math.min(...all, ...lvls) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...all, ...lvls) + 4) / 10) * 10;
+      const same = Math.round(p.strike * 100) === Math.round(p.barrier * 100);
+      const refs = [{ y: p.ko * 100, label: `KO ${pct(p.ko, 2)}`, color: A }];
+      if (Math.round(p.strike * 100) !== Math.round(p.ko * 100)) refs.push({ y: p.strike * 100, label: same ? `執行價＝配息界限 ${pct(p.strike, 2)}` : `執行價 ${pct(p.strike, 2)}`, color: '#c62828', dash: '5 3' });
+      if (!same) refs.push({ y: p.barrier * 100, label: `配息界限 ${pct(p.barrier, 2)}`, color: '#5d6b69', dash: '6 2' });
+      if (p.kiFreq !== '無') refs.push({ y: p.ki * 100, label: `KI ${pct(p.ki, 2)}`, color: '#ef6c00', dash: '2 3' });
+      const end = endAt == null ? T : endAt, ey = endAt == null ? path[T - 1].close : path[r.calledAt - 1].days[r.calledDay - 1];
+      const o = { tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs, bands, line: { pts, color: A, dots: Array.from({ length: T }, (_, m) => m + 1) }, endAt,
+        marks: [{ x: end, y: ey * 100, r: 5, text: '', color: r.calledAt ? A : (r.total < 1 ? '#c62828' : A) }], h: 190, w: 460,
+        xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 };
+      o.refs = E.placeLabels(refs, pts, o);
+      const svg = C.path(o);
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${svg}<div class="out">${outcome(k, p, path, r)}${vsRegular(k, p, path, r)}</div></div>`;
+    }).join('');
+  }
+  // 鯊魚鰭的走勢範例：每天一個點（每月 21 個交易日）、月底畫圓點；碰到障礙價那天標橘色大圓點，之後畫淡色（之後怎麼走都不影響拿回多少，到期才付）
+  function renderPathsSF(k, p) {
+    const T = state[k].tenor, A = LOOK[k].accent;
+    $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
+      const r = P.evalPath('SF', p, path);
+      const endAt = r.touched ? r.touchedAt - 1 + r.touchDay / path[r.touchedAt - 1].days.length : null;
+      const pts = [[0, 100]];
+      path.forEach((mo, m) => mo.days.forEach((d, j) => pts.push([m + (j + 1) / mo.days.length, d * 100])));
+      const all = pts.map((x) => x[1]), lvls = [100, p.bar * 100];
+      const y0 = Math.floor((Math.min(...all, ...lvls) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...all, ...lvls) + 4) / 10) * 10;
+      const refs = [{ y: p.bar * 100, label: `障礙價 ${pct(p.bar, 2)}`, color: A }, { y: 100, label: '期初＝履約價 100%', color: '#5d6b69', dash: '6 2' }];
+      const mx = endAt == null ? T : endAt, my = endAt == null ? path[T - 1].close : path[r.touchedAt - 1].days[r.touchDay - 1];
+      const o = { tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs: [], line: { pts, color: A, dots: Array.from({ length: T }, (_, m) => m + 1) }, endAt,
+        marks: [{ x: mx, y: my * 100, r: 5, text: '', color: r.touched ? '#ef6c00' : (r.total < 1 ? '#c62828' : A) }], h: 190, w: 460,
+        xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 };
+      o.refs = E.placeLabels(refs, pts, o);
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${C.path(o)}<div class="out">${outcome(k, p, path, r)}</div></div>`;
+    }).join('');
+  }
+  // Twin Win 的走勢範例：每天一個點（每月 21 個交易日）、月底畫圓點；跌破下限價那天標橘色大圓點，之後照常畫（跌破以後跟直接持股一樣，期末價決定拿回多少）
+  function renderPathsTW(k, p) {
+    const T = state[k].tenor, A = LOOK[k].accent;
+    $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
+      const r = P.evalPath('TW', p, path);
+      const pts = [[0, 100]];
+      path.forEach((mo, m) => mo.days.forEach((d, j) => pts.push([m + (j + 1) / mo.days.length, d * 100])));
+      const all = pts.map((x) => x[1]), lvls = [100, p.ki * 100];
+      const y0 = Math.floor((Math.min(...all, ...lvls) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...all, ...lvls) + 4) / 10) * 10;
+      const refs = [{ y: p.ki * 100, label: `下限價 ${pct(p.ki, 2)}`, color: A }, { y: 100, label: '期初 100%', color: '#5d6b69', dash: '6 2' }];
+      const marks = [{ x: T, y: path[T - 1].close * 100, r: 5, text: '', color: r.total < 1 ? '#c62828' : A }];
+      if (r.kiHit) marks.push({ x: r.kiAt - 1 + r.kiDay / path[r.kiAt - 1].days.length, y: path[r.kiAt - 1].days[r.kiDay - 1] * 100, r: 5, text: '', color: '#ef6c00' });
+      const o = { tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs: [], line: { pts, color: A, dots: Array.from({ length: T }, (_, m) => m + 1) }, endAt: null,
+        marks, h: 190, w: 460, xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 };
+      o.refs = E.placeLabels(refs, pts, o);
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${C.path(o)}<div class="out">${outcome(k, p, path, r)}</div></div>`;
+    }).join('');
+  }
+  function renderPaths(k, p) {
+    if (isSf(k)) { renderPathsSF(k, p); return; }
+    if (isTw(k)) { renderPathsTW(k, p); return; }
+    if (isDra(k)) { renderPathsDRA(k, p); return; }
+    const T = state[k].tenor, A = LOOK[k].accent, ben = isBen(k);
+    const obs = ben ? [] : fcnLike(k) ? Array.from({ length: T - 1 }, (_, i) => i + 1).filter((m) => m >= p.koStart) : p.obsMonths;
     const sd = k === 'SD';
     // Stepdown FCN 的 KO 畫成階梯線：每個能看 KO 的月份一段，以那個月為中心左右各半個月
     const kos = sd ? obs.map((m) => p.koSched[m - 1] * 100) : [];
     const stairs = sd ? [{ segs: obs.map((m, j) => [m - 0.5, m + 0.5, kos[j]]), color: A,
       label: `KO ${pct(kos[0] / 100, 2)}${kos.length > 1 && kos[kos.length - 1] !== kos[0] ? `→${pct(kos[kos.length - 1] / 100, 2)}` : ''}` }] : [];
     $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
-      const r = P.evalPath(kindOf(k), engP(p), path);
-      const vals = path.map((x) => x.close * 100).concat(path.filter((x) => x.low != null).map((x) => x.low * 100), [100, p.ko * 100, p.strike * 100], kos, fcnLike(k) && p.kiFreq !== '無' ? [p.ki * 100] : []);
+      const r = P.evalPath(kindOf(k), engP(p), path), Lb = ben ? r.lbInit : 1;
+      const lvls = ben ? [100, p.strike * 100 * Lb, p.barrier * 100 * Lb] : [100, p.ko * 100, p.strike * 100];
+      const vals = path.map((x) => x.close * 100).concat(path.filter((x) => x.low != null).map((x) => x.low * 100), lvls, kos, fcnLike(k) && p.kiFreq !== '無' ? [p.ki * 100] : []);
       const y0 = Math.floor((Math.min(...vals) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...vals) + 4) / 10) * 10;
-      const refs = sd ? [] : [{ y: p.ko * 100, label: `KO ${pct(p.ko, 2)}`, color: A }];
-      if (sd || Math.round(p.strike * 100) !== Math.round(p.ko * 100)) refs.push({ y: p.strike * 100, label: `${k === 'SU' ? 'Put Strike' : '執行價'} ${pct(p.strike, 2)}`, color: '#c62828', dash: '5 3' });
-      if (fcnLike(k) && p.kiFreq !== '無') refs.push({ y: p.ki * 100, label: `KI ${pct(p.ki, 2)}`, color: '#ef6c00', dash: '2 3' });
+      let refs;
+      if (ben) {
+        // 回顧期初價低於期初時，執行價、紅利門檻跟著往下移（100% 的那條就是回顧期初價那條線，不另外畫）；
+        // 標籤改放在最後一段下跌前面（第 T − 1 個月），執行價那條放線下面，不被走勢和終點壓到
+        const dn = Lb < 1, at = dn ? { lx: T - 1 } : {}, one = (x) => Math.abs(x - 1) < 1e-9;
+        const lab = (w, x) => (!dn ? `${w} ${pct(x, 2)}` : one(x) ? `${w}＝回顧期初價 ${pct(Lb, 1)}` : `${w} ${pct(x * Lb, 1)}（回顧期初價 × ${pct(x, 2)}）`);
+        refs = [Object.assign({ y: p.strike * 100 * Lb, label: lab('執行價', p.strike), color: '#c62828', dash: '5 3' }, at, dn && !one(p.strike) ? { below: true } : {})];
+        if (p.barrier > p.strike) refs.push(Object.assign({ y: p.barrier * 100 * Lb, label: lab('紅利門檻', p.barrier), color: A, dash: '2 3' }, at));
+        if (dn && !one(p.strike) && !one(p.barrier)) refs.push(Object.assign({ y: Lb * 100, label: `回顧期初價 ${pct(Lb, 1)}`, color: '#5d6b69', dash: '1 3' }, at));
+      } else {
+        refs = sd ? [] : [{ y: p.ko * 100, label: `KO ${pct(p.ko, 2)}`, color: A }];
+        if (sd || Math.round(p.strike * 100) !== Math.round(p.ko * 100)) refs.push({ y: p.strike * 100, label: `${k === 'SU' ? 'Put Strike' : '執行價'} ${pct(p.strike, 2)}`, color: '#c62828', dash: '5 3' });
+        if (fcnLike(k) && p.kiFreq !== '無') refs.push({ y: p.ki * 100, label: `KI ${pct(p.ki, 2)}`, color: '#ef6c00', dash: '2 3' });
+      }
+      const bands = k === 'LB' ? [{ x0: 0, x1: p.lookback, label: '回顧期間' }] : [];
       const pts = [[0, 100]].concat(path.map((x, m) => [m + 1, x.close * 100]));
       const lows = path.map((x, m) => (x.low != null ? [m + 0.5, x.low * 100] : null)).filter(Boolean);
       const end = r.calledAt || T;
-      const svg = C.path({ tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs, refs, stairs, line: { pts, color: A }, lows, endAt: r.calledAt || null,
+      const svg = C.path({ tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs, refs, stairs, bands, line: { pts, color: A }, lows, endAt: r.calledAt || null,
         marks: [{ x: end, y: path[end - 1].close * 100, r: 5, text: '', color: r.calledAt ? A : (r.total < 1 ? '#c62828' : A) }], h: 190, w: 460,
         xFmt: (m) => (m === 0 ? '期初' : T <= 6 ? `第 ${m} 月` : `${m}`), xLabel: T > 6 ? '第幾個月' : '', mb: T > 6 ? 34 : 26 });
       return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${svg}<div class="out">${outcome(k, p, path, r)}${vsRegular(k, p, path, r)}</div></div>`;
@@ -1611,24 +2739,34 @@ const VERSION = 'v0.7';
 
   // ---------- ⑤ 模型
   let gen = 0;
-  // ko 沒給就照條件（Stepdown FCN 是每期的 KO）；Stepdown FCN 的「對照」列給起點 KO（p.ko），算 KO 不調降時的結果
-  function mcOpts(k, p, vol, nPaths, seed, ko) {
+  // reg：「對照」列（Stepdown FCN 算 KO 不調降、Lookback BEN 算不回顧），其他條件、路徑數、種子都一樣
+  function mcOpts(k, p, vol, nPaths, seed, reg) {
     const v = state[k];
-    const o = { kind: kindOf(k), tenor: v.tenor, nUnder: +v.nUnder, corr: v.corr / 100, vol: vol / 100, ko: ko == null ? engKo(p) : ko, nPaths, seed,
-      rows: [{ strike: p.strike, coupon: v.coupon, leverage: p.leverage, ki: p.ki }] };
+    if (isSf(k)) return { kind: 'SF', tenor: v.tenor, vol: vol / 100, nPaths, seed, rows: [{ dir: p.dir, prot: p.prot, part: p.part, bar: p.bar, rebate: p.rebate }] };
+    if (isTw(k)) return { kind: 'TW', tenor: v.tenor, nUnder: +v.nUnder, corr: v.corr / 100, vol: vol / 100, nPaths, seed, rows: [{ up: p.up, dn: p.dn, ki: p.ki }] };
+    if (isBen(k)) {                                    // 回顧期間每天模擬一次；對照（不回顧）也用一樣的步數，亂數才一樣
+      return { kind: 'BEN', tenor: v.tenor, nUnder: +v.nUnder, corr: v.corr / 100, vol: vol / 100, nPaths, seed,
+        lookback: reg ? 0 : (p.lookback || 0), dailyMonths: p.lookback || 0,
+        // Recovery DCN：同一組路徑多算一列參與率 100%（漲超過紅利拿漲幅）當對照
+        rows: k === 'RD' ? [{ strike: p.strike, barrier: p.barrier, coupon: v.coupon, part: 0 }, { strike: p.strike, barrier: p.barrier, coupon: v.coupon, part: 1 }]
+          : [{ strike: p.strike, barrier: p.barrier, coupon: v.coupon, part: p.part }] };
+    }
+    const o = { kind: kindOf(k), tenor: v.tenor, nUnder: +v.nUnder, corr: v.corr / 100, vol: vol / 100, ko: reg ? p.ko : engKo(p), nPaths, seed,
+      rows: [Object.assign({ strike: p.strike, coupon: v.coupon, leverage: p.leverage, ki: p.ki }, isDra(k) ? { barrier: p.barrier } : {})] };
     if (!fcnLike(k)) o.obsMonths = p.obsMonths;
     else Object.assign(o, { kiFreq: p.kiFreq, koFreq: p.koFreq, koStart: p.koStart, memory: p.memory });
     return o;
   }
   function fairText(r, k) {
+    if (isBen(k)) return r.fairLow ? `0% 以下（不給紅利，這張票也值 ${pct(r.value0, 1)}）` : isFinite(r.fair) ? pct(r.fair / 100, 1) : '—（超過 300%，算不出來）';
     if (!(r.B > 1e-6) || !isFinite(r.fair)) return '—（幾乎不會提前出場，算不出紅利）';
     return `${pct(r.fair / 100, 1)}${fcnLike(k) ? '（年化）' : ''}${r.fair < -0.05 ? `（負的：不給${CWm[k]}這張票也值超過 99%）` : ''}`;
   }
-  // 調降後差幾個百分點（a 是調降、b 是不調降；比例用 scale 100，合理配息本來就是 %，用 1）：差不到 0.05 個百分點寫「一樣」
-  function ppDiff(a, b, scale = 100) {
+  // a 比 b 差幾個百分點（a 是調降／回顧、b 是對照；比例用 scale 100，合理配息本來就是 %，用 1）：差不到 0.05 個百分點寫「一樣」
+  function ppDiff(a, b, scale = 100, word = '調降後') {
     const d = (a - b) * scale;
     if (!isFinite(d)) return '';
-    return Math.abs(d) < 0.05 ? '，跟調降後一樣' : `，調降後${d > 0 ? '多' : '少'} ${(Math.round(Math.abs(d) * 10) / 10).toFixed(1).replace(/\.0$/, '')} 個百分點`;
+    return Math.abs(d) < 0.05 ? `，跟${word}一樣` : `，${word}${d > 0 ? '多' : '少'} ${(Math.round(Math.abs(d) * 10) / 10).toFixed(1).replace(/\.0$/, '')} 個百分點`;
   }
   // reg：Stepdown FCN 的對照（KO 不調降時的結果），null＝還在算，false＝算不出來
   function renderMain(k, p, res, n, reg) {
@@ -1645,23 +2783,152 @@ const VERSION = 'v0.7';
     if (fcnLike(k)) rows.splice(1, 0, ['發生 KI（沒出場時才算）', p.kiFreq === '無' ? '沒有 KI' : pp(r.pKi)]);
     const g = reg ? reg.rows[0] : null, wait = reg === null ? '…' : '—';
     if (k === 'SD') rows.splice(1, 0, ['對照：同條件但 KO 不調降（Regular FCN）的提前出場', g ? `${pp(g.pCallAll)}${ppDiff(r.pCallAll, g.pCallAll)}` : wait]);
+    if (isDra(k)) rows.push(['還沒出場的交易日裡，最差那檔在配息界限以上（有算配息）的比例', pp(r.pAcc)]);
     rows.push([`模型合理${CWp[k]}（讓這張票值 99%）`, `<b>${fairText(r, k)}</b>`]);
+    if (isDra(k)) {                                    // 同一次模擬、每天都算配息（Regular FCN）的合理配息：fairFull、Bfull
+      const f = { fair: r.fairFull, B: r.Bfull }, d = r.fair - r.fairFull, ok = r.B > 1e-6 && r.Bfull > 1e-6 && isFinite(d);
+      rows.push(['對照：同條件 Regular FCN（每天都算配息）的模型合理配息', `${fairText(f, k)}${ok ? (Math.abs(d) < 0.05 ? '，跟 DRA 一樣' : `，DRA ${d > 0 ? '高' : '低'} ${(Math.round(Math.abs(d) * 10) / 10).toFixed(1).replace(/\.0$/, '')} 個百分點`) : ''}`]);
+    }
     if (k === 'SD') rows.push(['對照：KO 不調降時的模型合理配息', g ? `${fairText(g, k)}${g.B > 1e-6 && r.B > 1e-6 ? ppDiff(r.fair, g.fair, 1) : ''}` : wait]);
     rows.push([`照第 ① 段的${CWs[k]}${pct(v.coupon / 100, 2)}，模型算這張票值`, `${pct(value / 100, 1)}（投資人付 100%）`]);
     $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%${+v.nUnder > 1 ? `、${v.nUnder} 檔、相關係數 ${v.corr}%` : ''}）</h3>` +
       `<div class="tw"><table class="t kvt"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
-      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑，同一組條件每次結果一樣；模型沒有算波動率微笑和發行商的資金成本，實際報價通常會比模型合理值高一點。</p>`;
+      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑${isDra(k) ? '（每天一步，對照列用同一組路徑算每天都配息）' : ''}，同一組條件每次結果一樣；模型沒有算波動率微笑和發行商的資金成本，實際報價通常會比模型合理值高一點。</p>`;
+  }
+  // Regular BEN、Lookback BEN 的 ⑤：沒有提前出場；reg＝Lookback BEN 的對照（不回顧時的結果），null＝還在算，false＝算不出來
+  // Recovery DCN 的對照（漲超過紅利拿漲幅）：同一組路徑，每一條拿回都不比 Recovery DCN 少，合理紅利一定比較低或一樣
+  const capDiff = (r, g) => (r.fairLow || g.fairLow || !isFinite(r.fair) || !isFinite(g.fair) ? ''
+    : r.fair - g.fair < 0.05 ? '（跟 Recovery DCN 差不到 0.1 個百分點）' : `（比 Recovery DCN 少 ${(Math.round((r.fair - g.fair) * 10) / 10).toFixed(1).replace(/\.0$/, '')} 個百分點）`);
+  function renderMainBEN(k, p, res, n, reg) {
+    const r = res.rows[0], v = state[k], rd = k === 'RD', g = rd ? res.rows[1] : reg ? reg.rows[0] : null, wait = reg === null ? '…' : '—';
+    const rows = [[`到期拿回本金加紅利（最差 ≥ ${rd ? '執行價' : '紅利門檻'}）`, `${pp(r.pBonus)}${p.part > 0 && r.pUp > 0.0005 ? `（其中漲幅比紅利多 ${pp(r.pUp)}）` : ''}`]];
+    if (p.barrier > p.strike) rows.push(['到期只拿回本金（執行價～紅利門檻）', pp(r.pPar)]);
+    rows.push(['到期交股（最差 ＜ 執行價）', r.pShares > 0.0005 ? `<b>${pp(r.pShares)}</b>（交股時平均 ${sgn(-r.avgLoss)}）` : '—']);
+    if (k === 'LB') rows.push(['對照：同條件但不回顧（Regular BEN）的交股機率', g ? `${pp(g.pShares)}${ppDiff(r.pShares, g.pShares, 100, '回顧後')}` : wait]);
+    rows.push(['模型合理紅利（讓這張票值 99%）', `<b>${fairText(r, k)}</b>`]);
+    if (rd) rows.push(['對照：漲超過紅利時拿漲幅（Regular BEN 參與率 100%）的模型合理紅利', g ? `${fairText(g, k)}${capDiff(r, g)}` : '—']);
+    if (k === 'LB') rows.push(['對照：不回顧時的模型合理紅利', g ? `${fairText(g, k)}${!r.fairLow && !g.fairLow && isFinite(r.fair) && isFinite(g.fair) ? ppDiff(r.fair, g.fair, 1, '回顧後') : ''}` : wait]);
+    rows.push([`照第 ① 段的紅利 ${pct(v.coupon / 100, 2)}，模型算這張票值`, `${pct(r.value, 1)}（投資人付 100%）`]);
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%${+v.nUnder > 1 ? `、${v.nUnder} 檔、相關係數 ${v.corr}%` : ''}）</h3>` +
+      `<div class="tw"><table class="t kvt"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
+      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑${k === 'LB' ? '（回顧期間每天一步，對照列用同一組亂數）' : rd ? '（對照列用同一組路徑）' : ''}，同一組條件每次結果一樣；模型沒有算波動率微笑和發行商的資金成本，實際報價通常會比模型合理值高一點。</p>` +
+      (rd && g && g.fairLow ? `<p class="hint mcnote">對照列 0% 以下：漲幅也給的那種，不給紅利就值超過 99%${+v.nUnder === 1 ? '（只連結一檔時一定這樣：到期拿回每個價位都不比直接持股少，模型不配股利）' : ''}。</p>` : '');
+  }
+  // 鯊魚鰭的 ⑤：碰到障礙價的機率、拿回多少；合理參與率＝（99% − 保本現值 − 補償 × 碰到時付 1 的現值）÷ 一個失效選擇權的現值；對照是同一組路徑算沒有障礙的一般選擇權
+  const sfFair = (r) => (r.fairLow ? '0% 以下（保本加補償就值 99% 以上）' : isFinite(r.fair) ? pct(r.fair / 100, 1) : '—');
+  function renderMainSF(k, p, res, n) {
+    const r = res.rows[0], v = state[k], up = p.dir > 0, opt = up ? '向上失效買權' : '向下失效賣權', word = up ? '漲' : '跌';
+    const left = 0.99 - r.bondPV - p.rebate * r.touchPV;
+    const rows = [
+      [`碰到障礙價（到期${p.rebate > 0 ? `拿保本＋補償 ${pct(p.prot + p.rebate, 2)}` : `只拿回保本 ${pct(p.prot, 2)}`}）`, pp(r.pTouch)],
+      [`沒碰到、到期有${word}（拿保本＋參與率 × ${word}幅）`, r.pGain > 0.0005 ? `${pp(r.pGain)}（平均${word} ${pct(r.avgMove, 1)}，拿回 ${pp(p.prot + p.part * r.avgMove)}）` : '—'],
+      [`沒碰到、到期沒有${word}（只拿回保本 ${pct(p.prot, 2)}）`, pp(r.pFlat)],
+    ];
+    if (p.prot < 1 || p.prot + p.rebate < 1) rows.push(['到期拿回不到 100%', `<b>${pp(r.pLoss)}</b>`]);
+    rows.push(['平均拿回', pp(r.avgPay)],
+      [`保本的現值（到期 ${pct(p.prot, 2)} 折回今天）`, pct(r.bondPV, 2)],
+      [`扣掉保本${p.rebate > 0 ? `和補償的成本（${pct(p.rebate * r.touchPV, 2)}）` : ''}，剩下能買選擇權的錢`, pct(left, 2)],
+      [`一個${opt}（履約價 100%，碰到 ${pct(p.bar, 2)} 就失效）的現值`, pct(r.optUnit, 2)],
+      ['模型合理參與率（讓這張票值 99%）', `<b>${sfFair(r)}</b>`],
+      [`對照：同樣的錢買沒有障礙的一般${up ? '買權' : '賣權'}（也沒有補償）的合理參與率`, isFinite(r.fairVan) ? `${pct(r.fairVan / 100, 1)}${isFinite(r.fair) && r.fair > r.fairVan ? '（比較低：障礙讓選擇權變便宜，同樣的錢買得多）' : ''}` : '—'],
+      [`照第 ① 段的參與率 ${pct(p.part, 0)}，模型算這張票值`, `${pct(r.value, 1)}（投資人付 100%）`]);
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%）</h3>` +
+      `<div class="tw"><table class="t kvt sfk"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
+      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑（每天一步，對照列用同一組路徑），同一組條件每次結果一樣；模型沒有算波動率微笑和發行商的資金成本，實際報價會跟模型不一樣（資金成本讓債券比較便宜，參與率通常會高一點）。</p>`;
+  }
+  // Twin Win 的 ⑤：跌破下限價的機率、拿回多少；合理上漲參與率＝1 ＋（99% − 持股現值 −（1 ＋ 下跌參與率）× 賣權現值）÷ 買權現值（都是向下失效、履約價 100%）
+  const twFair = (r) => (r.fairLow ? '0% 以下（上漲一點都不給，這張票也值超過 99%）' : isFinite(r.fair) ? pct(r.fair / 100, 1) : '—');
+  function renderMainTW(k, p, res, n) {
+    const r = res.rows[0], v = state[k], many = +v.nUnder > 1;
+    const rows = [
+      ['期間跌破下限價（到期跟直接持股一樣）', `<b>${pp(r.pKI)}</b>${r.pKI > 0.0005 ? `（跌破時期末平均 ${pp(r.avgKI)}）` : ''}`],
+      ['沒跌破、到期漲（拿 100% ＋ 上漲參與率 × 漲幅）', r.pUp > 0.0005 ? `${pp(r.pUp)}（平均漲 ${pct(r.avgUp, 1)}，拿回 ${pp(1 + p.up * r.avgUp)}）` : '—'],
+      ['沒跌破、到期跌（跌也賺：100% ＋ 下跌參與率 × 跌幅）', r.pDn > 0.0005 ? `${pp(r.pDn)}（平均跌 ${pct(r.avgDn, 1)}，拿回 ${pp(1 + p.dn * r.avgDn)}）` : '—'],
+      ['到期拿回不到 100%', r.pLoss > 0.0005 ? `<b>${pp(r.pLoss)}</b>（虧的時候平均 ${sgn(-r.avgLoss)}）` : '—'],
+      ['平均拿回', pp(r.avgPay)],
+      [`持股的現值（${many ? `${v.nUnder} 檔裡最差那檔` : '連結的那一檔'}，模型不配股利）`, pct(r.stockPV, 2)],
+      [`一個向下失效賣權的現值（履約價 100%）`, pct(r.putUnit, 2)],
+      [`一個向下失效買權的現值（履約價 100%）`, pct(r.callUnit, 2)],
+      [`上漲參與率 100% 時，這張票值（持股 ＋ ${+(1 + p.dn).toFixed(4)} 個賣權）`, pct(r.stockPV + (1 + p.dn) * r.putUnit, 1)],
+      ['模型合理上漲參與率（讓這張票值 99%）', `<b>${twFair(r)}</b>`],
+      [`照第 ① 段的上漲參與率 ${pct(p.up, 0)}，模型算這張票值`, `${pct(r.value, 1)}（投資人付 100%）`],
+    ];
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%${many ? `、${v.nUnder} 檔、相關係數 ${v.corr}%` : ''}）</h3>` +
+      `<div class="tw"><table class="t kvt sfk"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
+      `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑（每天一步），同一組條件每次結果一樣；模型不配股利、沒有算波動率微笑和發行商的資金成本，實際報價會跟模型不一樣。股利兩邊都有影響：投資人拿不到股利，持股那部分比較便宜；但股利也讓期末價的預期比較低、賣權比較貴，所以不一定讓上漲參與率變高。` +
+      `${!many && isFinite(r.fair) && r.fair < 100 ? '只連結一檔時，模型裡持股本身就值 100%，跌也賺的部分要用一部分上漲去換，所以合理上漲參與率低於 100%。' : ''}</p>`;
   }
   function renderSweep(k, vols, out, cur) {
     const head = `<tr><th>波動率</th>${vols.map((x) => `<th class="${x === cur ? 'hi' : ''}">${x}%</th>`).join('')}</tr>`;
     const row = (lab, fn) => `<tr><td>${lab}</td>${vols.map((x, i) => `<td class="num${x === cur ? ' hi' : ''}">${out[i] ? fn(out[i].rows[0]) : '…'}</td>`).join('')}</tr>`;
+    if (isSf(k)) {
+      // 合理參與率跟波動率不一定同方向（障礙價離期初很遠時很少碰得到，失效選擇權跟一般選擇權差不多，波動率越高反而越貴）：照算出來的形狀寫
+      const done = vols.map((x, i) => [x, out[i] && out[i].rows[0]]).filter(([, r]) => r && isFinite(r.fair)), { shape, iMin } = E.sweepShape(done.map(([, r]) => r.fair));
+      $(`${k}-sweep`).innerHTML = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
+        row('合理參與率', (r) => sfFair(r)) +
+        row('對照：沒有障礙', (r) => (isFinite(r.fairVan) ? pct(r.fairVan / 100, 1) : '—')) +
+        row('碰到障礙價機率', (r) => pp(r.pTouch)) +
+        row('沒碰到、有收益的機率', (r) => pp(r.pGain)) +
+        row('平均拿回', (r) => pp(r.avgPay)) +
+        `</tbody></table></div><p class="hint mcnote">${{
+          up: `波動率越高，越容易碰到障礙價，失效的選擇權越便宜，同樣的錢買得越多，合理參與率越高；但碰到障礙價、只拿${state[k].rebate > 0 ? '保本＋補償' : '回保本'}的機率也越高。沒有障礙的一般選擇權剛好相反，波動率越高越貴，參與率越低。`,
+          down: '障礙價離期初很遠時很少碰得到，失效的選擇權跟一般選擇權差不多：波動率越高越貴，合理參與率越低。',
+          dip: `波動率 ${done[iMin] && done[iMin][0]}% 左右合理參與率最低：比這個低時很少碰到障礙價，失效的選擇權跟一般選擇權差不多，波動率越高越貴、參與率越低；比這個高時越容易碰到障礙價，失效的選擇權越便宜，參與率越高。`,
+          mixed: '合理參與率跟著波動率上上下下：波動率越高，一般選擇權越貴，但碰到障礙價失效的機會也越大，兩邊互相拉扯。',
+        }[shape]}</p>`;
+      return;
+    }
+    if (isTw(k)) {
+      // 形狀只看算得出來、0% 以上的合理上漲參與率（0% 以下的另外說明）；照算出來的形狀寫
+      const v = state[k], many = +v.nUnder > 1, low = out.some((x) => x && x.rows[0].fairLow);
+      const done = vols.map((x, i) => [x, out[i] && out[i].rows[0]]).filter(([, r]) => r && isFinite(r.fair) && !r.fairLow), { shape, iMin } = E.sweepShape(done.map(([, r]) => r.fair));
+      // 0% 以下時怎麼辦：模型裡只有「提高下限價」「降低下跌參與率」一定讓合理上漲參與率變高（2026-12-25 算過：多連結幾檔、改波動率都可能更低）
+      const fix = v.twDn > 0 ? '提高下限價或降低下跌參與率' : '提高下限價';
+      $(`${k}-sweep`).innerHTML = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
+        row('合理上漲參與率', (r) => (r.fairLow ? '0% 以下' : isFinite(r.fair) ? pct(r.fair / 100, 1) : '—')) +
+        row('跌破下限價機率', (r) => pp(r.pKI)) +
+        row('沒跌破、跌也賺的機率', (r) => pp(r.pDn)) +
+        row('到期虧損機率', (r) => pp(r.pLoss)) +
+        row('平均拿回', (r) => pp(r.avgPay)) +
+        '</tbody></table></div>' +
+        (done.length > 1 ? `<p class="hint mcnote">${{
+          up: `波動率越高，越容易跌破下限價：向下失效的選擇權越便宜（跌破就沒了）${many ? '，連結好幾檔時最差那檔也越差、持股那部分越不值錢' : ''}，省下來的錢可以多給上漲，合理上漲參與率越高；但跌破下限價、變成跟直接持股一樣虧的機率也越高。`,
+          down: '波動率越高，合理上漲參與率反而越低：下限價離期初很遠時很少跌破，向下失效的選擇權跟一般選擇權差不多，波動率越高越貴。',
+          dip: `波動率 ${done[iMin] && done[iMin][0]}% 左右合理上漲參與率最低：比這個低時很少跌破下限價，選擇權跟一般的差不多，波動率越高越貴；比這個高時越容易跌破，失效的選擇權越便宜，參與率越高。`,
+          mixed: '合理上漲參與率跟著波動率上上下下：波動率越高，選擇權越貴，但跌破下限價失效的機會也越大，兩邊互相拉扯。',
+        }[shape]}</p>` : '') +
+        (low ? `<p class="hint mcnote">合理上漲參與率 0% 以下：上漲一點都不給，這張票也值超過 99%。很少跌破下限價時，賣權幾乎不會失效，跌也賺的部分很值錢；發行商不會用這組條件發行。在這個模型裡，${fix}才會讓上漲參與率回到 0% 以上；多連結幾檔反而更低（最差那檔更容易跌，賣權更值錢）。</p>` : '');
+      return;
+    }
+    if (isBen(k)) {
+      // Recovery DCN 的 state 沒有參與率（固定 0%）：part、stock 都是 false，照參與率 0% 的說法
+      const v = state[k], low = out.some((x) => x && x.rows[0].fairLow), part = v.part > 0;
+      // 只連結一檔、參與率 100%：不給紅利的到期拿回每個價位都不比持股少，模型不配股利，不管波動率多少都值超過 100%
+      const stock = +v.nUnder === 1 && v.part >= 100;
+      const why = stock ? '只連結一檔、參與率 100% 時，不給紅利的到期拿回在每個價位都不比直接持股少；模型不配股利，持股的價值就是 100%，所以不管波動率多少都不用給紅利。'
+        : `${k === 'LB' ? '回顧期間越長，回顧期初價帶給投資人的好處越大（先跌時執行價跟著往下移，漲幅也從低點算）；' : ''}波動率低時賣權幾乎不值錢${part ? '，漲幅又全部給投資人' : ''}。`;
+      // 讓紅利變高的調法，只列目前條件還能調、也調得動的
+      const fix = stock ? ['多連結幾檔', '降低參與率']
+        : [v.strike < 100 ? '提高執行價' : '', '換波動大的股票', +v.nUnder < 3 ? '多連結幾檔' : '', k === 'LB' ? '縮短回顧期間' : '', part ? '降低參與率' : ''].filter(Boolean);
+      $(`${k}-sweep`).innerHTML = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
+        row('合理紅利', (r) => (r.fairLow ? '0% 以下' : isFinite(r.fair) ? pct(r.fair / 100, 1) : '—')) +
+        row('拿到紅利機率', (r) => pp(r.pBonus)) +
+        row('交股機率', (r) => pp(r.pShares)) +
+        row('交股時平均', (r) => (r.pShares > 0.0005 ? sgn(-r.avgLoss) : '—')) +
+        '</tbody></table></div><p class="hint mcnote">波動率越高，投資人賣出的賣權越值錢，合理紅利越高；但交股的機率和交股時的跌幅也跟著變大。高紅利是用承擔更大的下跌風險換來的。</p>' +
+        (low ? `<p class="hint mcnote">合理紅利 0% 以下：不給紅利這張票就值超過 99%，發行商不會用這組條件發行。${why}` +
+          `實務上會${fix.slice(0, -1).join('、')}${fix.length > 1 ? '，或' : ''}${fix[fix.length - 1]}。</p>` : '');
+      return;
+    }
     $(`${k}-sweep`).innerHTML = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
       row(`合理${CWp[k]}${fcnLike(k) ? '（年化）' : ''}`, (r) => (r.B > 1e-6 && isFinite(r.fair) ? pct(r.fair / 100, 1) : '—')) +
+      (isDra(k) ? row('對照：Regular FCN 合理配息', (r) => (r.Bfull > 1e-6 && isFinite(r.fairFull) ? pct(r.fairFull / 100, 1) : '—')) + row('算配息的天數比例', (r) => pp(r.pAcc)) : '') +
       row('提前出場機率', (r) => pp(r.pCallAll)) +
       row('到期虧損機率', (r) => pp(r.pLoss)) +
       row('虧的時候平均', (r) => (r.pLoss > 0.0005 ? sgn(-r.avgLoss) : '—')) +
       (fcnLike(k) && state[k].kiFreq !== '無' ? row('發生 KI 機率', (r) => pp(r.pKi)) : '') +
       '</tbody></table></div><p class="hint mcnote">波動率越高，投資人賣出的賣權越值錢，合理紅利（配息）越高；但跌很深的機率也越高，到期虧損的機率和幅度跟著變大。高 coupon 是用承擔更大的下跌風險換來的。</p>' +
+      (isDra(k) ? '<p class="hint mcnote">DRA：波動率越高，跌到配息界限下面的日子越多（算配息的天數比例變低），票息要比 Regular FCN 高越多才划算。</p>' : '') +
       (out.some((x) => x && x.rows[0].fair < -0.05) ? `<p class="hint mcnote">合理${CWm[k]}是負的：波動率低的時候，${k === 'SB' && state.SB.strike < 100 ? `執行價 ${state.SB.strike}% 等於用期初價打折買股，這個折扣本身` : `投資人賣出的賣權幾乎不值錢，這張票不給${CWm[k]}也`}就值超過 99%，發行商不會用這組條件發行，實務上會提高執行價或換波動大的標的。</p>` : '');
   }
   function scheduleMC(k) {
@@ -1671,35 +2938,37 @@ const VERSION = 'v0.7';
     setTimeout(() => {
       if (my !== gen) return;
       const v = state[k], p = params(k);
-      const daily = fcnLike(k) && (v.kiFreq === '每日觀察' || v.koFreq === '每日觀察');
+      const daily = (fcnLike(k) && (v.kiFreq === '每日觀察' || v.koFreq === '每日觀察')) || k === 'LB' || isDra(k) || isTw(k), sf = isSf(k);
+      const show = isBen(k) ? renderMainBEN : sf ? renderMainSF : isTw(k) ? renderMainTW : renderMain;
       let main, n;
       try {
-        n = daily ? (+v.nUnder > 1 ? 24000 : 40000) : 100000;
+        n = sf ? 40000 : daily ? (+v.nUnder > 1 ? 24000 : 40000) : 100000;   // 鯊魚鰭只連結一檔、每天一步
         main = P.simulateSimple(mcOpts(k, p, v.vol, n, 7));
-        renderMain(k, p, main, main.n, null);
+        show(k, p, main, main.n, null);
       } catch (e) { box.innerHTML = `<p class="red">算不出來：${esc(e.message)}</p>`; box.classList.remove('busy'); sw.innerHTML = ''; sw.classList.remove('busy'); return; }
       box.classList.remove('busy');
-      const vols = [...new Set([20, 40, 60, 80, 100, v.vol])].sort((a, b) => a - b);
+      // 鯊魚鰭多連指數、黃金、匯率，波動率比較低；Twin Win 常連指數或大型股
+      const vols = [...new Set((sf ? [10, 15, 20, 30, 40] : isTw(k) ? [15, 20, 30, 40, 50] : [20, 40, 60, 80, 100]).concat([v.vol]))].sort((a, b) => a - b);
       const out = vols.map(() => null);
       let i = 0;
       const step = () => {
         if (my !== gen) return;
         if (i >= vols.length) { sw.classList.remove('busy'); return; }
-        out[i] = vols[i] === v.vol ? main : P.simulateSimple(mcOpts(k, p, vols[i], daily ? 8000 : 30000, 11));
+        out[i] = vols[i] === v.vol ? main : P.simulateSimple(mcOpts(k, p, vols[i], sf ? 20000 : daily ? 8000 : 30000, 11));
         i++;
         renderSweep(k, vols, out, v.vol);
         setTimeout(step, 0);
       };
       const sweep = () => { renderSweep(k, vols, out, v.vol); setTimeout(step, 0); };
-      if (k !== 'SD') { sweep(); return; }
-      // Stepdown FCN：先畫目前條件，下一輪用同樣的路徑數和種子算 KO 不調降的對照，補上後才做「只改波動率」那張表
+      if (k !== 'SD' && k !== 'LB') { sweep(); return; }
+      // Stepdown FCN、Lookback BEN：先畫目前條件，下一輪用同樣的路徑數和種子算對照（KO 不調降／不回顧），補上後才做「只改波動率」那張表
       renderSweep(k, vols, out, v.vol);
       setTimeout(() => {
         if (my !== gen) return;
         let reg;
-        try { reg = P.simulateSimple(mcOpts(k, p, v.vol, n, 7, p.ko)); } catch (e) { reg = false; }
+        try { reg = P.simulateSimple(mcOpts(k, p, v.vol, n, 7, true)); } catch (e) { reg = false; }
         if (my !== gen) return;
-        renderMain(k, p, main, main.n, reg);
+        show(k, p, main, main.n, reg);
         sweep();
       }, 0);
     }, 150);
@@ -1715,7 +2984,8 @@ const VERSION = 'v0.7';
     renderPaths(k, p);
     const corrF = $(`${k}-corr`);
     if (corrF) corrF.closest('.f').hidden = state[k].nUnder === '1';
-    E.DYNAMIC.forEach((d) => { const el = $(`${k}-${d}`); if (el) el.title = E.rangeText(d, state[k]); });
+    // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價）
+    FIELDS[k].forEach((f) => { const el = $(`${k}-${f}`); if (el && el.tagName === 'INPUT') el.title = E.rangeText(f, state[k], k); });
     if (!opts.cursorOnly) scheduleMC(k);
   }
   function syncInputs(k) {
@@ -1785,16 +3055,25 @@ const VERSION = 'v0.7';
     const el = e.target, k = el.dataset.k, key = el.dataset.key;
     if (!k || !key) return;
     if (key === 'kiAssume') { state[k].kiAssume = el.value === 'no' ? 'no' : 'yes'; render(k, { cursorOnly: true }); save(); return; }
-    const c = clamp(key, el.value, state[k]);
+    const c = clamp(key, el.value, state[k], k);
     if (c === null) return;                        // 打到一半（空白、負號）先不動
+    const prev = state[k][key];
     // 打字時，打的字剛好是範圍內的數字才算；離開輸入框（change）時照範圍改好
     if (el.tagName === 'SELECT' || e.type === 'change' || String(c) === el.value.trim()) state[k][key] = c; else return;
-    if (key === 'tenor') {                         // 觀察頻率、觀察日、起始月最多到天期 − 1，輸入框也跟著改
+    if (key === 'tenor') {                         // 觀察頻率、觀察日、起始月、回顧期間最多到天期 − 1，輸入框也跟著改
       E.DYNAMIC.forEach((d) => {
         if (!(d in state[k])) return;
-        state[k][d] = clamp(d, state[k][d], state[k]) || 1;
+        state[k][d] = clamp(d, state[k][d], state[k], k) || 1;
         const x = $(`${k}-${d}`); if (x) x.value = state[k][d];
       });
+    }
+    if (key === 'strike' && 'barrier' in state[k]) {   // 紅利門檻不能低於執行價：本來跟執行價一樣就跟著改，不一樣就照新的範圍改好
+      state[k].barrier = state[k].barrier === prev ? c : clamp('barrier', state[k].barrier, state[k], k);
+      const x = $(`${k}-barrier`); if (x) x.value = state[k].barrier;
+    }
+    if (key === 'strike' && 'cpnBar' in state[k] && state[k].cpnBar === prev) {   // DRA：配息界限本來跟執行價一樣就跟著改（不一樣就不動）
+      state[k].cpnBar = clamp('cpnBar', c, state[k], k);
+      const x = $(`${k}-cpnBar`); if (x) x.value = state[k].cpnBar;
     }
     if (e.type === 'change') el.value = state[k][key];
     render(k, { cursorOnly: key === 's' });
@@ -1823,7 +3102,7 @@ const VERSION = 'v0.7';
     }));
     $('home-body').innerHTML = homeHTML();
     KINDS.forEach(syncInputs);
-    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#help 可以直接開那一頁
+    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#help 可以直接開那一頁
     showTab(TABS.includes(h) ? h : 'home');         // 打開一律先到首頁；網址有 #SB 這類就到那一頁
     window.addEventListener('hashchange', () => { const x = location.hash.slice(1) || 'home'; if (TABS.includes(x) && x !== state.tab) showTab(x); });
   }
