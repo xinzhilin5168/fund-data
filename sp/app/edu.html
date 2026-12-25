@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v1.2">
-<title>結構型商品報酬函數教學 v1.2</title>
+<meta name="spc-app" content="edu v1.3">
+<title>結構型商品報酬函數教學 v1.3</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -266,11 +266,11 @@ ul.home-links li span{margin-left:10px}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.2　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.3　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v1.2</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.3</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -313,12 +313,12 @@ ul.home-links li span{margin-left:10px}
     </ul>
     <h3>到期公式的依據</h3>
     <ul>
-      <li>Super Bull：東方匯理（Crédit Agricole CIB Financial Solutions）範本產品說明書 XS3356333933。沒提前出場時，期末價 ≥ 執行價拿現金「面額 × 期末價 ÷ 執行價」，低於執行價交「面額 ÷ 執行價」股，兩段價值都是 s ÷ 執行價。紅利一次付、每個觀察日一樣，觀察日從發行日起算，期末評價日不是提前出場日。</li>
-      <li>Shooting Up：同一家的範本產品說明書 XS3573193151。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
+      <li>Super Bull：法國一家銀行的範本產品說明書。沒提前出場時，期末價 ≥ 執行價拿現金「面額 × 期末價 ÷ 執行價」，低於執行價交「面額 ÷ 執行價」股，兩段價值都是 s ÷ 執行價。紅利一次付、每個觀察日一樣，觀察日從發行日起算，期末評價日不是提前出場日。</li>
+      <li>Shooting Up：同一家銀行的範本產品說明書。期初以上拿本金＋參與率 × 漲幅（不封頂）；Put Strike ～ 期初之間拿回本金；低於 Put Strike 交「面額 ÷ Put Strike 價」股。</li>
       <li>Regular FCN：照組合器的結構設定（保守／標準／積極）。實際條件以每一檔的產品說明書為準。</li>
       <li>Stepdown FCN：到期規則跟 Regular FCN 一樣，只差在提前出場價每期調降（說明書寫「自動提前到期贖回價格每期遞減」）；範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
-      <li>Regular BEN：台灣一檔 Regular BEN 的產品說明書（到期最差那檔 ≥ 執行價領現金：面額 ×〔100% ＋ 最大值（紅利配息率，參與率 ×（期末 ÷ 期初 − 100%））〕；低於執行價用執行價換算股數實物交割），加上法國巴黎（BNP Paribas）香港的產品手冊（2026-01-20 版）的三段式寫法：紅利門檻可以高於執行價，中間那段只拿回面額。不配息、不提前出場、沒有下限價。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
-      <li>Lookback BEN：同一份法國巴黎香港產品手冊：期初價換成回顧期初價（期初價和回顧期間每天收盤的最低價），每一檔各自算，執行價、紅利門檻、交股股數都用它算，最差那檔也用它選。各家寫法可能不一樣，以每一檔的產品說明書為準。</li>
+      <li>Regular BEN：台灣一檔 Regular BEN 的產品說明書（到期最差那檔 ≥ 執行價領現金：面額 ×〔100% ＋ 最大值（紅利配息率，參與率 ×（期末 ÷ 期初 − 100%））〕；低於執行價用執行價換算股數實物交割），加上香港一份銀行的產品手冊（2026-01 版）的三段式寫法：紅利門檻可以高於執行價，中間那段只拿回面額。不配息、不提前出場、沒有下限價。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
+      <li>Lookback BEN：同一份香港產品手冊：期初價換成回顧期初價（期初價和回顧期間每天收盤的最低價），每一檔各自算，執行價、紅利門檻、交股股數都用它算，最差那檔也用它選。各家寫法可能不一樣，以每一檔的產品說明書為準。</li>
       <li>DRA：台灣四份區間累計配息（記憶式自動提前出場）股權連結商品的中文產品說明書（2024-12）、一份銀行的連結股權自動贖回結構型商品說明書範本，加上香港一份每日累計配息股票掛鈎投資的產品手冊（2026-07 版）和香港投資者及理財教育委員會的說明。每期配息＝面額 × 年化配息率 ÷ 12 ×（每一檔都收在配息界限以上的交易日數 ÷ 該期交易日數），週末假日不算；提前出場那一期只數到出場那天（含），分母照整期；記憶式出場是每一檔各自曾經收在出場價以上就記住，全部記住那天出場；到期規則跟 Regular FCN 一樣。說明書裡常見第 1 期固定配息（不看天數），這頁先照每期都看天數算；跌破下限價有的寫「小於」、有的寫「小於或等於」，這頁用「小於或等於」。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
       <li>看多型、看空型鯊魚鰭：香港一份零售產品手冊（2026-07 版）、瑞士幾份條款表和商品頁、瑞士結構型商品協會（SSPA）分類表的 1130「Capital Protection Note with Barrier」、美國 SEC 給投資人的說明，寫法都一樣：到期拿回＝保本比例 ＋（沒碰過障礙價：參與率 × 漲幅，沒漲就是 0；碰過：補償），看空型對稱（跌幅）。各家不一樣的地方，這頁先選一種：剛好等於障礙價算碰到（多數文件這樣寫）；每天看收盤（瑞士的條款表多是盤中隨時看，比較容易碰到）；保本比例低於 100% 用「到期至少拿回保本比例」的寫法；只連結一檔、履約價 100%、碰到障礙價也是到期才付。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
       <li>Twin Win：歐洲結構型投資產品協會（EUSIPA）和瑞士結構型商品協會（SSPA）分類表的 1340「Twin-Win Certificate」、德國一家銀行在義大利發行的兩份最終條款（2011、2012）、香港一份銀行的結構型商品手冊（2017-11）、瑞士一份條款表、美國 SEC 上一份「Dual Directional」定價補充文件（2026-12）。寫法都一樣：期間沒跌破過下限價，到期漲了拿 100% ＋ 上漲參與率 × 漲幅、跌了拿 100% ＋ 下跌參與率 × 跌幅；跌破過就跟直接持股一樣（1:1）。各家不一樣的地方，這頁先選一種：每天看收盤（有的盤中隨時看，也有只看期末一天的）；剛好等於下限價算跌破；沒有提前出場、上漲不封頂（香港那份手冊有每月看的提前出場，SEC 那份有上漲上限）；可以連結 1～3 檔看最差那檔。範例按鈕是示意數字，實際條件以每一檔的產品說明書為準。</li>
@@ -340,7 +340,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v1.2</td><td>2026-12-25</td><td>加 Recovery DCN（首頁表格「紅利連結股票」那一格）：不配息、不提前出場、到期只看一次；條件是天期、執行價 Strike（預設 100%）、紅利 Coupon；到期最差那檔在執行價以上拿 100% ＋ 紅利（漲再多也一樣），低於執行價交股。公開文件找不到這個名稱，照 Recovery Coupon Note、Digital Coupon Note 的寫法做，等於參與率 0%、紅利門檻＝執行價的 Regular BEN，算法沒有改；④ 有一條「先跌破執行價、期末漲回來」的走勢（只看期末）；⑤ 多一列對照：漲超過紅利時拿漲幅（Regular BEN 參與率 100%）的合理紅利；首頁表格的 Recovery DCN 按鈕可以點了。其他十頁不變。</td></tr>
+      <tbody><tr><td>v1.3</td><td>2026-12-25</td><td>說明頁「到期公式的依據」的 Super Bull、Shooting Up、Regular BEN、Lookback BEN 四條不寫銀行名稱和說明書編號，跟其他結構的寫法一樣；算法和其他頁都沒改。</td></tr>
+      <tr><td>v1.2</td><td>2026-12-25</td><td>加 Recovery DCN（首頁表格「紅利連結股票」那一格）：不配息、不提前出場、到期只看一次；條件是天期、執行價 Strike（預設 100%）、紅利 Coupon；到期最差那檔在執行價以上拿 100% ＋ 紅利（漲再多也一樣），低於執行價交股。公開文件找不到這個名稱，照 Recovery Coupon Note、Digital Coupon Note 的寫法做，等於參與率 0%、紅利門檻＝執行價的 Regular BEN，算法沒有改；④ 有一條「先跌破執行價、期末漲回來」的走勢（只看期末）；⑤ 多一列對照：漲超過紅利時拿漲幅（Regular BEN 參與率 100%）的合理紅利；首頁表格的 Recovery DCN 按鈕可以點了。其他十頁不變。</td></tr>
       <tr><td>v1.1</td><td>2026-12-25</td><td>加 Twin Win：不配息、不提前出場、不保本；條件是天期、上漲參與率、下跌參與率、下限價（每日觀察）；② 到期公式分「沒跌破過／跌破過下限價」；③ 拆成直接持股＋向下失效賣權＋向下失效買權，可以切換有沒有跌破過下限價；④ 情境表分「沒跌破過／跌破過（＝直接持股）」兩欄，四條走勢範例是每天的收盤，跌破下限價那天標橘色；⑤ 跌破下限價的機率、持股和選擇權的現值、模型合理上漲參與率（可以連結 1～3 檔）；首頁表格的 Twin Win 按鈕可以點了。</td></tr>
 <tr><td>v1.0</td><td>2026-12-25</td><td>加看多型、看空型鯊魚鰭（Bullish／Bearish Shark-Fin）：只連結一檔、不配息、不提前結束；條件是天期、保本比例、參與率、障礙價（每日觀察）、碰到障礙的補償；② 到期公式分「碰過／沒碰過障礙價」；③ 拆成債券＋失效選擇權＋觸及給付，可以切換有沒有碰過障礙價，x 軸照障礙價放寬；④ 情境表分「沒碰過／碰過」兩欄，四條走勢範例是每天的收盤，碰到障礙價那天標橘色；⑤ 碰到障礙價的機率、模型合理參與率、同樣的錢買沒有障礙的選擇權的參與率（同一次模擬）；首頁表格的看多型、看空型鯊魚鰭按鈕可以點了。</td></tr>
       <tr><td>v0.9</td><td>2026-12-25</td><td>加 DRA（區間累計配息）：條件跟 Regular FCN 一樣，多一欄配息界限 Coupon Barrier；② 每月配息照「在配息界限以上的交易日數 ÷ 當月交易日數」打折，提前出場那個月只數到出場那天；④ 四條走勢範例改成每天的收盤（圓點是月底），不算配息的交易日有紅色底色，每條都跟 Regular FCN 的配息對照；⑤ 多兩列：算配息的天數比例、同條件 Regular FCN 的合理配息（同一次模擬）；首頁表格的 DRA 按鈕可以點了。</td></tr>
@@ -356,10 +357,10 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.2 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.3 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
-// 到期公式照東方匯理範本說明書（Super Bull XS3356333933、Shooting UP XS3573193151）；FCN 沿用組合器的結構設定。
+// 到期公式照一家銀行的範本產品說明書（Super Bull、Shooting UP）；FCN 沿用組合器的結構設定。
 // 測試：tests/payoff.test.mjs；蒙地卡羅跟 tests/payoff_ref.py（Python 參考版，分開寫）對答案。
 // KO 可以每期不同（0.2 起，Stepdown FCN 用）：FCN 的 ko 給陣列，ko[m-1]＝第 m 期的 KO；給一個數字時結果跟 0.1 逐位一樣。
 // BEN（0.3 起，教學頁 Regular BEN、Lookback BEN 用）：不配息、不提前出場，到期只看一次；lookback＝回顧月數（0＝不回顧）。模型只有教學頁的 simulateSimple 能算。
@@ -1991,7 +1992,7 @@ if (typeof module !== 'undefined') module.exports = SPEduCore;
 // 看多型（SFU）、看空型（SFD）鯊魚鰭共用畫面（isSf）：只連結一檔、不配息、不提前結束，②～⑤ 另外寫；③ 的切換是「期間有沒有碰到障礙價」（state.kiAssume）；傳給算法當 SF（p.dir 分方向）。
 // Twin Win（TW，isTw）：不配息、不提前出場、不保本，②～⑤ 另外寫；③ 拆成持股和向下失效選擇權，切換是「期間有沒有跌破下限價」（state.kiAssume）；傳給算法就是 TW。
 // Recovery DCN（RD）跟 Regular BEN 共用畫面（isBen）：參與率 0%、紅利門檻＝執行價；②④⑤ 的說法另外寫幾句，⑤ 同一次模擬多算一列「漲超過紅利拿漲幅」（參與率 100%）當對照。
-const VERSION = 'v1.2';
+const VERSION = 'v1.3';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
