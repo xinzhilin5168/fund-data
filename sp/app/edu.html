@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v1.10">
-<title>結構型商品報酬函數教學 v1.10</title>
+<meta name="spc-app" content="edu v1.11">
+<title>結構型商品報酬函數教學 v1.11</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -268,11 +268,11 @@ ul.home-links li span{margin-left:10px}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.10　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.11　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v1.10</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.11</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -291,8 +291,8 @@ ul.home-links li span{margin-left:10px}
 <section id="tab-help" class="help" hidden>
   <div class="card flow">
     <h2>這頁在做什麼</h2>
-    <p>用同一套算法，把十九種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster 是參與率，Twin Win 是上漲參與率，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
-    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）可以直接開那一頁。</p>
+    <p>用同一套算法，把二十種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster、保本FLN與QIS 是參與率，Twin Win 是上漲參與率，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）、<code>#FQ</code>（保本FLN與QIS）可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
@@ -302,11 +302,11 @@ ul.home-links li span{margin-left:10px}
       <li><b>KO 每期調降</b>（Stepdown FCN、Stepdown Snowball 的 KO Step Down）：提前出場價每過一期少這麼多，例如 100%、96%、92%…，越後面越容易提前出場；Stepdown FCN 填 0 就跟 Regular FCN 一樣，Stepdown Snowball 最低降到執行價就不再降。公開文件的「Stepdown」大多指提前出場價調降；也有銀行拿來指票息調降，詢價前要看清楚。</li>
       <li><b>KI</b>（Regular FCN、Stepdown FCN、DRA、FCN with Upside、Bullet FCN、Stepdown Snowball 的下限價）：曾經跌到 KI 以下，到期又低於執行價才交股；沒碰過 KI 就拿回本金。Stepdown Snowball 沒提前出場、期間跌破過 KI，累積的票息也全部沒有（期末漲回執行價以上也一樣）。</li>
       <li><b>配息界限</b>（DRA 的 Coupon Barrier）：每個交易日看最差那檔的收盤，在配息界限以上（含）那天才累計配息，每月配息＝年化配息率 ÷ 12 × 算配息的天數 ÷ 當月交易日數。通常跟執行價一樣；有的說明書叫「區間下限價」，跟會交股的下限價（KI）是兩回事。</li>
-      <li><b>參與率</b>（Shooting Up 的 Call Leverage、Regular BEN、Lookback BEN 和 Booster 的 Participation）：Shooting Up 是期初以上的漲幅乘上這個倍數，不封頂；Regular BEN、Lookback BEN 是漲幅乘上參與率跟紅利比，取多的，0% 叫 Digital BEN；Booster 是期末比期初漲時拿 100% ＋ 參與率 × 漲幅，通常超過 100%（150%、200%），是用「跌破執行價要交股」和漲幅上限換來的；看多型、看空型鯊魚鰭（Participation）是沒碰過障礙價時，漲幅（看空是跌幅）乘上這個倍數，最多算到障礙價。</li>
+      <li><b>參與率</b>（Shooting Up 的 Call Leverage、Regular BEN、Lookback BEN 和 Booster 的 Participation）：Shooting Up 是期初以上的漲幅乘上這個倍數，不封頂；Regular BEN、Lookback BEN 是漲幅乘上參與率跟紅利比，取多的，0% 叫 Digital BEN；Booster 是期末比期初漲時拿 100% ＋ 參與率 × 漲幅，通常超過 100%（150%、200%），是用「跌破執行價要交股」和漲幅上限換來的；看多型、看空型鯊魚鰭（Participation）是沒碰過障礙價時，漲幅（看空是跌幅）乘上這個倍數，最多算到障礙價。保本FLN與QIS（Participation）是期末評價日比期初高時，漲幅乘上這個倍數加在保本比例上，不封頂；連結量化策略指數時常見 175%～250%，看起來很高，是因為指數每天先扣利率和扣減，買權比較便宜（第 ⑤ 段「只改扣減」那張表）。</li>
       <li><b>紅利門檻</b>（Regular BEN、Lookback BEN 的 Coupon Barrier）：到期最差那檔在這個價格以上才拿得到紅利，通常跟執行價一樣；比執行價高時，中間那段只拿回本金。</li>
       <li><b>回顧期初價</b>（Lookback BEN）：期初價和回顧期間每天收盤裡最低的那一個，每一檔各自算；執行價、紅利門檻、交股股數和漲跌都用它算，最差那檔也用它選。</li>
       <li><b>紅利</b>（Regular BEN、Lookback BEN 的 Bonus Coupon、Recovery DCN 的 Coupon）：到期最差那檔在紅利門檻（Recovery DCN 是執行價）以上一次拿的比例，不年化。Regular BEN、Lookback BEN 漲幅乘上參與率比較多時拿漲幅；Recovery DCN 漲再多也只拿這筆（報酬封頂），期間跌多少都沒關係，只看期末。</li>
-      <li><b>保本比例</b>（鯊魚鰭、Digital PGN 的 Capital Protection）：到期至少拿回面額的這個比例，說明書可能叫「下限比率」。低於 100% 時最多虧 100% − 保本比例；這頁只做「到期至少拿回保本比例」這種寫法，另一種「沒碰過障礙價時照漲跌一比一虧、最多虧到保本比例」沒有做。保本只在到期，而且要發行機構沒有違約；在台灣，封閉式境外結構型商品賣給一般投資人要到期保本 100%，低於 100% 的只能賣專業投資人。</li>
+      <li><b>保本比例</b>（鯊魚鰭、Digital PGN、保本FLN與QIS 的 Capital Protection）：到期至少拿回面額的這個比例，說明書可能叫「下限比率」。低於 100% 時最多虧 100% − 保本比例；這頁只做「到期至少拿回保本比例」這種寫法，另一種「沒碰過障礙價時照漲跌一比一虧、最多虧到保本比例」沒有做。保本FLN與QIS 期末沒有比期初高就只拿保本比例；低於 100% 時，損益兩平是 100% ＋（100% − 保本比例）÷ 參與率。保本只在到期，而且要發行機構沒有違約；在台灣，封閉式境外結構型商品賣給一般投資人要到期保本 100%，低於 100% 的只能賣專業投資人。</li>
       <li><b>PGN</b>（Principal Guaranteed Note）：保本型票券，到期至少拿回保本比例的本金。Digital PGN 是到期保本、期末達標再多拿一筆固定收益的那種。</li>
       <li><b>觸發價</b>（Digital PGN 的 Digital Barrier）：到期最差那檔的期末價在觸發價以上（含）就算達標，只看期末那一天；說明書可能叫「行使價」「參考水平」，也有寫絕對價位的（例如匯率 7.80）。跟 Twin Win 說明書裡叫「觸發價」的下限價是兩回事。</li>
       <li><b>達標收益、保底收益</b>（Digital PGN 的 Digital Coupon、Minimum Coupon）：達標時到期多拿的收益、沒達標也拿得到的收益（常見 0），都是整段期間的總額，到期一次給，不年化（條件下面有換算的年化）；跟漲多少無關。保本和保底的錢先扣掉，剩下的才拿去買數位選擇權，所以保底越高，達標收益越低。</li>
@@ -329,6 +329,10 @@ ul.home-links li span{margin-left:10px}
       <li><b>提前出場價</b>（KO ELN 的 Knock-out Price）：第 1 個交易日起每天看最差那檔的收盤，收在提前出場價以上（含）就提前出場，拿回 100%（實際多半 2 個營業日後付，這頁當天付）；期末那天才碰到，算到期拿回 100%，不算提前出場。跟 Regular FCN 的 KO 意思相反：Regular FCN 提前出場，之後的配息就停了；KO ELN 的收益在期初就用折價給了，提前出場是提早拿到全部的收益，對投資人有利。</li>
       <li><b>年化</b>（KO ELN）：報酬 × 365 ÷ 持有的日曆天數，單利。這頁 1 個交易日算 365 ÷ 252 天（1 個月 21 個交易日，約 30.4 天）。賺的錢不管哪一天拿回都一樣，越早拿回，持有天數越少，年化越高；年化高不代表賺得多，出場以後錢要再找地方投資。虧的時候不換算年化，看報酬就好：天期短，虧損換成年化會放大很多（1 個月虧 10% 換成年化約 −120%）。</li>
       <li><b>損益兩平</b>（KO ELN）：沒提前出場時，期末價 s ＝ 執行價 × 發行價（K × P）。這時拿到的股票價值 s ÷ K 剛好等於付的錢 P；期末低於這裡就虧，股價跌到接近 0 時，付的錢幾乎全部虧掉。</li>
+      <li><b>量化策略指數（QIS）</b>（保本FLN與QIS 的連結標的 Underlying）：Quantitative Investment Strategy，銀行照固定規則編的指數，規則事先公布、每天照算，不是經理人自己決定。掛在保本票據上的多半是「波動率控制＋超額報酬（ER）＋扣減」疊在一起。指數公布的回測（指數開始算以前的數字）不是真實績效。</li>
+      <li><b>波動率控制</b>（Volatility Control）：每天看過去一段時間的波動，波動大就少放股票、多放現金，波動小就多放股票（常見上限 125%～150%），讓指數的波動接近目標（例如 5%、7%）。第 ⑤ 段的模型把指數當成波動率剛好等於目標。</li>
+      <li><b>超額報酬（ER）指數</b>（Excess Return）：每天先扣掉短期利率的指數，漲幅等於「股票的漲幅 − 利率」，跟借錢買股票一樣。第 ⑤ 段的模型裡股票平均每年漲 4%（跟利率一樣），扣完利率就平均不漲不跌。</li>
+      <li><b>扣減</b>（Decrement，第 ⑤ 段的「指數扣減」）：每年再從指數固定扣的比例（例如 2%，每天照天數扣）。扣減讓指數長期落後原本的股票指數，買權比較便宜，參與率可以給得比較高；但標的也被扣掉了，參與率高不代表賺得多。只有連結量化策略指數時才有這一格。</li>
       <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利。Accumulator、Decumulator 的「銀行收最高名義金額 1%」包成票券時就等於 Reoffer 99%。</li>
     </ul>
     <h3>到期公式的依據</h3>
@@ -352,6 +356,8 @@ ul.home-links li span{margin-left:10px}
       <li>Accumulator、Decumulator 在台灣：包成境外結構型商品（票券）時，到期不保本，依台灣《境外結構型商品管理規則》（修正 106-03-03）第 18 條不能賣給一般投資人，只能依第 17 條賣給專業投資人（也不能連結台股）。不包成票券的 OTC 合約不是境外結構型商品；《銀行辦理衍生性金融商品業務內部作業制度及程序管理辦法》（修正 114-05-06）第 25-1 條規定銀行不得跟自然人客戶承作「複雜性高風險商品」（第 2 條的定義：結算或比價期數超過 3 期、隱含賣出選擇權），OTC 累計合約每月交割、投資人賣出選擇權，應該符合這個定義【推論】，所以台灣的個人投資人只會碰到包成票券的版本【推論】。票券版的條件以條件書為準。</li>
       <li>KO ELN：瑞士一家銀行的 KO ELN 說明（香港、新加坡版）和澳洲的 ELN 說明、香港投資者教育機構的股票掛鈎投資小冊子、香港兩家銀行的「可贖回」股票掛鈎投資產品手冊（2026）、一家私人銀行的結構型商品風險說明（2025-10）、台灣一家證券商的境內 ELN 介紹頁、台灣一家銀行受託的固定配息型股權連結商品中文說明書、美國兩份 autocallable 公開說明書、瑞士結構型商品協會的分類表。公開文件有兩種給收益的方式：折價型（發行價低於 100%、不配息，提前出場拿回 100%；瑞士那家銀行的 KO ELN、台灣境內的「向上出局型」ELN 是這種）和配息型（面額買進，配息照天數算到出場那天；香港兩家銀行的「可贖回」產品是這種，等於只連結一檔、每天看提前出場、沒有 KI 的 Bullet FCN）。這頁做折價型：第 1 個交易日起每天看最差那檔的收盤，收在提前出場價以上（含）就提前出場、拿回 100%；沒提前出場，期末在執行價以上（含）拿回 100%，低於執行價交股（股票價值＝期末價 ÷ 執行價）；配息型的合理配息放在第 ⑤ 段當對照。各家不一樣的地方，這頁先選一種：看收盤（有的看盤中價，比較容易提前出場）；剛好等於提前出場價算提前出場；最後一天才碰到算到期拿回 100%（拿回一樣）；出場當天付（實際多半 2 個營業日後）；年化用單利、365 天；可以連結 1～3 檔看最差那檔（文件多半只連結一檔）。驗算用瑞士那家銀行的例子（發行價 99%、執行價 80%、提前出場價 105%、30 天：持有到期年化 12.29%，期末 70% 時虧 11.62%）和台灣境內的例子（發行價 99%、執行價 95%、14 天：年化 26.33%，損益兩平 94.05%）。範例按鈕的發行價是第 ⑤ 段模型的合理發行價四捨五入到 0.01%（示意，沒扣銀行的利潤），實際條件以每一檔的產品說明書為準。</li>
       <li>KO ELN 在台灣：包成境外結構型商品時到期不保本，依台灣《境外結構型商品管理規則》第 18 條不能賣給一般投資人，只能依第 17 條賣給專業投資人。</li>
+      <li>保本FLN與QIS：瑞士一家私人銀行的保本型基金連結憑證條款（2015）和產品介紹（2017）、美國三份連結共同基金的保本票據公開說明書（2008～2009）、美國連結量化策略指數的保本票據公開說明書（2026）、歐洲一家指數公司的策略指數規則（2026-12）、瑞士結構型商品協會的分類表（2025）。到期拿回＝保本比例 ＋ 參與率 × max(0, 期末 ÷ 期初 − 1)：執行價固定 100%（公開實例都是），不封頂，只看期末評價日一天，不配息、不提前出場。連結基金看每單位淨值（公開實例多連結配息再投入的級別，參與率 40%～117%、天期 3～6 年）；連結量化策略指數多半是波動率控制＋超額報酬（ER）＋扣減的指數（參與率常見 175%～250%、天期 2～7 年）。驗算用美國的例子（每 1,000 面額）：連結量化策略指數、保本 100%、參與率 250%，期末 105% 拿回 1,125、95% 拿回 1,000；連結共同基金、參與率 110%，期末 200%、150%、110% 拿回 2,100、1,550、1,110，100% 以下拿回 1,000。有的公開說明書用期末前幾天的平均價，或下跌時另有一段收益，這頁沒有做。範例按鈕的參與率是第 ⑤ 段模型的合理參與率去掉小數（示意）；範例 3 的合理參與率是 150.9997%，第 ⑤ 段四捨五入寫 151.00%，去掉小數是 150%。連結量化策略指數的範例用公開文件常見的 250%（第 ⑤ 段算照這個參與率值多少）；基金的波動率是示意值。保本只在到期、而且看發行機構的信用，到期前賣掉照市價；實際條件以每一檔的產品說明書為準。</li>
+      <li>保本FLN與QIS 在台灣：依《境外結構型商品管理規則》第 17、18 條，保本 100% 的封閉式商品可以賣給非專業投資人，保本低於 100% 只能賣給專業投資人；連結的基金要是台灣核准或申報生效的境外基金。</li>
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
@@ -369,6 +375,7 @@ ul.home-links li span{margin-left:10px}
       <li>Digital PGN：到期只看一次，每月模擬一步，可以連結 1～3 檔看最差那檔（最差那檔的期末價跟 Regular BEN 用同一段程式產生）。拆成零息債券（到期付保本 ＋ 保底）＋數位買權（最差 ≥ 觸發價時多付達標 − 保底）：達標機率＝期末最差那檔 ≥ 觸發價的路徑比例；合理達標收益＝保底收益 ＋（99% − 債券成本）÷（折現 × 達標機率），直接算、不用二分法。保本加保底的債券就值 99% 以上時，不用再給達標收益（寫「不用給」）。對照列是同天期把錢放在模型利率 4% 的利息（e^(4% × 月數 ÷ 12) − 1），看得出保本型的收益從哪裡來：利息先拿去買保本，剩下的才買數位買權。模型沒有算波動率微笑和發行機構自己的資金成本。資金成本跟其他商品一樣讓收益可以高一點：發行機構借錢的利率比 4% 高，債券那部分比較便宜。波動率微笑就不一樣：其他商品多半是投資人賣出賣權，賣權值錢、報價高一點；Digital PGN 是投資人買進數位買權，連結股票、指數時，波動率微笑通常讓數位買權貴一點、收益低一點。Reoffer 比 99% 低時收益也會低一點；實際收益以上手報價為準。</li>
       <li>Accumulator、Decumulator：每天模擬一次，每月 21 個交易日，只連結一檔，提前終止以後那條路徑就不再走。每條路徑照第 ② 段的規則數每天累計的份數，每月（提前終止那個月在終止那天）交割，損益是「份數 ×（交割那天的收盤 − 執行價）」（Decumulator 反過來），照交割那天折現。提前終止的時間跟執行價無關，所以模擬一次就能算一整排執行價：每個累計日把交割那天的價錢放進那天收盤所在的格子（0.1% 一格），一次算出每個執行價的合約價值，再找價值剛好 0 的那一個，就是零成本執行價（格點之間用直線內插，不用一次一次試）。銀行收最高名義金額 1% 時的執行價，是讓合約價值剛好等於 −1% × 最高名義金額的執行價；包成票券、沒用完的錢照模型利率 4% 計息時，就等於「票值 99%」（Reoffer 99%）。對照列用同一組路徑換一個加倍倍數（第 ① 段選 1 倍時看 2 倍，其他看 1 倍）。照第 ① 段的執行價另外算提前終止的機率、平均第幾個交易日終止、平均用到最高名義金額的幾成、賺賠的機率；最好、最壞照公式算，不是模擬。找不到零成本執行價（例如提前終止價離期初太近，幾乎一開始就終止）寫「—」。模型不配股利（股利率 3% 時，第一個範例的零成本執行價 83.1% → 82.3%，Decumulator 114.6% → 113.4%），也沒有算波動率微笑和避險成本：實際報價的執行價，Accumulator 通常比零成本執行價高、Decumulator 通常比較低，差的是銀行的利潤和這些模型沒算的東西。</li>
       <li>KO ELN：每天模擬一次，每月 21 個交易日，可以連結 1～3 檔看最差那檔；1 檔 40,000 條路徑、多檔 24,000 條，「只改波動率」那張表每一欄也用同樣的路徑數和同一組亂數（波動率改成哪一欄，主表就是那一欄的數字）。每條路徑都走到期，記第一次收盤碰到提前出場價是第幾個交易日（第 1 天到倒數第 2 天）。模型價值 V＝提前出場的路徑拿回 100%（照出場那天折現）、沒提前出場的拿回 min(1, 期末價 ÷ 執行價)（照到期日折現）的平均；合理發行價＝V（沒扣銀行的利潤），扣 1% 的發行價＝V ÷ 99%（票值 99%，跟其他頁一樣）。畫面上的發行價四捨五入到 0.01%，年化用四捨五入後的價格換算：天期短，價格差一點年化就差很多；1% 是整段期間的，1 個月的票換成年化約 12%，所以扣 1% 的年化可能是負的。提前出場時的平均持有天數是提前出場那些路徑的平均，年化照平均天數換算（不是每條各自換算再平均，很早出場的年化特別高，平均會變得很高）。折價拆成兩部分：賣權是沒提前出場、期末低於執行價時少拿回的部分照到期日折現的平均，其餘是這段期間的利息。同一組路徑另外算兩個對照：沒有提前出場的一般 ELN（每條路徑的價值都不比 KO ELN 高，所以合理發行價一定比較低或一樣），和配息型的合理年化配息 c₀＝（1 − V）÷ B（B 是「付款那天的折現 × 持有天數 ÷ 365」的平均），扣 1% 的 c₉₉＝（99% − V）÷ B。模型不配股利，也沒有算波動率微笑和發行機構自己的資金成本。</li>
+      <li>保本FLN與QIS：只連一檔、到期只看一次，用 Black-Scholes 公式解直接算，沒有模擬誤差，不用路徑數。拆成零息債券（到期拿回保本比例，今天值保本 × e^(−4% × 年數)）＋參與率個買權（履約價 100%）：一個買權 C＝e^(−qT) N(d₁) − e^(−rT) N(d₂)，d₁＝[(r − q)T ＋ σ²T ÷ 2] ÷ (σ√T)、d₂＝d₁ − σ√T，r＝4%（連續複利）；合理參與率＝（99% − 債券）÷ C（Reoffer 99%），債券就值 99% 以上時不用給參與率。連結基金：配息再投入，標的不扣錢（q＝0），波動率填基金的歷史波動率；連結量化策略指數：超額報酬指數每天先扣利率、再扣扣減（q＝4% ＋ 扣減），波動率當成剛好等於波動率目標。實際的指數每天照過去的波動調整曝險，另外用隨機波動、調整落後 2 天、曝險上限 150% 模擬，一個買權的價值跟這個近似差約 1%～3%。到期比期初高的機率＝N(d₂)（風險中立），模型裡期末平均＝e^((r − q)T)。模型沒有算波動率微笑、發行機構自己的資金成本、基金的特殊事件。</li>
       <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
     </ul>
     <h3>換新版</h3>
@@ -376,7 +383,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v1.10</td><td>2026-12-28</td><td>加 KO ELN（首頁表格「股權連結商品」那一格，跟 Accumulator 同一格）：折價發行、不配息；第 1 個交易日起每天看最差那檔的收盤，碰到提前出場價就提前出場、拿回 100%；沒提前出場，期末在執行價以上拿回 100%，低於執行價交股。條件是天期（1～6 個月）、發行價 Issue Price、執行價 Strike、提前出場價 Knock-out Price，每日觀察固定，條件下面換算持有到期年化；② 期初、提前出場、到期拿回、報酬和年化（單利、365 天）、損益兩平、最多虧、跟 FCN 差在哪和台灣的銷售限制；③ 拿回多少（切換「期間有沒有提前出場」，左圖畫付的錢和損益兩平）拆成債券和向上失效賣權，合計跟左圖一樣；④ 到期情境表、「第幾天出場都拿回 100%」的表，四條每天的走勢範例；⑤ 模型的合理發行價（沒扣利潤，四捨五入到 0.01%）和扣 1% 的發行價、各自的年化、提前出場機率和平均持有天數、交股機率、折價拆成賣權和利息，對照沒有提前出場的一般 ELN 和配息型的合理配息，「只改波動率」那張表照算出來的形狀寫。範例：執行價低、執行價高、天期長一點、最差 2 檔，發行價是模型的合理發行價。首頁表格的 KO ELN 按鈕可以點了。算法 payoff.js 0.13（其他商品跟 0.12 逐位一樣），其他十八頁不變。</td></tr>
+      <tbody><tr><td>v1.11</td><td>2026-12-28</td><td>加保本FLN與QIS（首頁表格「基金與指數連結商品」那一格）：到期保本，再加上參與率倍的漲幅（執行價 100%、不封頂），只看期末評價日一天，不配息、不提前出場；條件是天期（1～10 年）、連結標的（基金或量化策略指數 QIS）、保本比例 Capital Protection、參與率 Participation，執行價、期末評價固定，條件下面換算漲 10% 多拿多少、要漲多少才跟放利率 4% 一樣（保本低於 100% 再加損益兩平）；② s 是什麼（照連結標的寫）、到期拿回、報酬和年化（單利）、最多虧、損益兩平、跟放利率 4% 比，提醒保本只在到期、基金的特殊事件或 QIS 的扣減和回測、跟鯊魚鰭和 Digital PGN 差在哪和台灣的銷售規定；③ 到期拿回拆成零息債券和買權，合計跟左圖一樣；④ 到期情境表（加年化、跟放利率 4% 一樣、損益兩平那幾列），四條每月的走勢範例；⑤ 用 Black-Scholes 公式解直接算（沒有模擬誤差）：模型的合理參與率、不扣利潤的對照、一個買權值多少、到期比期初高的機率、照第 ① 段的參與率這張票值多少，連結基金對照配息型級別，「只改波動率」那張表，連結 QIS 再加「只改扣減」那張表。範例：債券型基金、平衡型基金、部分保本 90%、量化策略指數，連結基金的參與率是模型的合理參與率去掉小數，連結 QIS 用公開文件常見的 250%。首頁表格的保本FLN與QIS 按鈕可以點了。算法 payoff.js 0.14（其他商品跟 0.13 逐位一樣），其他十九頁不變。</td></tr>
+      <tr><td>v1.10</td><td>2026-12-28</td><td>加 KO ELN（首頁表格「股權連結商品」那一格，跟 Accumulator 同一格）：折價發行、不配息；第 1 個交易日起每天看最差那檔的收盤，碰到提前出場價就提前出場、拿回 100%；沒提前出場，期末在執行價以上拿回 100%，低於執行價交股。條件是天期（1～6 個月）、發行價 Issue Price、執行價 Strike、提前出場價 Knock-out Price，每日觀察固定，條件下面換算持有到期年化；② 期初、提前出場、到期拿回、報酬和年化（單利、365 天）、損益兩平、最多虧、跟 FCN 差在哪和台灣的銷售限制；③ 拿回多少（切換「期間有沒有提前出場」，左圖畫付的錢和損益兩平）拆成債券和向上失效賣權，合計跟左圖一樣；④ 到期情境表、「第幾天出場都拿回 100%」的表，四條每天的走勢範例；⑤ 模型的合理發行價（沒扣利潤，四捨五入到 0.01%）和扣 1% 的發行價、各自的年化、提前出場機率和平均持有天數、交股機率、折價拆成賣權和利息，對照沒有提前出場的一般 ELN 和配息型的合理配息，「只改波動率」那張表照算出來的形狀寫。範例：執行價低、執行價高、天期長一點、最差 2 檔，發行價是模型的合理發行價。首頁表格的 KO ELN 按鈕可以點了。算法 payoff.js 0.13（其他商品跟 0.12 逐位一樣），其他十八頁不變。</td></tr>
       <tr><td>v1.9</td><td>2026-12-28</td><td>加 Accumulator、Decumulator（兩頁共用畫面）：每個交易日看收盤累計買進（Decumulator 是賣出）股票，在執行價和提前終止價之間 1 份、在執行價另一邊加倍，收盤碰到提前終止價就結束，每月交割一次。條件是天期、執行價 Forward Price、提前終止價、加倍倍數（1～3 倍）、保證期（沒有、1 個月），每日觀察、每月交割固定；② 每天累計幾份、1 份是多少、保證期、交割和損益（用交割那天的價值算）、最好最壞、包成票券和提醒；③ 一天的損益（以 1 份為單位，對照直接持股或期初就賣掉 1 份，加倍時寫兩條線交在哪裡）拆成兩條失效選擇權，合計跟左圖一樣；④ 情境表是每天等幅直線走到期末價（什麼時候提前終止、累計幾份、用到最高名義金額的幾成、損益），四條每天的走勢範例列出每次交割的份數、收盤和損益；⑤ 直接解零成本執行價、銀行收最高名義金額 1% 時的執行價（包成票券時＝票值 99%）和換一個加倍倍數的對照，照 ① 的執行價看提前終止機率、平均用到幾成、賺賠機率，「只改波動率」那張表照算出來的形狀寫。範例：標準、有保證期（第 1 個月）、不加倍，執行價是模型的零成本執行價。首頁表格的 Accumulator、Decumulator 按鈕可以點了。算法 payoff.js 0.12（其他商品跟 0.11 逐位一樣），其他十六頁不變。</td></tr>
       <tr><td>v1.8</td><td>2026-12-26</td><td>加 Digital PGN（首頁表格「保本型商品」那一格）：到期保本＋數位收益，到期只看一次；最差那檔期末 ≥ 觸發價拿保本 ＋ 達標收益，否則保本 ＋ 保底收益（都不年化，條件下面換算年化）；③ 拆成零息債券和數位買權，觸發價的斷階畫成垂直的虛線；第 ⑤ 段的模型直接算合理達標收益（達標機率、債券成本、剩下買數位買權的錢、同天期利息對照）。算法 payoff.js 0.11（其他商品跟 0.10 逐位一樣）。</td></tr>
       <tr><td>v1.7</td><td>2026-12-26</td><td>加 Booster（首頁表格「紅利增強連結股票」那一格）：不配息、不提前出場、到期只看一次；最差那檔期末比期初漲拿 100% ＋ 參與率 × 漲幅（可以設漲幅上限），執行價和期初之間拿回本金，低於執行價交股。條件是天期、執行價 Strike、參與率 Participation（0～400%）、漲幅上限 Upside Cap；② 三段到期公式（有上限寫最高報酬）；③ 拆成債券－賣權＋買權（有上限再賣出履約價 100% ＋ 上限的買權），合計跟 ② 一樣；④ 情境表有上限時多一列，四條走勢範例（大漲 25%、小漲 8%、期中跌破執行價但期末回到執行價以上、期末跌破執行價交股）；⑤ 直接解模型合理參與率，同一次模擬多一個對照列（有上限比不設，不設比上限 50%），「只改波動率」那張表照算出來的形狀寫。範例：基本型、有上限、氣墊型，參與率是模型合理參與率去掉小數。首頁表格的 Booster 按鈕可以點了。算法 0.10（沒給漲幅上限、不解參與率時跟 0.9 一樣），其他十四頁不變。</td></tr>
@@ -400,7 +408,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.10 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.11 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照一家銀行的範本產品說明書（Super Bull、Shooting UP）；FCN 沿用組合器的結構設定。
@@ -422,6 +430,9 @@ ul.home-links li span{margin-left:10px}
 // KO ELN（0.13 起，教學頁用）：kind 'KE'，折價型（期初付發行價、不配息）；每天看收盤，最差那檔 ≥ 提前出場價就拿回 100%，沒出場到期 ≥ 執行價拿回 100%、否則交股。
 //   terminal 是到期拿回（不扣發行價）；keReturn 算報酬、單利年化；模型 simulateKE（simulateSimple 看到 KE 交給它）每天一步，
 //   回傳合理發行價、年化、機率和一般 ELN、配息型的對照。其他商品跟 0.12 逐位一樣。
+// 保本FLN與QIS（0.14 起，教學頁用）：kind 'FQ'，p.prot 保本比例 PL、p.part 參與率 PR（都是比例），執行價固定 100%（期初）；到期只看期末評價日一天，
+//   拿回 PL ＋ PR × max(0, s − 1)（不封頂、不配息、不提前出場；s＝基金淨值或量化策略指數的期末 ÷ 期初）。模型 fqModel（simulateSimple 看到 FQ 交給它）
+//   只連一檔，用 Black-Scholes 公式直接算（沒有模擬誤差），回傳債券、一個買權的價錢、合理參與率和對照。其他商品跟 0.13 逐位一樣。
 // 瀏覽器只多一個全域 SPPayoff；Node 用 module.exports。日期一律是 'YYYY-MM-DD' 字串，用 UTC 算，不受電腦時區影響。
 const SPPayoff = (function () {
   'use strict';
@@ -533,6 +544,8 @@ const SPPayoff = (function () {
     ACC: { name: 'Accumulator／Decumulator', strikeLabel: '執行價', tenor: 12, dir: 1, strike: 0.85, ko: 1.05, gear: 2, guarDays: 0 },
     // KO ELN（折價型）：price 發行價（比例，期初付的錢）、strike 執行價、ko 提前出場價（比例）；不配息，提前出場或到期 ≥ 執行價拿回 100%
     KE: { name: 'KO ELN', strikeLabel: '執行價', tenor: 1, price: 0.99, strike: 0.8, ko: 1.05 },
+    // 保本FLN與QIS：prot 保本比例、part 參與率（都是比例）；執行價固定 100%（期初），到期拿回 prot ＋ part × max(0, s − 1)，不封頂；tenor 是月（教學頁用年數 × 12）
+    FQ: { name: '保本FLN與QIS', tenor: 36, prot: 1, part: 0.86 },
   };
   const KI_FREQS = ['每日觀察', '每月觀察', '期末評價日觀察', '無'];
   const KO_FREQS = ['每日觀察', '每月觀察'];
@@ -625,6 +638,14 @@ const SPPayoff = (function () {
     return { ret, ann: ret * 365 / calDays };
   }
   const keCal = (tdays) => tdays * 365 / 252;                          // KO ELN：交易日數換成年化用的日曆天數（1 個月 21 個交易日約 30.4 天）
+  // 保本FLN與QIS 的條件（都是比例）：prot 保本比例 PL（大於 0 的數字，可以超過 100%）、part 參與率 PR（0 以上的數字）。不對就報錯。回傳 { PL, PR }
+  function fqTerms(p) {
+    const PL = p.prot, PR = p.part;
+    const num = (x) => typeof x === 'number' && isFinite(x);
+    if (!(num(PL) && PL > 0)) throw new Error('保本比例要是大於 0 的數字');
+    if (!(num(PR) && PR >= 0)) throw new Error('參與率要是 0 以上的數字');
+    return { PL, PR };
+  }
 
   // FCN with Upside 的條件（都是比例）：up 上漲參與率（0 以上）；cap 漲幅上限（null＝不設，回傳 Infinity）
   function upTerms(p) {
@@ -690,6 +711,10 @@ const SPPayoff = (function () {
       const { K, H } = keTerms(p);
       if (kiHit || s >= H) return 1;
       return s >= K ? 1 : s / K;
+    }
+    if (kind === 'FQ') {                                               // 保本FLN與QIS：只看期末，拿回 PL ＋ PR × max(0, s − 1)（剛好 100% 不多拿、不封頂）；沒有障礙價，kiHit 用不到
+      const { PL, PR } = fqTerms(p);
+      return PL + PR * Math.max(0, s - 1);
     }
     throw new Error(`不認得的商品：${kind}`);
   }
@@ -770,6 +795,12 @@ const SPPayoff = (function () {
     if (kind === 'KE') {                                               // KO ELN：債券 1 ＋ 賣出 1/K 個向上失效賣權（碰到 H 就失效＝提前出場拿回 100%；沒出場 s ＜ K 少 (K − s) ÷ K）
       const { K, H } = keTerms(p);
       return [bond, { type: 'uop', K, B: H, qty: -1 / K, name: `賣出向上失效賣權 ${q(1 / K)} 個（履約價 ${pc(K)}，碰到 ${pc(H)} 就失效）` }];
+    }
+    if (kind === 'FQ') {                                               // 保本FLN與QIS：零息債券（到期拿回 PL）＋買進 PR 個買權（履約價 100%）；PR＝0 時只有債券
+      const { PL, PR } = fqTerms(p);
+      const out = [{ type: 'bond', qty: PL, name: `債券：到期拿回 ${pc(PL)}（${PL >= 1 ? '保本' : '部分保本'}）` }];
+      if (PR > 0) out.push({ type: 'call', K: 1, qty: PR, name: `買進買權 ${q(PR)} 個（履約價 100%）` });
+      return out;
     }
     throw new Error(`不認得的商品：${kind}`);
   }
@@ -963,6 +994,14 @@ const SPPayoff = (function () {
       const s = path[tenor - 1].close, tdays = koDay === null ? D : koDay, calDays = keCal(tdays);
       const principal = koDay === null ? terminal('KE', p, s) : 1, { ret, ann } = keReturn(P, principal, calDays);
       return end(calledAt, principal, 0, { calledDay, koDay, tdays, calDays, ret, ann, shares: koDay === null && s < K });
+    }
+    if (kind === 'FQ') {
+      // 保本FLN與QIS：每個月給月底收盤 close（期初＝1），只看最後一個月（期末評價日），期中漲跌都不算。
+      //   principal＝保本比例 PL、coupons＝PR × max(0, s − 1)（total 跟 terminal 一模一樣）；perf＝期末 s，up＝有沒有比期初高（多拿）
+      const { PL, PR } = fqTerms(p);
+      const s = path[tenor - 1].close;
+      if (!(typeof s === 'number' && isFinite(s))) throw new Error('保本FLN與QIS 的期末收盤要是數字');
+      return end(null, PL, PR * Math.max(0, s - 1), { shares: false, kiHit: null, perf: s, up: s > 1 });
     }
     throw new Error(`不認得的商品：${kind}`);
   }
@@ -1183,6 +1222,7 @@ const SPPayoff = (function () {
     if (kind === 'DP') throw new Error('Digital PGN 只有教學頁的簡化版（simulateSimple）');
     if (kind === 'ACC') throw new Error('Accumulator／Decumulator 只有教學頁的簡化版（simulateSimple）');
     if (kind === 'KE') throw new Error('KO ELN 只有教學頁的簡化版（simulateSimple）');
+    if (kind === 'FQ') throw new Error('保本FLN與QIS 只有教學頁的簡化版（simulateSimple）');
     if (!spec.unders || !spec.unders.length) throw new Error('沒有連結標的');
     const trade = dates.trade, final = dates.final;
     [trade, dates.issue, final, dates.maturity].forEach(inRange);
@@ -1233,6 +1273,7 @@ const SPPayoff = (function () {
     if (o.kind === 'DP') return simulateDP(o);
     if (o.kind === 'ACC') return simulateACC(o);
     if (o.kind === 'KE') return simulateKE(o);
+    if (o.kind === 'FQ') return fqModel(o);                            // 保本FLN與QIS：公式解，不模擬
     const kind = o.kind, dra = kind === 'DRA', fcn = kind === 'FCN' || dra, tenor = o.tenor, nu = o.nUnder || 1;
     const vol = o.vol, r = o.r == null ? 0.04 : o.r;
     const daily = dra || (fcn && (o.kiFreq === '每日觀察' || o.koFreq === '每日觀察'));   // DRA 每天都要看配息界限
@@ -1654,14 +1695,49 @@ const SPPayoff = (function () {
     return { n: N, steps: D, rows };
   }
 
+  // 教學頁的保本FLN與QIS（0.14 起）：只連一檔、到期只看一次，用 Black-Scholes 公式直接算（沒有模擬誤差，不用路徑數和種子）。
+  // o＝{ kind: 'FQ', tenor（月，1 以上的整數）, vol（大於 0）, q（標的每年扣掉的比例，預設 0：連結基金配息再投入是 0；QIS 的超額報酬指數每天先扣利率，是 r ＋ 扣減）,
+  //      r（利率，連續複利，預設 4%）, reoffer（票值，預設 99%：銀行留 1%）, rows: [{ prot, part }] }。不對就報錯。
+  // T＝tenor ÷ 12 年；d₁＝[(r − q)T ＋ σ²T ÷ 2] ÷ (σ√T)、d₂＝d₁ − σ√T；一個買權（履約價 100%，拿 1 倍漲幅）C＝e^(−qT) N(d₁) − e^(−rT) N(d₂)。
+  // 回傳 { T, d1, d2, df（e^(−rT)）, rows }，每一列：
+  //   bondPV（保本的零息債券 PL × df）、callUnit（C）、budget（reoffer − bondPV：剩下拿去買買權的錢）；
+  //   fair（合理參與率 %＝100 × budget ÷ C；budget ≤ 0 時 0、fairLow true（不用給參與率）；C ＜ 1e-12 時算不出來是 NaN）、
+  //   fair100（不扣銀行利潤、票值 100% 的合理參與率，規則跟 fair 一樣）、per1（銀行每多收 1%，參與率少 1 ÷ C 個百分點；C ＜ 1e-12 時 NaN）；
+  //   value（照這一列的參與率，這張票值 bondPV ＋ PR × C）、pUp（到期比期初高的機率 N(d₂)，風險中立）、meanS（模型裡期末平均 e^((r − q)T)）、dep（同天期放在利率 r 的利息 e^(rT) − 1，不年化）；
+  //   sStar（要漲到多少才跟放在利率一樣：PR ＞ 0 時 1 ＋ (e^(rT) − PL) ÷ PR，否則 NaN；≤ 1 表示光保本就比放利率多）、
+  //   be（損益兩平：PL ≥ 1 時 null（到期不會虧），PL ＜ 1 時 1 ＋ (1 − PL) ÷ PR，PR＝0 時 NaN）
+  function fqModel(o) {
+    const num = (x) => typeof x === 'number' && isFinite(x);
+    const tenor = o.tenor, vol = o.vol, q = o.q == null ? 0 : o.q, r = o.r == null ? 0.04 : o.r, reoffer = o.reoffer == null ? 0.99 : o.reoffer;
+    if (!(Number.isInteger(tenor) && tenor >= 1)) throw new Error('天期要是 1 個月以上的整數');
+    if ((o.nUnder || 1) !== 1) throw new Error('保本FLN與QIS 只做一檔連結標的');
+    if (!(num(vol) && vol > 0)) throw new Error('波動率要是大於 0 的數字');
+    if (!num(q)) throw new Error('標的每年扣掉的比例 q 要是數字（沒給＝0）');
+    if (!num(r)) throw new Error('利率 r 要是數字（沒給＝4%）');
+    if (!(num(reoffer) && reoffer > 0)) throw new Error('票值 reoffer 要是大於 0 的數字（沒給＝99%）');
+    if (!Array.isArray(o.rows) || !o.rows.length) throw new Error('沒有條件');
+    const terms = o.rows.map(fqTerms);
+    const T = tenor / 12, sd = vol * Math.sqrt(T), d1 = ((r - q) * T + sd * sd / 2) / sd, d2 = d1 - sd, df = Math.exp(-r * T);
+    const C = Math.exp(-q * T) * normCdf(d1) - df * normCdf(d2), ok = C >= 1e-12;
+    const pUp = normCdf(d2), meanS = Math.exp((r - q) * T), grow = Math.exp(r * T);
+    const fairOf = (b) => (b <= 0 ? 0 : ok ? 100 * b / C : NaN);         // 用 b 的錢買買權，買得起幾個（%）
+    const rows = terms.map(({ PL, PR }) => {
+      const bondPV = PL * df, budget = reoffer - bondPV;
+      return { bondPV, callUnit: C, budget, fair: fairOf(budget), fairLow: budget <= 0, fair100: fairOf(1 - bondPV), per1: ok ? 1 / C : NaN,
+        value: bondPV + PR * C, pUp, meanS, dep: grow - 1,
+        sStar: PR > 0 ? 1 + (grow - PL) / PR : NaN, be: PL >= 1 ? null : PR > 0 ? 1 + (1 - PL) / PR : NaN };
+    });
+    return { T, d1, d2, df, rows };
+  }
+
   // 發行商另外拿多少（面額 %）：合理 coupon 比報價多的部分換成面額
   const issuerExtra = (res, quote) => (res.fair - quote) * res.B / res.dfIssue;
 
   return {
-    VERSION: '0.13', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
+    VERSION: '0.14', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
     isIso, addDays, addMonths, daysBetween, weekday, isTrading, isUsdBiz, tradingDays, roll, nextTrading, addBiz, nominalStart, schedule,
     defaultObsMonths, terminal, legs, legValue, evalPath, varFn, normCdf, simulate, simulateSimple, issuerExtra, accTerms, simulateACC,
-    keTerms, keReturn, simulateKE,
+    keTerms, keReturn, simulateKE, fqTerms, fqModel,
   };
 })();
 
@@ -1798,10 +1874,11 @@ if (typeof module !== 'undefined') module.exports = SPChart;
 const SPEduHome = (function () {
   'use strict';
   // 表格裡的名稱 → 教學分頁。名稱完全一樣才做成按鈕（Stepdown Snowball 連到自己那頁，不會被當成 Stepdown FCN）；新教學做好再加
-  // （v1.9 加 Accumulator、Decumulator：Decumulator 在首頁表格裡有兩格，兩格都連到同一頁；v1.10 加 KO ELN：表格裡只有一格，跟 Accumulator 同一格）
+  // （v1.9 加 Accumulator、Decumulator：Decumulator 在首頁表格裡有兩格，兩格都連到同一頁；v1.10 加 KO ELN：表格裡只有一格，跟 Accumulator 同一格；
+  //  v1.11 加保本FLN與QIS：表格裡只有一格（基金與指數連結商品）；「基金連結商品」那格的不保本FLN 是另一個名稱，照舊建置中）
   const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU', 'Stepdown FCN': 'SD', 'Regular BEN': 'BEN', 'Lookback BEN': 'LB', DRA: 'DRA',
     'Bullish Shark-Fin': 'SFU', 'Bearish Shark-Fin': 'SFD', 'Twin Win': 'TW', 'Recovery DCN': 'RD', 'FCN with Upside': 'FU', 'Bullet FCN': 'BF',
-    'Stepdown Snowball': 'SS', Booster: 'BO', 'Digital PGN': 'DP', Accumulator: 'AQ', Decumulator: 'DQ', 'KO ELN': 'KE' };
+    'Stepdown Snowball': 'SS', Booster: 'BO', 'Digital PGN': 'DP', Accumulator: 'AQ', Decumulator: 'DQ', 'KO ELN': 'KE', '保本FLN與QIS': 'FQ' };
   // 分頁 → 名稱：最上面選單、各頁標題、沒有表格時的連結都用這個，字眼跟首頁表格一樣（2026-12-23 定案）
   const NAMES = Object.fromEntries(Object.entries(LINKS).map(([name, tab]) => [tab, name]));
   const nameOf = (tab) => NAMES[tab] || tab;
@@ -1827,6 +1904,7 @@ const SPEduHome = (function () {
     ['AQ', '每個交易日用執行價累計買進股票，收盤低於執行價那天買加倍；收盤漲到提前終止價就結束，每個月交割一次。'],
     ['DQ', '跟 Accumulator 對稱：手上的股票每個交易日用執行價累計賣出，收盤高於執行價那天賣加倍；收盤跌到提前終止價就結束，每個月交割一次。'],
     ['KE', '期初用發行價買（比面額少）、不配息；第 1 個交易日起每天看收盤，最差那檔收在提前出場價以上就提前出場、拿回 100%；沒提前出場，到期最差那檔低於執行價交股，其他拿回 100%。'],
+    ['FQ', '到期保本，再加參與率倍的漲幅（不封頂）；連結基金淨值或量化策略指數，只看期末一天；不配息、不提前出場。'],
   ];
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const strs = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
@@ -1918,6 +1996,9 @@ if (typeof module !== 'undefined') module.exports = SPEduHome;
 //   傳給算法都當 ACC，用 dir 分方向（Accumulator 1、Decumulator −1）；p＝{ dir, strike, ko, gear, guarDays, tenor }（保證期「第 1 個月」＝21 個交易日）。
 // KO ELN（KE，isKe）：折價型，期初付發行價（比面額少）、不配息；第 1 個交易日起每天看收盤，最差那檔 ≥ 提前出場價就提前出場拿回 100%（最後一天才碰到算到期拿回 100%）；
 //   沒提前出場，到期最差那檔 ≥ 執行價拿回 100%，否則交股（價值＝期末價 ÷ 執行價）；天期 1～6 個月；傳給算法就是 KE；p＝{ price, strike, ko, tenor }（都是比例）。
+// 保本FLN與QIS（FQ，isFq）：只連一檔（基金淨值或量化策略指數，用「連結標的」選單切換，到期公式一樣），執行價固定 100%（期初）；到期只看期末評價日一天，
+//   拿回保本比例 ＋ 參與率 × max(0, 漲幅)，不封頂；不配息、不提前出場。天期以年計（1～10 年），傳給算法時換成月；傳給算法就是 FQ；
+//   p＝{ prot, part, tenor（月）, und, strike: 1 }（保本比例、參與率是比例）。第 ⑤ 段的模型設定是波動率（這頁 2～40%）和指數扣減（每年 %，連結量化策略指數時用）。
 const SPEduCore = (function (P) {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1933,7 +2014,8 @@ const SPEduCore = (function (P) {
   const isDp = (k) => k === 'DP';
   const isAq = (k) => k === 'AQ' || k === 'DQ';
   const isKe = (k) => k === 'KE';
-  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE
+  const isFq = (k) => k === 'FQ';
+  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE、FQ
 
   // ---------- 範例按鈕（示意數字）
   const PRESETS = {
@@ -2059,6 +2141,15 @@ const SPEduCore = (function (P) {
       { label: '天期長一點：3 個月、執行價 90%、提前出場價 105%、1 檔', v: { tenor: 3, kePrice: 97.1, keK: 90, keKo: 105, vol: 40, nUnder: '1', corr: 60 } },
       { label: '最差 2 檔：3 個月、執行價 85%、提前出場價 105%、2 檔', v: { tenor: 3, kePrice: 97.85, keK: 85, keKo: 105, vol: 30, nUnder: '2', corr: 60 } },
     ],
+    // 保本FLN與QIS：前三個連結基金（配息再投入，模型裡標的不扣錢），參與率是第 ⑤ 段同一套模型（公式解，利率 4%、票值 99%）算出來的合理參與率去掉小數
+    // （86.55% → 86、84.90% → 84、151.00%（其實是 150.9997%）→ 150；設計文件第七節）；第三個保本低於 100%，只能賣給專業投資人。
+    // 第四個連結量化策略指數：參與率固定 250%（公開實例常見的數字），模型的標的每年扣「利率 4% ＋ 扣減 2%」，照 ① 的條件這張票約值 97.44%，看得出扣減吃掉多少
+    FQ: [
+      { label: '連結債券型基金：3 年、保本 100%（波動率 6%）', v: { fqYears: 3, fqUnd: 'fund', prot: 100, fqPart: 86, vol: 6, fqDec: 2 } },
+      { label: '連結平衡型基金：5 年、保本 100%（波動率 10%）', v: { fqYears: 5, fqUnd: 'fund', prot: 100, fqPart: 84, vol: 10, fqDec: 2 } },
+      { label: '部分保本 90%（只限專業投資人）：連結基金 3 年（波動率 8%）', v: { fqYears: 3, fqUnd: 'fund', prot: 90, fqPart: 150, vol: 8, fqDec: 2 } },
+      { label: '量化策略指數：2 年、波動率目標 7%、扣減 2%、參與率 250%', v: { fqYears: 2, fqUnd: 'qis', prot: 100, fqPart: 250, vol: 7, fqDec: 2 } },
+    ],
   };
 
   // ---------- 條件：順序照詢價單（Regular FCN 照 FCN 報價單、加配息頻率；Super Bull、Shooting Up 照各自的報價單）
@@ -2094,10 +2185,13 @@ const SPEduCore = (function (P) {
     DQ: ['tenor', 'dqK', 'dqKo', 'gear', 'guar', 'settle', 'accObs'],
     // KO ELN：照設計文件第三節（香港那家銀行條款表範本的順序：天期、發行價、執行價、提前出場價、觀察）
     KE: ['tenor', 'kePrice', 'keK', 'keKo', 'keObs'],
+    // 保本FLN與QIS：照設計文件第三節（天期以年計、連結標的、保本比例、參與率、執行價、期末評價）；保本比例跟鯊魚鰭、Digital PGN 同一個 key（範圍一樣）
+    FQ: ['fqYears', 'fqUnd', 'prot', 'fqPart', 'fqStrike', 'fqObs'],
   };
   const MC_FIELDS = ['vol', 'nUnder', 'corr'];          // 第 ⑤ 段的模型設定（不是詢價單的欄位）
-  // 鯊魚鰭、Accumulator／Decumulator 只連結一檔：沒有檔數、相關係數；KO ELN 跟一般頁一樣（1～3 檔，預設 1 檔）
-  const mcFieldsOf = (k) => (isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
+  // 鯊魚鰭、Accumulator／Decumulator 只連結一檔：沒有檔數、相關係數；KO ELN 跟一般頁一樣（1～3 檔，預設 1 檔）；
+  // 保本FLN與QIS 也只連一檔，多一格指數扣減（連結量化策略指數時，模型的標的每年扣「利率 ＋ 扣減」）
+  const mcFieldsOf = (k) => (isFq(k) ? ['vol', 'fqDec'] : isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
   // 鯊魚鰭 ⑤「只改波動率」：合理參與率照波動率由低到高排好傳進來，回傳形狀（up 一直升、down 一直降、dip 先降後升、mixed 其他）
   // 和最低點在第幾個（一樣低取第一個）；前後差 1e-9 以內當一樣。障礙價離期初很遠時很少碰得到，參與率可能先降後升，說明要照形狀寫
   function sweepShape(fs) {
@@ -2168,15 +2262,25 @@ const SPEduCore = (function (P) {
     keK: { name: () => nm('執行價', 'Strike', 'Conversion Price，%'), min: 50, max: 100, step: 0.5, snap: true },
     keKo: { name: () => nm('提前出場價', 'Knock-out Price', '%'), min: 100, max: 130, step: 0.5, snap: true },
     keObs: { name: () => nm('提前出場價觀察頻率', 'KO Obs'), fixed: '每日觀察（第 1 個交易日起）' },
+    // 保本FLN與QIS：天期以年計 1～10（另一個 key，不動 tenor 的範圍；params 換成月）；連結標的是選單（預設基金，第一個選項）；
+    // 參與率 0～1000 每格 1（另一個 key：鯊魚鰭的只到 300%，量化策略指數常見 175%～250% 以上）；執行價、期末評價固定（只顯示，不能改）
+    fqYears: { name: () => nm('天期', 'Tenor', '年'), min: 1, max: 10, step: 1 },
+    fqUnd: { name: () => nm('連結標的', 'Underlying'), opts: [['fund', '基金 Fund'], ['qis', '量化策略指數 QIS Index']] },
+    fqPart: { name: () => nm('參與率', 'Participation', '%'), min: 0, max: 1000, step: 1 },
+    fqStrike: { name: () => nm('執行價', 'Strike'), fixed: '100%（期初）' },
+    fqObs: { name: () => nm('期末評價', 'Final Valuation'), fixed: '只看期末評價日一天' },
     leverage: { name: () => nm('參與率', 'Call Leverage', '%'), min: 100, max: 300, step: 10 },
     ki: { name: () => nm('下限價', 'KI', '%'), min: 30, max: 100, step: 1 },
     kiFreq: { name: () => nm('下限價觀察頻率', 'KI Freq'), opts: P.KI_FREQS.map((x) => [x, x]) },
     koFreq: { name: () => nm('提前出場價觀察頻率', 'KO Freq'), opts: P.KO_FREQS.map((x) => [x, x]) },
     koStart: { name: () => nm('提前出場價觀察起始日', 'KO Start', '第幾個月'), min: 1, max: 11, step: 1 },
     memory: { name: () => nm('記憶式提前出場', 'Memory KO'), opts: [['yes', '是 Yes'], ['no', '否 No']] },
-    vol: { label: '波動率（年化 %）', min: 10, max: 120, step: 1 },
+    // 波動率：保本FLN與QIS 是 2～40%（基金淨值、波動率控制指數的波動低，範例用 6%～10%；minBy、maxBy 只有 FQ，其他頁照舊 10～120%）
+    vol: { label: '波動率（年化 %）', min: 10, max: 120, step: 1, minBy: { FQ: 2 }, maxBy: { FQ: 40 } },
     nUnder: { label: '連結標的檔數', opts: [['1', '1 檔'], ['2', '2 檔'], ['3', '3 檔']] },
     corr: { label: '相關係數（%）', min: 0, max: 95, step: 5 },
+    // 保本FLN與QIS ⑤ 的指數扣減：量化策略指數每年固定扣的比例（扣減，Decrement），0～5% 每格 0.01；模型的標的每年扣「利率 ＋ 扣減」（連結基金時用不到）
+    fqDec: { label: '指數扣減（每年 %）', min: 0, max: 5, step: 0.01 },
     s: { min: 40, max: 160, step: 1 },
   };
   function labelText(k, key) {
@@ -2186,7 +2290,8 @@ const SPEduCore = (function (P) {
     return `${zh} ${en}${unit ? `（${unit}）` : ''}`;
   }
 
-  // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy、maxBy 照商品改下限、上限（Regular BEN 天期最短 1 個月；KO ELN 天期 1～6 個月）；minKey 的下限是另一個條件（紅利門檻 ≥ 執行價）
+  // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy、maxBy 照商品改下限、上限（Regular BEN 天期最短 1 個月；KO ELN 天期 1～6 個月；保本FLN與QIS 波動率 2～40%）；
+  // minKey 的下限是另一個條件（紅利門檻 ≥ 執行價）
   function maxOf(key, v, k) {
     const d = DEF[key], m = d.maxBy && k in d.maxBy ? d.maxBy[k] : d.max;
     return DYNAMIC.includes(key) && v && isFinite(v.tenor) ? Math.min(m, Math.max(1, v.tenor - 1)) : m;
@@ -2234,6 +2339,9 @@ const SPEduCore = (function (P) {
     }
     // KO ELN：發行價、執行價、提前出場價換成比例。直接餵得進 P.keTerms、P.terminal／legs／evalPath('KE')、P.simulateSimple（rows 每列要給 price）
     if (isKe(k)) return { price: v.kePrice / 100, strike: v.keK / 100, ko: v.keKo / 100, tenor: v.tenor };
+    // 保本FLN與QIS：保本比例、參與率換成比例；天期是年數，算法要月（× 12）；und 是連結標的（fund、qis），strike 只是讓共用的畫圖程式有值（執行價固定 100%）。
+    // 直接餵得進 P.fqTerms、P.terminal／legs／evalPath('FQ')、P.fqModel（⑤ 的波動率、指數扣減不在這裡，畫面自己帶）
+    if (isFq(k)) return { prot: v.prot / 100, part: v.fqPart / 100, tenor: 12 * v.fqYears, und: v.fqUnd, strike: 1 };
     if (isDp(k)) return { prot: v.prot / 100, bar: v.dpBar / 100, coupon: v.dpCpn, low: v.dpLow, tenor: v.tenor, strike: 1 };   // strike 只是讓共用的畫圖程式有值（跟鯊魚鰭一樣）
     if (isTw(k)) return { up: v.twUp / 100, dn: v.twDn / 100, ki: v.twKi / 100, tenor: v.tenor, strike: 1 };
     if (isSf(k)) {
@@ -2558,6 +2666,31 @@ const SPEduCore = (function (P) {
     keObs: { mean: '多久看一次有沒有碰到提前出場價。這一頁固定每日觀察：第 1 個交易日起每天看收盤（盤中碰到不算），到倒數第 2 個交易日都可能提前出場；最後一天碰到算到期拿回 100%。' +
       '有的商品看盤中價，比較容易提前出場，以說明書為準。',
       fill: '常見是每日觀察；這一頁照每日觀察、看收盤算。' },
+  };
+  // 保本FLN與QIS：照設計文件第三節（2026-12-28）。說明書可能的叫法放在對應的條件（保本比例：到期保本率；執行價：參考價；期末評價：期末評價日；
+  // 連結標的：超額報酬指數、扣減），參與率那列寫詢價單怎麼填（【推論】通常給天期、連結標的、保本比例，請上手報參與率）。
+  // 只連一檔，不寫「最差那檔」；保本只在到期、要看發行機構的信用，不寫讓人以為不會虧的說法（禁用詞清單在 tests/edu_core.test.mjs）
+  GLOSS.FQ = {
+    fqYears: { mean: '從發行日起算幾年到期。最後一次看淨值（或指數）的那天是期末評價日，用來算到期拿回多少；期間不配息、也不會提前出場。' +
+      '公開實例裡，連結基金的多半是 3～6 年，連結量化策略指數的是 2～7 年。',
+      fill: '填年數，例如 3、5。' },
+    fqUnd: { mean: '連結基金時看每單位淨值；公開實例多連結配息再投入的級別，漲幅含配息。在台灣，連結的基金要是核准或申報生效的境外基金。' +
+      '量化策略指數（QIS）是銀行照固定規則編的指數，掛在保本票據上的多半是波動率控制指數：每天照過去一段時間的波動，調整股票和現金的比例，讓指數的波動接近目標（常見 5%、7%）。' +
+      '這類指數常是超額報酬指數（每天先扣短期利率），每年還固定再扣一筆（扣減，例如 2%），所以長期會落後原本的股票指數；扣多少、怎麼調整以說明書為準。' +
+      '兩種的到期公式一樣，只差第 ⑤ 段的模型怎麼設。',
+      fill: '照條款寫的連結標的選：基金選「基金 Fund」，量化策略指數選「量化策略指數 QIS Index」。' },
+    prot: { mean: '說明書叫「到期保本率」或「保本比例」，以面額的百分比表示。到期至少拿回面額 × 保本比例，淨值（或指數）跌多少都一樣。' +
+      '只在到期才保本，而且要看發行機構的信用（發行機構違約就拿不回）；中途賣掉照當時的市價，不一定拿得回保本的金額。保本的是計價幣別的本金，換回新臺幣還是可能有匯損。' +
+      '台灣賣給非專業投資人的要到期保本 100%；低於 100% 只能賣給專業投資人。',
+      fill: '填 100 ＝ 到期保本；填 90 ＝ 到期最多虧 10%（只限專業投資人）。' },
+    fqPart: { mean: '到期多拿漲幅的幾倍：期末比期初漲時，多拿參與率 × 漲幅，不封頂；期末沒有比期初高，就只拿保本。' +
+      '發行時，保本要用的錢先拿去買零息債券，剩下的錢（扣掉銀行的利潤）才拿去買買權（履約價 100%），參與率就是買得起幾個。' +
+      '利率越高、天期越長、保本比例越低，剩下的錢越多；波動越大，買權越貴，買得起的越少。',
+      fill: '通常空白，請上手報價；填 86 ＝ 漲 10% 多拿 8.6%。【推論】詢價時通常給天期、連結標的、保本比例，請上手報參與率。' },
+    fqStrike: { mean: '漲幅從期初的淨值（或指數）起算，有的說明書叫「參考價」：期末評價日的淨值 ÷ 期初的淨值 − 1 就是漲幅。這一頁固定 100%（公開實例都是 100%）；剛好等於期初不多拿。',
+      fill: '固定 100%，不用填。' },
+    fqObs: { mean: '只看期末評價日那一天的淨值（或指數），期中漲多高、跌多深都不算。有的商品用好幾個評價日的平均，漲跌會被攤平，這一頁沒做；以說明書為準。',
+      fill: '固定只看一天，不用填。' },
   };
   function glossaryHTML(k) {
     const rows = FIELDS[k].map((f) => {
@@ -2894,6 +3027,30 @@ const SPEduCore = (function (P) {
     ];
   }
   PATHS.KE = kePaths();
+  // 保本FLN與QIS 的走勢範例（4 條，每月一個點，共 p.tenor 個（年數 × 12）；價格到小數兩位（prec: 100），跟 Digital PGN 一樣）。只看期末評價日一天：
+  // ① 一路往上走到 130%：多拿參與率 × 30%（參與率 0 時只拿保本）；② 期中（第 ⌈T ÷ 2⌉ 個月）漲到 150%、期末跌回 95%：只看期末，只拿保本；
+  // ③ 一路跌到 70%：只拿保本；④ 前 3 個月在期初上面來回、期末小漲 10%：多拿參與率 × 10%，跟同樣年數放在利率 4%（連續複利，拿回 e^(0.04 × 年數)）比多或少。
+  // 標題照 evalPath 算出來的寫（數字四捨五入到 0.01%、拿掉尾巴的 0，跟 KO ELN 一樣）；拿回低於 100% 時寫虧多少（只拿保本、保本低於 100% 的 ②③，
+  // 還有部分保本、參與率低，期末漲了還是虧的 ①④）；④ 的多或少照四捨五入後的兩個數字比（保本比例比放利率還多時，例如 1 年保本 105%，參與率 0 也是「多」），兩個一樣時寫差不多
+  const FQ_R = 0.04;                                                         // 跟 payoff.js 的 fqModel 一樣的模型利率
+  function fqPaths() {
+    const run = (i, p) => P.evalPath('FQ', p, makePath(PATHS.FQ[i], p.tenor, p));
+    const loss = (r) => (Math.round(r.total * 10000) < 10000 ? `，虧 ${kePct(1 - r.total)}` : '');
+    const keep = (r) => `只拿保本 ${kePct(r.principal)}${loss(r)}`;
+    const gain = (p, r, up) => (p.part > 0 ? `多拿參與率 ${kePct(p.part)} × ${up}% ＝ ${kePct(r.coupons)}，拿回 ${kePct(r.total)}${loss(r)}` : `參與率 0%，${keep(r)}`);
+    const vsRate = (p, r) => {
+      const Y = p.tenor / 12, g = Math.exp(FQ_R * Y), a = Math.round(r.total * 10000), b = Math.round(g * 10000), rate = `${FQ_R * 100}%`;
+      return a === b ? `跟同 ${Y} 年放在利率 ${rate} 差不多（都是 ${kePct(g)}）` : `比同 ${Y} 年放在利率 ${rate}（拿回 ${kePct(g)}）${a > b ? '多' : '少'}`;
+    };
+    return [
+      { t: (p) => `期末漲 30%：${gain(p, run(0, p), 30)}`, f: (T) => ({ prec: 100, closes: lin(100, 130, T) }) },
+      { t: (p) => `期中漲到 150%、期末跌回 95%：只看期末，${keep(run(1, p))}`,
+        f: (T) => { const m = Math.ceil(T / 2); return { prec: 100, closes: lin(100, 150, m).concat(lin(150, 95, T - m)) }; } },
+      { t: (p) => `一路跌到 70%：${keep(run(2, p))}`, f: (T) => ({ prec: 100, closes: lin(100, 70, T) }) },
+      { t: (p) => { const r = run(3, p); return `期末小漲 10%：${gain(p, r, 10)}，${vsRate(p, r)}`; }, f: (T) => ({ prec: 100, closes: hold(T, 110) }) },
+    ];
+  }
+  PATHS.FQ = fqPaths();
   function makePath(def, T, p) {
     const r = def.f(T, p);
     if (r && r.daily) {                                 // DRA、鯊魚鰭、Twin Win、Accumulator／Decumulator、KO ELN：每天的收盤 → 每個月一格 { close: 月底, days: [21 天] }
@@ -2958,13 +3115,13 @@ const SPEduCore = (function (P) {
       return Object.assign({}, r, best.lx == null ? {} : { lx: best.lx }, { below: best.below });
     });
   }
-  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML,
+  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML,
     examplePaths, couponDelay, placeLabels };
 })(typeof SPPayoff !== 'undefined' ? SPPayoff : require('./payoff.js'));
 
 if (typeof module !== 'undefined') module.exports = SPEduCore;
 </script>
-<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
+<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
 // Stepdown FCN（SD）跟 Regular FCN 共用畫面（fcnLike）；傳給算法時當成 FCN（kindOf），KO 換成每期一個值（p.koSched）。
 // Regular BEN（BEN）和 Lookback BEN（LB）共用畫面（isBen）：不配息、不提前出場，②～⑤ 另外寫；LB 傳給算法時當 BEN，多回顧月數（p.lookback）。
@@ -2987,7 +3144,10 @@ if (typeof module !== 'undefined') module.exports = SPEduCore;
 // KO ELN（KE，isKe）：折價型，期初付發行價（比面額少）、不配息；第 1 個交易日起每天看收盤，最差那檔 ≥ 提前出場價就提前出場拿回 100%（最後一天才碰到算到期拿回），
 // 沒提前出場，到期 ≥ 執行價拿回 100%、否則交股；②～⑤ 另外寫，① 下面換算持有到期年化；③ 拆成債券和向上失效賣權，切換是「期間有沒有提前出場」（state.kiAssume）；
 // ④ 兩張表（到期情境、提前出場那天）和每天的走勢範例（出場那天標圓點、之後畫淡色）；⑤ 的模型是 simulateSimple 的 KE（合理發行價、提前出場機率、一般 ELN 和配息型的對照）；傳給算法就是 KE。
-const VERSION = 'v1.10';
+// 保本FLN與QIS（FQ，isFq）：到期拿回保本比例 ＋ 參與率 × 漲幅（執行價固定 100%，不封頂），只看期末評價日一天；不配息、不提前出場、只連一檔（基金淨值或量化策略指數，① 的選單切換）；
+// ②～⑤ 另外寫，① 下面換算「漲 10% 多拿多少、要漲多少才比放利率 4% 好」；③ 拆成零息債券和買權；④ 情境表和每月一點的走勢範例；狀態沒有 tenor（天期用 fqYears 年，算法用 p.tenor 月）；
+// ⑤ 的模型是 simulateSimple 的 FQ（Black-Scholes 公式解，直接算、沒有模擬誤差），只改波動率、連結 QIS 時再加只改扣減；傳給算法就是 FQ。
+const VERSION = 'v1.11';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -2995,10 +3155,10 @@ const VERSION = 'v1.10';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LSK = 'spc.edu.v1';
   const FACE = 10000;
-  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE'];
-  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、十九個商品、說明
+  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE', 'FQ'];
+  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、二十個商品、說明
   const LOOK = {
-    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN
+    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS
     SB: { name: SPEduHome.nameOf('SB'), accent: '#0e6b63', soft: '#dcefec' },
     SU: { name: SPEduHome.nameOf('SU'), accent: '#1757ac', soft: '#dde8f7' },
     FCN: { name: SPEduHome.nameOf('FCN'), accent: '#6a3d9a', soft: '#ebe3f4' },
@@ -3020,6 +3180,8 @@ const VERSION = 'v1.10';
     DQ: { accent: '#275e68', soft: '#dfedf0', name: SPEduHome.nameOf('DQ') },   // 石油藍：主色字在白底 7.3:1、淺底 6.1:1
     // 深海軍藍：跟其他十八個主色都分得出來（CIELAB 距離最近的是 Shooting Up 22.2、FCN with Upside 23.4，都在 15 以上）
     KE: { accent: '#1d356b', soft: '#e0e5f3', name: SPEduHome.nameOf('KE') },   // 深海軍藍：主色字在白底 11.8:1、淺底 9.4:1
+    // 群青：主色字在白底 12.4:1、淺底 9.5:1；跟其他十九個主色 CIELAB 距離最近的是 Regular FCN、Twin Win（28.2）
+    FQ: { accent: '#1c1c9c', soft: '#dfdff6', name: SPEduHome.nameOf('FQ') },
   };
   // uoc 向上失效買權、dop 向下失效賣權、touch 觸及給付（鯊魚鰭用）；stock 直接持股、doc 向下失效買權（Twin Win 用，dop 也用）；uop 向上失效賣權（Accumulator 用，uoc 也用；Decumulator 用 dop、doc）
   const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00', dcall: '#1565c0', uoc: '#2e7d32', dop: '#6a1b9a', touch: '#ef6c00', stock: '#455a64', doc: '#2e7d32', uop: '#c62828' };
@@ -3044,15 +3206,15 @@ const VERSION = 'v1.10';
 
   // ---------- 參數（條件的定義、範圍、範例按鈕、名詞解釋、走勢範例都在 edu_core.js 的 SPEduCore）
   const E = SPEduCore;
-  const { PRESETS, FIELDS, clamp, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, kindOf } = E;
+  const { PRESETS, FIELDS, clamp, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, kindOf } = E;
 
   // 鯊魚鰭：③ 的期末價預設在沒碰到障礙價的那一段（看多 115%、看空 85%），切換預設「沒碰過障礙價」，看得到鰭的形狀；
   // Twin Win：期末價預設 90%、沒跌破過下限價，看得到「跌也賺」；FCN with Upside、Booster：期末價預設 120%，看得到上漲參與；Digital PGN 也是 120%（達標）；
   // Accumulator／Decumulator：③ 的 s 是某一天的收盤，預設 95%（Decumulator 105%），在執行價和提前終止價之間，當天累計 1 份、賺（沒有切換，kiAssume 用不到）；
-  // KO ELN：期末價預設 70%（在常見的執行價下面，看得到交股那一段），切換預設「沒提前出場」
+  // KO ELN：期末價預設 70%（在常見的執行價下面，看得到交股那一段），切換預設「沒提前出場」；保本FLN與QIS：期末價預設 120%（看得到參與率倍的漲幅，跟 Digital PGN 一樣）
   function fresh() {
     const st = { tab: 'home' };
-    KINDS.forEach((k) => { st[k] = Object.assign(isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isAq(k) ? { s: k === 'AQ' ? 95 : 105, kiAssume: 'no' } : isKe(k) ? { s: 70, kiAssume: 'no' } : isTw(k) ? { s: 90, kiAssume: 'no' } : isFu(k) || isBo(k) || isDp(k) ? { s: 120, kiAssume: 'yes' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
+    KINDS.forEach((k) => { st[k] = Object.assign(isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isAq(k) ? { s: k === 'AQ' ? 95 : 105, kiAssume: 'no' } : isKe(k) ? { s: 70, kiAssume: 'no' } : isTw(k) ? { s: 90, kiAssume: 'no' } : isFu(k) || isBo(k) || isDp(k) || isFq(k) ? { s: 120, kiAssume: 'yes' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
     return st;
   }
   let state = fresh();
@@ -3117,10 +3279,12 @@ const VERSION = 'v1.10';
       '跌的時候很快就提前終止，只賣掉一點點；漲的時候每天加倍賣、一直賣到期滿，漲越多少賺越多（跟一直抱著股票比）。只連結一檔。',
     KE: '期初用發行價買（比面額少，例如 99%），這段期間不配息：第 1 個交易日起每天看最差那檔的收盤，收在提前出場價以上就提前出場，拿回 100%；沒提前出場，到期最差那檔在執行價以上也拿回 100%，低於執行價就交股（拿到的股票價值＝期末價 ÷ 執行價）。' +
       '賺的是發行價和 100% 的差，不管哪一天拿回都一樣，越早拿回年化越高。天期通常很短（1～3 個月），多半只連結一檔；不保本，期末跌越多虧越多。',
+    FQ: '到期保本，再加上漲幅：期末評價日那一天的淨值（或指數）比期初高，到期拿回保本比例 ＋ 參與率 × 漲幅，不封頂；沒有比期初高，就只拿保本比例。只看期末一天，期中漲跌都不算；不配息、不提前出場。' +
+      '連結的是一檔基金的淨值，或銀行照固定規則編的量化策略指數（QIS）。保本只在到期、而且看發行機構的信用。',
   };
 
   function buildSection(k) {
-    const L = LOOK[k], ben = isBen(k), lb = k === 'LB', base = lb ? '回顧期初價' : '期初', sf = isSf(k), tw = isTw(k), dp = isDp(k), aq = isAq(k), aqUp = k === 'AQ', ke = isKe(k);
+    const L = LOOK[k], ben = isBen(k), lb = k === 'LB', base = lb ? '回顧期初價' : '期初', sf = isSf(k), tw = isTw(k), dp = isDp(k), aq = isAq(k), aqUp = k === 'AQ', ke = isKe(k), fq = isFq(k);
     const sec = document.createElement('section');
     sec.id = `tab-${k}`;
     sec.className = 'prod';
@@ -3131,8 +3295,11 @@ const VERSION = 'v1.10';
     sec.innerHTML = `
 <div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
   <div class="row no-print"><span class="presets row" data-k="${k}"><span class="hint">範例：</span>${presets}</span><span class="grow"></span><button data-print="1">列印這一頁</button></div></div>
-<div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>${dp || ke ? `<p class="hint" id="${k}-ann" style="margin-top:6px"></p>` : ''}
-  <p class="hint" style="margin-top:10px">${ke ? '條件照常見的 KO ELN 條款表順序排，英文是條款表上的名稱，數字直接輸入。價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。' +
+<div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>${dp || ke || fq ? `<p class="hint" id="${k}-ann" style="margin-top:6px"></p>` : ''}
+  <p class="hint" style="margin-top:10px">${fq ? '條件照常見的保本型基金連結票據、量化策略指數連結票據的條款順序排，英文是條款上的名稱，數字直接輸入。只連一檔，價格都以期初＝100% 表示：連結基金看每單位淨值（配息再投入的級別，漲幅含配息），連結量化策略指數（QIS）看指數本身。' +
+      '到期拿回保本比例 ＋ 參與率 × 漲幅（執行價固定 100%，不封頂），只看期末評價日一天；不配息、不提前出場；保本只在到期，而且要發行機構沒有違約。' +
+      '範例按鈕的參與率：連結基金的是第 ⑤ 段模型的合理參與率去掉小數（示意）；連結 QIS 的是公開文件常見的 250%（第 ⑤ 段會算出照這個參與率值多少）。'
+    : ke ? '條件照常見的 KO ELN 條款表順序排，英文是條款表上的名稱，數字直接輸入。價格都以期初＝100% 表示；多檔標的時看表現最差的那一檔。' +
       '不配息：期初付發行價（比面額少），提前出場或到期拿回 100% 時，賺的就是這個差（上面有換算的持有到期年化）；不保本，沒提前出場、期末低於執行價就交股。' +
       '範例按鈕的發行價是第 ⑤ 段模型算的合理發行價（示意，沒扣銀行的利潤，四捨五入到 0.01%）；實際報價的發行價會比較高、年化比較低，差的是銀行的利潤。'
     : aq ? `條件照常見的累計型合約條款順序排，英文是條款上的名稱，數字直接輸入。價格都以期初＝100% 表示；只連結一檔。每個交易日看收盤累計${aqUp ? '買進' : '賣出'}，每月交割一次（提前終止那個月在終止那天交割）；最高名義金額＝加倍倍數 × 交易日數 × 1 份（每月 21 個交易日），用執行價算錢。`
@@ -3146,8 +3313,8 @@ const VERSION = 'v1.10';
   <p class="hint">這兩張圖只畫本金；票息另外算：期間沒跌破 KI 到期拿 c × T ÷ 12，跌破過就沒有（期末在最後一期 KO 以上算提前出場，照樣拿）。</p>` : aq ? `
   <p class="hint">這兩張圖是「當天就交割」的簡化：某一天收盤 s，當天${aqUp ? '買' : '賣'}的份數馬上用當天收盤算損益，以 1 份的期初價值（期初＝100%）為單位。實際每月交割一次，損益看交割那天的收盤；整段期間就是每天的這張圖加起來（碰到提前終止價以後都是 0）。</p>` : ke ? `
   <p class="hint">這兩張圖畫的是拿回多少（期初＝100%，還沒扣付的錢）；左圖的水平虛線是付的錢（發行價），實線在虛線上面就是賺。下面可以切換「期間有沒有提前出場」：有提前出場，就在那天拿回 100%，跟期末價無關。</p>` : ''}
-  <div class="charts2"><div><h3>${aq ? '一天的損益（以 1 份為單位）' : ke ? '拿回多少（期初＝100%）' : ben || sf || tw || dp ? '到期拿回' : '到期拿回（沒提前出場時）'}</h3><div id="${k}-ch1"></div></div><div><h3>${aq ? '拆成兩條失效選擇權' : tw ? '拆成持股和選擇權' : '拆成債券和選擇權'}</h3><div id="${k}-ch2"></div></div></div>
-  <div class="srow no-print"><label for="${k}-s">${lb ? 's ＝ 期末價 ÷ 回顧期初價' : aq ? '當天收盤 s' : '期末價 s'}（黃色線）</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s')}"><span class="hint">%（${base}＝100，${E.rangeText('s')}）</span>
+  <div class="charts2"><div><h3>${aq ? '一天的損益（以 1 份為單位）' : ke ? '拿回多少（期初＝100%）' : ben || sf || tw || dp || fq ? '到期拿回' : '到期拿回（沒提前出場時）'}</h3><div id="${k}-ch1"></div></div><div><h3>${aq ? '拆成兩條失效選擇權' : tw ? '拆成持股和選擇權' : '拆成債券和選擇權'}</h3><div id="${k}-ch2"></div></div></div>
+  <div class="srow no-print"><label for="${k}-s">${lb ? 's ＝ 期末價 ÷ 回顧期初價' : aq ? '當天收盤 s' : fq ? '期末 s（淨值或指數 ÷ 期初）' : '期末價 s'}（黃色線）</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s')}"><span class="hint">%（${base}＝100，${E.rangeText('s')}）</span>
   ${fcnLike(k) ? `<label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}${sf ? `
   <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有碰到障礙價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒碰過障礙價</option><option value="yes">碰過障礙價</option></select></label>` : ''}${tw ? `
   <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破下限價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒跌破過</option><option value="yes">跌破過</option></select></label>` : ''}${ke ? `
@@ -3155,20 +3322,23 @@ const VERSION = 'v1.10';
   <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
   <div class="explain" id="${k}-explain"></div></div>
 <div class="card flow"><h2>④ 情境分析</h2>
-  <h3>${aq ? '情境：股價從期初每天等幅直線走到期末價 s（每 10,000 美元最高名義金額）' : `到期情境（${ben || sf || tw || dp ? '' : k === 'SS' ? '期末以前沒提前出場時，' : '沒提前出場時，'}每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>${ke ? `
+  <h3>${aq ? '情境：股價從期初每天等幅直線走到期末價 s（每 10,000 美元最高名義金額）' : `到期情境（${ben || sf || tw || dp || fq ? '' : k === 'SS' ? '期末以前沒提前出場時，' : '沒提前出場時，'}每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>${ke ? `
   <h3>提前出場：第幾天出場都拿回 100%（每張面額 10,000 美元）</h3><div class="tw"><table class="t sc" id="${k}-scen2"></table></div><p class="hint" id="${k}-scen2-note"></p>` : ''}
   <h3>走勢範例（${ke ? '線是每天的收盤、小圓點是月底；漲到提前出場價那天標大圓點，之後畫淡色：已經拿回 100%，之後怎麼走都沒關係；每月 21 個交易日；多檔時看表現最差那檔'
     : aq ? `線是每天的收盤、小圓點是月底（交割日）；${aqUp ? '漲' : '跌'}到提前終止價那天標大圓點，之後畫淡色：之後不再${aqUp ? '買' : '賣'}；每月 21 個交易日`
     : sf ? '線是每天的收盤、圓點是月底；碰到障礙價那天標橘色大圓點，之後畫淡色：之後怎麼走都不影響拿回多少，但要到期才付；每月 21 個交易日'
     : tw ? '線是每天的收盤、圓點是月底；跌破下限價那天標橘色大圓點，之後照常畫：跌破以後到期跟直接持股一樣，還要看期末價；每月 21 個交易日；多檔時看表現最差那檔'
     : isDra(k) ? '線是每天的收盤、圓點是月底，紅色底色是最差那檔低於配息界限、不算配息的交易日；每月 21 個交易日；多檔時看表現最差那檔'
+    : fq ? '每個點是月底的淨值（或指數）；只看期末那一天，期中漲跌都不算；x 軸是第幾年'
     : `每個點是月底收盤${fcnLike(k) ? '，紅色三角形是月中最低' : ''}${lb ? '，底色是回顧期間，紅色三角形是回顧期間最低的收盤' : ''}${k === 'SD' ? '，階梯線是每個月的 KO' : k === 'SS' ? '，階梯線是每個月的 KO（期末那天也看）' : ''}${dp ? '，只看期末那一天' : ''}；多檔時看表現最差那檔${lb ? '（用回顧期初價算）' : ''}`}）</h3><div class="paths" id="${k}-paths"></div></div>
-<div class="card"><h2>⑤ ${aq ? '波動率、加倍倍數怎麼影響執行價' : ke ? '波動率、天期、相關係數怎麼影響發行價' : `波動率、${sf ? '天期、障礙價' : '天期、相關係數'}怎麼影響`}（教學用模型）</h2>
+<div class="card"><h2>⑤ ${aq ? '波動率、加倍倍數怎麼影響執行價' : ke ? '波動率、天期、相關係數怎麼影響發行價' : fq ? '波動率、扣減怎麼影響參與率' : `波動率、${sf ? '天期、障礙價' : '天期、相關係數'}怎麼影響`}（教學用模型）</h2>
   <div class="grid params">${E.mcFieldsOf(k).map((f) => field(k, f)).join('')}</div>
-  <p class="hint" style="margin-top:8px">${ke ? '天期、發行價、執行價、提前出場價在第 ① 段改；第 ① 段的發行價只用在「照第 ① 段的發行價」那幾列。模型：每天看收盤（每月 21 個交易日）、多檔時看最差那檔、'
+  <p class="hint" style="margin-top:8px">${fq ? '天期、連結標的、保本比例、參與率在第 ① 段改；第 ① 段的參與率只用在「照第 ① 段的參與率」那幾列。模型：只連一檔、到期只看一次，用 Black-Scholes 公式解直接算（沒有模擬誤差）；' +
+      '風險中立、美元利率 4%（連續複利）、Reoffer 99%（這張票值 99%，銀行留 1%）、波動率固定。連結基金：配息再投入，模型裡標的不扣錢（q＝0），波動率填基金的歷史波動率；' +
+      '連結 QIS：波動率當成剛好等於波動率目標，超額報酬指數每天先扣利率 4%、再扣每年的扣減（q＝4% ＋ 扣減；扣減那格只有連結 QIS 時才有）。只能看方向和大小，不是預測。' : `${ke ? '天期、發行價、執行價、提前出場價在第 ① 段改；第 ① 段的發行價只用在「照第 ① 段的發行價」那幾列。模型：每天看收盤（每月 21 個交易日）、多檔時看最差那檔、'
     : aq ? '天期、提前終止價、加倍倍數、保證期在第 ① 段改；第 ① 段的執行價只用在「照第 ① 段的執行價」那幾列。模型：只連結一檔、每天看收盤（每月 21 個交易日）、提前終止以後那條路徑就不再走、'
     : sf ? '天期、保本比例、障礙價、補償等條件在第 ① 段改。模型：只連結一檔、每天看收盤（每月 21 個交易日）、'
-    : tw ? '天期、上漲參與率、下跌參與率、下限價等條件在第 ① 段改。模型：每天看收盤（每月 21 個交易日）、' : isBo(k) ? '天期、執行價、參與率、漲幅上限在第 ① 段改。模型：' : dp ? '天期、保本比例、觸發價、達標收益、保底收益在第 ① 段改。模型：每月一步、只看期末、' : `天期、執行價、${ben ? '紅利等' : 'KO 等'}條件在第 ① 段改。模型：`}風險中立、美元利率 4%、不配股利、波動率固定；只能看方向和大小，不是預測。</p>
+    : tw ? '天期、上漲參與率、下跌參與率、下限價等條件在第 ① 段改。模型：每天看收盤（每月 21 個交易日）、' : isBo(k) ? '天期、執行價、參與率、漲幅上限在第 ① 段改。模型：' : dp ? '天期、保本比例、觸發價、達標收益、保底收益在第 ① 段改。模型：每月一步、只看期末、' : `天期、執行價、${ben ? '紅利等' : 'KO 等'}條件在第 ① 段改。模型：`}風險中立、美元利率 4%、不配股利、波動率固定；只能看方向和大小，不是預測。`}</p>
   <div class="mcgrid"><div id="${k}-mc"></div><div id="${k}-sweep"></div></div></div>`;
     return sec;
   }
@@ -3446,6 +3616,65 @@ const VERSION = 'v1.10';
     return h;
   }
 
+  // 保本FLN與QIS：同樣年數把錢放在利率 4%（連續複利）拿回多少（fqDep）；s＊＝要漲到多少才跟放利率一樣（fqStar，參與率 ＞ 0 才有）；
+  //   損益兩平（fqBe，保本 ＜ 100%、參與率 ＞ 0 才有）。公式跟 payoff.js 的 fqModel 一樣（利率 4%），第 ①～④ 段不用波動率，直接算
+  const fqDep = (p) => Math.exp(0.04 * p.tenor / 12);
+  const fqStar = (p) => (p.part > 0 ? 1 + (fqDep(p) - p.prot) / p.part : NaN);
+  const fqBe = (p) => (p.prot < 1 && p.part > 0 ? 1 + (1 - p.prot) / p.part : NaN);
+  // 參與率（% 的數字，例如 86.5524）一律寫兩位小數、加千分位：150.9997 寫 151.00%，波動率很低、扣減很多時可能到幾十萬 %
+  const fqRate = (x) => `${x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+  // 一個買權的價值（比例）：太小時兩位小數會變成 0%，改寫兩位有效數字
+  const fqC = (c) => (c >= 0.0001 ? pct(c, 2) : c * 100 >= 1e-6 ? `${(c * 100).toPrecision(2)}%` : '不到 0.000001%');
+  // 跟放利率 4% 比：保本就比放利率多（s＊ 在 100% 以下）時寫「光保本就比放利率 4% 多」，不寫成要漲負的幅度；要漲的幅度四捨五入是 0% 時寫差不多
+  function fqVsDep(p) {
+    const Y = p.tenor / 12, G = pct(fqDep(p), 2);
+    if (p.prot >= fqDep(p)) return `光保本就比放利率 4% 多（同 ${Y} 年放在利率 4% 拿回 ${G}）`;
+    if (!(p.part > 0)) return `比同 ${Y} 年放在利率 4%（拿回 ${G}）少 ${pct(fqDep(p) - p.prot, 2)}`;
+    const up = pct(fqStar(p) - 1, 2);
+    return up === '0%' ? `保本就跟同 ${Y} 年放在利率 4% 差不多（拿回 ${G}）` : `要漲 ${up} 才跟同 ${Y} 年放在利率 4% 一樣（拿回 ${G}）`;
+  }
+  // 保本FLN與QIS 第 ① 段下面的換算：漲 10% 多拿多少、要漲多少才跟同年數放在利率 4% 一樣；保本 ＜ 100% 再加損益兩平；參與率 0% 時只拿保本
+  function fqAnn(p) {
+    if (!(p.part > 0)) return `參與率 0%：到期只拿保本 ${pct(p.prot, 2)}${p.prot < 1 ? `，虧 ${pct(1 - p.prot, 2)}` : ''}；${fqVsDep(p)}。`;
+    return `${[`漲 10% 多拿 ${pct(p.part * 0.1, 2)}`, fqVsDep(p)].concat(p.prot < 1 ? [`損益兩平：漲到 ${pct(fqBe(p), 2)}`] : []).join('；')}。`;
+  }
+  // 保本FLN與QIS 的 ②：s 是什麼（照 ① 選的連結標的寫）、到期拿回兩段（執行價固定 100%、不封頂、只看期末一天）、報酬和年化（單利：÷ 年數）、
+  //   最多虧、損益兩平、要漲多少才跟放利率 4% 一樣（光保本就比較多時直接寫）、提醒（保本只在到期看發行機構信用、中途賣掉照市價、
+  //   基金的特殊事件或 QIS 的扣減和回測、跟鯊魚鰭和 Digital PGN 差在哪、台灣法規兩句）；例子照目前的條件：漲 20%、跌 15%
+  function renderFxFQ(k, p) {
+    const qis = state[k].fqUnd === 'qis', Y = p.tenor / 12, PL = p.prot, PR = p.part, P0 = pct(PL, 2), R = pct(PR, 2), g = fqDep(p), G = pct(g, 2), star = fqStar(p), be = fqBe(p);
+    let h = `<div class="h">s 是什麼</div><div>${qis ? 's＝期末評價日的指數 ÷ 期初指數（期初＝100%）。量化策略指數（QIS）是銀行照固定規則編的指數，掛在保本票據上的多半是「波動率控制＋超額報酬（ER）＋扣減」：每天已經先扣掉利率和扣減，s 是扣完以後的數字。'
+      : 's＝期末評價日的每單位淨值 ÷ 期初淨值（期初＝100%）。公開實例多連結配息再投入的級別，漲幅已經含配息。'}只連一檔。</div>`;
+    h += '<div class="h">配息、提前出場</div><div>都沒有：不配息、不提前出場，到期才付；只看期末評價日一天，期中漲跌都不算。</div>';
+    const rows = PR > 0 ? [[`${P0} ＋ ${R} ×（s − 100%）`, 's ≥ 100%'], [P0, 's ＜ 100%']] : [[P0, '不管 s 是多少（參與率 0%）']];
+    const note = (PR > 0 ? '執行價固定 100%（期初）：剛好 100% 不多拿；漲多少都照參與率算，<b>不封頂</b>。' : '參與率 0%：到期只拿保本，等於一張零息債券。') +
+      (PL >= 1 ? `保本比例 ${P0}：期末再低也拿回 ${P0}（發行機構沒有違約時）。` : `保本比例 ${P0} 低於 100%：期末沒有比期初高時拿回 ${P0}，虧 ${pct(1 - PL, 2)}。`);
+    h += `<div class="h">到期拿回</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">${note}</div></div>`;
+    // .eq 是 inline-flex，兩條公式和後面的字各包一層 div，各自一行（跟 KO ELN 一樣）
+    h += `<div class="h">報酬、年化</div><div><div style="margin-top:6px"><span class="eq">報酬 ＝ 拿回 − 100%</span></div><div style="margin-top:6px"><span class="eq">年化 ＝ ${frac('報酬', `${Y}（年）`)}</span></div>` +
+      '<div style="margin-top:6px">年化是單利：報酬直接除以年數，不複利；虧的時候也照算。</div></div>';
+    const loss = PL >= 1 ? `最多虧：保本 ${P0}，到期不虧本金（發行機構沒有違約時）${PL > 1 ? `，最少多拿 ${pct(PL - 1, 2)}` : ''}。` : `最多虧 <b>${pct(1 - PL, 2)}</b>（期末沒有比期初高時只拿回 ${P0}）。`;
+    const beT = PL >= 1 ? '' : PR > 0 ? `損益兩平：期末 s ＝ 100% ＋（100% − ${P0}）÷ ${R} ＝ <b>${pct(be, 2)}</b>，低於這裡就虧。` : `參與率 0%：漲多少都只拿 ${P0}，一定虧 ${pct(1 - PL, 2)}。`;
+    const up = PR > 0 ? pct(star - 1, 2) : '';
+    const dep = `同 ${Y} 年把錢放在利率 4%（連續複利）拿回 e^(4% × ${Y}) ＝ ${G}：` + (PL >= g ? `<b>光保本就比放利率 4% 多</b>（保本 ${P0}），漲了再多拿。`
+      : !(PR > 0) ? `參與率 0%，只拿 ${P0}，比放利率少 ${pct(g - PL, 2)}。`
+      : up === '0%' ? `保本就跟放利率 4% 差不多，漲了就比較多。`
+      : `期末要漲到 s＊ ＝ 100% ＋（${G} − ${P0}）÷ ${R} ＝ <b>${pct(star, 2)}</b>（漲 ${up}）才一樣；漲得比這少，就比放利率少。`);
+    h += `<div class="h">最多虧、損益兩平、跟放利率 4% 比</div><div>${loss}${beT}${dep}</div>`;
+    h += '<div class="h">提醒</div><div><ul>' +
+      '<li>保本只在到期，而且看發行機構的信用：發行機構違約時可能拿不回來；中途賣掉照市價，可能低於保本。保本是美元本金，換回新臺幣還是可能有匯損。</li>' +
+      (qis ? '<li>連結 QIS：扣減和利率每天從指數扣，指數長期會落後原本的股票指數；參與率高不代表賺得多（第 ⑤ 段「只改扣減」那張表算給你看）。指數公布的回測不是真實績效。</li>'
+        : '<li>連結基金：基金清算、改策略、暫停贖回這類特殊事件，可能換成別的基金或提前終止，拿回的可能低於保本。</li>') +
+      '<li>跟鯊魚鰭很像（都是保本 ＋ 參與率倍的漲幅），差在鯊魚鰭期間碰到障礙價，漲幅就失效；這一頁沒有障礙價、不封頂。跟 Digital PGN 一樣保本，差在 Digital PGN 達標時給一筆固定的達標收益，不是跟漲幅成比例。</li>' +
+      `<li>在台灣依《境外結構型商品管理規則》第 17、18 條：保本 100% 的封閉式商品可以賣給非專業投資人，保本低於 100% 只能賣給專業投資人${PL < 1 ? `（這組條件保本 ${P0}，只能賣給專業投資人）` : ''}；連結的基金要是台灣核准或申報生效的境外基金。</li></ul></div>`;
+    const ex = (s) => {
+      const v = pay(k, p, s), r = v - 1;
+      return `期末${s > 1 ? '漲' : '跌'} ${pct(Math.abs(s - 1), 0)}（s ＝ ${pct(s, 2)}）→ ${s > 1 && PR > 0 ? `拿回 ${pct(v, 2)}` : `只拿保本 ${pct(v, 2)}`}（${money(FACE * v)} 美元），報酬 ${sgn(r, 2)}，年化 ${sgn(r / Y, 2)}`;
+    };
+    h += `<div class="ex">例（照目前的條件，每 10,000 美元面額）：${[1.2, 0.85].map(ex).join('｜')}。</div>`;
+    return h;
+  }
+
   // FCN with Upside 的 ② 到期拿回：由上到下 s ＞ 100%（上漲參與）、100%、交股；上漲參與只看期末（期間跌破過 KI 也照給），提前出場就沒有
   function fxFU(k, p, K) {
     const none = p.kiFreq === '無', u = pct(p.up, 2), C = p.cap == null ? null : pct(p.cap, 2);
@@ -3470,6 +3699,7 @@ const VERSION = 'v1.10';
   function renderFx(k, p) {
     if (isAq(k)) return renderFxAQ(k, p);
     if (isKe(k)) return renderFxKE(k, p);
+    if (isFq(k)) return renderFxFQ(k, p);
     if (isSf(k)) return renderFxSF(k, p);
     if (isTw(k)) return renderFxTW(k, p);
     if (isDp(k)) return renderFxDP(k, p);
@@ -3752,9 +3982,49 @@ const VERSION = 'v1.10';
       `<span><i style="border-color:${A}"></i>合計＝左圖（${hit ? '有提前出場' : '沒提前出場'}）</span>`;
     $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
   }
+  // 保本FLN與QIS 的 ③：y 軸照 40%～160% 的最低、最高取刻度，最多 10 格左右（20、40、100、200 一格）：參與率很高（最多 1000%）時 y 軸跟著放大到 s＝160% 那一點，整條斜線都看得到
+  function fqYRange(fs) {
+    let mn = Infinity, mx = -Infinity;
+    for (let x = 40; x <= 160; x += 1) fs.forEach((f) => { const y = f(x); if (isFinite(y)) { mn = Math.min(mn, y); mx = Math.max(mx, y); } });
+    mn = Math.min(mn, 20); mx = Math.max(mx, 120);
+    const step = [20, 40, 100].find((st) => (mx - mn) / st <= 10) || 200;
+    return [Math.floor(mn / step) * step, Math.ceil(mx / step) * step, step];
+  }
+  // 左圖：實線是到期拿回（100% 以下是保本的水平線、以上斜率是參與率），水平虛線是付的錢 100%，灰色虛線是直接持有（淨值或指數本身）；
+  //   標跌 20%、持平、漲 20%（保本 ＜ 100% 時再標損益兩平），字用 aqNote 找不壓到線的位置。右圖拆成債券（到期拿回保本）和參與率個買權（履約價 100%，參與率 0% 時沒有），合計＝左圖
+  function renderChartsFQ(k, p) {
+    const A = LOOK[k].accent, s = state[k].s, qis = state[k].fqUnd === 'qis', PAID = '#5d6b69', x0 = 40, x1 = 160, xStep = 20, brk = [100], be = fqBe(p);
+    const xLabel = `期末 s（${qis ? '指數' : '淨值'} ÷ 期初，期初＝100）`, vl = [{ x: 100, label: '期初＝執行價' }];
+    const f = (x) => pay(k, p, x / 100) * 100, paid = () => 100, stock = (x) => x;
+    const series = [{ f, color: A, width: 2.6 }, { f: paid, color: PAID, width: 1.6, dash: '6 3' }, { f: stock, color: STOCK, width: 1.6, dash: '5 4' }];
+    const legend = `<span><i style="border-color:${A}"></i>${LOOK[k].name} 到期拿回</span><span><i class="d" style="border-color:${PAID}"></i>付的錢 100%</span>` +
+      `<span><i class="d" style="border-color:${STOCK}"></i>直接持有（${qis ? '指數' : '基金淨值'}本身）</span>`;
+    const [y0, y1, yStep] = fqYRange(series.map((x) => x.f));
+    const px = (x) => 46 + (x - x0) / (x1 - x0) * 460, sy = (y) => 14 + (y1 - y) / (y1 - y0) * 248, w = [...vl[0].label].length * 11 + 8;
+    const taken = [[px(100) - w / 2, 1, px(100) + w / 2, 13]];   // 上面「期初＝執行價」的標籤
+    const pts = [80, 100, 120].map((x) => ({ x, y: f(x), text: x === 100 ? `持平 → ${pct(f(x) / 100, 2)}` : `${x > 100 ? '漲' : '跌'} 20% → ${pct(f(x) / 100, 2)}`,
+      order: x > 100 ? ['br', 'tl', 'bl', 'tr'] : ['tl', 'tr', 'bl', 'br'] }));
+    if (isFinite(be) && be * 100 > x0 + 1 && be * 100 < x1 - 1) pts.push({ x: be * 100, y: 100, text: `損益兩平 ${pct(be, 2)}`, order: ['br', 'tl', 'bl', 'tr'] });
+    pts.forEach((q) => taken.push([px(q.x) - 6, sy(q.y) - 6, px(q.x) + 6, sy(q.y) + 6]));
+    const notes = pts.map((q) => aqNote(q, [f, paid, stock], { x0, x1, y0, y1 }, taken));
+    const ch1 = C.payoff({ x0, x1, xStep, y0, y1, yStep, xLabel, series, breaks: brk, vlines: vl, points: notes, cursor: s, h: 300 });
+    const tip = `${p.part > 0 ? `期末比期初高，每多漲 1%，多拿 ${pct(p.part / 100, 2)}（參與率 ${pct(p.part, 2)}），不封頂；` : '參與率 0%：漲多少都只拿保本；'}` +
+      `${p.prot < 1 ? `實線在虛線（付的錢）下面就是虧：保本 ${pct(p.prot, 2)}，最多虧 ${pct(1 - p.prot, 2)}${isFinite(be) ? `，期末要漲到損益兩平 ${pct(be, 2)} 才不虧` : ''}。` : `期末再低也拿回保本 ${pct(p.prot, 2)}（發行機構沒有違約時）。`}只看期末評價日一天。`;
+    $(`${k}-ch1`).innerHTML = `<div class="legend">${legend}</div>${ch1}<p class="hint">${tip}</p>`;
+    const legs = activeLegs(k, p);
+    const total = (x) => legs.reduce((a, l) => a + P.legValue(l, x / 100), 0) * 100;
+    const ls = legs.map((l) => ({ f: (x) => P.legValue(l, x / 100) * 100, color: legColor(l), width: 1.8 }));
+    ls.push({ f: total, color: A, width: 2.8 });
+    const [z0, z1, zStep] = fqYRange(ls.map((x) => x.f));
+    const ch2 = C.payoff({ x0, x1, xStep, y0: z0, y1: z1, yStep: zStep, xLabel, series: ls, breaks: brk, vlines: vl, cursor: s, h: 300 });
+    const lg = legs.map((l) => `<span><i style="border-color:${legColor(l)}"></i>${esc(l.name.split('（')[0])}</span>`).join('') +
+      `<span><i style="border-color:${A}"></i>合計＝左圖的到期拿回</span>`;
+    $(`${k}-ch2`).innerHTML = `<div class="legend">${lg}</div>${ch2}`;
+  }
   function renderCharts(k, p) {
     if (isAq(k)) { renderChartsAQ(k, p); return; }
     if (isKe(k)) { renderChartsKE(k, p); return; }
+    if (isFq(k)) { renderChartsFQ(k, p); return; }
     if (isSf(k)) { renderChartsSF(k, p); return; }
     if (isTw(k)) { renderChartsTW(k, p); return; }
     if (isDp(k)) { renderChartsDP(k, p); return; }
@@ -3834,7 +4104,7 @@ const VERSION = 'v1.10';
     // 鯊魚鰭：hit＝期間有沒有碰過障礙價；Twin Win：有沒有跌破過下限價（其他商品的選擇權不看這個）
     // Accumulator／Decumulator：表格是一天的損益（以 1 份為單位），對照 ③ 左圖；hit 用不到。KO ELN：hit＝期間有沒有提前出場，對照 ③ 左圖（拿回多少）
     const s = state[k].s / 100, sf = isSf(k), tw = isTw(k), aq = isAq(k), ke = isKe(k), hit = sf || tw || ke ? state[k].kiAssume === 'yes' : undefined;
-    const legs = activeLegs(k, p), fm = sf || tw || isDp(k) || aq || ke ? (x) => pct(x, 2) : pp;   // 鯊魚鰭、Twin Win、Digital PGN、Accumulator／Decumulator、KO ELN 用兩位小數，跟 ② 的例子一樣，各列加起來也對得上
+    const legs = activeLegs(k, p), fm = sf || tw || isDp(k) || aq || ke || isFq(k) ? (x) => pct(x, 2) : pp;   // 鯊魚鰭、Twin Win、Digital PGN、Accumulator／Decumulator、KO ELN、保本FLN與QIS 用兩位小數，跟 ② 的例子一樣，各列加起來也對得上
     let sum = 0;
     const rows = legs.map((l) => { const v = P.legValue(l, s, hit); sum += v; return `<tr><td>${esc(l.name)}</td><td class="f">${esc(legFormula(l, k))}</td><td class="num">${fm(v)}</td></tr>`; });
     let want = sf || tw || ke ? pay(k, p, s, hit) : pay(k, p, s, state[k].kiAssume !== 'no');
@@ -3937,6 +4207,31 @@ const VERSION = 'v1.10';
         '執行價高於期初價是這樣換來的，不是用比較高的價格賣股票。</li>' +
         `<li>收盤跌到 ${H} 以後，之後每天的賣權、買權一起失效：跌多了不再多賣到（只賺到提前終止前那幾天），之後再漲也不用再賣。所以跌的時候賺得少、漲的時候一直賣到期滿。</li>` +
         '<li>實際每月交割一次，損益看交割那天的收盤；這張表是「當天就交割」的簡化，用來看形狀。</li></ul>';
+    },
+    // 保本FLN與QIS：零息債券（到期拿回保本比例）＋參與率個買權（履約價 100%）。錢怎麼分照第 ⑤ 段的模型（公式解）現算：債券＝保本 × e^(−4% × 年數)，
+    //   剩下的錢（99% − 債券）買買權，一個買權值 C，買得起幾個就是合理參與率；一定成立的三個方向（波動率、扣減或配息、保本比例）直接寫；
+    //   利率固定 4%（畫面看不到）；天期的方向不寫死（天期長債券便宜，但買權也變貴）
+    FQ: (p) => {
+      const v = state.FQ, qis = v.fqUnd === 'qis', Y = p.tenor / 12, PL = pct(p.prot, 2), R = pct(p.part, 2), q = +p.part.toFixed(4);
+      let r = null;
+      try { r = P.simulateSimple(mcOpts('FQ', p, v.vol)).rows[0]; } catch (e) { r = null; }
+      let h = `<ul><li>債券（到期拿回 ${PL}）${p.part > 0 ? `＋${q} 個買權（履約價 100%）＝ 到期拿回 ${PL} ＋ ${R} × max(s − 100%, 0)` : '：參與率 0%，沒有買權，等於一張零息債券'}。</li>`;
+      if (r) {
+        const B = pct(r.bondPV, 2), Cc = fqC(r.callUnit), cond = `波動率 ${v.vol}%${qis ? `、扣減 ${v.fqDec}%` : ''}`;
+        const f4 = isFinite(r.fair) ? (r.fair / 100).toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : '';
+        h += `<li>錢怎麼分：投資人付 100%，銀行先留 1%（這張票值 99%）；保本的債券到期拿回 ${PL}，今天值 ${PL} × e^(−4% × ${Y}) ＝ ${B}。` +
+          (r.fairLow ? `債券就值 99% 以上，沒有錢買買權：模型的合理參與率是 0%（不給參與率，銀行也留不到 1%）。`
+            : !isFinite(r.fair) ? `剩下的錢買買權：99% − ${B} ＝ ${pct(r.budget, 2)}；但一個買權（履約價 100%，拿 1 倍漲幅）照第 ⑤ 段的條件（${cond}）幾乎不值錢，算不出合理參與率。`
+            : `剩下的錢買買權：99% − ${B} ＝ ${pct(r.budget, 2)}。一個買權（履約價 100%，拿 1 倍漲幅）照第 ⑤ 段的條件（${cond}）值 ${Cc}，買得起 ${pct(r.budget, 2)} ÷ ${Cc} ＝ ${f4} 個，` +
+              `就是合理參與率 ${fqRate(r.fair)}：${B} ＋ ${f4} × ${Cc} ＝ 99%。`) +
+          (!(p.part > 0) ? '' : isFinite(r.per1) ? `照第 ① 段的參與率 ${R}：${B} ＋ ${q} × ${Cc} ＝ ${pct(r.value, 2)}（第 ⑤ 段有這一列）。`
+            : `照第 ① 段的參與率 ${R}：買權幾乎不值錢，這張票差不多只值債券 ${pct(r.value, 2)}（第 ⑤ 段有這一列）。`) + '</li>';
+      }
+      h += `<li>下面幾個方向一定成立（公式解，每一組條件都對）：波動率越高，買權越貴，參與率越低；扣減（或配息）越多，買權越便宜，參與率越高；但標的也被扣掉了；保本比例越低，債券越便宜，參與率越高。` +
+        `第 ⑤ 段的「只改波動率」${qis ? '、「只改扣減」' : ''}算給你看。</li>` +
+        '<li>利率越高，債券越便宜，剩下的錢越多（這一頁的利率固定 4%，畫面看不到）。天期長債券便宜，但買權也變貴，參與率不一定比較高：在第 ① 段改天期，看第 ⑤ 段的合理參與率。</li>' +
+        `<li>保本只在到期，而且要發行機構沒有違約：債券那部分是發行機構欠你的錢；到期前賣掉照當時的價格，可能低於保本。${p.prot < 1 ? `保本比例 ${PL} 低於 100%：在台灣只能賣給專業投資人。` : ''}</li></ul>`;
+      return h;
     },
     // KO ELN：債券（提前出場那天或到期拿回 100%）－ 1/K 個向上失效賣權（履約價 K，期間碰到提前出場價就失效）。
     //   折價＝賣權的錢＋這段期間的利息（不寫成「折價就是賣權的錢」）；執行價越高折價越多、提前出場價越低折價越少、加了提前出場折價比一般 ELN 少（或一樣），每一條走勢都成立，寫成一定；
@@ -4062,9 +4357,28 @@ const VERSION = 'v1.10';
       `天數是日曆天：實際只會在交易日出場（這一頁 1 個交易日算 365 ÷ 252 天，第 5 個交易日約 ${keCal(5).toFixed(1)} 天）；最後一列是持有到期、沒交股，也是拿回 100%。` +
       (p.price >= 1 ? '發行價 100%：提前出場或到期拿回 100% 都不賺不賠。' : '');
   }
+  // 保本FLN與QIS 的 ④：期末 s 200%～50%，加 s＊（跟放利率 4% 一樣）、損益兩平（保本 ＜ 100%）；重點列：期初、s＊、損益兩平。
+  //   s＊、損益兩平那兩列用沒四捨五入的值算（拿回剛好是 e^(4% × 年數)、100%）；光保本就比放利率多（s＊ 在 100% 以下）時不放 s＊ 那列，期初那列註明。
+  //   每張面額 10,000 美元；年化＝報酬 ÷ 年數（單利）；直接持有那欄是淨值或指數本身
+  function renderScenFQ(k, p) {
+    const Y = p.tenor / 12, qis = state[k].fqUnd === 'qis', r2 = (x) => Math.round(x * 100) / 100, g = fqDep(p), star = fqStar(p), be = fqBe(p), more = p.prot >= g;
+    const st = isFinite(star) && !more ? r2(star * 100) : null, bx = isFinite(be) ? r2(be * 100) : null;
+    const xs = [...new Set([200, 180, 160, 150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50].concat(st != null ? [st] : [], bx != null ? [bx] : []))].sort((a, b) => b - a);
+    const tag = (x) => [x === 100 ? (more ? '期初；光保本就比放利率 4% 多' : '期初') : null, x === st ? '跟放利率 4% 一樣' : null, x === bx ? '損益兩平' : null].filter(Boolean).join('＝');
+    const rows = xs.map((x) => {
+      const s = x === st ? star : x === bx ? be : x / 100, v = pay(k, p, s), key = x === 100 || x === st || x === bx, t = tag(x);
+      return `<tr${key ? ' class="key"' : ''}><td>${x}%${t ? `<span class="hint">（${t}）</span>` : ''}</td><td class="num">${money(FACE * v)}<span class="hint"> ${sgn(v - 1, 2)}</span></td>` +
+        `<td class="num">${sgn((v - 1) / Y, 2)}</td><td class="num">${money(FACE * s)}<span class="hint"> ${sgn(s - 1)}</span></td><td class="num">${smoney(FACE * (v - s))}</td></tr>`;
+    });
+    $(`${k}-scen`).innerHTML = `<thead><tr><th>期末 s</th><th>到期拿回（報酬）</th><th>年化（單利）</th><th>直接持有${qis ? '指數' : '基金'}</th><th>比直接持有多（少）</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    $(`${k}-scen-note`).textContent = `只看期末評價日一天：期中漲跌都不算。同樣 ${Y} 年把錢放在利率 4%（連續複利）拿回 e^(4% × ${Y}) ＝ ${pct(g, 2)}（每張 ${money(FACE * g)} 美元，換成單利年化是 ${pct((g - 1) / Y, 2)}）` +
+      (more ? `：保本 ${pct(p.prot, 2)} 就比這多，光保本就比放利率 4% 多。` : st != null ? `：期末要漲到 ${pct(star, 2)}（「跟放利率 4% 一樣」那一列）才一樣。` : `：參與率 0%，只拿保本 ${pct(p.prot, 2)}，比放利率少。`) +
+      `年化＝報酬 ÷ ${Y} 年（單利）。保本只在到期，而且看發行機構的信用；${p.prot < 1 ? `保本比例 ${pct(p.prot, 2)} 低於 100%：只限專業投資人。` : ''}直接持有那欄是${qis ? '指數本身（指數不能直接買，只是對照）' : '基金淨值本身，沒算申購手續費'}。`;
+  }
   function renderScen(k, p) {
     if (isAq(k)) { renderScenAQ(k, p); return; }
     if (isKe(k)) { renderScenKE(k, p); return; }
+    if (isFq(k)) { renderScenFQ(k, p); return; }
     if (isSf(k)) { renderScenSF(k, p); return; }
     if (isTw(k)) { renderScenTW(k, p); return; }
     if (isDp(k)) { renderScenDP(k, p); return; }
@@ -4232,9 +4546,21 @@ const VERSION = 'v1.10';
     return `整段沒有提前出場，期末${who} ${pct(s, 2)} ＜ 執行價 ${K} → <b>交股</b>：股票價值 ${pct(s, 2)} ÷ ${K} ＝ ${pct(r.total, 2)}${tail(r.total)}，報酬 <b>${sgn(r.ret, 2)}</b>` +
       `${s < be - 1e-12 ? `：低於損益兩平 ${pct(be, 2)}，虧` : `：沒有低於損益兩平 ${pct(be, 2)}，沒虧`}。`;
   }
+  // 保本FLN與QIS 的走勢結果：r 是 evalPath('FQ') 的結果；只看期末：寫期末 s、拿回多少（每 10,000 美元）、報酬、年化（單利）；
+  //   每條都跟同樣年數放在利率 4% 比（照四捨五入到 0.01% 的數字比，一樣時寫差不多；範例 ④ 的標題也這樣比）
+  function outcomeFQ(k, p, path, r) {
+    const T = path.length, Y = T / 12, s = path[T - 1].close, mx = Math.max(...path.map((x) => x.close)), g = fqDep(p), P0 = pct(p.prot, 2);
+    const pre = mx > s + 1e-9 && mx > 1 ? `期中最高 ${pct(mx, 2)}，漲過也不算（只看期末）；` : '';
+    const main = r.coupons > 0 ? `期末 ${pct(s, 2)}，漲 ${pct(s - 1, 2)} → 保本 ${P0} ＋ 參與率 ${pct(p.part, 2)} × ${pct(s - 1, 2)} ＝ <b>${pct(r.total, 2)}</b>`
+      : `期末 ${pct(s, 2)}${s < 1 ? '，比期初低' : s > 1 ? '，參與率 0%' : '，跟期初一樣'} → 只拿保本 <b>${pct(r.total, 2)}</b>`;
+    const a = Math.round(r.total * 10000), b = Math.round(g * 10000);
+    const cmp = a === b ? `跟同 ${Y} 年放在利率 4% 差不多（都是 ${pct(g, 2)}）` : `同 ${Y} 年放在利率 4% 拿回 ${pct(g, 2)}，這條${a > b ? '多' : '少'} ${pct(Math.abs(r.total - g), 2)}`;
+    return `${pre}${main}（每 10,000 美元拿回 ${money(FACE * r.total)} 美元），報酬 ${sgn(r.total - 1, 2)}，年化 ${sgn((r.total - 1) / Y, 2)}；${cmp}。`;
+  }
   function outcome(k, p, path, r) {
     if (isAq(k)) return outcomeAQ(k, p, path, r);
     if (isKe(k)) return outcomeKE(k, p, path, r);
+    if (isFq(k)) return outcomeFQ(k, p, path, r);
     if (isSf(k)) return outcomeSF(k, p, path, r);
     if (isTw(k)) return outcomeTW(k, p, path, r);
     if (isDp(k)) return outcomeDP(k, p, path, r);
@@ -4443,9 +4769,29 @@ const VERSION = 'v1.10';
       return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${C.path(o)}<div class="out">${outcome(k, p, path, r)}</div></div>`;
     }).join('');
   }
+  // 保本FLN與QIS 的走勢範例：每個點是月底的淨值（或指數），只看期末；x 軸寫第幾年（第 12、24… 個月，期中的月份不寫字）；天期用 p.tenor（月；狀態裡只有 fqYears）。
+  //   參考線：期初 100%，保本 ＜ 100% 時加損益兩平（200% 以下才畫，參與率很低時損益兩平會遠在圖外）；期末的點：有多拿用主色、只拿保本用橘色、虧錢用紅色。
+  //   超過 5 年時每 3 個月畫一個圓點（每月一個點太密，會糊成一條粗線），線還是每個月連起來。範例的標題 t 是 SPEduCore 照 evalPath 算好的
+  function renderPathsFQ(k, p) {
+    const T = p.tenor, Y = T / 12, A = LOOK[k].accent, be = fqBe(p), beOn = isFinite(be) && be <= 2;
+    $(`${k}-paths`).innerHTML = E.examplePaths(k, p).map(({ t, path }, i) => {
+      const r = P.evalPath('FQ', p, path);
+      const pts = [[0, 100]].concat(path.map((x, m) => [m + 1, x.close * 100]));
+      const vals = pts.map((x) => x[1]).concat([100], beOn ? [be * 100] : []);
+      const y0 = Math.floor((Math.min(...vals) - 6) / 10) * 10, y1 = Math.ceil((Math.max(...vals) + 4) / 10) * 10;
+      const refs = [{ y: 100, label: '期初 100%', color: '#5d6b69', dash: '6 2' }].concat(beOn ? [{ y: be * 100, label: `損益兩平 ${pct(be, 2)}`, color: '#c62828', dash: '5 3' }] : []);
+      const end = { x: T, y: path[T - 1].close * 100, r: 5, text: '', color: r.total < 1 - 1e-9 ? '#c62828' : r.coupons > 0 ? A : '#ef6c00' };
+      const line = T > 60 ? { pts, color: A, dots: Array.from({ length: T / 3 }, (_, j) => 3 * (j + 1)) } : { pts, color: A };
+      const o = { tenor: T, y0, y1, yStep: y1 - y0 > 60 ? 20 : 10, obs: [], line, endAt: null, marks: [end], h: 190, w: 460,
+        xFmt: (m) => (m === 0 ? '期初' : m % 12 ? '' : Y <= 5 ? `第 ${m / 12} 年` : `${m / 12}`), xLabel: Y > 5 ? '第幾年' : '', mb: Y > 5 ? 34 : 26 };
+      o.refs = E.placeLabels(refs, pts, o);
+      return `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${esc(t)}</h4>${C.path(o)}<div class="out">${outcome(k, p, path, r)}</div></div>`;
+    }).join('');
+  }
   function renderPaths(k, p) {
     if (isAq(k)) { renderPathsAQ(k, p); return; }
     if (isKe(k)) { renderPathsKE(k, p); return; }
+    if (isFq(k)) { renderPathsFQ(k, p); return; }
     if (isSf(k)) { renderPathsSF(k, p); return; }
     if (isTw(k)) { renderPathsTW(k, p); return; }
     if (isDp(k)) { renderPathsDP(k, p); return; }
@@ -4494,6 +4840,8 @@ const VERSION = 'v1.10';
   // reg：「對照」列（Stepdown FCN 算 KO 不調降、Lookback BEN 算不回顧），其他條件、路徑數、種子都一樣
   function mcOpts(k, p, vol, nPaths, seed, reg) {
     const v = state[k];
+    // 保本FLN與QIS：公式解（沒有路徑數、種子）；天期用 p.tenor（月，狀態裡只有 fqYears）；連結 QIS 時標的每年扣利率 4% ＋ 扣減，連結基金不扣（配息再投入）
+    if (isFq(k)) return { kind: 'FQ', tenor: p.tenor, vol: vol / 100, q: state[k].fqUnd === 'qis' ? 0.04 + state[k].fqDec / 100 : 0, rows: [{ prot: p.prot, part: p.part }] };
     // Accumulator／Decumulator：一列照 ① 的執行價、加倍、保證期（零成本執行價、收 1% 的執行價不看這列的執行價）；對照的加倍倍數：① 選 1 倍時看 2 倍，其他看 1 倍
     if (isAq(k)) return { kind: 'ACC', tenor: v.tenor, vol: vol / 100, nPaths, seed, dir: p.dir, ko: p.ko, gearAlt: p.gear === 1 ? 2 : 1, rows: [{ strike: p.strike, gear: p.gear, guarDays: p.guarDays }] };
     // KO ELN：一列照 ① 的執行價、發行價（發行價只影響「照第 ① 段的發行價」那幾列）；一般 ELN、配息型的對照在同一次模擬裡
@@ -4696,6 +5044,41 @@ const VERSION = 'v1.10';
       `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑（每月一步，只看期末），同一組條件每次結果一樣。模型沒有算波動率微笑和發行機構自己的資金成本，Reoffer 照 99% 算：發行機構借錢的利率比 4% 高，債券那部分比較便宜，收益可以高一點；連結股票、指數時，波動率微笑通常讓數位買權貴一點，Reoffer 比 99% 低時收益也會低一點。實際收益以上手報價為準。</p>` +
       '<p class="hint mcnote">合理達標收益怎麼算：到期多付 1% 的數位買權，現值＝折現 × 達標機率；剩下的錢能買幾個，就是達標比沒達標多拿的部分，再加保底收益，直接算、不用試。保本加保底的債券就值 99% 以上時，不用再給達標收益。</p>';
   }
+  // 保本FLN與QIS 的 ⑤：公式解（payoff.js 的 fqModel），九列照設計文件第七節；合理參與率在債券就值 99% 以上時寫「不用給」，一個買權小到算不出來時寫「—」。
+  //   連結基金加配息型級別（每年配 1.5%，q＝1.5%）的對照；連結 QIS 寫公開文件常見的參與率和發行時估計價值、模型的近似；都照目前條件算
+  const fqFair = (r) => (r.fairLow ? `不用給參與率（保本的債券就值 ${pct(r.bondPV, 2)}）` : isFinite(r.fair) ? fqRate(r.fair) : '—（一個買權幾乎不值錢，算不出來）');
+  function renderMainFQ(k, p, res) {
+    const r = res.rows[0], v = state[k], qis = v.fqUnd === 'qis', Y = p.tenor / 12, R = pct(p.part, 2), okC = isFinite(r.per1);
+    const f100 = 1 - r.bondPV <= 0 ? '不用給（保本的債券就值 100% 以上）' : isFinite(r.fair100) ? fqRate(r.fair100) : '—';
+    const rows = [
+      ['模型合理參與率（讓這張票值 99%）', `<b>${fqFair(r)}</b>`],
+      ['保本的成本（零息債券）', `${pct(r.bondPV, 2)}（到期 ${pct(p.prot, 2)}，用利率 4% 折回今天）`],
+      ['剩下拿去買買權的錢', r.budget > 0 ? `${pct(r.budget, 2)}（99% − 債券）` : `${sgn(r.budget, 2)}（不夠：債券就值 99% 以上）`],
+      ['一個買權（履約價 100%，拿 1 倍漲幅）值多少', fqC(r.callUnit)],
+      ['對照：不扣銀行利潤（票值 100%）的合理參與率', `${f100}${okC && !r.fairLow && isFinite(r.fair) ? `（銀行每多收 1%，參與率少 ${r.per1.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 個百分點：1 ÷ 一個買權）` : ''}`],
+      ['到期比期初高的機率（模型）', pp(r.pUp)],
+      ['模型裡期末平均是期初的多少', `${pct(r.meanS, 2)}${qis ? `（模型裡股票平均每年漲 4%，指數每年先扣利率 4% 和扣減 ${v.fqDec}%：${v.fqDec > 0 ? `平均每年少 ${v.fqDec}%` : '平均不漲不跌'}）` : '（基金配息再投入，模型裡平均每年漲 4%，跟利率一樣）'}`],
+      ['照第 ① 段的參與率，模型算這張票值多少（投資人付 100%）', `${pct(r.value, 2)}（參與率 ${R}${!(p.part > 0) ? '：只有債券' : okC ? `：${pct(r.bondPV, 2)} ＋ ${+p.part.toFixed(4)} × ${fqC(r.callUnit)}` : '：買權幾乎不值錢，差不多只有債券'}）`],
+      ['對照：同天期放在利率 4% 的利息（不年化）', `${pct(r.dep, 2)}（${Y} 年）`],
+    ];
+    let note;
+    if (qis) {
+      note = `連結 QIS：扣減越多，指數被扣得越多，買權越便宜，合理參與率越高（下面「只改扣減」那張表）。公開文件常見的參與率是 175%～250%${isFinite(r.fair) && r.fair > 250 ? `，比這組條件的模型（${fqRate(r.fair)}）低：差的是發行機構的資金成本、避險成本和利潤` : ''}；` +
+        '美國公開說明書寫的「發行時估計價值」約 85%～96.5%，比這一頁的 Reoffer 99% 低，銀行留得比較多。' +
+        '量化策略指數每天照實際波動調整曝險，模型把它當成波動率剛好等於波動率目標的指數：另外用隨機波動、調整落後 2 天、曝險上限 150% 模擬，一個買權的價值跟這個近似差約 1%～3%。';
+    } else {
+      const d = P.fqModel({ kind: 'FQ', tenor: p.tenor, vol: v.vol / 100, q: 0.015, rows: [{ prot: p.prot, part: p.part }] }).rows[0];
+      note = d.fairLow ? '連結配息型級別（每年配 1.5%，配息不算進漲幅）也一樣：保本的債券就值 99% 以上，不用給參與率。'
+        : `連結配息型級別（每年配 1.5%，配息不算進漲幅）時，照目前條件合理參與率是 ${isFinite(d.fair) ? fqRate(d.fair) : '—（算不出來）'}` +
+        `${isFinite(d.fair) && isFinite(r.fair) && d.fair > r.fair ? '，比配息再投入的級別高' : ''}：配掉的錢不算漲幅，期末淨值比較低，買權比較便宜，同樣的錢買得比較多；但這張票拿不到配息，漲幅也被配掉了。`;
+    }
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（波動率 ${v.vol}%${qis ? `；連結 QIS，扣減 ${v.fqDec}%` : ''}）</h3>` +
+      `<div class="tw"><table class="t kvt sfk"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` +
+      `<p class="hint mcnote">合理參與率怎麼算：投資人付 100%，銀行留 1%（這張票值 99%）；保本的債券到期拿回保本比例，今天值保本 × e^(−4% × ${Y})；剩下的錢買履約價 100% 的買權，買得起幾個就是參與率。` +
+      '公式解，沒有模擬誤差：同一組條件每次結果一樣。</p>' +
+      `<p class="hint mcnote">${note}</p>` +
+      `<p class="hint mcnote">模型沒算波動率微笑、發行機構自己的資金成本（借錢的利率比 4% 高時債券比較便宜，參與率可以高一點）${qis ? '、指數規則的細節' : '、基金的特殊事件'}；實際參與率以上手報價為準。</p>`;
+  }
   // Accumulator／Decumulator 的 ⑤：零成本執行價（模型裡合約價值剛好 0）、銀行收最高名義金額 1% 時的執行價、換一個加倍倍數的對照（這三個不看 ① 的執行價）；
   //   照 ① 的執行價看提前終止機率、平均第幾天終止、平均用到幾成、模型價值、賺賠機率；最好最壞照公式算（不是模擬）。找不到執行價（NaN）寫「—」並說明
   const aqStrike = (x) => (isFinite(x) ? pct(x, 1) : '—');
@@ -4766,9 +5149,42 @@ const VERSION = 'v1.10';
       `<p class="hint mcnote">模擬 ${n.toLocaleString('en-US')} 條路徑（每天一步，每條都走到期；一般 ELN、配息型的對照用同一組路徑），同一組條件每次結果一樣。平均持有天數是提前出場那些路徑的日曆天數平均；用平均天數換算年化，不是每條路徑各自換算再平均（很早出場的年化特別高，平均會變得很高）。` +
       '模型沒有算股利、波動率微笑和發行機構自己的資金成本：連結個股時，股利讓預期的股價比較低，交股的機會大一點、提前出場的機會小一點，合理發行價通常會低一點。這裡的數字是示意，實際發行價以上手報價為準。</p>';
   }
-  function renderSweep(k, vols, out, cur) {
+  function renderSweep(k, vols, out, cur, dec) {
     const head = `<tr><th>波動率</th>${vols.map((x) => `<th class="${x === cur ? 'hi' : ''}">${x}%</th>`).join('')}</tr>`;
     const row = (lab, fn, j = 0) => `<tr><td>${lab}</td>${vols.map((x, i) => `<td class="num${x === cur ? ' hi' : ''}">${out[i] ? fn(out[i].rows[j]) : '…'}</td>`).join('')}</tr>`;   // j：第幾列（FCN with Upside 的對照是第二列）
+    if (isFq(k)) {
+      // 保本FLN與QIS：公式解，每欄直接算。一定成立的方向直接寫：波動率越高，合理參與率越低、照 ① 參與率的價值越高（參與率 0% 時都一樣）；
+      //   到期比期初高的機率照畫面上的數字（四捨五入到 0.1%）寫：連結基金一定越來越低；連結 QIS 要看扣減（扣減 2% 時波動率越高反而越高）。
+      //   連結 QIS 再加「只改扣減」：扣減越多，合理參與率越高，但價值、機率、期末平均都越低（四個方向都一定成立）
+      const v = state[k], p = params(k), cell = (r) => (r.fairLow ? '不用給' : isFinite(r.fair) ? fqRate(r.fair) : '—');
+      const rs = out.map((x) => x.rows[0]), fin = rs.filter((r) => !r.fairLow && isFinite(r.fair)).length >= 2;
+      const pr = rs.map((r) => Math.round(r.pUp * 1000)), sh = E.sweepShape(pr), hump = E.sweepShape(pr.map((x) => -x));
+      const prob = pr.every((x) => x === pr[0]) ? '到期比期初高的機率幾乎不受波動率影響'
+        : sh.shape === 'up' ? `波動率越高，到期比期初高的機率越高${v.fqUnd === 'qis' ? `：指數每年先扣利率 4% 和扣減，模型裡期末平均比期初低（${pct(rs[0].meanS, 2)}），波動越大，越有機會漲回期初以上` : ''}`
+        : sh.shape === 'down' ? `波動率越高，到期比期初高的機率越低${v.fqUnd === 'qis' ? '' : '：模型裡基金平均每年漲 4%，波動越小越貼近平均，越容易收在期初以上'}`
+        : sh.shape === 'dip' ? `到期比期初高的機率在波動率 ${vols[sh.iMin]}% 最低，波動率比這個低或高都比較高`
+        : hump.shape === 'dip' ? `到期比期初高的機率在波動率 ${vols[hump.iMin]}% 最高，波動率比這個低或高都比較低` : '到期比期初高的機率跟著波動率上上下下';
+      const valT = p.part > 0 ? '照第 ① 段的參與率，這張票的價值越高（買權變貴）' : `參與率 0%，這張票只有債券，價值都是 ${pct(rs[0].bondPV, 2)}`;
+      let h = `<h3>只改波動率，其他條件不變</h3><div class="tw"><table class="t"><thead>${head}</thead><tbody>` +
+        row('合理參與率（票值 99%）', cell) +
+        row('照 ① 參與率的價值', (r) => pct(r.value, 2)) +   // 列名不放參與率的數字（第 ① 段和上面主表都有）：6 欄時 1200 寬的視窗才放得下
+        row('到期比期初高的機率', (r) => pp(r.pUp)) +
+        `</tbody></table></div><p class="hint mcnote">一定成立：波動率越高，買權越貴${fin ? '，合理參與率越低' : ''}；${valT}。這組條件：${prob}。公式解，沒有模擬誤差，每一欄都直接算。</p>`;
+      if (dec) {
+        const dh = `<tr><th>扣減</th>${dec.xs.map((x) => `<th class="${x === dec.cur ? 'hi' : ''}">${x}%</th>`).join('')}</tr>`;
+        const drow = (lab, fn) => `<tr><td>${lab}</td>${dec.xs.map((x, i) => `<td class="num${x === dec.cur ? ' hi' : ''}">${fn(dec.out[i].rows[0])}</td>`).join('')}</tr>`;
+        const a = dec.out[0].rows[0], b = dec.out[dec.out.length - 1].rows[0], x0 = dec.xs[0], x1 = dec.xs[dec.xs.length - 1];
+        const ex = !a.fairLow && !b.fairLow && isFinite(a.fair) && isFinite(b.fair) ? `扣減 ${x0}% 時合理參與率 ${fqRate(a.fair)}，${x1}% 時 ${fqRate(b.fair)}；期末平均從 ${pct(a.meanS, 2)} 降到 ${pct(b.meanS, 2)}。` : '';
+        h += `<h3>只改扣減，其他條件不變（連結 QIS）</h3><div class="tw"><table class="t"><thead>${dh}</thead><tbody>` +
+          drow('合理參與率（票值 99%）', cell) +
+          drow('照 ① 參與率的價值', (r) => pct(r.value, 2)) +
+          drow('到期比期初高的機率', (r) => pp(r.pUp)) +
+          drow('模型裡期末平均', (r) => pct(r.meanS, 2)) +
+          `</tbody></table></div><p class="hint mcnote">一定成立：扣減越多，指數被扣得越多，買權越便宜，合理參與率越高；但${p.part > 0 ? '照第 ① 段的參與率，這張票的價值越低，' : ''}到期比期初高的機率、模型裡期末平均也越低：參與率高不代表賺得多。${ex}</p>`;
+      }
+      $(`${k}-sweep`).innerHTML = h;
+      return;
+    }
     if (isKe(k)) {
       // KO ELN：波動率高，跌破執行價的機會大（賣權變貴），但也比較容易提前出場（賣權失效），合理發行價、交股機率都不一定同方向（12-28 範例 1 合理發行價 99.72、99.75、99.67、99.44、99.08%，
       //   範例 2 交股機率 17.7、25.4、27.5、27.5、26.8%）；提前出場機率也照算出來的寫。五欄都算完才寫形狀，用畫面上的數字（四捨五入以後）找最高、最低那幾欄
@@ -4951,6 +5367,23 @@ const VERSION = 'v1.10';
     setTimeout(() => {
       if (my !== gen) return;
       const v = state[k], p = params(k);
+      if (isFq(k)) {
+        // 保本FLN與QIS：公式解，直接算（沒有路徑數、種子），主表和「只改波動率」「只改扣減」一次畫好
+        try {
+          const main = P.simulateSimple(mcOpts(k, p, v.vol));
+          renderMainFQ(k, p, main);
+          const vols = [...new Set([4, 6, 8, 10, 12].concat([v.vol]))].sort((a, b) => a - b);
+          const out = vols.map((x) => (x === v.vol ? main : P.simulateSimple(mcOpts(k, p, x))));
+          let dec = null;
+          if (v.fqUnd === 'qis') {
+            const xs = [...new Set([0, 0.5, 1, 2, 3].concat([v.fqDec]))].sort((a, b) => a - b);
+            dec = { xs, cur: v.fqDec, out: xs.map((d) => (d === v.fqDec ? main : P.simulateSimple(Object.assign(mcOpts(k, p, v.vol), { q: 0.04 + d / 100 })))) };
+          }
+          renderSweep(k, vols, out, v.vol, dec);
+        } catch (e) { box.innerHTML = `<p class="red">算不出來：${esc(e.message)}</p>`; sw.innerHTML = ''; }
+        box.classList.remove('busy'); sw.classList.remove('busy');
+        return;
+      }
       const daily = (fcnLike(k) && (p.kiFreq === '每日觀察' || p.koFreq === '每日觀察')) || k === 'LB' || isDra(k) || isTw(k) || isKe(k), sf = isSf(k), aq = isAq(k), ke = isKe(k);   // 用參數的 kiFreq（雪球的在 ssKiFreq）；KO ELN 每天看，1 檔 40,000 條、多檔 24,000 條
       const show = aq ? renderMainAQ : ke ? renderMainKE : isDp(k) ? renderMainDP : isBo(k) ? renderMainBO : isBen(k) ? renderMainBEN : sf ? renderMainSF : isTw(k) ? renderMainTW : renderMain;
       let main, n;
@@ -5001,6 +5434,8 @@ const VERSION = 'v1.10';
     if (corrF) corrF.closest('.f').hidden = state[k].nUnder === '1';
     if (isDp(k)) { const a = $(`${k}-ann`); if (a) a.textContent = dpAnn(p); }   // Digital PGN：條件下面的換算年化
     if (isKe(k)) { const a = $(`${k}-ann`); if (a) a.textContent = keAnn(p); }   // KO ELN：發行價換算的持有到期年化
+    const decF = $(`${k}-fqDec`); if (decF) decF.closest('.f').hidden = state[k].fqUnd !== 'qis';   // 保本FLN與QIS：扣減只有連結量化策略指數時才有（跟只連 1 檔時藏相關係數一樣）
+    if (isFq(k)) { const a = $(`${k}-ann`); if (a) a.textContent = fqAnn(p); }   // 保本FLN與QIS：漲 10% 多拿多少、要漲多少才跟放利率 4% 一樣
     // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價）
     FIELDS[k].forEach((f) => { const el = $(`${k}-${f}`); if (el && el.tagName === 'INPUT') el.title = E.rangeText(f, state[k], k); });
     if (!opts.cursorOnly) scheduleMC(k);
@@ -5123,7 +5558,7 @@ const VERSION = 'v1.10';
     }));
     $('home-body').innerHTML = homeHTML();
     KINDS.forEach(syncInputs);
-    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#help 可以直接開那一頁
+    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#FQ／#help 可以直接開那一頁
     showTab(TABS.includes(h) ? h : 'home');         // 打開一律先到首頁；網址有 #SB 這類就到那一頁
     window.addEventListener('hashchange', () => { const x = location.hash.slice(1) || 'home'; if (TABS.includes(x) && x !== state.tab) showTab(x); });
   }
