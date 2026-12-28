@@ -1,0 +1,20 @@
+{
+ "zc": {
+  "version": "v1.6",
+  "date": "2026-12-28",
+  "path": "kit/zc.bin",
+  "size": 102867,
+  "sha256": "44f91052c1f4199274dd44818c0a6a61cf752ebefdfb722e065ce8ff17e098a0",
+  "plain_sha256": "b47823179c4786d3c2655a46c610bdcd6872a5314f4af77f250a13a1c9652927",
+  "notes": "H52WPMEpPVPtF80OXpcIWtFM7koShMHuPR8mTw9ipi6nYxyJ7YiQqn9jH82MCpqR158LIO/WQA6ay3ZdUWJds4hk9tb6vviQ+O/XESoepSFvJHNw43P6QLzyuZfwHDbc4diDKTD0ZSmoW3JNDbdAkVwPvei7o5jkCsyuXwza+Yg="
+ },
+ "hl": {
+  "version": "v1.3",
+  "date": "2026-12-28",
+  "path": "kit/hl.bin",
+  "size": 100838,
+  "sha256": "f491887bb9fc1c7870dbd692b8fd9d2a73758148e6c442e0033195c5b2d8fa3b",
+  "plain_sha256": "01cc909bfea60bacfe823ee22c60631846a04e667c604a0096d201e3d4f2f347",
+  "notes": "PDQd44yVsRwN2YNdV9kUsd/MfFitmpXbIVP0CATeCAqM+Ey7KC0eL4bHx73EMZ+ndsiY2z2lpcxx5V3Rs0cRbODQtaX/Gef8/bU5vbuhHt6N7lGAGBnyqjzIavlyc6tC+oSEWyKFB8t6Xs/6obeOTYodHtpxK6TgJn1WFnUxPbk="
+ }
+}
