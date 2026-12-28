@@ -1,12 +1,12 @@
 {
  "zc": {
-  "version": "v1.6",
+  "version": "v1.7",
   "date": "2026-12-28",
   "path": "kit/zc.bin",
-  "size": 102867,
-  "sha256": "44f91052c1f4199274dd44818c0a6a61cf752ebefdfb722e065ce8ff17e098a0",
-  "plain_sha256": "b47823179c4786d3c2655a46c610bdcd6872a5314f4af77f250a13a1c9652927",
-  "notes": "H52WPMEpPVPtF80OXpcIWtFM7koShMHuPR8mTw9ipi6nYxyJ7YiQqn9jH82MCpqR158LIO/WQA6ay3ZdUWJds4hk9tb6vviQ+O/XESoepSFvJHNw43P6QLzyuZfwHDbc4diDKTD0ZSmoW3JNDbdAkVwPvei7o5jkCsyuXwza+Yg="
+  "size": 113162,
+  "sha256": "c9eac3b3989c4406aa69c6d6890ca140ba3a87fdd28c67ccacc9fd4c3f1b4599",
+  "plain_sha256": "0a552172625cd0264a08a727ea764f00ea758a6bba8e5b353b818a955fac8e59",
+  "notes": "kPKV5k64vyKm/TaioVucOY9dRtSdvmhSulSMLaWMttPyadL3SVu3mPuJxq6UVJ+l29dUNCkvz/jVxcDxE5DSivoCfm1cNwHqATVKxTW8EbFk4xNcJndNqZ9b106dahBz0NfaePDQQ7iYk831oRKElgBnN960kIkVt/AHpTPYcj9vri5PCyozEbkp6v+Kt5tv/zhFdn3Z5kMPeJlEnMm6M08dj2KAqpHNWmfwfwki9A5POSHVyv1iti45ojPm/61RUUJVuUSw"
  },
  "hl": {
   "version": "v1.3",
