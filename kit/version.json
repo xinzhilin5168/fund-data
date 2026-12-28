@@ -1,12 +1,12 @@
 {
  "zc": {
-  "version": "v1.7",
+  "version": "v1.8",
   "date": "2026-12-28",
   "path": "kit/zc.bin",
-  "size": 113162,
-  "sha256": "c9eac3b3989c4406aa69c6d6890ca140ba3a87fdd28c67ccacc9fd4c3f1b4599",
-  "plain_sha256": "0a552172625cd0264a08a727ea764f00ea758a6bba8e5b353b818a955fac8e59",
-  "notes": "kPKV5k64vyKm/TaioVucOY9dRtSdvmhSulSMLaWMttPyadL3SVu3mPuJxq6UVJ+l29dUNCkvz/jVxcDxE5DSivoCfm1cNwHqATVKxTW8EbFk4xNcJndNqZ9b106dahBz0NfaePDQQ7iYk831oRKElgBnN960kIkVt/AHpTPYcj9vri5PCyozEbkp6v+Kt5tv/zhFdn3Z5kMPeJlEnMm6M08dj2KAqpHNWmfwfwki9A5POSHVyv1iti45ojPm/61RUUJVuUSw"
+  "size": 168352,
+  "sha256": "835ba312fc3ef930b33e51a5746822bfde02a590c0b3e8443a14e0e9d10af002",
+  "plain_sha256": "7de04c78d01f4d1c6554434ce2b273baabdc74f74e0ff06982e9fec2fc33f5a8",
+  "notes": "W23jD4O4x2nhHZ9H/8OGVG7z9uftYtN5950gAtqn+tev0etJznZ9STbrSW5xgv+YVJR4UONGV7b5+CA0DhtHjvb8voTlSq0G/2aq51pb+kr00WjyS6iIY78yAEC7dCFmCqQfYC5BQqvtyYzpXkaRbMNKmFq7wGtyLwcH7xNwZ7puT9P7Jr9SYoaw3vMmC3NN/+MpIbUrnboHZNzET6UdyF0qbbrkyY3A5GsMm9D/WreF09cAJoanxxs7b7KunEdxwTSOtHE9UFExT6HA/PETsfde4bg8gEoX5nykHQqwRJfwyTIGmTRDxSv6uSUDZ4yBI/iSMZfYEAn09PI38FZyeh1zTP0m+SwLNC+2KtumYmaotHY401TzzSOYVn6mVn9bASyOqhLzluluy2YlveCghmQx2YfNlbitDZ6+K6VaHKPyGoH8Zsnv"
  },
  "hl": {
   "version": "v1.3",
