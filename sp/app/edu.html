@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v1.12">
-<title>結構型商品報酬函數教學 v1.12</title>
+<meta name="spc-app" content="edu v1.13">
+<title>結構型商品報酬函數教學 v1.13</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -197,6 +197,8 @@ table.t.mini th,table.t.mini td{padding:2px 8px;line-height:1.35}   /* Accumulat
 .busy{opacity:.45}
 .mcnote{margin-top:6px}
 table.t td.hi,table.t th.hi{background:var(--soft);font-weight:700}
+#tab-CL .mcgrid table.t th{white-space:normal}   /* CLN ⑤ 的兩張表：可買回時有五欄，欄名可以換行，右半邊才放得下 */
+#tab-CL table.sc th,#tab-CL table.sc td:first-child{white-space:normal}#tab-CL table.sc th{word-break:keep-all}   /* CLN ④ 的表：列名、欄名比較長，放不下時可以換行（欄名只在空格、括號前斷），列印成 A4 時最右邊兩欄才不會被切掉 */
 table.kvt td:first-child{white-space:normal}
 table.kvt.sfk td{white-space:normal}table.kvt.sfk td:first-child{width:56%}   /* 鯊魚鰭 ⑤ 的名稱和數值都比較長：名稱欄放寬、數值也可以換行 */
 .foot .edu{color:var(--red);font-weight:700;letter-spacing:.04em}
@@ -264,15 +266,16 @@ ul.home-links li span{margin-left:10px}
   .params .v{border:0;background:none;padding:0;width:auto;min-height:0;text-align:left;font-weight:700;color:var(--ink)}
   table.gl{font-size:11px}
   table.gl tr{break-inside:avoid}
+  #tab-CL table.gl td{padding:4px 8px;line-height:1.42}   /* CLN 的名詞解釋有十三列：列印時排緊一點，① 那張卡片才不會剛好多出一頁、只剩下框 */
   select.v{appearance:none;border:0;background:none;padding:0;min-height:0;font-weight:700}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.12　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.13　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v1.12</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.13</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -291,8 +294,8 @@ ul.home-links li span{margin-left:10px}
 <section id="tab-help" class="help" hidden>
   <div class="card flow">
     <h2>這頁在做什麼</h2>
-    <p>用同一套算法，把二十一種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster、保本FLN與QIS 是參與率，Twin Win 是上漲參與率，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。Funding Note 沒有連結標的，看的是利率變動時這張票今天值多少，和發行機構利差怎麼影響合理票息。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
-    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）、<code>#FQ</code>（保本FLN與QIS）、<code>#FN</code>（Funding Note）可以直接開那一頁。</p>
+    <p>用同一套算法，把二十二種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster、保本FLN與QIS 是參與率，Twin Win 是上漲參與率，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。Funding Note 沒有連結標的，看的是利率變動時這張票今天值多少，和發行機構利差怎麼影響合理票息。CLN 不看股價，看一家參考實體有沒有發生信用事件：出事時拿回多少，和參考實體利差怎麼影響合理票息。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）、<code>#FQ</code>（保本FLN與QIS）、<code>#FN</code>（Funding Note）、<code>#CL</code>（CLN）可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
@@ -337,12 +340,22 @@ ul.home-links li span{margin-left:10px}
       <li><b>票息（固定利率）</b>（Funding Note 的 Interest Rate）：每年照面額的固定比例付一次（例如 5%），計息方式常見 30/360，每年付的一樣多；被買回或到期那年再拿回面額。</li>
       <li><b>累積殖利率</b>（Funding Note 零息的 Accrual Yield）：零息期間不付息，每年照這個比例複利累積，第 n 年的累積價值＝面額 ×（1 ＋ 累積殖利率）^n，到期（或被買回那天）一次拿。</li>
       <li><b>折價發行</b>：零息的另一種報法：付 P₀ ＝（1 ＋ y）^(−T)，到期拿回面額 100%。跟面額發行、到期拿 (1 ＋ y)^T 的累積殖利率 y 一樣，只差一開始付多少。</li>
-      <li><b>發行機構可買回（買回權）</b>（Issuer Call）：發行機構可以在約定的日子（可買回日），用約定的價格把整檔全部買回，投資人不能要求買回。等於投資人把一個買回權賣給發行機構；利率下跌以後，發行機構最可能買回、換一筆比較便宜的錢。</li>
-      <li><b>不可買回期</b>（Non-call）：發行以後頭幾年發行機構不能買回，期滿以後的每個可買回日才可以。詢價單常寫成「10NC1」：天期 10 年、第 1 年後可以買回。</li>
+      <li><b>發行機構可買回（買回權）</b>（Issuer Call）：發行機構可以在約定的日子（可買回日），用約定的價格把整檔全部買回，投資人不能要求買回。等於投資人把一個買回權賣給發行機構；利率下跌以後，發行機構最可能買回、換一筆比較便宜的錢。CLN 也有（詢價單的 Call Feature）：滿不可買回期起的付息日，用面額的 100% 買回，當期票息照付；參考實體變好（信用利差變小）時也容易被買回。</li>
+      <li><b>不可買回期</b>（Non-call）：發行以後頭幾年發行機構不能買回，期滿以後的每個可買回日才可以。詢價單常寫成「10NC1」：天期 10 年、第 1 年後可以買回；CLN 的寫法一樣，3NC1 ＝ 天期 3 年、滿 1 年後可以買回。</li>
       <li><b>再投資風險</b>：被買回通常發生在利率下跌以後，拿回的錢只能用比較低的利率再投資。Funding Note 第 ④ 段算「第一個可買回日被買回，剩下的年數把錢放在利率 R」跟持有到期差多少。</li>
-      <li><b>發行機構信用利差</b>（Funding Note 第 ⑤ 段的「發行機構利差」）：發行機構借錢比利率 4% 貴多少，折現時加上去。利差越高，同一張票今天值得越少，合理票息越高；也代表市場覺得這家發行機構的信用比較差。</li>
+      <li><b>發行機構信用利差</b>（Funding Note、CLN 第 ⑤ 段的「發行機構利差」）：發行機構借錢比利率 4% 貴多少，折現時加上去。利差越高，同一張票今天值得越少，合理票息越高；也代表市場覺得這家發行機構的信用比較差。</li>
       <li><b>自救</b>（Bail-in：減記、轉成股票）：有的發行銀行條款寫明，銀行出事時，主管機關可以把這張票減記（少還或不還）或轉成股票，讓債權人一起承擔損失。保本 100% 也要發行機構沒出事才拿得到。</li>
-      <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利（Funding Note 是合理票息）。Accumulator、Decumulator 的「銀行收最高名義金額 1%」包成票券時就等於 Reoffer 99%。</li>
+      <li><b>CLN</b>（信用連結商品，官方文件叫「信用連結型商品」）：發行銀行的債券，再加上一家參考實體的信用風險。沒有信用事件，拿比較高的固定票息，到期拿回 100%；有信用事件（這頁簡稱出事）就停止付息、提前結束，只拿回最終價格或約定回收率，不保本。</li>
+      <li><b>參考實體</b>（Reference Entity，法規叫「合約信用實體」）：CLN 連結的那一家公司、銀行或國家，看它還不還得出錢，不看股價。它不是發行機構，所以有兩家的信用要看。</li>
+      <li><b>信用事件</b>（Credit Event）：說明書列出的出事情形，最常見的三種是無法履行債務（到期該還的錢沒還，過了寬限期還是沒還）、破產、債務重整（因為信用變差而降息、減本金或延期還款）。只被降評、股價大跌都不算。</li>
+      <li><b>信用事件決定日</b>（決定日）：正式確定發生信用事件的那一天。這頁的票息算到決定日之前最近的付息日；決定日剛好是付息日，那一期也沒有。</li>
+      <li><b>最終價格</b>（Final Price，也就是拍賣的清算價）：出事以後，市場公開拍賣參考實體的債得到的價格，寫成面額的百分比。CLN 拿回面額 × 最終價格。</li>
+      <li><b>約定回收率</b>（Fixed Recovery）：有的 CLN 不看拍賣結果，出事固定拿回約定的比例。0% 叫零回收，出事就拿不回本金。</li>
+      <li><b>參考實體信用利差</b>（CLN 第 ⑤ 段）：承擔這家參考實體的信用風險，市場每年要多拿的補償。利差 ÷（1 − 回收率假設）就是換算出來的每年出事機率；通常比歷史違約率高，多的是承擔不確定和流動性的補償。</li>
+      <li><b>市場回收率假設</b>（CLN 第 ⑤ 段）：從利差換算出事機率時，假設出事能拿回幾成。市場慣例是 40%（次順位常用 20%），實際要等拍賣才知道。</li>
+      <li><b>American、European 結算</b>（CLN 的 Settle）：American 是確定最終價格以後就付錢、商品提早結束（這頁照這個）；European 是金額先算好，等原本的到期日才付，中間沒有利息。</li>
+      <li><b>首家違約</b>（First-to-Default）：連結好幾家參考實體，第一家出事就全部結束，虧的是全部本金，不是照比例。這頁只用文字和一個示意數字說明。</li>
+      <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利（Funding Note、CLN 是合理票息）。Accumulator、Decumulator 的「銀行收最高名義金額 1%」包成票券時就等於 Reoffer 99%。</li>
     </ul>
     <h3>到期公式的依據</h3>
     <ul>
@@ -369,10 +382,12 @@ ul.home-links li span{margin-left:10px}
       <li>保本FLN與QIS 在台灣：依《境外結構型商品管理規則》第 17、18 條，保本 100% 的封閉式商品可以賣給非專業投資人，保本低於 100% 只能賣給專業投資人；連結的基金要是台灣核准或申報生效的境外基金。</li>
       <li>Funding Note：美國一家歐洲銀行在美國發行的優先債公開說明書（2024～2026，十幾份：固定利率可買回、零息可買回、浮動利率）、加拿大兩家銀行在台灣櫃買中心掛牌的零息可買回國際債（2020）、加拿大一家銀行的可買回固定利率票券（2023）、瑞士一家銀行的逐步調升票息可買回票券說明、新加坡一家銀行的線性零息可買回票券說明、加拿大一家銀行的籌資計畫頁，和台灣一份受託的可買回利率連結商品中文說明書。寫法都一樣：固定利率每年付面額 × 票息（30/360），到期（或被買回那天）拿回面額 100%；零息期間不付，到期（或被買回那天）拿面額 ×（1 ＋ 累積殖利率）^年數（也有折價發行的報法：付（1 ＋ y）^(−T)、到期拿 100%）。可買回的，不可買回期滿以後的每個週年日（付息日），發行機構可以提前 5～10 個營業日通知、全部買回（固定利率用 100%、零息用累積價值）；投資人不能要求買回。這是發行銀行的無擔保債務，有的條款寫明銀行出事時可能被減記或轉成股票（自救）。公開實例也有每半年、每季付息，逐步調升票息、浮動利率（SOFR）、線性零息，這頁沒做；實際條件以每一檔的說明書為準。</li>
       <li>Funding Note 在台灣：依《境外結構型商品管理規則》第 18 條第 4 款，到期保本 100% 的封閉式商品，可以送審賣給非專業投資人（第 1 目）；連結投資型保單的，不能有發行機構提前贖回的選擇權（第 2 目），所以可買回的 Funding Note 不能放進投資型保單。</li>
+      <li>CLN：讀了 42 份個別發行的公開文件（美國一家銀行賣給一般投資人的定價文件 13 份，2026；義大利交易所掛牌的信用連結憑證 21 份，2024～2026；瑞士、加拿大、法國、芬蘭等地 8 份，2011～2024），和香港、瑞士、德國、法國的條款和公開說明書、新加坡投資人教育頁、國際信用衍生商品定義（2014）。這些是抓得到的公開檔，不代表全市場的比例。共同的寫法：沒有信用事件，照付票息、到期拿回 100%；有信用事件，之後的票息都沒有，拿回面額 × 最終價格。各家不一樣的地方，這頁先選一種：利息算到決定日之前最近的付息日（42 份裡 32 份；7 份算到決定日）、單一參考實體（31 份）、不扣平倉費、當成決定日那天就拿到錢（實例約晚 2 個月）。可買回的，詢價單寫成 NC1Y 這種樣子，沒寫之後多久可以買一次，這頁當成滿不可買回期起、到期以前的每個付息日都可以【推論】。驗算用美國那 13 份裡的假設例子：每 1,000 美元、每半年付息、票息 6.25%，每期 31.25；第一個付息日當天或之前出事、最終價格 40%，只拿 400；拿過一期以後出事、最終價格 20%，這次拿 200，連同先前的 31.25 合計 231.25。實際條件以每一檔的說明書為準。</li>
+      <li>CLN 在台灣：依《境外結構型商品管理規則》（修正 106-03-03），第 2 條把「信用事件」列為可以連結的項目，第 17 條賣給專業投資人的商品沒有排除它；第 18 條賣給非專業投資人的，准許連結的項目裡沒有信用事件，封閉式的又要求到期保本 100%，所以不保本的 CLN 只能賣給專業投資人【推論】。第 24 條：限專業投資人的商品，不能做一般性廣告或公開勸誘。這頁只講結構，數字都是示意，不是任何一檔商品。</li>
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
-      <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你填的一個數字（組合器的「詢價圖卡」才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
+      <li>幾何布朗運動、風險中立、美元利率 4%、不配股利；波動率用你填的一個數字（組合器的圖卡才用市場上的隱含波動率期限結構）。多檔標的用同一個波動率和相關係數。每月 21 個交易日，每日觀察就每天模擬一次。</li>
       <li>合理紅利（配息）＝讓這張票在發行日值 Reoffer 99% 的紅利。這個模型沒有算波動率微笑（價外賣權的波動率比較高）和發行商自己的資金成本，這兩項通常讓實際報價比模型高一點。</li>
       <li>DRA：每天模擬一次，每月 21 個交易日；配息的部分是每天一個數位選擇權（最差那檔 ≥ 配息界限）的現值加總。對照列用同一組路徑、把每天都當成在配息界限以上，就是同條件 Regular FCN 的合理配息。</li>
       <li>Regular BEN、Lookback BEN：到期只看一次，合理紅利用二分法找（紅利在 max 裡面）；Lookback BEN 的回顧期間每天模擬一次，對照列用同一組亂數算不回顧的 Regular BEN。合理紅利算出來 0% 以下，表示不給紅利這張票就值超過 99%：只連結一檔、參與率 100% 時一定這樣（不給紅利的到期拿回每個價位都不比直接持股少，模型不配股利），回顧期間長、波動率低的時候也常這樣。</li>
@@ -388,6 +403,7 @@ ul.home-links li span{margin-left:10px}
       <li>KO ELN：每天模擬一次，每月 21 個交易日，可以連結 1～3 檔看最差那檔；1 檔 40,000 條路徑、多檔 24,000 條，「只改波動率」那張表每一欄也用同樣的路徑數和同一組亂數（波動率改成哪一欄，主表就是那一欄的數字）。每條路徑都走到期，記第一次收盤碰到提前出場價是第幾個交易日（第 1 天到倒數第 2 天）。模型價值 V＝提前出場的路徑拿回 100%（照出場那天折現）、沒提前出場的拿回 min(1, 期末價 ÷ 執行價)（照到期日折現）的平均；合理發行價＝V（沒扣銀行的利潤），扣 1% 的發行價＝V ÷ 99%（票值 99%，跟其他頁一樣）。畫面上的發行價四捨五入到 0.01%，年化用四捨五入後的價格換算：天期短，價格差一點年化就差很多；1% 是整段期間的，1 個月的票換成年化約 12%，所以扣 1% 的年化可能是負的。提前出場時的平均持有天數是提前出場那些路徑的平均，年化照平均天數換算（不是每條各自換算再平均，很早出場的年化特別高，平均會變得很高）。折價拆成兩部分：賣權是沒提前出場、期末低於執行價時少拿回的部分照到期日折現的平均，其餘是這段期間的利息。同一組路徑另外算兩個對照：沒有提前出場的一般 ELN（每條路徑的價值都不比 KO ELN 高，所以合理發行價一定比較低或一樣），和配息型的合理年化配息 c₀＝（1 − V）÷ B（B 是「付款那天的折現 × 持有天數 ÷ 365」的平均），扣 1% 的 c₉₉＝（99% − V）÷ B。模型不配股利，也沒有算波動率微笑和發行機構自己的資金成本。</li>
       <li>保本FLN與QIS：只連一檔、到期只看一次，用 Black-Scholes 公式解直接算，沒有模擬誤差，不用路徑數。拆成零息債券（到期拿回保本比例，今天值保本 × e^(−4% × 年數)）＋參與率個買權（履約價 100%）：一個買權 C＝e^(−qT) N(d₁) − e^(−rT) N(d₂)，d₁＝[(r − q)T ＋ σ²T ÷ 2] ÷ (σ√T)、d₂＝d₁ − σ√T，r＝4%（連續複利）；合理參與率＝（99% − 債券）÷ C（Reoffer 99%），債券就值 99% 以上時不用給參與率。連結基金：配息再投入，標的不扣錢（q＝0），波動率填基金的歷史波動率；連結量化策略指數：超額報酬指數每天先扣利率、再扣扣減（q＝4% ＋ 扣減），波動率當成剛好等於波動率目標。實際的指數每天照過去的波動調整曝險，另外用隨機波動、調整落後 2 天、曝險上限 150% 模擬，一個買權的價值跟這個近似差約 1%～3%。到期比期初高的機率＝N(d₂)（風險中立），模型裡期末平均＝e^((r − q)T)。模型沒有算波動率微笑、發行機構自己的資金成本、基金的特殊事件。</li>
       <li>Funding Note：沒有連結標的，不用模擬，公式解只要折現：DF(t) ＝ e^(−(4% ＋ 發行機構利差) × t)，Reoffer 99%。固定利率的合理票息 c＊ ＝（99% − DF(T)）÷（DF(1) ＋ … ＋ DF(T)）；零息的合理累積殖利率 y＊ ＝（99% ÷ DF(T)）^(1/T) − 1，換成折價發行的發行價是 DF(T) ÷ 99%。不扣銀行利潤（票值 100%）時，合理票息剛好等於 e^(4% ＋ 利差) − 1，跟天期無關。可買回的：利率固定不變時，買不買回是確定的（票息比模型利率高就在第一個可買回日買回，低就永遠不買回），所以這頁算不出買回權的價值，合理票息只算不可買回的；要算買回權，要用利率會變動的模型，第 ⑤ 段只寫用這種模型另外試算的示意數字（利率每年波動 1% 時，10NC1 多約 0.95 個百分點、20NC3 多約 1.1 個百分點）。第 ③、④ 段的「利率馬上變成 R、之後都不變」是用每年複利的 R 把之後拿到的錢折回今天。</li>
+      <li>CLN：公式解，不用模擬。每年出事的機率（強度）h ＝ 參考實體信用利差 ÷（1 − 市場回收率假設），到第 t 年還沒出事的機率是 e^(−h·t)；折現用 e^(−(4% ＋ 發行機構利差)·t)，Reoffer 99%。令 a ＝ 4% ＋ 發行機構利差 ＋ h、Y ＝ 天期（年）、Rp ＝ 出事拿回的比例，合理票息 c＊ ＝（99% − e^(−a·Y) − Rp ×（h ÷ a）×（1 − e^(−a·Y)））÷ Σ（每期年數 × e^(−a·t)）。從第 ① 段的票息換算回參考實體利差，是用二分法找讓這張票值 99% 的 h。可買回的：利率和利差在這套模型裡都不會變，算不出買回權值多少，所以合理票息和換算回來的利差都照不可買回算；另外算滿不可買回期那天剩下的部分值多少，超過 100% 發行機構就會買回。沒算的：利差隨天期不同、發行機構和參考實體一起出事、平倉費、流動性、晚幾個月才拿到錢。</li>
       <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
     </ul>
     <h3>換新版</h3>
@@ -395,7 +411,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v1.12</td><td>2026-12-28</td><td>加 Funding Note（首頁表格「保本型商品」那一格，跟 Digital PGN 同一格）：發行銀行自己籌資的票券，沒有連結標的、沒有期末價；付面額 100%，固定利率每年拿票息，零息期間不付、到期（或被買回那天）一次拿累積後的金額，到期還 100%（看發行機構的信用）；可買回的，不可買回期滿以後的每個週年日發行機構可以全部買回。條件是天期（2～40 年）、票息形式（固定利率、零息）、票息 Interest Rate 或累積殖利率 Accrual Yield、發行機構可買回 Issuer Call、不可買回期 Non-call，付息、可買回日、到期保本固定，條件下面換算每年拿多少、合計多少（零息換成折價發行價）；② 拿什麼、兩種情境（第一個可買回日被買回、持有到期）各拿多少和年化、什麼時候會被買回，提醒發行機構的信用和自救、再投資風險、利率上升時市價下跌、流動性、跟 Digital PGN 差在哪和台灣的銷售規定；③ 改看利率 R：利率馬上變成 R、之後都不變時這張票今天值多少，拆成不可買回的債券和減掉發行機構的買回權（利率不變時的內含價值），合計跟左圖一樣；④ 兩種情境表（加「被買回以後把錢放在 R」那一列）、利率情境表，累積拿到的錢的階梯圖；⑤ 公式解只要折現（不用模擬）：模型的合理票息（零息是合理累積殖利率和折價發行價）、發行機構利差 0 和不扣利潤的對照、同天期放在利率 4% 的利息、照第 ① 段的票息這張票值多少、模型利率下會不會被買回，可買回多的票息只寫示意，「只改發行機構利差」那張表。範例：不可買回 5 年、10NC1、20NC3、零息 14NC3，票息是模型的不可買回合理票息（發行機構利差 1%）四捨五入到 0.01%。首頁表格的 Funding Note 按鈕可以點了。算法 payoff.js 0.15（其他商品跟 0.14 逐位一樣），其他二十頁不變。</td></tr>
+      <tbody><tr><td>v1.13</td><td>2026-12-29</td><td>加 CLN 信用連結商品（首頁表格「信用連結商品」那一格）：發行銀行的債券加上一家參考實體的信用風險，不看股價、沒有期末價；沒有信用事件拿固定票息、到期拿回 100%，有信用事件就停止付息、提前結束，只拿回最終價格或約定回收率，不保本；可買回的，滿不可買回期起的每個付息日，發行機構可以用 100% 買回。條件是天期（3～120 個月）、票息 Coupon p.a.、付息（每季、每半年、每年）、發行機構可買回 Call Feature、不可買回期 Non-call、出事後拿回（照最終價格或約定回收率），參考實體、結算時間、信用事件、停息、到期保本固定，條件下面換算每期拿多少、合計多少；② 沒出事、出事（可買回時加被買回）各拿什麼、什麼算信用事件、誰決定和多久拿到錢，提醒兩家的信用、不保本、停息、流動性，跟 Funding Note 差在哪和台灣的銷售規定；③ 改看最終價格：出事時合計拿回多少，拆成發行機構的債券和賣出信用保護，合計跟左圖一樣，旁邊可以改信用事件決定日在第幾個月；④ 各拿多少的表（對照沒有信用連結的票券）、出事時間 × 最終價格的表，累積拿到的錢的階梯圖；⑤ 公式解（不用模擬）：模型的合理票息、沒有信用連結和不扣利潤的對照、到期前出事的機率、照第 ① 段的票息這張票值多少、從票息換算回參考實體利差，可買回時加滿不可買回期那天會不會被買回，「只改參考實體利差」「只改天期」兩張表。範例：利差 2% 的 5 年、利差 1% 的 1 年、利差 5% 的 5 年（非投資等級）、零回收、3 年滿 1 年可買回，票息是模型的（不可買回）合理票息四捨五入到 0.01%。首頁表格的 CLN 按鈕可以點了。算法 payoff.js 0.17（其他商品跟 0.15 逐位一樣），其他二十一頁不變。</td></tr>
+      <tr><td>v1.12</td><td>2026-12-28</td><td>加 Funding Note（首頁表格「保本型商品」那一格，跟 Digital PGN 同一格）：發行銀行自己籌資的票券，沒有連結標的、沒有期末價；付面額 100%，固定利率每年拿票息，零息期間不付、到期（或被買回那天）一次拿累積後的金額，到期還 100%（看發行機構的信用）；可買回的，不可買回期滿以後的每個週年日發行機構可以全部買回。條件是天期（2～40 年）、票息形式（固定利率、零息）、票息 Interest Rate 或累積殖利率 Accrual Yield、發行機構可買回 Issuer Call、不可買回期 Non-call，付息、可買回日、到期保本固定，條件下面換算每年拿多少、合計多少（零息換成折價發行價）；② 拿什麼、兩種情境（第一個可買回日被買回、持有到期）各拿多少和年化、什麼時候會被買回，提醒發行機構的信用和自救、再投資風險、利率上升時市價下跌、流動性、跟 Digital PGN 差在哪和台灣的銷售規定；③ 改看利率 R：利率馬上變成 R、之後都不變時這張票今天值多少，拆成不可買回的債券和減掉發行機構的買回權（利率不變時的內含價值），合計跟左圖一樣；④ 兩種情境表（加「被買回以後把錢放在 R」那一列）、利率情境表，累積拿到的錢的階梯圖；⑤ 公式解只要折現（不用模擬）：模型的合理票息（零息是合理累積殖利率和折價發行價）、發行機構利差 0 和不扣利潤的對照、同天期放在利率 4% 的利息、照第 ① 段的票息這張票值多少、模型利率下會不會被買回，可買回多的票息只寫示意，「只改發行機構利差」那張表。範例：不可買回 5 年、10NC1、20NC3、零息 14NC3，票息是模型的不可買回合理票息（發行機構利差 1%）四捨五入到 0.01%。首頁表格的 Funding Note 按鈕可以點了。算法 payoff.js 0.15（其他商品跟 0.14 逐位一樣），其他二十頁不變。</td></tr>
       <tr><td>v1.11</td><td>2026-12-28</td><td>加保本FLN與QIS（首頁表格「基金與指數連結商品」那一格）：到期保本，再加上參與率倍的漲幅（執行價 100%、不封頂），只看期末評價日一天，不配息、不提前出場；條件是天期（1～10 年）、連結標的（基金或量化策略指數 QIS）、保本比例 Capital Protection、參與率 Participation，執行價、期末評價固定，條件下面換算漲 10% 多拿多少、要漲多少才跟放利率 4% 一樣（保本低於 100% 再加損益兩平）；② s 是什麼（照連結標的寫）、到期拿回、報酬和年化（單利）、最多虧、損益兩平、跟放利率 4% 比，提醒保本只在到期、基金的特殊事件或 QIS 的扣減和回測、跟鯊魚鰭和 Digital PGN 差在哪和台灣的銷售規定；③ 到期拿回拆成零息債券和買權，合計跟左圖一樣；④ 到期情境表（加年化、跟放利率 4% 一樣、損益兩平那幾列），四條每月的走勢範例；⑤ 用 Black-Scholes 公式解直接算（沒有模擬誤差）：模型的合理參與率、不扣利潤的對照、一個買權值多少、到期比期初高的機率、照第 ① 段的參與率這張票值多少，連結基金對照配息型級別，「只改波動率」那張表，連結 QIS 再加「只改扣減」那張表。範例：債券型基金、平衡型基金、部分保本 90%、量化策略指數，連結基金的參與率是模型的合理參與率去掉小數，連結 QIS 用公開文件常見的 250%。首頁表格的保本FLN與QIS 按鈕可以點了。算法 payoff.js 0.14（其他商品跟 0.13 逐位一樣），其他十九頁不變。</td></tr>
       <tr><td>v1.10</td><td>2026-12-28</td><td>加 KO ELN（首頁表格「股權連結商品」那一格，跟 Accumulator 同一格）：折價發行、不配息；第 1 個交易日起每天看最差那檔的收盤，碰到提前出場價就提前出場、拿回 100%；沒提前出場，期末在執行價以上拿回 100%，低於執行價交股。條件是天期（1～6 個月）、發行價 Issue Price、執行價 Strike、提前出場價 Knock-out Price，每日觀察固定，條件下面換算持有到期年化；② 期初、提前出場、到期拿回、報酬和年化（單利、365 天）、損益兩平、最多虧、跟 FCN 差在哪和台灣的銷售限制；③ 拿回多少（切換「期間有沒有提前出場」，左圖畫付的錢和損益兩平）拆成債券和向上失效賣權，合計跟左圖一樣；④ 到期情境表、「第幾天出場都拿回 100%」的表，四條每天的走勢範例；⑤ 模型的合理發行價（沒扣利潤，四捨五入到 0.01%）和扣 1% 的發行價、各自的年化、提前出場機率和平均持有天數、交股機率、折價拆成賣權和利息，對照沒有提前出場的一般 ELN 和配息型的合理配息，「只改波動率」那張表照算出來的形狀寫。範例：執行價低、執行價高、天期長一點、最差 2 檔，發行價是模型的合理發行價。首頁表格的 KO ELN 按鈕可以點了。算法 payoff.js 0.13（其他商品跟 0.12 逐位一樣），其他十八頁不變。</td></tr>
       <tr><td>v1.9</td><td>2026-12-28</td><td>加 Accumulator、Decumulator（兩頁共用畫面）：每個交易日看收盤累計買進（Decumulator 是賣出）股票，在執行價和提前終止價之間 1 份、在執行價另一邊加倍，收盤碰到提前終止價就結束，每月交割一次。條件是天期、執行價 Forward Price、提前終止價、加倍倍數（1～3 倍）、保證期（沒有、1 個月），每日觀察、每月交割固定；② 每天累計幾份、1 份是多少、保證期、交割和損益（用交割那天的價值算）、最好最壞、包成票券和提醒；③ 一天的損益（以 1 份為單位，對照直接持股或期初就賣掉 1 份，加倍時寫兩條線交在哪裡）拆成兩條失效選擇權，合計跟左圖一樣；④ 情境表是每天等幅直線走到期末價（什麼時候提前終止、累計幾份、用到最高名義金額的幾成、損益），四條每天的走勢範例列出每次交割的份數、收盤和損益；⑤ 直接解零成本執行價、銀行收最高名義金額 1% 時的執行價（包成票券時＝票值 99%）和換一個加倍倍數的對照，照 ① 的執行價看提前終止機率、平均用到幾成、賺賠機率，「只改波動率」那張表照算出來的形狀寫。範例：標準、有保證期（第 1 個月）、不加倍，執行價是模型的零成本執行價。首頁表格的 Accumulator、Decumulator 按鈕可以點了。算法 payoff.js 0.12（其他商品跟 0.11 逐位一樣），其他十六頁不變。</td></tr>
@@ -421,7 +438,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.12 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.13 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「詢價圖卡」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照一家銀行的範本產品說明書（Super Bull、Shooting UP）；FCN 沿用組合器的結構設定。
@@ -449,6 +466,9 @@ ul.home-links li span{margin-left:10px}
 // Funding Note（0.15 起，教學頁用）：kind 'FN'，發行銀行自己籌資的票券，每年固定票息（或零息累積）、到期還 100%，發行機構可以提前買回。沒有連結標的、沒有期末價：
 //   terminal、legs、evalPath 照樣報「不認得的商品」。p.years 天期（年）、p.type 'fixed' 固定利率／'zero' 零息、p.rate 票息或累積殖利率（比例）、p.call 可不可以買回、p.nc 不可買回期（年）；
 //   fnFlows 列出第 1～τ 年的現金流、fnPV 用每年複利的利率折現；模型 fnModel（simulateSimple 看到 FN 交給它）只要折現（公式解），回傳合理票息和照條件的價值。其他商品跟 0.14 逐位一樣。
+// CLN 信用連結商品（0.16 起，0.17 加發行機構可買回，教學頁用）：kind 'CL'，不看股價，看一家參考實體有沒有信用事件（下面簡稱出事）：沒出事就是固定票息的債券，到期還 100%；出事就停止付息、提前結束，只拿回最終價格（或約定回收率），不保本。
+//   沒有連結標的、沒有期末價：terminal、legs、evalPath 照樣報「不認得的商品」。p.tenor 天期（月）、p.freq 每幾個月付一次票息、p.rate 票息（每年，比例）、p.settle 'auction' 照最終價格／'fixed' 約定回收率、p.fix 約定回收率（比例）；
+//   clDates 列出付息日、clFlows 列出沒出事或第幾個月出事的現金流；模型 clModel（simulateSimple 看到 CL 交給它）是公式解，回傳合理票息、出事機率、照條件的價值、從票息換算回來的信用利差。其他商品跟 0.15 逐位一樣。
 // 瀏覽器只多一個全域 SPPayoff；Node 用 module.exports。日期一律是 'YYYY-MM-DD' 字串，用 UTC 算，不受電腦時區影響。
 const SPPayoff = (function () {
   'use strict';
@@ -565,6 +585,8 @@ const SPPayoff = (function () {
     // Funding Note：沒有連結標的；tenor 是月（教學頁用年數 × 12）、type 'fixed' 固定利率（每年付一次票息）或 'zero' 零息（到期一次拿累積後的金額）、rate 票息或累積殖利率（比例）、
     //   call 發行機構可不可以買回、nc 不可買回期（年，期滿後每個週年日都可以買回）
     FN: { name: 'Funding Note', tenor: 120, type: 'fixed', rate: 0.05, call: true, nc: 1 },
+    // CLN：沒有連結標的，看參考實體的信用；tenor 是月、freq 每幾個月付一次票息、rate 票息（每年，比例）、settle 出事後拿回的方式：'auction' 照最終價格、'fixed' 約定回收率（要再給 fix，比例）
+    CL: { name: 'CLN', tenor: 60, freq: 6, rate: 0.069, settle: 'auction' },
   };
   const KI_FREQS = ['每日觀察', '每月觀察', '期末評價日觀察', '無'];
   const KO_FREQS = ['每日觀察', '每月觀察'];
@@ -690,6 +712,45 @@ const SPPayoff = (function () {
     const flows = fnFlows(p, tau);
     if (!(typeof R === 'number' && isFinite(R) && R > -1)) throw new Error('折現的年利率 R 要是大於 −100% 的數字');
     return flows.reduce((a, f) => a + (f.coupon + f.principal) / Math.pow(1 + R, f.t), 0);
+  }
+  // CLN 的條件：tenor 天期（月，1 以上的整數）、freq 每幾個月付一次票息（1～12 的整數）、rate 票息（每年，比例，0 以上的數字）、
+  // settle 出事後拿回的方式：'auction' 照最終價格、'fixed' 約定回收率（這時 fix 要是 0～1 的數字；照最終價格時不看 fix）、
+  // call 發行機構可不可以買回（0.17 起；沒給＝不可以）、nc 不可買回期（月，可買回時才看：付息頻率的倍數、比天期短）：滿 nc 個月起、到期以前的每個付息日都可以用 100% 買回。
+  // 不對就報錯。回傳 { T, f, c, fix, call, nc }（照最終價格時 fix 是 null，不可買回時 nc 是 null）
+  function clTerms(p) {
+    const T = p.tenor, f = p.freq, c = p.rate, settle = p.settle, fix = p.fix, call = p.call == null ? false : p.call, nc = p.nc;
+    if (!(Number.isInteger(T) && T >= 1)) throw new Error('天期要是 1 個月以上的整數');
+    if (!(Number.isInteger(f) && f >= 1 && f <= 12)) throw new Error('付息頻率要是 1～12 的整數（每幾個月付一次票息）');
+    if (!(typeof c === 'number' && isFinite(c) && c >= 0)) throw new Error('票息要是 0 以上的數字（比例，5%＝0.05）');
+    if (settle !== 'auction' && settle !== 'fixed') throw new Error(`出事後拿回的方式（settle）要是 'auction'（照最終價格）或 'fixed'（約定回收率），收到 ${JSON.stringify(settle)}`);
+    if (settle === 'fixed' && !(typeof fix === 'number' && fix >= 0 && fix <= 1)) throw new Error('約定回收率要是 0～1 的數字（比例，40%＝0.4）');
+    if (call !== true && call !== false) throw new Error(`發行機構可不可以買回（call）要是 true 或 false（沒給＝不可以），收到 ${JSON.stringify(call)}`);
+    if (call && !(Number.isInteger(nc) && nc >= f && nc < T && nc % f === 0)) throw new Error(`不可買回期（nc，月）要是 ${f} 的倍數、比天期 ${T} 個月短`);
+    return { T, f, c, fix: settle === 'fixed' ? fix : null, call, nc: call ? nc : null };
+  }
+  // CLN 的付息日：第 f、2f… 個月，最後一個一定是到期那個月 T（除不盡時最後一期比較短）。回傳 [{ m, dt }]：m＝第幾個月、dt＝這一期的年數（月數 ÷ 12）
+  function clDates(p) {
+    const { T, f } = clTerms(p);
+    return Array.from({ length: Math.ceil(T / f) }, (_, i) => { const m = Math.min((i + 1) * f, T); return { m, dt: (m - i * f) / 12 }; });
+  }
+  // CLN 的現金流（面額＝1，照月份排）：回傳 [{ m, coupon, principal }]。
+  //   ev 沒給（null）＝沒有信用事件：每個付息日拿票息 c × dt，最後一天再拿回 1。
+  //   ev＝{ m, price }＝信用事件決定日在第 m 個月、最終價格 price（面額的比例）：早於第 m 個月的付息日票息照拿；第 m 個月固定自己一列，拿回 price（約定回收率時拿回 fix：price 也要給，只是不看）、票息 0，
+  //   之後都沒有。決定日剛好是付息日，那一期票息也沒有（利息只算到決定日之前最近的付息日，最常見的寫法）。當成決定日那天就拿到錢、不扣平倉費（實際約晚 2 個月）
+  //   ev＝{ m, called: true }＝第 m 個月被發行機構買回（可買回才能給；m 要是滿 nc 個月起、到期以前的付息日）：到那天為止的票息照拿（含當天），那天拿回 1，之後都沒有
+  function clFlows(p, ev) {
+    const { T, f, c, fix, call, nc } = clTerms(p);
+    const pays = clDates(p).map((d) => ({ m: d.m, coupon: c * d.dt, principal: d.m === T ? 1 : 0 }));
+    if (ev == null) return pays;
+    const { m, price } = ev;
+    if (ev.called === true) {
+      if (!call) throw new Error('這張不可買回（call 沒給或是 false），不能給 called');
+      if (!(Number.isInteger(m) && m >= nc && m < T && m % f === 0)) throw new Error(`被買回的月份要是第 ${nc} 個月起、第 ${T} 個月以前的付息日（每 ${f} 個月一次）`);
+      return pays.filter((x) => x.m <= m).map((x) => ({ m: x.m, coupon: x.coupon, principal: x.m === m ? 1 : 0 }));
+    }
+    if (!(Number.isInteger(m) && m >= 1 && m <= T)) throw new Error(`信用事件決定日（第幾個月）要是 1～${T} 的整數（天期 ${T} 個月）`);
+    if (!(typeof price === 'number' && price >= 0 && price <= 1)) throw new Error('最終價格要是 0～1 的數字（面額的比例，40%＝0.4；約定回收率時也要給）');
+    return pays.filter((x) => x.m < m).concat([{ m, coupon: 0, principal: fix === null ? price : fix }]);
   }
 
   // FCN with Upside 的條件（都是比例）：up 上漲參與率（0 以上）；cap 漲幅上限（null＝不設，回傳 Infinity）
@@ -1269,6 +1330,7 @@ const SPPayoff = (function () {
     if (kind === 'KE') throw new Error('KO ELN 只有教學頁的簡化版（simulateSimple）');
     if (kind === 'FQ') throw new Error('保本FLN與QIS 只有教學頁的簡化版（simulateSimple）');
     if (kind === 'FN') throw new Error('Funding Note 只有教學頁的簡化版（simulateSimple）');
+    if (kind === 'CL') throw new Error('CLN 只有教學頁的簡化版（simulateSimple）');
     if (!spec.unders || !spec.unders.length) throw new Error('沒有連結標的');
     const trade = dates.trade, final = dates.final;
     [trade, dates.issue, final, dates.maturity].forEach(inRange);
@@ -1321,6 +1383,7 @@ const SPPayoff = (function () {
     if (o.kind === 'KE') return simulateKE(o);
     if (o.kind === 'FQ') return fqModel(o);                            // 保本FLN與QIS：公式解，不模擬
     if (o.kind === 'FN') return fnModel(o);                            // Funding Note：公式解，只要折現（沒有連結標的，不模擬）
+    if (o.kind === 'CL') return clModel(o);                            // CLN：公式解，看參考實體的信用利差（沒有連結標的，不模擬）
     const kind = o.kind, dra = kind === 'DRA', fcn = kind === 'FCN' || dra, tenor = o.tenor, nu = o.nUnder || 1;
     const vol = o.vol, r = o.r == null ? 0.04 : o.r;
     const daily = dra || (fcn && (o.kiFreq === '每日觀察' || o.koFreq === '每日觀察'));   // DRA 每天都要看配息界限
@@ -1807,14 +1870,59 @@ const SPPayoff = (function () {
       modelRate: Math.exp(r + s) - 1, dep: Math.exp(r * T) - 1, T, df };
   }
 
+  // 教學頁的 CLN（0.16 起）：公式解，不模擬。每年出事的機率固定：h＝參考實體信用利差 S ÷（1 − 市場回收率假設 rec），到第 t 年還沒出事的機率 e^(−h·t)（沒算利差隨天期不同、發行機構跟參考實體一起出事）。
+  // o＝{ kind: 'CL', tenor, freq, rate, settle, fix（同 clTerms）, S（參考實體信用利差，每年，比例，0 以上，一定要給）, rec（市場回收率假設，0 以上、小於 1，預設 40%）,
+  //      s（發行機構利差，連續複利，0 以上，預設 0）, r（利率，連續複利，預設 4%）, reoffer（票值，大於 0，預設 99%：銀行留 1%）}。null 當成沒給，不對就報錯。
+  // a＝r ＋ s ＋ h、Y＝tenor ÷ 12（年）、Rp＝出事拿回幾成（照最終價格＝rec；約定回收率＝fix，h 還是用 rec 換算）。票息 c 的這張票值多少（面額＝1），三塊加起來：
+  //   c × A，A＝Σ dt·e^(−a·t)（付息日還沒出事才有票息）；e^(−aY)（到期都沒出事，拿回 100%）；Rp·h·(1 − e^(−aY)) ÷ a（出事當天拿回 Rp；a＝0 時是 Rp·h·Y）。回傳：
+  //   h、pEvent（到期前出事的機率 1 − e^(−hY)）、T（Y，年）、dep（同天期放在利率 r 的利息 e^(rY) − 1，不年化）；
+  //   fair（讓這張票值 reoffer 的合理票息）、plain（對照：h＝0，沒有信用連結）、fair100（不扣銀行利潤、票值 100%）、fairAuction（對照：改成照最終價格；本來就是照最終價格時跟 fair 一樣），都是 %；
+  //   value（照 o 的票息值多少，比例）；impS、impP（從 o 的票息換算回來的參考實體信用利差、到期前出事的機率：用二分法找每年出事的機率，讓這張票剛好值 reoffer）。
+  //   換算不出來時 impS、impP 都是 null：票息不比沒有信用連結的合理票息高，或出事拿回的就有票值以上（Rp ≥ reoffer）
+  //   發行機構可買回（0.17 起）：valueHold（照 o 的票息，沒被買回的價值）、valueCall（滿 nc 個月、還沒出事就被買回的價值）、valueRest（滿 nc 個月那天、還沒出事時，剩下的部分值多少）、
+  //   callNow（利率、利差都不變時會不會買回：valueCall ＜ valueHold，也就是 valueRest ＞ 1）；不可買回時後三個是 null。value 取 valueHold、valueCall 低的。
+  //   利率、利差在這套模型裡都不會變，算不出買回權值多少：fair、fair100、impS、impP 都照不可買回算
+  function clModel(o) {
+    const num = (x) => typeof x === 'number' && isFinite(x);
+    const { T, c, fix, call, nc } = clTerms(o), dates = clDates(o);
+    const S = o.S, rec = o.rec == null ? 0.4 : o.rec, s = o.s == null ? 0 : o.s, r = o.r == null ? 0.04 : o.r, reoffer = o.reoffer == null ? 0.99 : o.reoffer;
+    if (!(num(S) && S >= 0)) throw new Error('參考實體信用利差 S 一定要給，要是 0 以上的數字（比例，2%＝0.02）');
+    if (!(num(rec) && rec >= 0 && rec < 1)) throw new Error('市場回收率假設 rec 要是 0 以上、小於 1 的數字（沒給＝40%）');
+    if (!(num(s) && s >= 0)) throw new Error('發行機構利差 s 要是 0 以上的數字（沒給＝0）');
+    if (!num(r)) throw new Error('利率 r 要是數字（沒給＝4%）');
+    if (!(num(reoffer) && reoffer > 0)) throw new Error('票值 reoffer 要是大於 0 的數字（沒給＝99%）');
+    const Y = T / 12, h = S / (1 - rec), Rp = fix === null ? rec : fix;
+    const parts = (k, R, end = T) => {                                 // 三塊的價值（k＝每年出事的機率、R＝出事拿回幾成、end＝第幾個月結束）；expm1：a 很接近 0 時也準
+      const a = r + s + k, y = end / 12;
+      return { A: dates.reduce((x, d) => (d.m <= end ? x + d.dt * Math.exp(-a * d.m / 12) : x), 0), par: Math.exp(-a * y), back: R * k * (a === 0 ? y : -Math.expm1(-a * y) / a) };
+    };
+    const fairOf = (k, R, ro) => { const { A, par, back } = parts(k, R); return 100 * (ro - par - back) / A; };   // 讓這張票值 ro 的合理票息（%）
+    const valueOf = (k, end) => { const { A, par, back } = parts(k, Rp, end); return c * A + par + back; };       // 照 o 的票息值多少（第 end 個月結束，沒給＝到期）
+    let kImp = null;                                                   // 從票息換算回來的每年出事的機率
+    if (valueOf(0) - reoffer > 1e-12 && Rp < reoffer) {
+      let lo = 0, hi = 1;
+      while (hi <= 1e4 && valueOf(hi) > reoffer) hi *= 2;              // 上限加倍到價值低於票值；到 10000 還找不到就算換算不出來
+      if (hi <= 1e4) {
+        for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (valueOf(mid) > reoffer) lo = mid; else hi = mid; }
+        kImp = (lo + hi) / 2;
+      }
+    }
+    const valueHold = valueOf(h), valueCall = call ? valueOf(h, nc) : null;
+    return { h, pEvent: 1 - Math.exp(-h * Y), T: Y, dep: Math.exp(r * Y) - 1,
+      fair: fairOf(h, Rp, reoffer), plain: fairOf(0, Rp, reoffer), fair100: fairOf(h, Rp, 1), fairAuction: fairOf(h, rec, reoffer), value: call ? Math.min(valueHold, valueCall) : valueHold,
+      impS: kImp === null ? null : kImp * (1 - rec), impP: kImp === null ? null : 1 - Math.exp(-kImp * Y),
+      valueHold, valueCall, valueRest: call ? 1 + (valueHold - valueCall) * Math.exp((r + s + h) * nc / 12) : null, callNow: call ? valueCall < valueHold : null };
+  }
+
   // 發行商另外拿多少（面額 %）：合理 coupon 比報價多的部分換成面額
   const issuerExtra = (res, quote) => (res.fair - quote) * res.B / res.dfIssue;
 
   return {
-    VERSION: '0.15', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
+    VERSION: '0.17', KINDS, KI_FREQS, KO_FREQS, CAL_FROM, CAL_TO,
     isIso, addDays, addMonths, daysBetween, weekday, isTrading, isUsdBiz, tradingDays, roll, nextTrading, addBiz, nominalStart, schedule,
     defaultObsMonths, terminal, legs, legValue, evalPath, varFn, normCdf, simulate, simulateSimple, issuerExtra, accTerms, simulateACC,
     keTerms, keReturn, simulateKE, fqTerms, fqModel, fnTerms, fnFlows, fnPV, fnModel,
+    clTerms, clDates, clFlows, clModel,
   };
 })();
 
@@ -1953,10 +2061,11 @@ const SPEduHome = (function () {
   // 表格裡的名稱 → 教學分頁。名稱完全一樣才做成按鈕（Stepdown Snowball 連到自己那頁，不會被當成 Stepdown FCN）；新教學做好再加
   // （v1.9 加 Accumulator、Decumulator：Decumulator 在首頁表格裡有兩格，兩格都連到同一頁；v1.10 加 KO ELN：表格裡只有一格，跟 Accumulator 同一格；
   //  v1.11 加保本FLN與QIS：表格裡只有一格（基金與指數連結商品）；「基金連結商品」那格的不保本FLN 是另一個名稱，照舊建置中；
-  //  v1.12 加 Funding Note：表格裡只有一格，跟 Digital PGN 同一格（保本型商品））
+  //  v1.12 加 Funding Note：表格裡只有一格，跟 Digital PGN 同一格（保本型商品）；
+  //  v1.13 加 CLN：表格裡只有一格，「信用連結商品」、任何時點）
   const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU', 'Stepdown FCN': 'SD', 'Regular BEN': 'BEN', 'Lookback BEN': 'LB', DRA: 'DRA',
     'Bullish Shark-Fin': 'SFU', 'Bearish Shark-Fin': 'SFD', 'Twin Win': 'TW', 'Recovery DCN': 'RD', 'FCN with Upside': 'FU', 'Bullet FCN': 'BF',
-    'Stepdown Snowball': 'SS', Booster: 'BO', 'Digital PGN': 'DP', Accumulator: 'AQ', Decumulator: 'DQ', 'KO ELN': 'KE', '保本FLN與QIS': 'FQ', 'Funding Note': 'FN' };
+    'Stepdown Snowball': 'SS', Booster: 'BO', 'Digital PGN': 'DP', Accumulator: 'AQ', Decumulator: 'DQ', 'KO ELN': 'KE', '保本FLN與QIS': 'FQ', 'Funding Note': 'FN', CLN: 'CL' };
   // 分頁 → 名稱：最上面選單、各頁標題、沒有表格時的連結都用這個，字眼跟首頁表格一樣（2026-12-23 定案）
   const NAMES = Object.fromEntries(Object.entries(LINKS).map(([name, tab]) => [tab, name]));
   const nameOf = (tab) => NAMES[tab] || tab;
@@ -1984,6 +2093,7 @@ const SPEduHome = (function () {
     ['KE', '期初用發行價買（比面額少）、不配息；第 1 個交易日起每天看收盤，最差那檔收在提前出場價以上就提前出場、拿回 100%；沒提前出場，到期最差那檔低於執行價交股，其他拿回 100%。'],
     ['FQ', '到期保本，再加參與率倍的漲幅（不封頂）；連結基金淨值或量化策略指數，只看期末一天；不配息、不提前出場。'],
     ['FN', '發行銀行自己籌資的票券：固定票息（或零息累積），到期還 100%（看發行機構信用）；可買回的，發行機構在利率下跌時會提早買回。沒有連結標的。'],
+    ['CL', '發行機構的債券加上賣出信用保護：參考實體沒出事，拿比較高的固定票息、到期拿回 100%；出事就停止付息、提前結束，只拿回最終價格（不保本）。只限專業投資人。'],
   ];
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const strs = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
@@ -2082,6 +2192,13 @@ if (typeof module !== 'undefined') module.exports = SPEduHome;
 //   可買回的，不可買回期滿後每個週年日發行機構可以全部買回（固定利率用 100%、零息用累積價值）；到期還 100%（看發行機構的信用）。天期以年計（2～40 年），
 //   不可買回期 1～（天期 − 1）年（maxKey：上限跟著天期）；傳給算法就是 FN；p＝{ years, tenor（月）, type, rate, call, nc }（rate 是比例，零息看累積殖利率、固定利率看票息；
 //   不可買回時 nc 是 null）。第 ⑤ 段的模型設定只有發行機構利差（每年 %）；③ 的黃色線在這頁是利率 R（每年 0～10%），不是期末價。
+// CLN（CL，isCl）：發行機構的債券加上賣出參考實體的信用保護；看參考實體還不還得出錢，不看股價，沒有連結標的、沒有期末價。
+//   每 freq 個月拿一次固定票息，沒出事到期拿回 100%；出事（信用事件決定日在第 τ 個月）就停止付息、提前結束，票息只算到決定日之前最近的付息日，
+//   拿回最終價格（或約定回收率），不保本。天期以月計（3～120，每格 3，另一個 key clTenor）；傳給算法就是 CL；
+//   p＝{ tenor, freq（每幾個月付一次）, rate, settle, fix, call, nc（月） }（rate、fix 是比例；照最終價格時 fix 是 null，不可買回時 nc 是 null）。
+//   發行機構可買回（clCall、clNc）：滿不可買回期（年）起、到期以前的付息日可以用 100% 買回；天期 12 個月以下不能買回（clCallable）；
+//   ③、④ 的情境：信用事件決定日（clTau，1～天期；maxKey 加 maxOff: 0，剛好到期那個月也可以）、③ 的黃色線在這頁是最終價格（0～100%）；
+//   ⑤ 的模型設定是參考實體信用利差、市場回收率假設、發行機構利差（跟 Funding Note 共用 fnSpread）。
 const SPEduCore = (function (P) {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2099,7 +2216,8 @@ const SPEduCore = (function (P) {
   const isKe = (k) => k === 'KE';
   const isFq = (k) => k === 'FQ';
   const isFn = (k) => k === 'FN';
-  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE、FQ、FN
+  const isCl = (k) => k === 'CL';
+  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE、FQ、FN、CL
 
   // ---------- 範例按鈕（示意數字）
   const PRESETS = {
@@ -2243,6 +2361,17 @@ const SPEduCore = (function (P) {
       { label: '20 年、第 3 年後每年可買回（20NC3）、固定利率 5.05%', v: { fnYears: 20, fnType: 'fixed', fnCpn: 5.05, fnYield: 5.05, fnCall: 'yes', fnNc: 3, fnSpread: 1 } },
       { label: '零息 14 年、第 3 年後每年可買回（14NC3）、累積殖利率 5.05%', v: { fnYears: 14, fnType: 'zero', fnCpn: 5.05, fnYield: 5.05, fnCall: 'yes', fnNc: 3, fnSpread: 1 } },
     ],
+    // CLN：票息是第 ⑤ 段同一套模型（公式解，利率 4%、發行機構利差 1%、票值 99%）算出來的合理票息四捨五入到 0.01%
+    // （6.8982% → 6.90、5.0079% → 5.01、10.0575% → 10.06、8.2597% → 8.26、5.6794% → 5.68；設計文件第七節）。第四個是約定回收率 0%（零回收），其他照最終價格（市場回收率假設 40%），
+    // 出事就拿不回本金，所以票息比同樣條件、照最終價格的（6.90%）高。每個範例都帶信用事件決定日（③、④ 的情境）和約定回收率（切到「約定回收率」時有數字）；
+    // 最終價格（③ 的黃色線）不在範例裡，畫面自己帶預設值。第五個照公司詢價表的 3 年、滿 1 年後可買回；這套模型算不出買回權值多少，票息用不可買回的合理票息（跟 Funding Note 可買回的範例一樣）
+    CL: [
+      { label: '5 年、每半年付、參考實體利差 2%：票息 6.90%', v: { clTenor: 60, clCpn: 6.9, clFreq: '6', clCall: 'no', clNc: 1, clSettle: 'auction', clFix: 0, clTau: 20, clS: 2, clRec: 40, fnSpread: 1 } },
+      { label: '1 年、每季付、參考實體利差 1%：票息 5.01%', v: { clTenor: 12, clCpn: 5.01, clFreq: '3', clCall: 'no', clNc: 1, clSettle: 'auction', clFix: 0, clTau: 8, clS: 1, clRec: 40, fnSpread: 1 } },
+      { label: '5 年、每半年付、參考實體利差 5%（非投資等級）：票息 10.06%', v: { clTenor: 60, clCpn: 10.06, clFreq: '6', clCall: 'no', clNc: 1, clSettle: 'auction', clFix: 0, clTau: 20, clS: 5, clRec: 40, fnSpread: 1 } },
+      { label: '5 年、每半年付、出事後固定拿回 0%（零回收）、參考實體利差 2%：票息 8.26%', v: { clTenor: 60, clCpn: 8.26, clFreq: '6', clCall: 'no', clNc: 1, clSettle: 'fixed', clFix: 0, clTau: 20, clS: 2, clRec: 40, fnSpread: 1 } },
+      { label: '3 年、每季付、滿 1 年後可買回（3NC1）、參考實體利差 1%：票息 5.68%', v: { clTenor: 36, clCpn: 5.68, clFreq: '3', clCall: 'yes', clNc: 1, clSettle: 'auction', clFix: 0, clTau: 20, clS: 1, clRec: 40, fnSpread: 1 } },
+    ],
   };
 
   // ---------- 條件：順序照詢價單（Regular FCN 照 FCN 報價單、加配息頻率；Super Bull、Shooting Up 照各自的報價單）
@@ -2282,12 +2411,18 @@ const SPEduCore = (function (P) {
     FQ: ['fqYears', 'fqUnd', 'prot', 'fqPart', 'fqStrike', 'fqObs'],
     // Funding Note：照設計文件第三節（天期以年計、票息形式、票息、累積殖利率、付息、可買回、不可買回期、可買回日、到期保本）；沒有連結標的
     FN: ['fnYears', 'fnType', 'fnCpn', 'fnYield', 'fnFreq', 'fnCall', 'fnNc', 'fnCallDates', 'fnProt'],
+    // CLN：照設計文件第三節，順序照公司詢價表（天期、參考實體、票息、付息、發行機構可買回、不可買回期、結算時間、信用事件、出事後拿回、約定回收率、停息、到期保本）；
+    // 約定回收率只有選「約定回收率」時用得到、不可買回期只有可買回時用得到（要不要顯示由畫面決定）
+    CL: ['clTenor', 'clRef', 'clCpn', 'clFreq', 'clCall', 'clNc', 'clTime', 'clEvents', 'clSettle', 'clFix', 'clStop', 'clProt'],
   };
   const MC_FIELDS = ['vol', 'nUnder', 'corr'];          // 第 ⑤ 段的模型設定（不是詢價單的欄位）
   // 鯊魚鰭、Accumulator／Decumulator 只連結一檔：沒有檔數、相關係數；KO ELN 跟一般頁一樣（1～3 檔，預設 1 檔）；
   // 保本FLN與QIS 也只連一檔，多一格指數扣減（連結量化策略指數時，模型的標的每年扣「利率 ＋ 扣減」）；
-  // Funding Note 沒有連結標的（沒有波動率、檔數、相關係數），只有發行機構利差（折現時利率多加這麼多）
-  const mcFieldsOf = (k) => (isFn(k) ? ['fnSpread'] : isFq(k) ? ['vol', 'fqDec'] : isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
+  // Funding Note 沒有連結標的（沒有波動率、檔數、相關係數），只有發行機構利差（折現時利率多加這麼多）；
+  // CLN 也沒有連結標的：參考實體信用利差、市場回收率假設（這兩個換算成出事機率）、發行機構利差
+  const mcFieldsOf = (k) => (isCl(k) ? ['clS', 'clRec', 'fnSpread'] : isFn(k) ? ['fnSpread'] : isFq(k) ? ['vol', 'fqDec'] : isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
+  // ③ 除了黃色線（s）以外的情境欄位：CLN 多一格信用事件決定日在第幾個月（③、④ 都用；不是商品條件，也不是 ⑤ 的模型設定）；其他頁沒有
+  const sceneFieldsOf = (k) => (isCl(k) ? ['clTau'] : []);
   // 鯊魚鰭 ⑤「只改波動率」：合理參與率照波動率由低到高排好傳進來，回傳形狀（up 一直升、down 一直降、dip 先降後升、mixed 其他）
   // 和最低點在第幾個（一樣低取第一個）；前後差 1e-9 以內當一樣。障礙價離期初很遠時很少碰得到，參與率可能先降後升，說明要照形狀寫
   function sweepShape(fs) {
@@ -2376,6 +2511,23 @@ const SPEduCore = (function (P) {
     fnNc: { name: () => nm('不可買回期', 'Non-call', '年'), min: 1, max: 39, step: 1, maxKey: 'fnYears' },
     fnCallDates: { name: () => nm('可買回日', 'Call Dates'), fixed: '不可買回期滿後的每個週年日（提前通知；固定利率用 100%、零息用累積價值）' },
     fnProt: { name: () => nm('到期保本', 'Principal at Maturity'), fixed: '100%（看發行機構的信用）' },
+    // CLN：天期以月計 3～120、每格 3（snap：打 10 變 9；另一個 key，不動 tenor 的範圍）；票息 0～20% 每格 0.01；付息、出事後拿回是選單（付息預設每半年，選單外的也改成每半年）；
+    // 約定回收率 0～100% 每格 1；參考實體、信用事件、停息、到期保本固定（只顯示，不能改）
+    clTenor: { name: () => nm('天期', 'Tenor', '月'), min: 3, max: 120, step: 3, snap: true },
+    clCpn: { name: () => nm('票息', 'Coupon p.a.', '%'), min: 0, max: 20, step: 0.01 },
+    clFreq: { name: () => nm('付息', 'Coupon Frequency'), opts: [['3', '每季一次 Quarterly'], ['6', '每半年一次 Semi-annual'], ['12', '每年一次 Annual']], def: '6' },
+    // 發行機構可買回：選單（預設不可買回）；不可買回期以年計，最長是比天期短的最大整數年、最少 1 年（maxKey 加 maxDiv: 12）；天期 12 個月以下不能買回（clCallable）。結算時間固定（只顯示，不能改）
+    clCall: { name: () => nm('發行機構可買回', 'Call Feature'), opts: [['no', '不可買回 NA'], ['yes', '可買回 Callable']] },
+    clNc: { name: () => nm('不可買回期', 'Non-call', '年'), min: 1, max: 9, step: 1, maxKey: 'clTenor', maxDiv: 12 },
+    clTime: { name: () => nm('結算時間', 'Settle'), fixed: 'American：出事就結算，商品提早結束' },
+    clRef: { name: () => nm('參考實體', 'Reference Entity'), fixed: '一家公司、銀行或國家（看它的信用，不看股價）' },
+    clEvents: { name: () => nm('信用事件', 'Credit Events'), fixed: '無法履行債務、破產、債務重整（實際看說明書）' },
+    clSettle: { name: () => nm('出事後拿回', 'Credit Event Redemption'), opts: [['auction', '照最終價格 Final Price'], ['fixed', '約定回收率 Fixed Recovery']] },
+    clFix: { name: () => nm('約定回收率', 'Fixed Recovery', '%'), min: 0, max: 100, step: 1 },
+    clStop: { name: () => nm('停息', 'Interest after Credit Event'), fixed: '算到決定日之前最近的付息日，之後都沒有' },
+    clProt: { name: () => nm('到期保本', 'Principal at Maturity'), fixed: '不保本：沒有信用事件才拿回 100%' },
+    // CLN ③、④ 的情境（不是商品條件）：信用事件決定日在第 1 個月～天期（maxKey 加 maxOff: 0，剛好到期那個月也可以）
+    clTau: { label: '信用事件決定日在第幾個月', min: 1, max: 120, step: 1, maxKey: 'clTenor', maxOff: 0 },
     leverage: { name: () => nm('參與率', 'Call Leverage', '%'), min: 100, max: 300, step: 10 },
     ki: { name: () => nm('下限價', 'KI', '%'), min: 30, max: 100, step: 1 },
     kiFreq: { name: () => nm('下限價觀察頻率', 'KI Freq'), opts: P.KI_FREQS.map((x) => [x, x]) },
@@ -2390,8 +2542,11 @@ const SPEduCore = (function (P) {
     fqDec: { label: '指數扣減（每年 %）', min: 0, max: 5, step: 0.01 },
     // Funding Note ⑤ 的發行機構利差：折現時利率多加這麼多（發行機構的信用），0～3% 每格 0.01
     fnSpread: { label: '發行機構利差（每年 %）', min: 0, max: 3, step: 0.01 },
-    // ③ 的黃色線：一般是期末價 40～160%（每格 1）；Funding Note 沒有期末價，是利率 R 0～10%（每格 0.01；minBy、maxBy、stepBy 只有 FN）
-    s: { min: 40, max: 160, step: 1, minBy: { FN: 0 }, maxBy: { FN: 10 }, stepBy: { FN: 0.01 } },
+    // CLN ⑤（發行機構利差跟 Funding Note 共用 fnSpread）：參考實體信用利差 0～10% 每格 0.01；市場回收率假設 0～80% 每格 1（算出事機率要除以「1 − 回收率」，所以不能到 100%）
+    clS: { label: '參考實體信用利差（每年 %）', min: 0, max: 10, step: 0.01 },
+    clRec: { label: '市場回收率假設（%）', min: 0, max: 80, step: 1 },
+    // ③ 的黃色線：一般是期末價 40～160%（每格 1）；Funding Note、CLN 沒有期末價：Funding Note 是利率 R 0～10%（每格 0.01，stepBy 只有 FN），CLN 是最終價格 0～100%（每格照舊是 1）
+    s: { min: 40, max: 160, step: 1, minBy: { FN: 0, CL: 0 }, maxBy: { FN: 10, CL: 100 }, stepBy: { FN: 0.01 } },
   };
   function labelText(k, key) {
     const d = DEF[key];
@@ -2401,11 +2556,13 @@ const SPEduCore = (function (P) {
   }
 
   // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy、maxBy 照商品改下限、上限（Regular BEN 天期最短 1 個月；KO ELN 天期 1～6 個月；保本FLN與QIS 波動率 2～40%）；
-  // minKey 的下限是另一個條件（紅利門檻 ≥ 執行價）；maxKey 的上限是另一個條件 − 1（Funding Note 不可買回期 ≤ 天期 − 1；另一個條件先照它的範圍改好）
+  // minKey 的下限是另一個條件（紅利門檻 ≥ 執行價）；maxKey 的上限是另一個條件 − maxOff（另一個條件先照它的範圍改好）：
+  // maxOff 沒寫就是 1（Funding Note 不可買回期 ≤ 天期 − 1），CLN 的信用事件決定日寫 0（最多到天期那個月）；
+  // 單位不一樣時寫 maxDiv：另一個條件先除以它、無條件進位再減（CLN 的天期是月、不可買回期是年：36 個月 → 最多 2 年），最少是自己的 min
   function maxOf(key, v, k) {
     const d = DEF[key];
     let m = d.maxBy && k in d.maxBy ? d.maxBy[k] : d.max;
-    if (d.maxKey && v && v[d.maxKey] != null) { const x = clamp(d.maxKey, v[d.maxKey], v, k); if (x !== null) m = Math.min(m, x - 1); }
+    if (d.maxKey && v && v[d.maxKey] != null) { const x = clamp(d.maxKey, v[d.maxKey], v, k); if (x !== null) m = Math.min(m, Math.max(d.min, Math.ceil(x / (d.maxDiv || 1)) - (d.maxOff == null ? 1 : d.maxOff))); }
     return DYNAMIC.includes(key) && v && isFinite(v.tenor) ? Math.min(m, Math.max(1, v.tenor - 1)) : m;
   }
   function minOf(key, v, k) {
@@ -2443,6 +2600,8 @@ const SPEduCore = (function (P) {
   function koSchedule(ko, step, koStart, tenor) {
     return Array.from({ length: tenor }, (_, i) => (i + 1 < koStart ? ko : ko - step * (i + 1 - koStart)) / 100);
   }
+  // CLN 可不可以買回：選了可買回、天期超過 12 個月（不可買回期至少 1 年，天期 1 年以下就沒有能買回的日子）
+  const clCallable = (v) => v.clCall === 'yes' && v.clTenor > 12;
   function params(k, v) {
     // Accumulator／Decumulator：dir 分方向；執行價、提前終止價換成比例；加倍倍數換成數字；保證期「第 1 個月」＝21 個交易日（沒有＝0）。直接餵得進 P.evalPath('ACC')、P.simulateSimple
     if (isAq(k)) {
@@ -2460,6 +2619,12 @@ const SPEduCore = (function (P) {
     if (isFn(k)) {
       return { years: v.fnYears, tenor: 12 * v.fnYears, type: v.fnType, rate: (v.fnType === 'zero' ? v.fnYield : v.fnCpn) / 100, call: v.fnCall === 'yes',
         nc: v.fnCall === 'yes' ? v.fnNc : null };
+    }
+    // CLN：天期（月）照填；付息換成每幾個月一次（數字）；票息、約定回收率換成比例，照最終價格時 fix 是 null（不管約定回收率那格是多少）；不可買回期換成月，不可買回時 nc 是 null。
+    // 直接餵得進 P.clTerms、P.clDates、P.clFlows、P.clModel（信用事件決定日、最終價格和 ⑤ 的設定不在這裡，畫面自己帶）
+    if (isCl(k)) {
+      const call = clCallable(v);
+      return { tenor: v.clTenor, freq: +v.clFreq, rate: v.clCpn / 100, settle: v.clSettle, fix: v.clSettle === 'fixed' ? v.clFix / 100 : null, call, nc: call ? 12 * v.clNc : null };
     }
     if (isDp(k)) return { prot: v.prot / 100, bar: v.dpBar / 100, coupon: v.dpCpn, low: v.dpLow, tenor: v.tenor, strike: 1 };   // strike 只是讓共用的畫圖程式有值（跟鯊魚鰭一樣）
     if (isTw(k)) return { up: v.twUp / 100, dn: v.twDn / 100, ki: v.twKi / 100, tenor: v.tenor, strike: 1 };
@@ -2842,6 +3007,47 @@ const SPEduCore = (function (P) {
       '有的說明書寫明，銀行出事時可能被減記或轉成股票（自救）。只在到期才保本，中途賣掉照當時的市價；保本的是計價幣別的本金，換回新臺幣還是可能有匯損。',
       fill: '固定 100%，不用填。' },
   };
+  // CLN：照設計文件第二節的用詞表、第三節（2026-12-29）。說明書可能的叫法放在對應的條件（票息：票息／利率、商品面額；付息：付息日；參考實體：合約信用實體、信用實體、參考債務；
+  // 出事後拿回：信用事件贖回金額、提前贖回金額、最終價格；停息：信用事件決定日），票息那列寫詢價單怎麼填（【推論】給參考實體、優先或次順位、天期、付息頻率、出事後照最終價格還是約定回收率，請上手報票息）。
+  // 看的是參考實體的信用，不看股價；不保本，不寫讓人以為穩拿的說法；同一件事只用一個說法，不寫銀行、公司、指數的名字（禁用詞清單在 tests/edu_core.test.mjs）
+  GLOSS.CL = {
+    clTenor: { mean: '從發行日起算幾個月到期；期間發生信用事件（看「信用事件」）就提前結束。公開文件裡 5～10 年最多，一年以下很少見。' +
+      '到期前後如果有疑似信用事件、還沒定論，會先不還本金，延後幾週到幾個月，等結果出來才結算。',
+      fill: '填月數，每格 3 個月：1 年填 12、3 年填 36、5 年填 60。' },
+    clRef: { mean: '信用風險連結的對象：一家公司、銀行或國家，看它還不還得出錢，不是看股價。官方文件叫「合約信用實體」，有的叫「信用實體」；說明書通常會指定一檔「參考債務」，寫明看的是優先還是次順位的債。' +
+      '這一頁只做單一參考實體；也有連結好幾家的：首家違約（First-to-Default）是第一家出事就全部結束，每家各占一份的，哪家出事就只虧那一份。',
+      fill: '這一頁固定，不用填。詢價時給參考實體的全名，寫清楚優先還是次順位：次順位的債，出事時拿回的通常少很多。' },
+    clCpn: { mean: '說明書叫「票息」或「利率」，以商品面額的百分比表示，是年化的：每期拿面額 × 票息 × 這一期的月數 ÷ 12（每半年付一次，就是票息的一半）。' +
+      '比同一家發行機構、同天期、沒有信用連結的票券高，多出來的，是承擔參考實體信用風險的補償。',
+      fill: '通常空白，請上手報價；填 6.9 ＝ 每年拿面額的 6.9%。【推論】詢價時通常給參考實體的全名、優先或次順位、天期、付息頻率、可不可以買回、出事後照最終價格還是約定回收率，請上手報票息。' },
+    clFreq: { mean: '付息日照這個頻率排：每季、每半年或每年付一次，最後一次跟本金同一天付；天期不能整除時，最後一期比較短。' +
+      '也有浮動票息（指標利率加碼，每期不一樣），這一頁沒做；以說明書為準。',
+      fill: '照條款表選：每季一次 Quarterly、每半年一次 Semi-annual、每年一次 Annual。' },
+    clCall: { mean: '詢價單的 Call Feature。可買回的，不可買回期滿以後的每個付息日，發行機構可以用面額的 100% 把整檔買回（當期票息照付），買回以後就沒有票息，也不再承擔參考實體的信用風險；投資人不能要求發行機構買回。' +
+      '利率下降，或參考實體變好（信用利差變小）時最可能被買回，拿回的錢只能用比較低的票息再投資；參考實體變差時通常不會買回，風險留給投資人到到期。',
+      fill: '照條款表選：寫 NA 的選「不可買回 NA」，寫 NC1Y 之類的選「可買回 Callable」。這一頁的不可買回期至少 1 年，天期 1 年以下就算選了可買回，也照不可買回算。' },
+    clNc: { mean: '發行以後頭幾年，發行機構不能買回，叫不可買回期。詢價單寫成 NC1Y，或跟天期寫在一起：3NC1 ＝ 天期 3 年、滿 1 年後可以買回。' +
+      '不可買回期越短，發行機構越早能買回，票息通常越高。期滿以後多久可以買一次，以條款表為準；這一頁當成每個付息日都可以。',
+      fill: '填年數，例如 3NC1 填 1；要比天期短，最少 1 年。' },
+    clTime: { mean: '詢價單的 Settle：發生信用事件以後，什麼時候把錢付給投資人。American：確定最終價格以後就付（公開文件多半是幾週到幾個月內），商品提早結束。' +
+      'European：能拿回多少先算好，等原本的到期日才付，中間沒有利息。',
+      fill: '固定照 American，不用填。' },
+    clEvents: { mean: '說明書列出的幾種出事情形，發生了就停止付息、提前結束。無法履行債務：到期該還的錢沒還，過了寬限期還是沒還；破產；債務重整：因為信用變差而降息、減本金或延期還款。' +
+      '連結銀行的，常多一種政府介入（主管機關要求減記，或把債轉成股票）；連結國家的，破產那一項改成拒絕清償或延期清償。' +
+      '只被降評、股價大跌都不算信用事件，但商品的市價通常會先跌。以說明書列的為準。',
+      fill: '這一頁固定這三種，不用填；實際看說明書列了哪些。' },
+    clSettle: { mean: '發生信用事件後拿回多少，說明書叫「信用事件贖回金額」（有的叫「提前贖回金額」）。' +
+      '照最終價格：拿回面額 × 最終價格（也就是拍賣的清算價）；最終價格通常是全市場公開拍賣的結果，不是發行銀行自己定，有的條款再扣發行銀行的平倉費，最低是 0。' +
+      '約定回收率：不管拍賣結果，固定拿回約定的比例；0% 叫零回收，出事就拿不回本金，票息通常比較高。',
+      fill: '照條款表選：照拍賣結果拿回的選「照最終價格 Final Price」，寫明固定比例的選「約定回收率 Fixed Recovery」。' },
+    clFix: { mean: '選約定回收率時才用：發生信用事件時，不管最終價格多少，固定拿回面額的這個比例。0% 就是零回收，出事就拿不回本金（已經付的票息不用還）；約定的比例越低，票息通常越高。',
+      fill: '填百分比：填 40 ＝ 出事拿回面額的 40%，填 0 ＝ 零回收。照最終價格的不用填。' },
+    clStop: { mean: '信用事件決定日（簡稱決定日）＝正式確定發生信用事件的那一天。最常見的寫法：票息算到決定日之前最近的付息日，所以出事那一期整期沒有利息；決定日剛好是付息日，那一期也沒有。' +
+      '少數條款會多算到決定日。已經付的票息不用還。',
+      fill: '固定這個寫法，不用填；實際看說明書。' },
+    clProt: { mean: '不保本。沒有信用事件，到期拿回面額的 100%（還要發行機構沒出事）；有信用事件，只拿回最終價格或約定回收率，最少是 0。所以有兩家的信用要看：參考實體和發行機構。',
+      fill: '固定不保本，不用填。' },
+  };
   function glossaryHTML(k) {
     const rows = FIELDS[k].map((f) => {
       const { zh, en, unit } = DEF[f].name(k), g = GLOSS[k][f];
@@ -3203,6 +3409,8 @@ const SPEduCore = (function (P) {
   PATHS.FQ = fqPaths();
   // Funding Note 沒有連結標的、沒有期末價：沒有走勢範例（④ 畫現金流，在畫面那邊）
   PATHS.FN = [];
+  // CLN 看信用、不看股價，沒有期末價：也沒有走勢範例（④ 畫累積拿到的錢，在畫面那邊）
+  PATHS.CL = [];
   function makePath(def, T, p) {
     const r = def.f(T, p);
     if (r && r.daily) {                                 // DRA、鯊魚鰭、Twin Win、Accumulator／Decumulator、KO ELN：每天的收盤 → 每個月一格 { close: 月底, days: [21 天] }
@@ -3267,13 +3475,13 @@ const SPEduCore = (function (P) {
       return Object.assign({}, r, best.lx == null ? {} : { lx: best.lx }, { below: best.below });
     });
   }
-  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML,
+  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, isCl, clCallable, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sceneFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, koSchedule, params, obsText, fieldHTML, GLOSS, glossaryHTML,
     examplePaths, couponDelay, placeLabels };
 })(typeof SPPayoff !== 'undefined' ? SPPayoff : require('./payoff.js'));
 
 if (typeof module !== 'undefined') module.exports = SPEduCore;
 </script>
-<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
+<script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note、CLN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
 // Stepdown FCN（SD）跟 Regular FCN 共用畫面（fcnLike）；傳給算法時當成 FCN（kindOf），KO 換成每期一個值（p.koSched）。
 // Regular BEN（BEN）和 Lookback BEN（LB）共用畫面（isBen）：不配息、不提前出場，②～⑤ 另外寫；LB 傳給算法時當 BEN，多回顧月數（p.lookback）。
@@ -3302,7 +3510,11 @@ if (typeof module !== 'undefined') module.exports = SPEduCore;
 // Funding Note（FN，isFn）：發行銀行自己籌資的票券，沒有連結標的、沒有期末價：固定票息（或零息累積），到期還 100%；可買回的，發行機構在不可買回期滿後的週年日可以用 100%（零息用累積價值）買回。
 // ②～⑤ 全部另外寫，不走共用的 pay、activeLegs、renderLegs、examplePaths（FN 沒有 terminal、legs、evalPath）；③ 的黃色線是利率 R（state.s 放 R，每年 %、每年複利）：利率馬上變成 R、之後都不變時今天值多少；
 // ④ 兩種情境（第 NC 年被買回、持有到期）、利率情境和累積拿到的錢；⑤ 的模型是 simulateSimple 的 FN（公式解，只要折現），只改發行機構利差；狀態沒有 tenor（天期用 fnYears 年）；傳給算法就是 FN。
-const VERSION = 'v1.12';
+// CLN（CL，isCl）：發行機構的債券加上賣出參考實體的信用保護：不看股價，看參考實體（一家公司、銀行或國家）還不還得出錢，沒有連結標的、沒有期末價。沒有信用事件：每期固定票息、到期拿回 100%；
+// 發生信用事件：停止付息、提前結束，只拿回最終價格（或約定回收率），不保本；可買回的，發行機構在不可買回期滿以後、到期以前的付息日可以用 100% 買回。②～⑤ 全部另外寫，跟 Funding Note 一樣不走共用的 pay、activeLegs、renderLegs、examplePaths；
+// ③ 的黃色線是最終價格（state.s，0～100%），旁邊多一格信用事件決定日在第幾個月（clTau，E.sceneFieldsOf）：出事時合計拿回多少，拆成發行機構的債券和賣出信用保護；④ 各拿多少、出事時間 × 最終價格兩張表和累積拿到的錢；
+// ⑤ 的模型是 simulateSimple 的 CL（公式解：每年出事的機率固定），只改參考實體利差、只改天期兩張表（一列一個值）；狀態沒有 tenor（天期用 clTenor 月）；傳給算法就是 CL。
+const VERSION = 'v1.13';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -3310,10 +3522,10 @@ const VERSION = 'v1.12';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LSK = 'spc.edu.v1';
   const FACE = 10000;
-  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE', 'FQ', 'FN'];
-  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、二十一個商品、說明
+  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE', 'FQ', 'FN', 'CL'];
+  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、二十二個商品、說明
   const LOOK = {
-    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note
+    // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note、CLN
     SB: { name: SPEduHome.nameOf('SB'), accent: '#0e6b63', soft: '#dcefec' },
     SU: { name: SPEduHome.nameOf('SU'), accent: '#1757ac', soft: '#dde8f7' },
     FCN: { name: SPEduHome.nameOf('FCN'), accent: '#6a3d9a', soft: '#ebe3f4' },
@@ -3339,6 +3551,8 @@ const VERSION = 'v1.12';
     FQ: { accent: '#1c1c9c', soft: '#dfdff6', name: SPEduHome.nameOf('FQ') },
     // 橄欖褐：主色字在白底 7.3:1、淺底 6.4:1；跟其他二十個主色 CIELAB 距離最近的是 Accumulator（20.6）、Lookback BEN（20.9）
     FN: { accent: '#5a582b', soft: '#f2f1e3', name: SPEduHome.nameOf('FN') },
+    // 深酒紫：主色字在白底 13.6:1、淺底 11.0:1；跟其他二十一個主色 CIELAB 距離最近的是 Stepdown FCN（24.2）
+    CL: { accent: '#4a1d3f', soft: '#f1e3ec', name: SPEduHome.nameOf('CL') },
   };
   // uoc 向上失效買權、dop 向下失效賣權、touch 觸及給付（鯊魚鰭用）；stock 直接持股、doc 向下失效買權（Twin Win 用，dop 也用）；uop 向上失效賣權（Accumulator 用，uoc 也用；Decumulator 用 dop、doc）
   const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00', dcall: '#1565c0', uoc: '#2e7d32', dop: '#6a1b9a', touch: '#ef6c00', stock: '#455a64', doc: '#2e7d32', uop: '#c62828' };
@@ -3363,16 +3577,17 @@ const VERSION = 'v1.12';
 
   // ---------- 參數（條件的定義、範圍、範例按鈕、名詞解釋、走勢範例都在 edu_core.js 的 SPEduCore）
   const E = SPEduCore;
-  const { PRESETS, FIELDS, clamp, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, kindOf } = E;
+  const { PRESETS, FIELDS, clamp, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, isCl, clCallable, kindOf } = E;
 
   // 鯊魚鰭：③ 的期末價預設在沒碰到障礙價的那一段（看多 115%、看空 85%），切換預設「沒碰過障礙價」，看得到鰭的形狀；
   // Twin Win：期末價預設 90%、沒跌破過下限價，看得到「跌也賺」；FCN with Upside、Booster：期末價預設 120%，看得到上漲參與；Digital PGN 也是 120%（達標）；
   // Accumulator／Decumulator：③ 的 s 是某一天的收盤，預設 95%（Decumulator 105%），在執行價和提前終止價之間，當天累計 1 份、賺（沒有切換，kiAssume 用不到）；
   // KO ELN：期末價預設 70%（在常見的執行價下面，看得到交股那一段），切換預設「沒提前出場」；保本FLN與QIS：期末價預設 120%（看得到參與率倍的漲幅，跟 Digital PGN 一樣）
   // Funding Note：沒有期末價，s 放 ③ 的利率 R（每年 %），預設＝第一個範例 ⑤ 的模型利率換成每年複利 e^(4% ＋ 利差) − 1，四捨五入到 0.01（利差 1% 是 5.13）；範例按鈕不改 R
+  // CLN：也沒有期末價，s 放 ③ 的最終價格（面額 %），預設 40%（市場常用的回收率假設）；信用事件決定日 clTau 由範例帶；範例按鈕不改最終價格
   function fresh() {
     const st = { tab: 'home' };
-    KINDS.forEach((k) => { st[k] = Object.assign(isFn(k) ? { s: Math.round((Math.exp(0.04 + PRESETS.FN[0].v.fnSpread / 100) - 1) * 10000) / 100 } : isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isAq(k) ? { s: k === 'AQ' ? 95 : 105, kiAssume: 'no' } : isKe(k) ? { s: 70, kiAssume: 'no' } : isTw(k) ? { s: 90, kiAssume: 'no' } : isFu(k) || isBo(k) || isDp(k) || isFq(k) ? { s: 120, kiAssume: 'yes' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
+    KINDS.forEach((k) => { st[k] = Object.assign(isCl(k) ? { s: 40 } : isFn(k) ? { s: Math.round((Math.exp(0.04 + PRESETS.FN[0].v.fnSpread / 100) - 1) * 10000) / 100 } : isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isAq(k) ? { s: k === 'AQ' ? 95 : 105, kiAssume: 'no' } : isKe(k) ? { s: 70, kiAssume: 'no' } : isTw(k) ? { s: 90, kiAssume: 'no' } : isFu(k) || isBo(k) || isDp(k) || isFq(k) ? { s: 120, kiAssume: 'yes' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
     return st;
   }
   let state = fresh();
@@ -3441,10 +3656,12 @@ const VERSION = 'v1.12';
       '連結的是一檔基金的淨值，或銀行照固定規則編的量化策略指數（QIS）。保本只在到期、而且看發行機構的信用。',
     FN: '發行銀行自己籌資的票券：付面額 100%，期間拿固定票息（或零息不付、到期一次拿累積的金額），到期還 100%（看發行機構的信用）；可買回的，發行機構可以在約定的日子提早買回，通常發生在利率下跌以後。' +
       '沒有連結標的，報酬跟股價無關。',
+    CL: '發行銀行的債券，加上「參考實體」（一家公司、銀行或國家）的信用風險：沒有信用事件，拿比較高的固定票息、到期拿回 100%；發生信用事件就停止付息、提前結束，只拿回「面額 × 最終價格」，不保本。' +
+      '看的是參考實體還不還得出錢，不是股價；所以有兩家要看：發行機構和參考實體。',
   };
 
   function buildSection(k) {
-    const L = LOOK[k], ben = isBen(k), lb = k === 'LB', base = lb ? '回顧期初價' : '期初', sf = isSf(k), tw = isTw(k), dp = isDp(k), aq = isAq(k), aqUp = k === 'AQ', ke = isKe(k), fq = isFq(k), fn = isFn(k);
+    const L = LOOK[k], ben = isBen(k), lb = k === 'LB', base = lb ? '回顧期初價' : '期初', sf = isSf(k), tw = isTw(k), dp = isDp(k), aq = isAq(k), aqUp = k === 'AQ', ke = isKe(k), fq = isFq(k), fn = isFn(k), cl = isCl(k);
     const sec = document.createElement('section');
     sec.id = `tab-${k}`;
     sec.className = 'prod';
@@ -3455,8 +3672,10 @@ const VERSION = 'v1.12';
     sec.innerHTML = `
 <div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
   <div class="row no-print"><span class="presets row" data-k="${k}"><span class="hint">範例：</span>${presets}</span><span class="grow"></span><button data-print="1">列印這一頁</button></div></div>
-<div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>${dp || ke || fq || fn ? `<p class="hint" id="${k}-ann" style="margin-top:6px"></p>` : ''}
-  <p class="hint" style="margin-top:10px">${fn ? '條件照常見的 Funding Note（發行銀行籌資票券）條款順序排，英文是條款上的名稱，數字直接輸入。面額＝100%；票息、累積殖利率都是每年 %：' +
+<div class="card flow"><h2>① 條件</h2><div class="grid params">${FIELDS[k].map((f) => field(k, f)).join('')}</div>${dp || ke || fq || fn || cl ? `<p class="hint" id="${k}-ann" style="margin-top:6px"></p>` : ''}
+  <p class="hint" style="margin-top:10px">${cl ? '條件照常見的 CLN 詢價欄位順序排，英文是條款上的名稱，數字直接輸入。面額＝100%，票息是每年 %。只做最常見的一種：單一參考實體、固定票息、出事後提前結束；發行機構可不可以買回可以選。' +
+      '範例按鈕的票息是第 ⑤ 段模型（回收率假設 40%、發行機構利差 1%）算的合理票息，四捨五入到 0.01%；可買回的那個也用不可買回的合理票息，因為這套模型算不出買回權值多少（示意，不是任何一檔商品）。'
+    : fn ? '條件照常見的 Funding Note（發行銀行籌資票券）條款順序排，英文是條款上的名稱，數字直接輸入。面額＝100%；票息、累積殖利率都是每年 %：' +
       '固定利率每年付一次票息，零息期間不付、到期（或被買回那天）一次拿累積後的金額。可買回的，不可買回期滿後的每個週年日，發行機構可以全部買回（投資人不能要求買回）。' +
       '範例按鈕的票息是第 ⑤ 段模型（發行機構利差 1%）算的不可買回合理票息，四捨五入到 0.01%（示意）：範例票息不含買回權的補償，實際可買回商品的票息比較高，差的是投資人賣給發行機構的買回權。'
     : fq ? '條件照常見的保本型基金連結票據、量化策略指數連結票據的條款順序排，英文是條款上的名稱，數字直接輸入。只連一檔，價格都以期初＝100% 表示：連結基金看每單位淨值（配息再投入的級別，漲幅含配息），連結量化策略指數（QIS）看指數本身。' +
@@ -3472,33 +3691,38 @@ const VERSION = 'v1.12';
     : `條件照詢價單的欄位順序排，英文就是詢價單上的欄位名稱，數字直接輸入。價格都以${base}＝100% 表示；多檔標的時看表現最差的那一檔。${isDra(k) ? '票息是年化，每月最多付 1/12，照最差那檔收在配息界限以上的交易日數打折。' : isBf(k) ? '票息是年化，每月照算 1/12，但先不付，累積到提前出場或到期那天一次付。' : isSs(k) ? '票息是年化，期中不付，累積到提前出場或到期那天一次付；沒提前出場、期間跌破過 KI 就沒有。' : fcnLike(k) ? '票息是年化，每月付 1/12。' : isBo(k) ? '參與率乘的是期末比期初的漲幅，到期一次給，不年化；不配息、不提前出場。' : ben ? '紅利到期一次給，不年化；不配息、不提前出場。' : '紅利一次付，每個觀察日都一樣，不年化。'}`}</p>
   <h3>名詞解釋</h3>${E.glossaryHTML(k)}</div>
 <div class="card"><h2>② 報酬函數</h2><div class="fx" id="${k}-fx"></div></div>
-<div class="card"><h2>③ ${fn ? '今天值多少：跟利率的關係' : `選擇權圖形：${aq ? '一天的損益怎麼拆' : ke ? '拿回多少怎麼拆' : '到期報酬怎麼拆'}`}</h2>${k === 'SS' ? `
+<div class="card"><h2>③ ${cl ? '出事時拿回多少：怎麼拆' : fn ? '今天值多少：跟利率的關係' : `選擇權圖形：${aq ? '一天的損益怎麼拆' : ke ? '拿回多少怎麼拆' : '到期報酬怎麼拆'}`}</h2>${k === 'SS' ? `
   <p class="hint">這兩張圖只畫本金；票息另外算：期間沒跌破 KI 到期拿 c × T ÷ 12，跌破過就沒有（期末在最後一期 KO 以上算提前出場，照樣拿）。</p>` : aq ? `
   <p class="hint">這兩張圖是「當天就交割」的簡化：某一天收盤 s，當天${aqUp ? '買' : '賣'}的份數馬上用當天收盤算損益，以 1 份的期初價值（期初＝100%）為單位。實際每月交割一次，損益看交割那天的收盤；整段期間就是每天的這張圖加起來（碰到提前終止價以後都是 0）。</p>` : ke ? `
   <p class="hint">這兩張圖畫的是拿回多少（期初＝100%，還沒扣付的錢）；左圖的水平虛線是付的錢（發行價），實線在虛線上面就是賺。下面可以切換「期間有沒有提前出場」：有提前出場，就在那天拿回 100%，跟期末價無關。</p>` : fn ? `
-  <p class="hint">這頁沒有連結標的，看的是發行機構現在借錢的年利率 R（每年複利）：如果利率馬上變成 R、之後都不變，照第 ① 段的條件，把之後拿到的錢用 R 折回今天，這張票今天值多少（面額＝100%）。可買回時，發行機構挑對它有利的（不可買回期滿就買回，或一直不買回），價值取兩條裡低的那條。左圖的水平虛線是付的錢 100%，直的虛線是票息（零息是累積殖利率）。</p>` : ''}
-  <div class="charts2"><div><h3>${fn ? '今天的價值（面額＝100%）' : aq ? '一天的損益（以 1 份為單位）' : ke ? '拿回多少（期初＝100%）' : ben || sf || tw || dp || fq ? '到期拿回' : '到期拿回（沒提前出場時）'}</h3><div id="${k}-ch1"></div></div><div><h3>${fn ? '拆成債券和買回權' : aq ? '拆成兩條失效選擇權' : tw ? '拆成持股和選擇權' : '拆成債券和選擇權'}</h3><div id="${k}-ch2"></div></div></div>
-  <div class="srow no-print"><label for="${k}-s">${fn ? '利率 R（每年 %，每年複利）：如果發行機構借錢的利率馬上變成 R、之後都不變' : `${lb ? 's ＝ 期末價 ÷ 回顧期初價' : aq ? '當天收盤 s' : fq ? '期末 s（淨值或指數 ÷ 期初）' : '期末價 s'}（黃色線）`}</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s', state[k], k)}"><span class="hint">%（${fn ? '黃色線' : `${base}＝100`}，${E.rangeText('s', state[k], k)}）</span>
+  <p class="hint">這頁沒有連結標的，看的是發行機構現在借錢的年利率 R（每年複利）：如果利率馬上變成 R、之後都不變，照第 ① 段的條件，把之後拿到的錢用 R 折回今天，這張票今天值多少（面額＝100%）。可買回時，發行機構挑對它有利的（不可買回期滿就買回，或一直不買回），價值取兩條裡低的那條。左圖的水平虛線是付的錢 100%，直的虛線是票息（零息是累積殖利率）。</p>` : cl ? `
+  <p class="hint">這頁看的不是股價，是發生信用事件（出事）以後拿回多少：x 軸是最終價格（拍賣的清算價，0～100%），畫的是決定日在第幾個月（下面可以改）時合計拿回多少（面額＝100%，含已經付的票息，不折現）；細線是沒有信用事件的結果，水平虛線是付的錢 100%。</p>` : ''}
+  <div class="charts2"><div><h3>${cl ? '出事時合計拿回（面額＝100%）' : fn ? '今天的價值（面額＝100%）' : aq ? '一天的損益（以 1 份為單位）' : ke ? '拿回多少（期初＝100%）' : ben || sf || tw || dp || fq ? '到期拿回' : '到期拿回（沒提前出場時）'}</h3><div id="${k}-ch1"></div></div><div><h3>${cl ? '拆成債券和賣出信用保護' : fn ? '拆成債券和買回權' : aq ? '拆成兩條失效選擇權' : tw ? '拆成持股和選擇權' : '拆成債券和選擇權'}</h3><div id="${k}-ch2"></div></div></div>
+  <div class="srow no-print"><label for="${k}-s">${cl ? '最終價格（黃色線）' : fn ? '利率 R（每年 %，每年複利）：如果發行機構借錢的利率馬上變成 R、之後都不變' : `${lb ? 's ＝ 期末價 ÷ 回顧期初價' : aq ? '當天收盤 s' : fq ? '期末 s（淨值或指數 ÷ 期初）' : '期末價 s'}（黃色線）`}</label><input class="v num" id="${k}-s" value="${state[k].s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s', state[k], k)}"><span class="hint">%（${cl ? '面額＝100' : fn ? '黃色線' : `${base}＝100`}，${E.rangeText('s', state[k], k)}）</span>${E.sceneFieldsOf(k).map((f) => `
+  <label for="${k}-${f}">${esc(E.DEF[f].label)}</label><input class="v num" id="${k}-${f}" value="${state[k][f]}" inputmode="decimal" data-k="${k}" data-key="${f}" title="${E.rangeText(f, state[k], k)}"><span class="hint">（<span id="${k}-${f}-hint">${E.rangeText(f, state[k], k)}</span>）</span>`).join('')}
   ${fcnLike(k) ? `<label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破 KI</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="yes">有跌破過</option><option value="no">沒跌破過</option></select></label>` : ''}${sf ? `
   <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有碰到障礙價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒碰過障礙價</option><option value="yes">碰過障礙價</option></select></label>` : ''}${tw ? `
   <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有跌破下限價</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒跌破過</option><option value="yes">跌破過</option></select></label>` : ''}${ke ? `
   <label class="f" id="${k}-ka-wrap" style="display:flex;gap:8px;align-items:center"><span>期間有沒有提前出場</span><select class="v" id="${k}-kiAssume" data-k="${k}" data-key="kiAssume" style="width:auto"><option value="no">沒提前出場</option><option value="yes">有提前出場（拿回 100%）</option></select></label>` : ''}</div>
   <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
   <div class="explain" id="${k}-explain"></div></div>
-<div class="card flow"><h2>④ ${fn ? '被買回、持有到期各拿多少' : '情境分析'}</h2>
-  <h3>${fn ? '各拿多少（每張面額 10,000 美元；不可買回時只有持有到期）' : aq ? '情境：股價從期初每天等幅直線走到期末價 s（每 10,000 美元最高名義金額）' : `到期情境（${ben || sf || tw || dp || fq ? '' : k === 'SS' ? '期末以前沒提前出場時，' : '沒提前出場時，'}每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>${ke ? `
+<div class="card flow"><h2>④ ${cl ? '出事、沒出事各拿多少' : fn ? '被買回、持有到期各拿多少' : '情境分析'}</h2>
+  <h3>${cl ? '各拿多少（每張面額 10,000 美元）' : fn ? '各拿多少（每張面額 10,000 美元；不可買回時只有持有到期）' : aq ? '情境：股價從期初每天等幅直線走到期末價 s（每 10,000 美元最高名義金額）' : `到期情境（${ben || sf || tw || dp || fq ? '' : k === 'SS' ? '期末以前沒提前出場時，' : '沒提前出場時，'}每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>${ke ? `
   <h3>提前出場：第幾天出場都拿回 100%（每張面額 10,000 美元）</h3><div class="tw"><table class="t sc" id="${k}-scen2"></table></div><p class="hint" id="${k}-scen2-note"></p>` : fn ? `
-  <h3>利率情境：如果利率馬上變成 R、之後都不變（面額＝100%）</h3><div class="tw"><table class="t sc" id="${k}-scen2"></table></div><p class="hint" id="${k}-scen2-note"></p>` : ''}
-  <h3>${fn ? '累積拿到的錢（每 10,000 美元面額）；x 軸是第幾年' : `走勢範例（${ke ? '線是每天的收盤、小圓點是月底；漲到提前出場價那天標大圓點，之後畫淡色：已經拿回 100%，之後怎麼走都沒關係；每月 21 個交易日；多檔時看表現最差那檔'
+  <h3>利率情境：如果利率馬上變成 R、之後都不變（面額＝100%）</h3><div class="tw"><table class="t sc" id="${k}-scen2"></table></div><p class="hint" id="${k}-scen2-note"></p>` : cl ? `
+  <h3>出事時間 × 最終價格（每張面額 10,000 美元，合計拿回多少美元，含已經付的票息）</h3><div class="tw"><table class="t sc" id="${k}-scen2"></table></div><p class="hint" id="${k}-scen2-note"></p>` : ''}
+  <h3>${cl ? '累積拿到的錢（每 10,000 美元面額）；x 軸是第幾個月' : fn ? '累積拿到的錢（每 10,000 美元面額）；x 軸是第幾年' : `走勢範例（${ke ? '線是每天的收盤、小圓點是月底；漲到提前出場價那天標大圓點，之後畫淡色：已經拿回 100%，之後怎麼走都沒關係；每月 21 個交易日；多檔時看表現最差那檔'
     : aq ? `線是每天的收盤、小圓點是月底（交割日）；${aqUp ? '漲' : '跌'}到提前終止價那天標大圓點，之後畫淡色：之後不再${aqUp ? '買' : '賣'}；每月 21 個交易日`
     : sf ? '線是每天的收盤、圓點是月底；碰到障礙價那天標橘色大圓點，之後畫淡色：之後怎麼走都不影響拿回多少，但要到期才付；每月 21 個交易日'
     : tw ? '線是每天的收盤、圓點是月底；跌破下限價那天標橘色大圓點，之後照常畫：跌破以後到期跟直接持股一樣，還要看期末價；每月 21 個交易日；多檔時看表現最差那檔'
     : isDra(k) ? '線是每天的收盤、圓點是月底，紅色底色是最差那檔低於配息界限、不算配息的交易日；每月 21 個交易日；多檔時看表現最差那檔'
     : fq ? '每個點是月底的淨值（或指數）；只看期末那一天，期中漲跌都不算；x 軸是第幾年'
     : `每個點是月底收盤${fcnLike(k) ? '，紅色三角形是月中最低' : ''}${lb ? '，底色是回顧期間，紅色三角形是回顧期間最低的收盤' : ''}${k === 'SD' ? '，階梯線是每個月的 KO' : k === 'SS' ? '，階梯線是每個月的 KO（期末那天也看）' : ''}${dp ? '，只看期末那一天' : ''}；多檔時看表現最差那檔${lb ? '（用回顧期初價算）' : ''}`}）`}</h3><div class="paths" id="${k}-paths"></div></div>
-<div class="card"><h2>⑤ ${fn ? '合理票息：發行機構利差怎麼影響' : aq ? '波動率、加倍倍數怎麼影響執行價' : ke ? '波動率、天期、相關係數怎麼影響發行價' : fq ? '波動率、扣減怎麼影響參與率' : `波動率、${sf ? '天期、障礙價' : '天期、相關係數'}怎麼影響`}（教學用模型）</h2>
+<div class="card"><h2>⑤ ${cl ? '合理票息：參考實體利差怎麼影響' : fn ? '合理票息：發行機構利差怎麼影響' : aq ? '波動率、加倍倍數怎麼影響執行價' : ke ? '波動率、天期、相關係數怎麼影響發行價' : fq ? '波動率、扣減怎麼影響參與率' : `波動率、${sf ? '天期、障礙價' : '天期、相關係數'}怎麼影響`}（教學用模型）</h2>
   <div class="grid params">${E.mcFieldsOf(k).map((f) => field(k, f)).join('')}</div>
-  <p class="hint" style="margin-top:8px">${fn ? '天期、票息形式、票息、可不可以買回、不可買回期在第 ① 段改；第 ① 段的票息只用在「照第 ① 段的票息」那幾列。模型：公式解，只要折現；' +
+  <p class="hint" style="margin-top:8px">${cl ? '天期、票息、付息、可不可以買回、出事後拿回在第 ① 段改；第 ① 段的票息只用在「照第 ① 段的票息」和「換算回來」那幾列。模型是公式解，不用模擬：' +
+      '美元利率 4%（連續複利）、Reoffer 99%（這張票值 99%，銀行留 1%），再加發行機構利差；參考實體每年出事的機率固定＝參考實體信用利差 ÷（1 − 市場回收率假設）。只能看方向和大小，不是預測。'
+    : fn ? '天期、票息形式、票息、可不可以買回、不可買回期在第 ① 段改；第 ① 段的票息只用在「照第 ① 段的票息」那幾列。模型：公式解，只要折現；' +
       '美元利率 4%（連續複利）、Reoffer 99%（這張票值 99%，銀行留 1%），再加發行機構利差（發行機構借錢比利率 4% 貴多少，折現時加上去）。沒有連結標的，不用模擬；利率固定不變，只能看方向和大小，不是預測。'
     : fq ? '天期、連結標的、保本比例、參與率在第 ① 段改；第 ① 段的參與率只用在「照第 ① 段的參與率」那幾列。模型：只連一檔、到期只看一次，用 Black-Scholes 公式解直接算（沒有模擬誤差）；' +
       '風險中立、美元利率 4%（連續複利）、Reoffer 99%（這張票值 99%，銀行留 1%）、波動率固定。連結基金：配息再投入，模型裡標的不扣錢（q＝0），波動率填基金的歷史波動率；' +
@@ -3902,6 +4126,77 @@ const VERSION = 'v1.12';
     return h;
   }
 
+  // ---------- CLN（沒有連結標的、沒有期末價：②～⑤ 都在這幾個函式，不走共用的 pay、activeLegs、renderLegs、examplePaths）
+  // clP 百分比寫四位小數、去掉尾巴的 0（票息 5.01% 每季付，每期是 1.2525%）；clY 月數寫成「5 年」「15 個月」；
+  // clM 每 10,000 美元面額是多少錢（整數美元）：先四捨五入到 0.000001 再取整數，250.5 這種才會都進位（clUsd 是還沒加千分位的數字）
+  const clP = (x) => pct(x, 4);
+  const clY = (m) => (m % 12 ? `${m} 個月` : `${m / 12} 年`);
+  const clUsd = (x) => Math.round(Math.round(FACE * x * 1e6) / 1e6);
+  const clM = (x) => clUsd(x).toLocaleString('en-US');
+  // 一種結局的現金流加總（ev 跟 P.clFlows 一樣：不給＝沒有信用事件、沒被買回；{ m, price }＝第 m 個月決定出事；{ m, called: true }＝第 m 個月被買回）：n 拿到幾期票息、cpn 票息合計、prin 拿回本金、tot 合計（面額＝1）
+  function clSum(p, ev) {
+    const fs = P.clFlows(p, ev), cpn = fs.reduce((a, q) => a + q.coupon, 0), prin = fs.reduce((a, q) => a + q.principal, 0);
+    return { n: ev && !ev.called ? fs.length - 1 : fs.length, cpn, prin, tot: cpn + prin };
+  }
+  // 出事那種結局怎麼叫：拿回多少（照最終價格 x，或約定的回收率）；比不可買回期晚才出事，要寫之前沒被買回
+  const clOut = (p, x) => (p.settle === 'fixed' ? `約定拿回 ${clP(p.fix)}` : `最終價格 ${clP(x)}`);
+  const clLate = (p, tau) => (p.call && tau > p.nc ? '（之前沒被買回）' : '');
+  // 可以買回的付息日（第幾個月）：滿不可買回期起、到期以前
+  const clCalls = (p) => (p.call ? P.clDates(p).map((d) => d.m).filter((m) => m >= p.nc && m < p.tenor) : []);
+  // CLN 第 ① 段下面的換算：每期拿多少（除不盡時最後一期比較短）、沒有信用事件時合計多少、出事拿多少；可買回再加哪幾天可以買回。
+  //   天期 12 個月以下選了可買回：照不可買回算，最後講一句（不可買回期至少 1 年）
+  function clAnn(p, v) {
+    const T = p.tenor, f = p.freq, c = p.rate, ds = P.clDates(p), last = ds[ds.length - 1].dt, end = p.settle === 'fixed' ? `約定的 ${clP(p.fix)}` : '最終價格', cs = clCalls(p);
+    let t = !(c > 0) ? `票息 0%：沒有利息，沒有信用事件時到期拿回 100%；出事只拿回${end}。`
+      : ds.length === 1 ? `只付一次息：第 ${T} 個月拿 ${clP(c * last)}，沒有信用事件時同一天拿回 100%；出事就沒有票息，只拿回${end}。`
+        : `每期（${f} 個月）拿 ${clP(c * f / 12)}${T % f ? `（最後一期只有 ${T % f} 個月，拿 ${clP(c * last)}）` : ''}，沒有信用事件時 ${clY(T)}票息合計 ${clP(c * T / 12)}，到期再拿回 100%；出事只拿到決定日之前的票息和${end}。`;
+    const same = c > 0 ? '（當期票息照付）' : '';
+    if (cs.length > 1) t += `滿 ${p.nc / 12} 年起的每個付息日，發行機構可以用 100% 買回${same}，第一次是第 ${cs[0]} 個月。`;
+    else if (cs.length) t += `發行機構只有第 ${cs[0]} 個月那個付息日可以用 100% 買回${same}。`;
+    else if (v.clCall === 'yes') t += '天期 1 年以下不能買回（不可買回期至少 1 年），這裡照不可買回算。';
+    return t;
+  }
+  // CLN 的 ②：連結什麼（看一家參考實體的信用）、拿什麼（到期、被買回、出事各拿回多少）、什麼算信用事件、什麼時候會被買回（可買回才寫）、誰決定和多久拿到錢、
+  //   提醒（兩家要看、不保本、停息、延後還本、往回看、首家違約、流動性、跟 Funding Note 比、台灣法規）；例子照目前的條件和第 ③ 段的最終價格、決定日（每 10,000 美元面額）
+  function renderFxCL(k, p) {
+    const v = state[k], T = p.tenor, c = p.rate, tau = v.clTau, x = v.s / 100, fixed = p.settle === 'fixed', cs = clCalls(p), ny = p.call ? p.nc / 12 : 0;
+    const hold = clSum(p), ev = clSum(p, { m: tau, price: x }), none = `沒有信用事件${p.call ? '、沒被買回' : ''}`;
+    let h = '<div class="h">連結什麼</div><div>不看股價、指數、基金，看一家「參考實體」（一家公司、銀行或國家）的信用，也就是它還不還得出錢。面額＝100%，投資人付 100%。</div>';
+    const rows = [[c > 0 ? `100% ＋ ${clP(hold.cpn)}` : '100%', `${none}：第 ${T} 個月（到期）`]].concat(p.call ? [[c > 0 ? '100% ＋ 到那天為止的票息' : '100%', '第 m 個月被買回']] : [],
+      [[c > 0 ? 'x ＋ 已經付的票息' : 'x', '發生信用事件（出事），第 τ 個月決定']]);
+    h += `<div class="h">拿什麼</div><div>${piece(rows)}<div class="hint" style="margin-top:4px">` +
+      (c > 0 ? `票息每期拿 ${clP(c)} × 月數 ÷ 12，${P.clDates(p).length > 1 ? `每 ${p.freq} 個月付一次` : '只在到期那天付一次'}。` : '票息 0%：期間沒有利息。') +
+      (p.call ? `m＝滿 ${ny} 年起、到期以前的付息日（第 ${cs.length > 3 ? `${cs[0]}、${cs[1]}、…、${cs[cs.length - 1]}` : cs.join('、')} 個月）${c > 0 ? '，當期票息照付' : ''}，之後都沒有。` : '') +
+      `x＝${fixed ? `約定回收率 ${clP(p.fix)}${p.fix > 0 ? '' : '（零回收）'}，跟拍賣結果無關` : '最終價格（拍賣的清算價）'}；τ＝信用事件決定日在第幾個月。` +
+      `${c > 0 ? '早於第 τ 個月的付息日才拿得到票息，第 τ 個月當天（剛好是付息日也一樣）和之後都沒有，已經拿到的不用還。' : ''}</div></div>`;
+    h += '<div class="h">什麼算信用事件</div><div><ul>' +
+      '<li>基本三種：無法履行債務（到期沒還錢，過了寬限期）、破產、債務重整（因為信用變差而降息、減本金、延期）。</li>' +
+      '<li>連結銀行的常多一種「政府介入」（主管機關減記或轉成股票）；連結國家的改用「拒絕清償或延期清償」。以說明書列的為準。</li>' +
+      '<li>只被降評、股價大跌、利差變大，都不算信用事件，但市價通常會先跌（第 ⑤ 段）。</li></ul></div>';
+    if (p.call) h += '<div class="h">什麼時候會被買回</div><div>發行機構重新發一張一樣的、票息可以比較低的時候，也就是利率下降，或參考實體變好（利差變小）。' +
+      '參考實體變差時不會買回，風險留給投資人到到期。投資人不能要求發行機構買回。</div>';
+    h += '<div class="h">誰決定、多久拿到錢</div><div>通常由市場的信用衍生商品認定委員會決定有沒有出事，再辦公開拍賣定最終價格；委員會不處理時，由發行機構（或它的關係企業）當計算代理人決定，有利益衝突。' +
+      `從決定日到拿到錢約 2 個月，沒有拍賣可能更久；這頁當成決定日那天就拿到。${fixed ? '約定回收率不看拍賣，出事拿回多少，發行時就講好了。' : ''}</div>`;
+    h += '<div class="h">提醒</div><div><ul>' +
+      '<li>有兩家要看：發行機構和參考實體，任何一家出事都會虧。評等門檻看的是發行機構或這張商品，不是參考實體。</li>' +
+      (!fixed ? '<li>不保本：最糟拿回 0；有的條款還會再扣銀行的平倉費。</li>' : !(p.fix > 0) ? '<li>不保本：約定拿回 0%（零回收），出事就拿不回本金。</li>' : p.fix < 1 ? `<li>不保本：出事只拿回約定的 ${clP(p.fix)}；發行機構自己出事，可能拿回更少。</li>`
+        : '<li>約定拿回 100%：參考實體出事不虧本金，只少了之後的票息；可是發行機構自己出事，一樣可能拿不回來。</li>') +
+      '<li>出事那一期的票息整期沒有（最常見的寫法，決定日剛好是付息日也沒有）；有的條款算到決定日。</li>' +
+      '<li>到期前後有疑似信用事件、還沒定論時，會先不還本金，延幾週到幾個月（有的最多 1 年）。</li>' +
+      '<li>發行日以前的事件也可能算進去：很多文件往回看 60 天。</li>' +
+      '<li>連結好幾家、首家違約（First-to-Default）的：一家出事就全部結束，虧的是全部本金，不是照比例。</li>' +
+      '<li>想提前賣掉，通常只能問發行機構的報價：流動性差，價格可能比 100% 低很多。美元商品換回新臺幣可能有匯損。</li>' +
+      '<li>跟 Funding Note 比：Funding Note 只有發行機構一家的信用風險，CLN 再加一家參考實體；多拿的票息，就是承擔參考實體信用風險的補償。拆開看，CLN＝發行機構的債券 ＋ 賣出參考實體的信用保護（跟賣出信用違約交換 CDS 的保護一樣，第 ③ 段）。</li>' +
+      '<li>台灣的《境外結構型商品管理規則》：賣給專業投資人的商品可以連結信用事件（第 2 條、第 17 條）；賣給非專業投資人的，准許連結的項目裡沒有信用事件，封閉式的又要到期保本 100%（第 18 條），所以不保本的 CLN 只能賣給專業投資人。' +
+      '限專業投資人的商品不能做一般性廣告或公開勸誘（第 24 條）：這一頁只講結構，數字都是示意，不是任何一檔商品。</li></ul></div>';
+    const cpn = (q, word) => (!(c > 0) ? '沒有票息' : q.n ? `${word} ${clM(q.cpn)}` : '還沒付過票息');
+    const end = (nm, q, t) => `${nm} → ${cpn(q, '票息合計')}、拿回本金 10,000，合計 ${clM(q.tot)} 美元（${t} 個月）`;
+    const ex = [end(none, hold, T)].concat(p.call ? [end(`滿 ${ny} 年就被買回`, clSum(p, { m: p.nc, called: true }), p.nc)] : [],
+      [`第 ${tau} 個月出事${clLate(p, tau)}、${clOut(p, x)} → ${cpn(ev, `${ev.n} 期票息`)}、拿回 ${clM(ev.prin)}，合計 ${clM(ev.tot)} 美元`]);
+    h += `<div class="ex">例（照目前的條件，每 10,000 美元面額）：${ex.join('｜')}。</div>`;
+    return h;
+  }
+
   // FCN with Upside 的 ② 到期拿回：由上到下 s ＞ 100%（上漲參與）、100%、交股；上漲參與只看期末（期間跌破過 KI 也照給），提前出場就沒有
   function fxFU(k, p, K) {
     const none = p.kiFreq === '無', u = pct(p.up, 2), C = p.cap == null ? null : pct(p.cap, 2);
@@ -3925,6 +4220,7 @@ const VERSION = 'v1.12';
   }
   function renderFx(k, p) {
     if (isFn(k)) return renderFxFN(k, p);
+    if (isCl(k)) return renderFxCL(k, p);
     if (isAq(k)) return renderFxAQ(k, p);
     if (isKe(k)) return renderFxKE(k, p);
     if (isFq(k)) return renderFxFQ(k, p);
@@ -4309,8 +4605,61 @@ const VERSION = 'v1.12';
       `<tr class="chk"><td>對照：左圖的${p.call ? '可買回價值（兩條取低）' : '價值'}</td><td></td><td ${nw}>${fnP(v.val)} ${ok ? '✓ 一樣' : '✗ 不一樣'}</td></tr></tbody>`;
     $(`${k}-explain`).innerHTML = EXPLAIN.FN(p);
   }
+  // CLN 的 ③、④ 圖：圓點旁邊的字放哪裡。每個字試圓點的右邊、左邊 × 幾個高度，挑扣分最少的：超出圖或壓到 x 軸 1000、跟別的字疊 500、蓋到別的圓點 100、壓到一段線 1，一樣就挑離圓點近的。
+  //   pts、o 跟 C.payoff 的 points、選項一樣（右邊留 14、上面 14、下面 38 是 spchart.js 的預設）；lines＝圖上的線 [{ f, to }]；字寬用估的（11.5px 粗體：中文一個字約 11.5px、英文數字約 7px）
+  function clLabels(pts, o, lines) {
+    const W = o.w || 520, H = o.h || 300, pw = W - o.ml - 14, sx = (x) => o.ml + (x - o.x0) / (o.x1 - o.x0) * pw, sy = (y) => 14 + (o.y1 - y) / (o.y1 - o.y0) * (H - 52);
+    const wide = (t) => [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2000 ? 11.5 : 7), 0), hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], used = [];
+    return pts.map((q) => {
+      const cx = sx(q.x), cy = sy(q.y), w = wide(q.text);
+      let best = null;
+      [-9, 20, -25, 36, -41, 52].forEach((dy, i) => [10, -10].forEach((dx) => {
+        const x = dx > 0 ? cx + dx : cx + dx - w, b = [x, cy + dy - 12, x + w, cy + dy + 4];
+        let bad = i * 0.5 + (b[0] < o.ml - 4 || b[2] > W - 2 || b[1] < 0 || b[3] > H - 36 ? 1000 : 0) + (used.some((u) => hit(b, u)) ? 500 : 0) +
+          (pts.some((z) => z !== q && hit(b, [sx(z.x) - 5, sy(z.y) - 5, sx(z.x) + 5, sy(z.y) + 5])) ? 100 : 0);
+        lines.forEach((l) => {
+          for (let u = b[0]; u <= b[2]; u += 6) { const xx = o.x0 + (u - o.ml) / pw * (o.x1 - o.x0), y = l.to != null && xx > l.to ? NaN : sy(l.f(xx)); if (y > b[1] && y < b[3]) bad++; }
+        });
+        if (!best || bad < best.bad) best = { bad, b, dx, dy };
+      }));
+      used.push(best.b);
+      return Object.assign({}, q, { dx: best.dx, dy: best.dy, anchor: best.dx > 0 ? 'start' : 'end' });
+    });
+  }
+  // CLN 的 ③：x＝最終價格（0～100%），y＝合計拿回（面額＝100%，含已經付的票息，不折現）。左圖：主色粗線是第 clTau 個月出事（約定回收率跟最終價格無關，是水平線）、藍色細線是沒有信用事件、
+  //   水平虛線是付的錢 100%，直的虛線和灰色圓點是損益兩平（100% − 已經付的票息；約定回收率不畫），黃色線是填的最終價格。
+  //   右圖拆成發行機構的債券（100% ＋ 已經付的票息）和賣出信用保護（−(100% − 最終價格)），合計＝左圖的粗線。
+  //   下面的表是黃色線那一點的拆解：合計用「期數 × 每期票息 ＋ 100% − 賠的」自己加，對照用 P.clFlows 的現金流加總；說明是 EXPLAIN.CL
+  function renderChartsCL(k, p) {
+    const A = LOOK[k].accent, HOLD = '#1565c0', PAID = '#5d6b69', BOND = '#7d8b89', PROT = '#c62828', tau = state[k].clTau, s = state[k].s, c = p.rate, fixed = p.settle === 'fixed';
+    const now = clSum(p, { m: tau, price: s / 100 }), hold = clSum(p).tot * 100, paid = now.cpn * 100, be = 100 - paid, out = clOut(p, s / 100), late = clLate(p, tau);
+    const tot = (x) => clSum(p, { m: tau, price: Math.min(1, Math.max(0, x / 100)) }).tot * 100, prot = (x) => (fixed ? p.fix * 100 : x) - 100;
+    const yf = (y) => fnP(y / 100), ax = { x0: 0, x1: 100, xStep: 20, xLabel: `最終價格（面額＝100%）${fixed ? '：約定回收率時不影響拿回多少' : ''}`, xFmt: (x) => `${x}%`, yFmt: yf, cursor: s, h: 300 };
+    const o1 = Object.assign({}, ax, fnTicks(0, Math.max(100, hold, tot(100)) * 1.04, yf));
+    const series = [{ f: () => hold, color: HOLD, width: 1.5 }, { f: tot, color: A, width: 2.8 }, { f: () => 100, color: PAID, width: 1.4, dash: '6 3' }];
+    const even = !fixed && be > 1e-9 && be < 100 - 1e-9;
+    const pts = clLabels([{ x: s, y: now.tot * 100, text: `${out} → ${clP(now.tot)}`, color: A }].concat(even ? [{ x: be, y: 100, text: `損益兩平 ${clP(be / 100)}`, color: PAID }] : []), o1, series);
+    const ch1 = C.payoff(Object.assign(o1, { series, points: pts, vlines: even ? [{ x: be }] : [] }));
+    const got = !(c > 0) ? '沒有票息' : now.n ? `已經付 ${now.n} 期票息 ${clP(now.cpn)}` : '還沒付過票息';
+    $(`${k}-ch1`).innerHTML = `<div class="legend"><span><i style="border-color:${A}"></i>第 ${tau} 個月出事${late}</span><span><i style="border-color:${HOLD}"></i>沒有信用事件${p.call ? '、沒被買回' : ''}</span>` +
+      `<span><i class="d" style="border-color:${PAID}"></i>付的錢 100%</span></div>${ch1}<p class="hint">第 ${tau} 個月出事${late}、${out}：${got}，合計拿回 ${clP(now.tot)}。` +
+      `${fixed ? `約定拿回 ${clP(p.fix)}，跟最終價格無關，所以是水平線。` : ''}</p>`;
+    const ls = [{ f: () => 100 + paid, color: BOND, width: 1.8 }, { f: prot, color: PROT, width: 1.8 }, { f: tot, color: A, width: 2.8 }];
+    const ch2 = C.payoff(Object.assign({}, ax, fnTicks(prot(0), (100 + paid) * 1.02, yf), { series: ls }));
+    $(`${k}-ch2`).innerHTML = `<div class="legend"><span><i style="border-color:${BOND}"></i>發行機構的債券（面額 100%${paid > 0 ? ' ＋ 已經付的票息' : ''}）</span><span><i style="border-color:${PROT}"></i>賣出信用保護</span>` +
+      `<span><i style="border-color:${A}"></i>合計＝左圖的粗線</span></div>${ch2}`;
+    // 下面的表：早於決定日的付息日有幾期（決定日剛好是付息日那期不算；這幾期都是完整的一期，比較短的最後一期一定拿不到）
+    const n = c > 0 ? Math.ceil(tau / p.freq) - 1 : 0, per = c * p.freq / 12, lose = 1 - (fixed ? p.fix : s / 100), sum = n * per + 1 - lose, ok = Math.abs(sum - now.tot) < 1e-9;
+    const tr = (nm, how, v, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${nm}</td><td class="f">${how}</td><td class="num" style="white-space:nowrap">${v}</td></tr>`;
+    $(`${k}-legs`).innerHTML = `<thead><tr><th>部位</th><th>怎麼算（面額＝100%）</th><th>第 ${tau} 個月出事、${out} 時</th></tr></thead><tbody>` +
+      tr('已經付的票息', !(c > 0) ? '沒有票息' : n ? `${n} 期 × ${clP(per)}` : '還沒付過票息', clP(n * per)) + tr('債券面額', '拿回 100%', '100%') +
+      tr('賣出信用保護', `−（100% − ${fixed ? '約定回收率' : '最終價格'} ${clP(1 - lose)}）`, lose > 0 ? `−${clP(lose)}` : '0%') +
+      tr('合計', '', clP(sum), 'sum') + tr('對照：左圖的粗線', '', `${clP(now.tot)} ${ok ? '✓ 一樣' : '✗ 不一樣'}`, 'chk') + '</tbody>';
+    $(`${k}-explain`).innerHTML = EXPLAIN.CL(p, s / 100, tau);
+  }
   function renderCharts(k, p) {
     if (isFn(k)) { renderChartsFN(k, p); return; }
+    if (isCl(k)) { renderChartsCL(k, p); return; }
     if (isAq(k)) { renderChartsAQ(k, p); return; }
     if (isKe(k)) { renderChartsKE(k, p); return; }
     if (isFq(k)) { renderChartsFQ(k, p); return; }
@@ -4392,8 +4741,9 @@ const VERSION = 'v1.12';
   function renderLegs(k, p) {
     // 鯊魚鰭：hit＝期間有沒有碰過障礙價；Twin Win：有沒有跌破過下限價（其他商品的選擇權不看這個）
     // Accumulator／Decumulator：表格是一天的損益（以 1 份為單位），對照 ③ 左圖；hit 用不到。KO ELN：hit＝期間有沒有提前出場，對照 ③ 左圖（拿回多少）
-    // Funding Note 沒有期末價、沒有選擇權部位：③ 的拆解表和說明由 renderChartsFN 畫，這裡直接跳過
+    // Funding Note 沒有期末價、沒有選擇權部位：③ 的拆解表和說明由 renderChartsFN 畫，這裡直接跳過；CLN 也一樣（renderChartsCL）
     if (isFn(k)) return;
+    if (isCl(k)) return;
     const s = state[k].s / 100, sf = isSf(k), tw = isTw(k), aq = isAq(k), ke = isKe(k), hit = sf || tw || ke ? state[k].kiAssume === 'yes' : undefined;
     const legs = activeLegs(k, p), fm = sf || tw || isDp(k) || aq || ke || isFq(k) ? (x) => pct(x, 2) : pp;   // 鯊魚鰭、Twin Win、Digital PGN、Accumulator／Decumulator、KO ELN、保本FLN與QIS 用兩位小數，跟 ② 的例子一樣，各列加起來也對得上
     let sum = 0;
@@ -4556,6 +4906,25 @@ const VERSION = 'v1.12';
         `<li>R 等於${word}：兩條都是 100%，買不買回都一樣。</li>` +
         `<li>這兩條線的差（R 比${word}低的那一段）就是投資人賣給發行機構的買回權：利率不變時，它值 max(0, 持有到期 − 第 ${NC} 年被買回)（右圖）。` +
         '利率會變動，買回權還有時間價值，比這裡畫的更值錢：這頁的模型算不出來（第 ⑤ 段有用利率會變動的模型另外試算的示意）。</li></ul>';
+    },
+    // CLN：收保費和出事賠多少、跟 FCN 的賣出賣權比、第 tau 個月出事要拿回多少才不虧、要多晚出事票息才補得回；x＝最終價格（比例；約定回收率時不看），數字都照目前條件算
+    CL: (p, x, tau) => {
+      const T = p.tenor, c = p.rate, fixed = p.settle === 'fixed', R = fixed ? p.fix : x, lose = 1 - R, ev = clSum(p, { m: tau, price: x }), d = Math.round((ev.tot - 1) * 1e8) / 1e8, at = `第 ${tau} 個月出事`;
+      const none = c > 0 ? '還沒付過票息' : '沒有票息';
+      const even = fixed ? `${at}：約定拿回 ${clP(R)}，${ev.cpn > 0 ? `加上已經付的票息 ${clP(ev.cpn)}，合計 ${clP(ev.tot)}` : none}，${d < 0 ? `比付的 100% 少 ${clP(-d)}` : d > 0 ? `比付的 100% 多 ${clP(d)}` : '剛好是付的 100%'}。`
+        : !(ev.cpn > 0) ? `${at}：${none}，最終價格要 100% 才不虧。`
+          : ev.cpn >= 1 - 1e-9 ? `${at}：已經付的票息 ${clP(ev.cpn)} 就有 100% 以上，最終價格拿回多少都不虧。`
+            : `${at}：最終價格要在 ${clP(1 - ev.cpn)}（100% − 已經付的票息 ${clP(ev.cpn)}）以上才不虧。`;
+      let m0 = 0;                                      // 第一個「合計拿回 100% 以上」的決定日；越晚出事，付過的票息只會越多
+      for (let m = 1; m <= T && !m0; m++) if (clSum(p, { m, price: x }).tot >= 1 - 1e-9) m0 = m;
+      const yrs = (lose / c).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), long = Math.round(lose / c * 100) / 100 > T / 12;
+      const back = !(lose > 0) ? `${clOut(p, x)}：${c > 0 ? '本金沒有虧，只少了之後的票息' : '本金沒有虧'}。`
+        : !(c > 0) ? `票息 0%：沒有票息可以補，出事就虧 ${clP(lose)}。`
+          : m0 ? `第 ${m0} 個月（含）以後才出事，拿到的票息就補得回虧的 ${clP(lose)}${p.call && m0 > p.nc ? '（前提是還沒被買回）' : ''}。`
+            : `整段天期內出事都會虧：票息要拿 ${yrs} 年才補得回虧的 ${clP(lose)}，${long ? `比天期 ${clY(T)}長` : '可是出事那一期的票息拿不到'}。`;
+      return `<ul><li>平常收「保費」：就是比沒有信用連結的票券多拿的票息；參考實體出事時，賠 100% − ${fixed ? '約定回收率' : '最終價格'} ${clP(R)} ＝ ${clP(lose)}。</li>` +
+        '<li>跟 FCN 的賣出賣權很像：FCN 是股價跌破執行價才虧，CLN 是參考實體出事才虧。不同的是，出事時債券價格常常一次就跌到剩幾成，不是慢慢跌。</li>' +
+        `<li>${even}</li><li>${back}</li></ul>`;
     },
   };
   // 鯊魚鰭：債券（保本）＋失效選擇權（碰到障礙價就失效）＋觸及給付（碰到才給補償）；投資人是買方，參與率是用剩下的錢買得到的選擇權個數
@@ -4744,8 +5113,37 @@ const VERSION = 'v1.12';
       (p.call ? `R 比${word} ${Ct} 低，發行機構第 ${NC} 年就買回，可買回的價值取兩種情境裡低的；R 等於${word}時兩種情境都是 100%。` : '') +
       'R 越高，價值越低：投資人不能要求買回，利率上升時只能抱到期，或照比較低的價格賣掉；天期越長，掉得越多。';
   }
+  // CLN 的 ④：各拿多少（每張面額 10,000 美元）：沒有信用事件、滿不可買回期就被買回（可買回才有）、第 clTau 個月出事、對照（同發行機構、同天期、同付息、沒有信用連結的票券，票息用 ⑤ 的模型算，小於 0 當 0）；
+  //   多（少）多少和報酬都用整數美元算，跟同一列的合計對得上。第二張是出事時間 × 最終價格：第 1 個月、天期的 1/4、1/2、3/4、到期和目前的決定日（一樣的只列一次）；
+  //   最終價格 0、20、40、60、80% 加黃色線那個（約定回收率只有一欄合計），比付的 10,000 少的標紅字
+  function renderScenCL(k, p) {
+    const T = p.tenor, tau = state[k].clTau, s = state[k].s, fixed = p.settle === 'fixed', raw = P.clModel(mcOpts(k, p)).plain, plain = Math.max(0, raw), ny = p.call ? p.nc / 12 : 0, late = clLate(p, tau);
+    const hold = clSum(p), ev = clSum(p, { m: tau, price: s / 100 }), ref = clSum(Object.assign({}, p, { rate: plain / 100 }));
+    const tr = (nm, q, t, cls) => {
+      const d = clUsd(q.tot) - FACE, red = d < 0 ? ' sh' : '';
+      return `<tr${cls ? ` class="${cls}"` : ''}><td>${nm}</td><td class="num">${clM(q.cpn)}</td><td class="num">${clM(q.prin)}</td><td class="num">${clM(q.tot)}</td><td class="num">${t}</td>` +
+        `<td class="num${red}">${smoney(d)}</td><td class="num${red}">${fnS(d / FACE)}</td></tr>`;
+    };
+    $(`${k}-scen`).innerHTML = '<thead><tr><th>情境</th><th>票息合計</th><th>拿回本金</th><th>合計（美元）</th><th>期間（月）</th><th>比付的 10,000 多（少）</th><th>報酬（不年化）</th></tr></thead><tbody>' +
+      tr(`沒有信用事件${p.call ? '、沒被買回' : ''}（持有到期）`, hold, T) + (p.call ? tr(`滿 ${ny} 年就被買回`, clSum(p, { m: p.nc, called: true }), p.nc) : '') +
+      tr(`第 ${tau} 個月出事、${clOut(p, s / 100)}${late}`, ev, tau, 'key') + tr(`對照：沒有信用連結的票券（票息 ${fnP(plain / 100)}）`, ref, T) + '</tbody>';
+    const cmp = (a) => { const d = clUsd(a.tot) - clUsd(ref.tot); return d === 0 ? '跟沒有信用連結的拿得一樣多' : `比沒有信用連結的${d > 0 ? '多' : '少'}拿 ${money(Math.abs(d))} 美元`; };
+    $(`${k}-scen-note`).textContent = `沒有信用事件時，${cmp(hold)}；第 ${tau} 個月出事，${cmp(ev)}。` +
+      `對照：同發行機構、同天期、同付息，票息用第 ⑤ 段的模型算${raw < 0 ? '（算出來小於 0，當成 0）' : ''}。報酬＝合計 ÷ 10,000 − 1，不年化。` +
+      (p.call ? `滿 ${ny} 年就被買回那一列只拿了 ${p.nc} 個月，之後的錢要自己再投資。` : '');
+    const ms = [...new Set([1, Math.round(T / 4), Math.round(T / 2), Math.round(T * 3 / 4), T, tau])].sort((a, b) => a - b);
+    const xs = fixed ? [s] : [...new Set([0, 20, 40, 60, 80, s])].sort((a, b) => a - b);
+    const head = fixed ? '<th>合計（美元）</th>' : xs.map((x) => `<th${x === s ? ' class="hi"' : ''}>最終價格<br>${x}%${x === s ? '（黃色線）' : ''}</th>`).join('');
+    $(`${k}-scen2`).innerHTML = `<thead><tr><th>決定日在第幾個月</th><th>已付幾期票息</th>${head}</tr></thead><tbody>${ms.map((m) => {
+      const qs = xs.map((x) => clSum(p, { m, price: x / 100 }));
+      return `<tr${m === tau ? ' class="key"' : ''}><td>第 ${m} 個月${m === tau ? '（目前）' : ''}</td><td class="num">${qs[0].n}</td>${qs.map((q) => `<td class="num${clUsd(q.tot) < FACE ? ' sh' : ''}">${clM(q.tot)}</td>`).join('')}</tr>`;
+    }).join('')}</tbody>`;
+    $(`${k}-scen2-note`).textContent = `合計＝決定日之前已經付的票息 ＋ ${fixed ? `約定拿回的 ${clM(p.fix)}（跟最終價格無關，所以只有一欄）` : '10,000 × 最終價格'}；紅字是比付的 10,000 少。` +
+      (p.rate > 0 ? '越晚出事，付過的票息越多；拿回的本金跟什麼時候出事無關。' : '') + (p.call ? `滿 ${ny} 年以後的列，前提是還沒被買回。` : '');
+  }
   function renderScen(k, p) {
     if (isFn(k)) { renderScenFN(k, p); return; }
+    if (isCl(k)) { renderScenCL(k, p); return; }
     if (isAq(k)) { renderScenAQ(k, p); return; }
     if (isKe(k)) { renderScenKE(k, p); return; }
     if (isFq(k)) { renderScenFQ(k, p); return; }
@@ -5178,8 +5576,25 @@ const VERSION = 'v1.12';
         : '票息 0%：期間不付利息，結束那年拿回本金 10,000，線只跳一次。');
     $(`${k}-paths`).innerHTML = `<div class="path" style="grid-column:1/-1"><div class="legend">${legend}</div>${svg}<div class="out">${out}</div></div>`;
   }
+  // CLN 的 ④ 圖：累積拿到的錢（每 10,000 美元面額），x 軸是第幾個月；沒有信用事件、第 clTau 個月出事、滿不可買回期就被買回（可買回才有）各一條階梯線，每個付息日跳一次，結束那天再加拿回的本金，
+  //   結束那點標圓點和合計（字的位置 clLabels 挑）；水平虛線是付的錢 10,000。x 軸：12 個月以內每月一格，其他每 3 個月一格（天期是 3 的倍數，一定除得盡），超過 36 個月只標 12 的倍數
+  function renderPathsCL(k, p) {
+    const A = LOOK[k].accent, HOLD = '#1565c0', CALL = '#ef6c00', PAID = '#5d6b69', T = p.tenor, tau = state[k].clTau, s = state[k].s, ny = p.call ? p.nc / 12 : 0, late = clLate(p, tau), none = `沒有信用事件${p.call ? '、沒被買回' : ''}`;
+    const line = (ev) => { const fs = P.clFlows(p, ev); return (x) => fs.reduce((a, q) => a + (q.m <= x + 1e-9 ? FACE * (q.coupon + q.principal) : 0), 0); };
+    const evs = [{ nm: none, m: T, color: HOLD, width: 2.2 }, { nm: `第 ${tau} 個月出事`, m: tau, ev: { m: tau, price: s / 100 }, color: A, width: 2.8 }]
+      .concat(p.call ? [{ nm: `滿 ${ny} 年就被買回`, m: p.nc, ev: { m: p.nc, called: true }, color: CALL, width: 2.2, dash: '7 4' }] : []).map((q) => Object.assign(q, { f: line(q.ev), to: q.m, tot: clSum(p, q.ev).tot }));
+    const series = [{ f: () => FACE, color: PAID, width: 1.4, dash: '6 3' }].concat(evs);
+    const o = Object.assign({ x0: 0, x1: T, xStep: T <= 12 ? 1 : 3, xLabel: '第幾個月（0＝發行日）', xFmt: (x) => (T <= 36 || x % 12 === 0 ? x : ''), yFmt: money, w: 1000, h: 280 }, fnTicks(0, Math.max(FACE, ...evs.map((q) => FACE * q.tot)) * 1.12, money));
+    const points = clLabels(evs.map((q) => ({ x: q.m, y: FACE * q.tot, text: `${q.nm}：${clM(q.tot)}`, color: q.color })), o, series);
+    const svg = C.payoff(Object.assign(o, { series, points, breaks: [...new Set(P.clDates(p).map((d) => d.m).concat(tau, T - 1e-6))] }));   // 圖只在範圍裡面補折點；到期是右邊界，多給一個緊貼在前面的點，線才會垂直跳上去
+    const lg = (q) => `<span><i${q.dash ? ' class="d"' : ''} style="border-color:${q.color}"></i>${q.nm}</span>`;
+    const res = [evs[0]].concat(evs[2] || [], evs[1]).map((q) => `${q.nm}${q.ev && !q.ev.called ? `${late}、${clOut(p, s / 100)}` : ''}：合計 <b>${clM(q.tot)}</b> 美元（${q.m} 個月）`);
+    $(`${k}-paths`).innerHTML = `<div class="path" style="grid-column:1/-1"><div class="legend">${evs.map(lg).join('')}<span><i class="d" style="border-color:${PAID}"></i>付的錢 10,000</span></div>${svg}` +
+      `<div class="out">${res.join('｜')}。${p.rate > 0 ? `每個付息日線跳一次；出事那天只拿回${p.settle === 'fixed' ? `約定的 ${clP(p.fix)}` : '最終價格'}，之後就沒有了。` : '票息 0%：期間沒有利息，線只在結束那天跳一次。'}</div></div>`;
+  }
   function renderPaths(k, p) {
     if (isFn(k)) { renderPathsFN(k, p); return; }
+    if (isCl(k)) { renderPathsCL(k, p); return; }
     if (isAq(k)) { renderPathsAQ(k, p); return; }
     if (isKe(k)) { renderPathsKE(k, p); return; }
     if (isFq(k)) { renderPathsFQ(k, p); return; }
@@ -5233,6 +5648,8 @@ const VERSION = 'v1.12';
     const v = state[k];
     // Funding Note：公式解（沒有連結標的，不用 vol、路徑數、種子）；發行機構利差是 ⑤ 的設定（%），不在 params 裡
     if (isFn(k)) return { kind: 'FN', years: p.years, type: p.type, rate: p.rate, call: p.call, nc: p.nc, s: state[k].fnSpread / 100 };
+    // CLN：公式解（沒有連結標的，不用 vol、路徑數、種子）；參考實體利差、回收率假設、發行機構利差是 ⑤ 的設定（%），不在 params 裡
+    if (isCl(k)) return { kind: 'CL', tenor: p.tenor, freq: p.freq, rate: p.rate, settle: p.settle, fix: p.fix, S: state[k].clS / 100, rec: state[k].clRec / 100, s: state[k].fnSpread / 100, call: p.call, nc: p.nc };
     // 保本FLN與QIS：公式解（沒有路徑數、種子）；天期用 p.tenor（月，狀態裡只有 fqYears）；連結 QIS 時標的每年扣利率 4% ＋ 扣減，連結基金不扣（配息再投入）
     if (isFq(k)) return { kind: 'FQ', tenor: p.tenor, vol: vol / 100, q: state[k].fqUnd === 'qis' ? 0.04 + state[k].fqDec / 100 : 0, rows: [{ prot: p.prot, part: p.part }] };
     // Accumulator／Decumulator：一列照 ① 的執行價、加倍、保證期（零成本執行價、收 1% 的執行價不看這列的執行價）；對照的加倍倍數：① 選 1 倍時看 2 倍，其他看 1 倍
@@ -5480,6 +5897,72 @@ const VERSION = 'v1.12';
       (p.call ? row('可買回（取低）的價值', (r) => fnP(r.value)) : '') +
       `</tbody></table></div><p class="hint mcnote">一定成立：利差越高，合理票息越高；照 ① 票息的價值越低${zero ? '（零息看累積殖利率，一樣）' : ''}${p.call ? '，可買回取低的價值也越低' : ''}：` +
       `發行機構借錢越貴，之後拿到的錢折回今天越少，要給越多${word}才值 99%。公式解，沒有模擬誤差，每一欄都直接算。</p>`;
+  }
+  // CLN 的 ⑤：公式解（payoff.js 的 clModel），九列照設計文件第七節（選約定回收率才有「改成照最終價格」那列；可買回多一列：滿不可買回期那天剩下的部分值多少、會不會買回）。
+  //   合理票息寫到 0.0001%；兩個的差、機率、價值寫兩位小數（相減的尾數才對得起來）。ftd＝5 家首家違約、互相獨立的對照（利差 × 5；利差 0% 時沒有）。
+  //   一次出事要幾檔沒事才補得回＝出事虧的本金 ÷ 沒出事時比沒有信用連結的多拿的票息（沒有信用連結的合理票息小於 0 時當 0，跟 ④ 的對照一樣）。停息和付款時間的影響是另外試算的示意，固定寫，不跟著條件變
+  const clPt = (x) => `${fnP(x / 100).slice(0, -1)} 個百分點`;
+  const clRest = (x) => (fnP(x) === '100%' ? clP(x) : fnP(x));   // 剩下的部分很接近 100% 時多寫兩位小數，才看得出比 100% 高還是低
+  function renderMainCL(k, p, res, ftd) {
+    const v = state[k], T = p.tenor, fixed = p.settle === 'fixed', lose = 1 - (fixed ? p.fix : v.clRec / 100), ny = p.call ? p.nc / 12 : 0, na = p.call ? '（不可買回的）' : '';
+    const h = fnP(res.h), cost = 100 * res.h * lose, avg = `${h} × ${fixed ? '' : '出事虧 '}${clP(lose)} ＝ ${fnP(cost / 100)}`, diff = res.fair - res.plain, rest = p.call ? clRest(res.valueRest) : '';
+    const rows = [
+      [`模型合理票息${na}：讓這張票值 99%`, `<b>${fnF(res.fair)}</b>`],
+      ['對照：沒有信用連結（同發行機構、同天期、同付息）的合理票息', fnF(res.plain)],
+      ['上面兩個的差：承擔參考實體信用多拿的', `${clPt(diff)}（每年出事機率 ${h} × 出事虧 ${clP(lose)} ＝ ${fnP(cost / 100)}）` +
+        `${diff - cost > 0.005 ? `；比 ${fnP(cost / 100)} 多的部分，主要是補出事那一期整期沒有的票息` : ''}`],
+      [`對照：不扣銀行利潤（票值 100%）的合理票息${na}`, `${fnF(res.fair100)}（每期一樣長時，跟天期無關）`],
+      ['到期前發生信用事件的機率（模型）', fnP(res.pEvent)],
+      [`照第 ① 段的票息 ${clP(p.rate)}，模型算這張票值多少`, `${fnP(res.value)}（投資人付 100%${p.call ? `；持有到期 ${fnP(res.valueHold)}、滿 ${ny} 年就被買回 ${fnP(res.valueCall)}，取比較低的那個` : ''}）`],
+    ];
+    if (p.call) rows.push([`利率、利差都沒變時，滿 ${ny} 年那天剩下的部分值多少`, rest === '100%' ? '100%，剛好一樣，買不買回都可以'
+      : res.callNow ? `${rest}，比 100% 高，發行機構會買回（重新發一張比較便宜）` : `${rest}，比 100% 低，發行機構不會買回`]);
+    rows.push(['從第 ① 段的票息換算回來（讓這張票剛好值 99%）', res.impS == null
+      ? `換算不出來：${fixed && p.fix >= 0.99 ? '約定回收率 99% 以上，出事幾乎拿回全部，票息高低看不出出事機率' : '第 ① 段的票息不比沒有信用連結的合理票息高'}`
+      : `參考實體利差 ${fnP(res.impS)}、到期前出事的機率 ${fnP(res.impP)}${p.call ? '；票息裡有一部分是買回權的補償，換算出來的利差會偏高' : ''}`]);
+    if (fixed) rows.push(['對照：改成照最終價格的合理票息', `${fnF(res.fairAuction)}（出事拿回市場回收率假設的 ${v.clRec}%）`]);
+    rows.push(['對照：同天期把錢放在利率 4% 的利息', `${fnP(res.dep)}（${clY(T)}，不年化）`]);
+    const more = (100 * p.rate - Math.max(0, res.plain)) * T / 12, need = (100 * lose / more).toLocaleString('en-US', { maximumFractionDigits: 1 }), notes = [];
+    if (res.fair < 0) notes.push('合理票息是負的：天期這麼短，利率不夠付銀行留的 1%，發行商不會用這組條件發行。');
+    notes.push(v.clS > 0 ? `多拿的票息從哪裡來：參考實體利差 ${v.clS}% ＝ 每年出事機率 ${h} × 市場假設出事虧 ${100 - v.clRec}%。` +
+      `${fixed ? `這張票約定拿回 ${clP(p.fix)}，出事虧 ${clP(lose)}，平均每年的損失是 ${avg}。` : ''}${lose > 0 ? '多拿的票息就是補這個平均每年的損失，不是白拿的。' : ''}`
+      : '參考實體利差 0%：模型當成不會出事，合理票息跟沒有信用連結的一樣。');
+    notes.push(!(lose > 0) ? `約定拿回 100%：出事沒有虧到本金${p.rate > 0 ? '，只少了之後的票息' : ''}。`
+      : !(more > 1e-9) ? `第 ① 段的票息 ${clP(p.rate)} 不比沒有信用連結的合理票息${res.plain < 0 ? '（小於 0，當成 0）' : ''}高：沒有拿到承擔風險的補償。`
+        : `一次出事要幾檔沒事才補得回：沒出事${p.call ? '、沒被買回' : ''}時，${clY(T)}比沒有信用連結的多拿 ${fnP(more / 100)}；出事一次虧本金的 ${clP(lose)}，約 ${need} 檔沒事才補得回一檔出事（沒算出事以前拿到的票息）。`);
+    if (p.call) notes.push('可買回的票息應該比第 1 列高：多出來的，是投資人把買回權賣給發行機構換來的；這套模型的利率、利差都不會變，算不出值多少。' +
+      '只有對發行機構划算才會買回（利率下降、參考實體變好），投資人只拿到那天為止的票息；參考實體變差就不會買回，風險留給投資人到到期。');
+    notes.push('模型的機率是市場利差換算的，不是預測。一家國際信評機構統計全球公司 1981～2024 年平均，5 年累積違約率 BBB 級 1.36%、BB 級 5.75%、B 級 15.60%。' +
+      '市場利差換算的機率通常比歷史違約率高：多的是承擔不確定和流動性的補償，也可能是市場看到風險正在變高。',
+      `回收率假設 ${v.clRec}%：市場慣例用 40%（次順位常用 20%），實際要等拍賣才知道，每次差很多，低的只有面額的幾 %，高的接近 100%。`);
+    if (ftd) notes.push(`連結好幾家、首家違約：5 家、每家利差都是 ${v.clS}%、互相獨立時，等於單一家利差 ${clP(v.clS / 20)}：到期前出事的機率 ${fnP(ftd.pEvent)}、合理票息${na || ' '}${fnP(ftd.fair / 100)}；` +
+      `完全連動時跟單一家一樣（${fnP(res.pEvent)}、${fnP(res.fair / 100)}）。實際在兩者之間。`);
+    notes.push('停息和付款時間影響很小（示意，條件固定是 5 年、每半年付、利差 2%，不跟著上面變）：利息改算到決定日，合理票息少約 0.06 個百分點；錢晚 3 個月拿，多約 0.02 個百分點。利差越高差越多（利差 5% 時，改算到決定日少約 0.21 個百分點）。',
+      '模型沒算：利差隨天期不同、發行機構和參考實體一起出事（同一個國家或產業的比較容易）、平倉費、流動性。美國一家銀行 2026 年賣給一般投資人的 5 年 CLN，文件寫的估計價值約是面額的 96.5%～97.4%，比這裡假設的 99% 低。' +
+      '公式解，沒有模擬誤差：同一組條件每次結果一樣。實際票息以上手報價為準。');
+    $(`${k}-mc`).innerHTML = `<h3>目前條件（參考實體利差 ${v.clS}%、回收率假設 ${v.clRec}%、發行機構利差 ${v.fnSpread}%）</h3>` +
+      `<div class="tw"><table class="t kvt sfk"><tbody>${rows.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>` + notes.map((x) => `<p class="hint mcnote">${x}</p>`).join('');
+  }
+  // CLN 的兩張「只改一個條件」：一列一個值（右半邊放得下、列印不會被切），目前那列標出來。sp＝只改參考實體利差、tn＝只改天期（都照不可買回算），各是 [{ x, r }]，r 是模型結果。
+  //   一定成立的直接寫：利差越高、天期越長，出事機率越高。「利差越高，合理票息越高」（約定回收率 99% 以上不成立）、「利差越高，照 ① 票息的價值越低」（票息很低，或約定回收率很高時不成立）、
+  //   「天期越長，合理票息越高」（目前的天期除不盡付息間隔時可能不成立）照表上寫出來的數字決定寫哪一句，不會跟表相反
+  function renderSweepCL(k, p, sp, tn) {
+    const v = state[k], S = v.clS, ny = p.call ? p.nc / 12 : 0, up = (xs) => xs.every((x, i) => !i || x > xs[i - 1]), hi = p.settle === 'fixed' && p.fix >= 0.95;
+    const tab = (head, xs, cur, cells) => `<div class="tw"><table class="t"><thead><tr>${head.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>` +
+      `${xs.map((q) => { const on = q.x === cur ? ' hi' : ''; return `<tr>${cells(q).map((x, i) => `<td class="${i ? 'num' : ''}${on}">${x}${!i && on ? '（目前）' : ''}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+    const t1 = tab(['參考實體利差', `合理票息${p.call ? '（不可買回的）' : ''}`, '到期前出事的機率', '照 ① 票息的價值'].concat(p.call ? [`滿 ${ny} 年時會不會買回`] : []), sp, S,
+      ({ x, r }) => [`${x}%`, fnF(r.fair), fnP(r.pEvent), fnP(r.value)].concat(p.call ? [clRest(r.valueRest) === '100%' ? '都可以（100%）' : `${r.callNow ? '會' : '不會'}（${clRest(r.valueRest)}）`] : []));
+    const t2 = tab(['天期', '合理票息', '不扣銀行利潤的合理票息', '到期前出事的機率'], tn, p.tenor, ({ x, r }) => [`${x} 個月`, fnF(r.fair), fnF(r.fair100), fnP(r.pEvent)]);
+    const vs = sp.map((q) => Math.round(q.r.value * 1e4)), up1 = up(sp.map((q) => Math.round(q.r.fair * 1e4))), dn = up(vs.map((x) => -x)), up2 = up(tn.map((q) => Math.round(q.r.fair * 1e4)));
+    const to = S < 5 ? 5 : S < 8 ? 8 : 0, at = (x) => fnP(sp.find((q) => q.x === x).r.value);
+    const n1 = `利差越高，出事機率越高${up1 ? '，合理票息也越高' : ''}${dn ? '，照 ① 票息的價值越低' : ''}。` +
+      (!up1 && hi ? `約定拿回 ${clP(p.fix)}，出事${p.fix < 1 ? '幾乎' : ''}沒有虧到本金，合理票息跟利差高低關係很小。` : '') +
+      (dn ? `還沒出事，利差變大市價就先跌${to ? `：利差從 ${S}% 變 ${to}%，${at(S)} → ${at(to)}` : ''}。`
+        : up(vs) || vs.some((x, i) => i && x > vs[i - 1]) ? `照 ① 票息的價值沒有跟著一路變低：${hi ? '約定拿回很高，出事幾乎不虧，還提早拿回錢' : '第 ① 段的票息很低，出事反而提早拿回錢'}。` : '') +
+      (p.call ? `最右邊那欄：利率、利差都沒變時，滿 ${ny} 年那天剩下的部分超過 100% 才會買回（括號裡是值多少）；照 ① 票息的價值，取持有到期、滿 ${ny} 年就被買回裡比較低的。` : '');
+    const n2 = `${S > 0 ? `天期越長，出事機率越高${up2 ? '，合理票息也越高' : ''}。` : `參考實體利差 0%：模型當成不會出事，出事機率都是 0%。${up2 ? '天期越長，合理票息越高。' : ''}`}${!up2 && p.tenor % p.freq ? '目前的天期除不盡付息間隔，最後一期比較短，合理票息會低一點。' : ''}` +
+      '天期短時，票值 99% 留的 1% 攤到每年很重，合理票息就低很多；不扣銀行利潤的合理票息，每期一樣長時跟天期無關。';
+    $(`${k}-sweep`).innerHTML = `<h3>只改參考實體利差，其他條件不變</h3>${t1}<p class="hint mcnote">${n1}</p><h3 style="margin-top:14px">只改天期，其他條件不變${p.call ? '（都照不可買回算）' : ''}</h3>${t2}<p class="hint mcnote">${n2}</p>`;
   }
   // 保本FLN與QIS 的 ⑤：公式解（payoff.js 的 fqModel），九列照設計文件第七節；合理參與率在債券就值 99% 以上時寫「不用給」，一個買權小到算不出來時寫「—」。
   //   連結基金加配息型級別（每年配 1.5%，q＝1.5%）的對照；連結 QIS 寫公開文件常見的參與率和發行時估計價值、模型的近似；都照目前條件算
@@ -5817,6 +6300,16 @@ const VERSION = 'v1.12';
         box.classList.remove('busy'); sw.classList.remove('busy');
         return;
       }
+      if (isCl(k)) {
+        // CLN：公式解，直接算（沒有連結標的，不用模擬）：主表（加 5 家首家違約的對照）、「只改參考實體利差」、「只改天期」一次畫好。只改天期那張都照不可買回算（天期 12 個月以下不能買回）
+        try {
+          const o = mcOpts(k, p), run = (x) => P.simulateSimple(Object.assign({}, o, x)), list = (xs, cur) => [...new Set(xs.concat([cur]))].sort((a, b) => a - b);
+          renderMainCL(k, p, run({}), v.clS > 0 ? run({ S: o.S * 5 }) : null);
+          renderSweepCL(k, p, list([0, 0.5, 1, 2, 3, 5, 8], v.clS).map((x) => ({ x, r: run({ S: x / 100 }) })), list([3, 6, 12, 24, 36, 60, 84, 120], p.tenor).map((x) => ({ x, r: run({ tenor: x, call: false }) })));
+        } catch (e) { box.innerHTML = `<p class="red">算不出來：${esc(e.message)}</p>`; sw.innerHTML = ''; }
+        box.classList.remove('busy'); sw.classList.remove('busy');
+        return;
+      }
       if (isFq(k)) {
         // 保本FLN與QIS：公式解，直接算（沒有路徑數、種子），主表和「只改波動率」「只改扣減」一次畫好
         try {
@@ -5889,8 +6382,12 @@ const VERSION = 'v1.12';
     // Funding Note：固定利率才有票息、零息才有累積殖利率；可買回才有不可買回期、可買回日（藏起來的格子數字還留著，切回來照舊）
     if (isFn(k)) [['fnCpn', state[k].fnType !== 'fixed'], ['fnYield', state[k].fnType !== 'zero'], ['fnNc', state[k].fnCall !== 'yes'], ['fnCallDates', state[k].fnCall !== 'yes']].forEach(([f, h]) => { const el = $(`${k}-${f}`); if (el) el.closest('.f').hidden = h; });
     if (isFn(k)) { const a = $(`${k}-ann`); if (a) a.textContent = fnAnn(p); }   // Funding Note：每年拿多少、合計多少（零息換成折價發行價）
-    // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價）
-    FIELDS[k].forEach((f) => { const el = $(`${k}-${f}`); if (el && el.tagName === 'INPUT') el.title = E.rangeText(f, state[k], k); });
+    // CLN：選約定回收率才有約定回收率那格；可買回、天期超過 12 個月才有不可買回期那格（藏起來的數字還留著，切回來照舊）
+    if (isCl(k)) [['clFix', state[k].clSettle !== 'fixed'], ['clNc', !clCallable(state[k])]].forEach(([f, h]) => { const el = $(`${k}-${f}`); if (el) el.closest('.f').hidden = h; });
+    if (isCl(k)) { const a = $(`${k}-ann`); if (a) a.textContent = clAnn(p, state[k]); }   // CLN：每期拿多少、合計多少、出事拿多少（可買回再加哪幾天可以買回）
+    // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價；CLN 的決定日看天期，旁邊的範圍文字也一起改）
+    E.sceneFieldsOf(k).forEach((f) => { const r = $(`${k}-${f}-hint`); if (r) r.textContent = E.rangeText(f, state[k], k); });
+    FIELDS[k].concat(E.sceneFieldsOf(k)).forEach((f) => { const el = $(`${k}-${f}`); if (el && el.tagName === 'INPUT') el.title = E.rangeText(f, state[k], k); });
     if (!opts.cursorOnly) scheduleMC(k);
   }
   function syncInputs(k) {
@@ -5963,6 +6460,8 @@ const VERSION = 'v1.12';
     const c = clamp(key, el.value, state[k], k);
     if (c === null) return;                        // 打到一半（空白、負號）先不動
     const prev = state[k][key];
+    // CLN：天期改短，決定日、不可買回期要跟著縮。還在打字時（要打 60，會先經過 6）先不改天期，離開輸入框才改，不然決定日 20 會先被縮成 6，打完 60 也回不來
+    if (key === 'clTenor' && e.type !== 'change' && ['clTau', 'clNc'].some((d) => clamp(d, state[k][d], Object.assign({}, state[k], { clTenor: c }), k) !== state[k][d])) return;
     // 打字時，打的字剛好是範圍內的數字才算；離開輸入框（change）時照範圍改好
     if (el.tagName === 'SELECT' || e.type === 'change' || String(c) === el.value.trim()) state[k][key] = c; else return;
     if (key === 'tenor') {                         // 觀察頻率、觀察日、起始月、回顧期間最多到天期 − 1，輸入框也跟著改
@@ -5984,12 +6483,16 @@ const VERSION = 'v1.12';
       state[k].fnNc = clamp('fnNc', state[k].fnNc, state[k], k) || 1;
       const x = $(`${k}-fnNc`); if (x) x.value = state[k].fnNc;
     }
+    if (key === 'clTenor') ['clTau', 'clNc'].forEach((d) => {   // CLN：決定日最晚是到期那個月、不可買回期要比天期短，輸入框也跟著改
+      state[k][d] = clamp(d, state[k][d], state[k], k) || 1;
+      const x = $(`${k}-${d}`); if (x) x.value = state[k][d];
+    });
     if (key === 'dpLow' && 'dpCpn' in state[k]) {    // Digital PGN：達標收益不能比保底收益低，照新的範圍改好
       state[k].dpCpn = clamp('dpCpn', state[k].dpCpn, state[k], k);
       const x = $(`${k}-dpCpn`); if (x) x.value = state[k].dpCpn;
     }
     if (e.type === 'change') el.value = state[k][key];
-    render(k, { cursorOnly: key === 's' });
+    render(k, { cursorOnly: key === 's' || key === 'clTau' });   // ③ 的黃色線、CLN 的決定日：⑤ 用不到，不用重算
     save();
   }
 
@@ -6015,7 +6518,7 @@ const VERSION = 'v1.12';
     }));
     $('home-body').innerHTML = homeHTML();
     KINDS.forEach(syncInputs);
-    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#FQ／#FN／#help 可以直接開那一頁
+    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#FQ／#FN／#CL／#help 可以直接開那一頁
     showTab(TABS.includes(h) ? h : 'home');         // 打開一律先到首頁；網址有 #SB 這類就到那一頁
     window.addEventListener('hashchange', () => { const x = location.hash.slice(1) || 'home'; if (TABS.includes(x) && x !== state.tab) showTab(x); });
   }
