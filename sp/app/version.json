@@ -1,13 +1,16 @@
 {
  "combiner": {
-  "version": "v0.7",
-  "date": "2026-12-24",
+  "version": "v0.8",
+  "date": "2026-12-29",
   "path": "sp/app/combiner.html",
-  "size": 876282,
-  "sha256": "c6b213f40e351270b5fcb70188289df5eafccb3e1c76f40b926f1b3f6eb28b0a",
+  "size": 561888,
+  "sha256": "9b19b575b388d372b517b2fa126a0c55093b1b2403d2571f562ee1efa8c1d74a",
   "notes": [
-   "實際波動率（RV）也拿掉分拆、合併換股、特別股利那幾天的報酬（跟單日最大跌幅同一套規則），分拆那天不會再把 RV 拉到好幾百 %",
-   "說明補上這兩欄怎麼算。"
+   "新增首頁：點報酬函數直接打開那一種的詢價檔",
+   "「單筆試算」改成「詢價檔生成」：五種報酬函數各一頁，連結標的可以排列組合",
+   "FCN/DAC、STEPDOWN FCN、REC/BEN 產生詢價 Excel，Super Bull、Shooting Up 產生 Outlook 郵件檔",
+   "「詢價圖卡」改成「圖卡生成」：產生 A4 條件圖卡圖片，拿掉 PDF、PPT",
+   "打開時一律先到首頁，首頁、詢價檔生成、圖卡生成排在組合器前面。"
   ]
  },
  "edu": {
