@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v1.17">
-<title>結構型商品報酬函數教學 v1.17</title>
+<meta name="spc-app" content="edu v1.18">
+<title>結構型商品報酬函數教學 v1.18</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -176,7 +176,8 @@ svg .an{font-size:11.5px;fill:#1c2b2a;font-weight:600}
 .srow{display:flex;align-items:center;gap:12px;margin:12px 0 6px;flex-wrap:wrap}
 .srow .v{width:96px;text-align:right}
 .srow label{font-weight:700}
-.srow .sg{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.srow .sg[hidden]{display:none}.srow .sg:not(:last-child){margin-right:10px}   /* CMS ③：三格輸入排一排，各自的標題、數字、說明不分開 */
+.srow .sg{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.srow .sg[hidden]{display:none}.srow .sg:not(:last-child){margin-right:10px}   /* CMS、Hybrid ③：幾格輸入排一排，各自的標題、數字、說明不分開 */
+#HY-ch3:not(:empty){margin-top:18px}#HY-end:not(:empty){margin-top:14px}   /* Hybrid 不保本時：③ 多一張期末的圖和拆解、④ 多一張期末的表 */
 table.lt td,table.lt th{white-space:normal}
 table.lt td.f{color:var(--mute);font-family:Consolas,"Menlo",monospace;font-size:13px}
 table.lt tr.sum td{border-top:2px solid var(--ink);font-weight:700}
@@ -203,6 +204,7 @@ table.t.mini th,table.t.mini td{padding:2px 8px;line-height:1.35}   /* Accumulat
 .mcnote{margin-top:6px}
 .rt-m+.rt-m{margin-top:16px}   /* 利率類 ⑤ 右邊的幾張小表：一張一塊，中間空一點 */
 .rt-p .mcgrid th,.rt-p .mcgrid td{white-space:normal;word-break:keep-all}   /* 利率類 ⑤ 的表：放不下時在空格、括號前換行，最右邊一欄才不會被切掉 */
+.rt-p .presets button{white-space:normal}   /* 利率類的範例按鈕字比較長（Hybrid 寬 1000 時會超出去）：放不下就換行 */
 .rt-p table.sc th{white-space:normal;word-break:keep-all}   /* ④ 的表最多七欄，欄名也一樣（列印 A4、視窗寬 900 多時才放得下） */
 @media screen and (max-width:900px){.rt-p .mcgrid th{word-break:normal}.rt-p .mcgrid table.t th,.rt-p .mcgrid table.t td{padding-left:4px;padding-right:4px}}   /* 手機：⑤ 的欄名每個字都可以換行、左右留白少一點，五欄才放得下 */
 @media screen and (max-width:380px){.rt-p .mcgrid table.t th,.rt-p .mcgrid table.t td{padding-left:2px;padding-right:2px}}   /* 更窄的手機（360）：五欄都是「100.55%」這種長的數字時，再少一點 */
@@ -297,21 +299,21 @@ ul.home-links li span{margin-left:10px}
   /* 利率類的頁（Cap Floor 起）列印：名詞解釋和 ② 排緊一點，② 才接得在名詞解釋下面；④ 的表排緊一點，最右邊的「連本金合計」才不會被切掉，整張表也不拆到兩頁 */
   .rt-p table.gl td{padding:3px 8px;line-height:1.42}.rt-p .fx{grid-template-columns:96px minmax(0,1fr);gap:5px 14px;font-size:13px;line-height:1.45}
   .rt-p table.sc th,.rt-p table.sc td{padding:3px 6px}.rt-p .tw:has(table.sc){break-inside:avoid}
-  /* Steepener、CMS 列印：② 和圖排緊一點，③ 接得在 ② 下面（標題跟兩張圖不分開，拆解表不拆開）、三張走勢圖排兩欄、⑤ 的表排緊一點，才不會有一頁只印兩行 */
-  :is(#tab-ST,#tab-CMS) .card:has(.charts2){break-inside:auto}:is(#tab-ST,#tab-CMS) .charts2,:is(#ST-legs,#CMS-legs),:is(#tab-ST,#tab-CMS) .hint{break-inside:avoid}:is(#tab-ST,#tab-CMS) .card:has(.charts2)>.hint{break-after:avoid}
-  :is(#tab-ST,#tab-CMS) .fx{gap:3px 14px;font-size:12.5px;line-height:1.4}:is(#tab-ST,#tab-CMS) .fx .ex{padding:4px 10px}:is(#tab-ST,#tab-CMS) .charts2 svg{display:block;width:88%;margin:0 auto}
-  :is(#tab-ST,#tab-CMS) .paths{display:block;columns:2;column-gap:10px}:is(#tab-ST,#tab-CMS) .paths>div:first-child,:is(#tab-ST,#tab-CMS) .paths>.hint{column-span:all}:is(#tab-ST,#tab-CMS) .path{margin:0 0 10px;padding:6px 12px 8px}:is(#tab-ST,#tab-CMS) .path h4{font-size:12.5px;line-height:1.45}:is(#tab-ST,#tab-CMS) .path .out{font-size:12px;line-height:1.5;margin-top:2px}
-  :is(#tab-ST,#tab-CMS) .mcgrid table.t th,:is(#tab-ST,#tab-CMS) .mcgrid table.t td{padding-top:2px;padding-bottom:2px;line-height:1.42}:is(#tab-ST,#tab-CMS) .mcnote{font-size:11.5px;line-height:1.45;margin-top:4px}:is(#tab-ST,#tab-CMS) .mcgrid>div+div,:is(#tab-ST,#tab-CMS) .rt-m+.rt-m{margin-top:9px}
+  /* Steepener、CMS、Hybrid 列印：② 和圖排緊一點，③ 接得在 ② 下面（標題跟兩張圖不分開，拆解表不拆開）、三張走勢圖排兩欄、⑤ 的表排緊一點，才不會有一頁只印兩行 */
+  :is(#tab-ST,#tab-CMS,#tab-HY) .card:has(.charts2){break-inside:auto}:is(#tab-ST,#tab-CMS,#tab-HY) .charts2,:is(#ST-legs,#CMS-legs,#HY-legs),:is(#tab-ST,#tab-CMS,#tab-HY) .hint{break-inside:avoid}:is(#tab-ST,#tab-CMS,#tab-HY) .card:has(.charts2)>.hint{break-after:avoid}
+  :is(#tab-ST,#tab-CMS,#tab-HY) .fx{gap:3px 14px;font-size:12.5px;line-height:1.4}:is(#tab-ST,#tab-CMS,#tab-HY) .fx .ex{padding:4px 10px}:is(#tab-ST,#tab-CMS,#tab-HY) .charts2 svg{display:block;width:88%;margin:0 auto}
+  :is(#tab-ST,#tab-CMS,#tab-HY) .paths{display:block;columns:2;column-gap:10px}:is(#tab-ST,#tab-CMS,#tab-HY) .paths>div:first-child,:is(#tab-ST,#tab-CMS,#tab-HY) .paths>.hint{column-span:all}:is(#tab-ST,#tab-CMS,#tab-HY) .path{margin:0 0 10px;padding:6px 12px 8px}:is(#tab-ST,#tab-CMS,#tab-HY) .path h4{font-size:12.5px;line-height:1.45}:is(#tab-ST,#tab-CMS,#tab-HY) .path .out{font-size:12px;line-height:1.5;margin-top:2px}
+  :is(#tab-ST,#tab-CMS,#tab-HY) .mcgrid table.t th,:is(#tab-ST,#tab-CMS,#tab-HY) .mcgrid table.t td{padding-top:2px;padding-bottom:2px;line-height:1.42}:is(#tab-ST,#tab-CMS,#tab-HY) .mcnote{font-size:11.5px;line-height:1.45;margin-top:4px}:is(#tab-ST,#tab-CMS,#tab-HY) .mcgrid>div+div,:is(#tab-ST,#tab-CMS,#tab-HY) .rt-m+.rt-m{margin-top:9px}
   #tab-FU table.gl td{padding:4px 8px;line-height:1.42}#tab-FU .fx{grid-template-columns:96px minmax(0,1fr);gap:9px 14px;font-size:14px}#tab-FU .mcgrid table.t th,#tab-FU .mcgrid table.t td{padding-top:3px;padding-bottom:3px}#tab-FU table.kvt.sfk td:first-child{width:42%}   /* FCN with Upside：列印時名詞解釋、②、⑤ 的兩張表排緊一點，② 才接得在名詞解釋後面、⑤ 才不會多出一頁只剩頁尾那行 */
   select.v{appearance:none;border:0;background:none;padding:0;min-height:0;font-weight:700}
   .foot{margin-top:12px}
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.17　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.18　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v1.17</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.18</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -330,8 +332,8 @@ ul.home-links li span{margin-left:10px}
 <section id="tab-help" class="help" hidden>
   <div class="card flow">
     <h2>這頁在做什麼</h2>
-    <p>用同一套算法，把二十五種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster、保本FLN與QIS 是參與率，Twin Win 是提前出場票息，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。Funding Note 沒有連結標的，看的是利率變動時這張票今天值多少，和發行機構利差怎麼影響合理票息。CLN 不看股價，看一家參考實體有沒有發生信用事件：出事時拿回多少，和參考實體利差怎麼影響合理票息。Cap Floor 也不看股價，看美元利率：票息跟著利率走，有下限和上限，看下限、波動和利率高低怎麼影響合理上限。Steepener 也看美元利率：前幾年付固定票息，之後看長天期和短天期利率差多少（或反過來，利率越低拿得越多），看固定期、倍數、波動和曲線怎麼影響合理固定票息。CMS 也看美元利率：每天看一次，長短天期的利率差（或利率的區間）符合條件才算 1 天，看最高票息、界限、波動和曲線怎麼影響合理票息。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
-    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）、<code>#FQ</code>（保本FLN與QIS）、<code>#FN</code>（Funding Note）、<code>#CL</code>（CLN）、<code>#CF</code>（Cap Floor）、<code>#ST</code>（Steepener）、<code>#CMS</code>（CMS，區間計息）可以直接開那一頁。</p>
+    <p>用同一套算法，把二十六種結構型商品拆開來看：到期怎麼拿回錢（報酬函數）、等於買賣了哪些選擇權（選擇權圖形）、各種漲跌情況拿回多少（情境分析），以及波動率、天期、相關係數怎麼影響紅利（鯊魚鰭、Booster、保本FLN與QIS 是參與率，Twin Win 是提前出場票息，Digital PGN 是達標收益，Accumulator、Decumulator 是零成本執行價，KO ELN 是發行價）和虧損機率。Accumulator、Decumulator 不是到期拿回，看的是每天累計買進（賣出）股票的損益。KO ELN 不配息，賺的是發行價和 100% 的差（換算成年化）。Funding Note 沒有連結標的，看的是利率變動時這張票今天值多少，和發行機構利差怎麼影響合理票息。CLN 不看股價，看一家參考實體有沒有發生信用事件：出事時拿回多少，和參考實體利差怎麼影響合理票息。Cap Floor 也不看股價，看美元利率：票息跟著利率走，有下限和上限，看下限、波動和利率高低怎麼影響合理上限。Steepener 也看美元利率：前幾年付固定票息，之後看長天期和短天期利率差多少（或反過來，利率越低拿得越多），看固定期、倍數、波動和曲線怎麼影響合理固定票息。CMS 也看美元利率：每天看一次，長短天期的利率差（或利率的區間）符合條件才算 1 天，看最高票息、界限、波動和曲線怎麼影響合理票息。Hybrid 看股價指數，也看美元利率：同一天兩個都符合條件才算 1 天，看保不保本、少一個條件、指數波動和市場變動怎麼影響合理票息。條件直接輸入數字，圖和表會跟著變；填的內容會存在這台電腦，下次打開還在。</p>
+    <p>打開先看到首頁：點深色的報酬函數按鈕，直接跳到那個教學（淺色的還在建置中，滑鼠移過去會顯示）；也可以從最上面的「報酬函數」選單挑（照英文字母排）。按瀏覽器的上一頁回到前一頁。網址後面加 <code>#SB</code>、<code>#SU</code>、<code>#FCN</code>、<code>#SD</code>、<code>#BEN</code>、<code>#LB</code>、<code>#DRA</code>、<code>#SFU</code>（Bullish Shark-Fin，看多型鯊魚鰭）、<code>#SFD</code>（Bearish Shark-Fin，看空型鯊魚鰭）、<code>#TW</code>（Twin Win）、<code>#RD</code>（Recovery DCN）、<code>#FU</code>（FCN with Upside）、<code>#BF</code>（Bullet FCN）、<code>#SS</code>（Stepdown Snowball）、<code>#BO</code>（Booster）、<code>#DP</code>（Digital PGN）、<code>#AQ</code>（Accumulator）、<code>#DQ</code>（Decumulator）、<code>#KE</code>（KO ELN）、<code>#FQ</code>（保本FLN與QIS）、<code>#FN</code>（Funding Note）、<code>#CL</code>（CLN）、<code>#CF</code>（Cap Floor）、<code>#ST</code>（Steepener）、<code>#CMS</code>（CMS，區間計息）、<code>#HY</code>（Hybrid，指數加利率）可以直接開那一頁。</p>
     <h3>名詞</h3>
     <ul>
       <li><b>條件</b>：每個報酬函數頁的第 ① 段照詢價單的欄位順序排，名稱是中文加詢價單上的英文；下面的名詞解釋用產品說明書的名詞，也寫了詢價單怎麼填。</li>
@@ -381,10 +383,10 @@ ul.home-links li span{margin-left:10px}
       <li><b>票息（固定利率）</b>（Funding Note 的 Coupon p.a.）：每年照面額的固定比例付（例如 5%），計息方式常見 30/360，每次付的一樣多；可以每年、每半年或每季付一次（每季付就是每次付全年的四分之一），被買回或到期那次再拿回面額。</li>
       <li><b>累積殖利率</b>（Funding Note 零息的 Accrual Yield）：零息期間不付息，每年照這個比例複利累積，第 n 年的累積價值＝面額 ×（1 ＋ 累積殖利率）^n，到期（或被買回那天）一次拿。</li>
       <li><b>折價發行</b>：零息的另一種報法：付 P₀ ＝（1 ＋ y）^(−T)，到期拿回面額 100%。跟面額發行、到期拿 (1 ＋ y)^T 的累積殖利率 y 一樣，只差一開始付多少。</li>
-      <li><b>發行機構可買回（買回權）</b>（Issuer Call）：發行機構可以在約定的日子（可買回日），用約定的價格把整檔全部買回，投資人不能要求買回。等於投資人把一個買回權賣給發行機構；利率下跌以後，發行機構最可能買回、換一筆比較便宜的錢。CLN 也有（詢價單的 Call Feature）：滿不可買回期起的付息日，用面額的 100% 買回，當期票息照付；參考實體變好（信用利差變小）時也容易被買回。Cap Floor 也有：滿不可買回期起，每 3 個月的付息日用 100% 買回；利率低、下限在保護投資人的時候最容易被買回。Steepener 也有，日子和價格的寫法跟 Cap Floor 一樣；曲線陡（反向浮動是利率低）、票息高的時候最容易被買回。CMS 也有，寫法一樣；符合的天數多、票息比市場利率高的時候最容易被買回。</li>
-      <li><b>不可買回期</b>（Non-call）：發行以後頭幾年發行機構不能買回，期滿以後的每個可買回日才可以。詢價單常寫成「10NC1」：天期 10 年、第 1 年後可以買回；「NC1Y x 3M」是第 1 年後、每 3 個月可以買回一次；CLN、Cap Floor、Steepener、CMS 的寫法一樣，3NC1 ＝ 天期 3 年、滿 1 年後可以買回。</li>
+      <li><b>發行機構可買回（買回權）</b>（Issuer Call）：發行機構可以在約定的日子（可買回日），用約定的價格把整檔全部買回，投資人不能要求買回。等於投資人把一個買回權賣給發行機構；利率下跌以後，發行機構最可能買回、換一筆比較便宜的錢。CLN 也有（詢價單的 Call Feature）：滿不可買回期起的付息日，用面額的 100% 買回，當期票息照付；參考實體變好（信用利差變小）時也容易被買回。Cap Floor 也有：滿不可買回期起，每 3 個月的付息日用 100% 買回；利率低、下限在保護投資人的時候最容易被買回。Steepener 也有，日子和價格的寫法跟 Cap Floor 一樣；曲線陡（反向浮動是利率低）、票息高的時候最容易被買回。CMS、Hybrid 也有，寫法一樣；符合的天數多、票息比市場利率高的時候最容易被買回。</li>
+      <li><b>不可買回期</b>（Non-call）：發行以後頭幾年發行機構不能買回，期滿以後的每個可買回日才可以。詢價單常寫成「10NC1」：天期 10 年、第 1 年後可以買回；「NC1Y x 3M」是第 1 年後、每 3 個月可以買回一次；CLN、Cap Floor、Steepener、CMS、Hybrid 的寫法一樣，3NC1 ＝ 天期 3 年、滿 1 年後可以買回。</li>
       <li><b>再投資風險</b>：被買回通常發生在利率下跌以後，拿回的錢只能用比較低的利率再投資。Funding Note 第 ④ 段算「第一個可買回日被買回，剩下的年數把錢放在利率 R」跟持有到期差多少。</li>
-      <li><b>發行機構信用利差</b>（Funding Note、CLN、Cap Floor、Steepener、CMS 第 ⑤ 段的「發行機構利差」）：發行機構借錢比利率 4% 貴多少（Cap Floor、Steepener、CMS 是比第 ⑤ 段填的美元利率貴多少），折現時加上去。利差越高，同一張票今天值得越少，合理票息越高；也代表市場覺得這家發行機構的信用比較差。</li>
+      <li><b>發行機構信用利差</b>（Funding Note、CLN、Cap Floor、Steepener、CMS、Hybrid 第 ⑤ 段的「發行機構利差」）：發行機構借錢比利率 4% 貴多少（Cap Floor、Steepener、CMS、Hybrid 是比第 ⑤ 段填的美元利率貴多少），折現時加上去。利差越高，同一張票今天值得越少，合理票息越高；也代表市場覺得這家發行機構的信用比較差。</li>
       <li><b>自救</b>（Bail-in：減記、轉成股票）：有的發行銀行條款寫明，銀行出事時，主管機關可以把這張票減記（少還或不還）或轉成股票，讓債權人一起承擔損失。保本 100% 也要發行機構沒出事才拿得到。</li>
       <li><b>CLN</b>（信用連結商品，官方文件叫「信用連結型商品」）：發行銀行的債券，再加上一家參考實體的信用風險。沒有信用事件，拿比較高的固定票息，到期拿回 100%；有信用事件（這頁簡稱出事）就停止付息、提前結束，只拿回最終價格或約定回收率，不保本。</li>
       <li><b>參考實體</b>（Reference Entity，法規叫「合約信用實體」）：CLN 連結的那一家公司、銀行或國家，看它還不還得出錢，不看股價。它不是發行機構，所以有兩家的信用要看。</li>
@@ -396,20 +398,24 @@ ul.home-links li span{margin-left:10px}
       <li><b>市場回收率假設</b>（CLN 第 ⑤ 段）：從利差換算出事機率時，假設出事能拿回幾成。市場慣例是 40%（次順位常用 20%），實際要等拍賣才知道。</li>
       <li><b>American、European 結算</b>（CLN 的 Settle）：American 是確定最終價格以後就付錢、商品提早結束（這頁照這個）；European 是金額先算好，等原本的到期日才付，中間沒有利息。</li>
       <li><b>首家違約</b>（First-to-Default）：連結好幾家參考實體，第一家出事就全部結束，虧的是全部本金，不是照比例。這頁只用文字和一個示意數字說明。</li>
-      <li><b>固定天期交換利率（CMS）</b>（Cap Floor、Steepener、CMS 的 Reference Rate）：拿浮動利率換固定利率時，市場上約定的固定利率，每個營業日公布一次；USD CMS 2Y 就是美元換 2 年的水準。天期固定，所以每一季看到的都是當天的 2 年期利率。這裡只拿來當參考，不是真的去做交換；跟同天期的美國公債殖利率接近，但不是同一個數字。首頁表格的「CMS」是用這個利率的名字，稱呼看它的區間計息。</li>
+      <li><b>固定天期交換利率（CMS）</b>（Cap Floor、Steepener、CMS、Hybrid 的 Reference Rate）：拿浮動利率換固定利率時，市場上約定的固定利率，每個營業日公布一次；USD CMS 2Y 就是美元換 2 年的水準。天期固定，所以每一季看到的都是當天的 2 年期利率。這裡只拿來當參考，不是真的去做交換；跟同天期的美國公債殖利率接近，但不是同一個數字。首頁表格的「CMS」是用這個利率的名字，稱呼看它的區間計息。</li>
       <li><b>下限、上限</b>（Cap Floor、Steepener 的 Floor、Cap）：每季票息最少、最多拿多少（每年 %），先用倍數乘上參考利率，再比下限、上限。下限是投資人買的保護，上限是投資人賣給發行機構的，賣上限的錢拿來付下限：下限越高，換到的上限越低。Steepener 換到的是固定期的票息：下限越高，合理固定票息越低。</li>
       <li><b>期末看利率、期初看利率</b>（Cap Floor、Steepener 的 Fixing）：期末（Fixing in Arrears）是付息日前幾個營業日才看，決定剛過完的這一季拿多少；期初（In Advance）是每一季開始前就看好，第一季用發行時的利率。公開文件期初的比較多，詢價單寫的是期末。</li>
       <li><b>合理上限</b>（Cap Floor 第 ⑤ 段）：其他條件不動，讓這張票今天剛好值 99% 的上限。光是下限就超過 99%，或不封頂也不到 99% 時，就沒有合理上限。</li>
-      <li><b>固定期</b>（Steepener、CMS 的 Fixed Period）：前 1～5 年每季付固定票息，跟利率無關，過了才照公式看利率。CMS 也有一開始就照天數算、沒有固定期的。常跟不可買回期一樣長，例如 10NC2 多半是前 2 年固定、滿 2 年起可以買回。固定票息只付這幾年，不是整張票的報酬。</li>
-      <li><b>長短利差（CMS Spread）</b>（Steepener、CMS）：長天期利率減短天期利率，例如 30 年期減 2 年期。平常長天期比較高，利差是正的，叫曲線陡；短天期比較高叫倒掛，利差是負的。Steepener 就是「變陡的那一個」：曲線越陡，票息越高。CMS 只看有沒有在下限以上，常見的下限是 0%：沒有倒掛就算，陡多少都一樣。</li>
-      <li><b>區間計息（Range Accrual）</b>（首頁表格的 CMS）：每天看一次利率，符合條件的那天就算一天，不符合就不算；那一季的票息＝最高票息 × n ÷ N，n 是符合的天數，N 是那一季的總天數。最高票息要每天都符合才拿得到。條件可以是長短利差、一個利率的區間，或兩個都要。</li>
+      <li><b>固定期</b>（Steepener、CMS、Hybrid 的 Fixed Period）：前 1～5 年每季付固定票息，跟利率無關（Hybrid 也跟指數無關），過了才照公式算。CMS、Hybrid 也有一開始就照天數算、沒有固定期的。常跟不可買回期一樣長，例如 10NC2 多半是前 2 年固定、滿 2 年起可以買回。固定票息只付這幾年，不是整張票的報酬。</li>
+      <li><b>長短利差（CMS Spread）</b>（Steepener、CMS、Hybrid）：長天期利率減短天期利率，例如 30 年期減 2 年期。平常長天期比較高，利差是正的，叫曲線陡；短天期比較高叫倒掛，利差是負的。Steepener 就是「變陡的那一個」：曲線越陡，票息越高。CMS 只看有沒有在下限以上，常見的下限是 0%：沒有倒掛就算，陡多少都一樣。Hybrid 兩種都有：每天看有沒有在下限以上，或每季開始前看一次、票息跟著利差走。</li>
+      <li><b>區間計息（Range Accrual）</b>（首頁表格的 CMS、Hybrid）：每天看一次利率，符合條件的那天就算一天，不符合就不算；那一季的票息＝最高票息 × n ÷ N，n 是符合的天數，N 是那一季的總天數。最高票息要每天都符合才拿得到。條件可以是長短利差、一個利率的區間，或兩個都要；Hybrid 是股價指數再加一個利率的條件。</li>
       <li><b>雙區間（Dual Range）</b>（CMS 的一種）：同一天，利差和利率兩個條件都符合才算 1 天，只符合一個算 0。條件越多，算的天數越少，票息就要給得越高。</li>
-      <li><b>數位選擇權</b>（Digital Option，CMS 第 ③ 段）：只有「有或沒有」兩種結果的選擇權：到了界限就付約定的那筆錢，差一點也是 0。區間計息的每一天就是一個（有上下限的是一買一賣兩個）。Digital PGN 的達標收益也是這種，只是整段期間只看期末那一天。</li>
+      <li><b>混合型（Hybrid）</b>：一張票同時看兩種市場。這頁做的是股價指數加上美元利率：同一天，指數在界限以上、利率也符合條件，那天才算 1 天，只符合一個算 0。第二個條件換成匯率，或改看好幾個指數裡最差的那一個，市場上也叫 Hybrid。</li>
+      <li><b>Hybrid Steepener</b>（Hybrid 的一種）：每季開始前看一次長短利差，倍數 × 利差（最低 0%、最高到上限）是這一季最多拿多少；天數只看指數。利差要大、指數也要撐住，才拿得多。</li>
+      <li><b>相關性（Correlation）</b>（Hybrid 第 ⑤ 段）：兩個市場會不會常常一起動。越常同時符合，算的天數越多，合理票息就越低；越常一個符合、另一個不符合，算的天數越少，票息就要給得越高。沒有可靠的公開數字，所以模型當成互不相關，兩個各走各的。</li>
+      <li><b>不保本（At Risk）</b>（Hybrid 的「到期拿回」）：到期拿回多少看期末指數，只看最後一天：在期末界限以上拿回 100%，低於界限就從期初算起，跌多少虧多少，最多虧光。能不能拿到錢，還要看發行機構的信用。換來的是比較高的票息。</li>
+      <li><b>數位選擇權</b>（Digital Option，CMS、Hybrid 第 ③ 段）：只有「有或沒有」兩種結果的選擇權：到了界限就付約定的那筆錢，差一點也是 0。區間計息的每一天就是一個（有上下限的是一買一賣兩個；Hybrid 的要指數和利率兩個都符合才有）。Digital PGN 的達標收益也是這種，只是整段期間只看期末那一天。</li>
       <li><b>反向浮動（Inverse Floater）</b>（Steepener 的另一種）：票息＝倍數 ×（固定數 − 參考利率），利率越低拿得越多，利率上升時票息變少，市價多半也跌得比固定利率債券多。詢價單的 Steepener 也有這種寫法。</li>
       <li><b>累計票息目標（Target）</b>（詢價單的欄位）：累計拿到的票息到了約定的數字，就提前結束、還 100%。這頁的 Steepener 沒有做，條件只顯示「沒有」。</li>
-      <li><b>合理固定票息</b>（Steepener、CMS 第 ⑤ 段）：其他條件不動，讓這張票今天剛好值 99% 的固定票息。固定票息 0% 也超過 99% 時就沒有。CMS 沒有固定期的，算的是合理最高票息。固定期不一樣的兩張票，固定票息不能直接比，要比整段的平均票息。</li>
+      <li><b>合理固定票息</b>（Steepener、CMS、Hybrid 第 ⑤ 段）：其他條件不動，讓這張票今天剛好值 99% 的固定票息。固定票息 0% 也超過 99% 時就沒有。CMS、Hybrid 沒有固定期的，算的是合理最高票息。固定期不一樣的兩張票，固定票息不能直接比，要比整段的平均票息。</li>
       <li><b>bp</b>（基點）：0.01 個百分點。「利率一年大約動 100bp」就是一年大約上下 1 個百分點。</li>
-      <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利（Funding Note、CLN 是合理票息，Cap Floor 是合理上限，Steepener 是合理固定票息，CMS 是合理固定票息或合理最高票息）。Booster、FCN with Upside 用 98%，其他頁用 99%。Accumulator、Decumulator 的「銀行收最高名義金額 1%」包成票券時就等於 Reoffer 99%。</li>
+      <li><b>Reoffer</b>：發行商賣給通路的價格（例如 99%）。模型的「合理紅利」是讓這張票剛好值 Reoffer 的紅利（Funding Note、CLN 是合理票息，Cap Floor 是合理上限，Steepener 是合理固定票息，CMS、Hybrid 是合理固定票息或合理最高票息）。Booster、FCN with Upside 用 98%，其他頁用 99%。Accumulator、Decumulator 的「銀行收最高名義金額 1%」包成票券時就等於 Reoffer 99%。</li>
     </ul>
     <h3>到期公式的依據</h3>
     <ul>
@@ -441,6 +447,7 @@ ul.home-links li span{margin-left:10px}
       <li>Cap Floor：美國 SEC 網站上的二十份公開說明書（2010～2026；連結 2、5、10、30 年期固定天期交換利率、SOFR 或 3 個月 LIBOR）。寫法都一樣：先用倍數乘上參考利率，再比下限和上限，到期拿回 100%；多半每季付（30/360，每季付 1/4）。哪天看利率不一樣：大多在每一期開始前 2 個營業日（期初），少數在付息日前 2 個或 5 個營業日（期末）；詢價單寫期末，所以這頁預設期末，當成那一季最後一天的利率。有的會另外加碼，或頭幾期先付固定票息，這頁沒有做。連結單一固定天期交換利率、有上下限又可以買回的，公開文件沒有查到，買回的部分照 Funding Note 和詢價單的寫法做。驗算用文件裡的假設例子，例如倍數 0.85、下限 2%、上限 7%：利率 3% 拿 2.55%、1.25% 拿 2%、10% 拿 7%。實際條件以每一檔的說明書為準。</li>
       <li>Steepener：二十份公開說明書（多半在美國 SEC 網站；長短利差 13 份、反向浮動 7 份，2009～2026）。寫法都一樣：頭幾年付固定票息，之後先乘倍數，再比下限和上限，到期拿回 100%。長短利差最多的是 30 年期減 2 年期，也有 30 減 5、10 減 2；天期 7～20 年，倍數多半 2.2～10。哪天看利率：長短利差 13 份都在每一期開始前（期初），反向浮動期初、期末都有；詢價單寫期末，所以這頁預設期末。有的公式會再減一個固定數，有兩份再乘上股價指數在界限以上的天數比例（比較像 Hybrid），這頁都沒有做。發行時的估計價值，三張 15～20 年的寫面額的 91%～97%，比模型用的 99% 低。驗算用文件裡的假設例子。實際條件以每一檔的說明書為準。</li>
       <li>CMS：十二份公開文件（美國 SEC 網站的說明書、台灣的中文說明書和銀行的說明頁，2011～2025 年）。寫法都一樣：每天看一次，票息＝最高票息 × 符合的天數 ÷ 總天數，到期拿回 100%；有的頭 1～2 年先付固定票息，有的沒有。看一個利率的、看長短利差的、兩個條件都要的都有；兩個條件的，另一個多半是股價指數（比較像 Hybrid），這頁做的是兩個都看利率的那一種。大多數日曆天，週末、假日用前一個營業日的利率，付息日前 3～5 個營業日不再看；少數只數營業日。有的另外寫最低票息，或最高票息每隔幾年往上加，這頁沒有做。發行時的估計價值，七份寫的是面額的 87%～97%，比模型用的 99% 低。曲線倒掛真的發生過：一份公開說明書統計，2021-11-19～2023-10-16 的 487 個營業日裡，30 年期利率比 2 年期低的有 395 天（81%）。30 減 5 年沒有查到同樣的統計，用美國公債的殖利率代替來算，2000 年以來大約 6.6% 的日子小於 0，集中在 2000、2006、2022、2023 年。驗算用文件裡的假設例子，70 多格都一樣。實際條件以每一檔的說明書為準。</li>
+      <li>Hybrid：五份公開文件（美國 SEC 網站的三份說明書和一份商品指南、台灣一份中文說明書，2023～2026 年）。共同的寫法：票息＝最高票息 × 符合的天數 ÷ 總天數，指數和另一個條件要同一天都符合。美國那三份說明書都是 20 年：前 1～2.5 年付 10%～14% 的固定票息，之後每季開始前看一次 30 年減 2 年利差，乘上 28 或 50 倍（最低 0%、最高 10.25% 或 14%），天數看指數有沒有在期初的 50% 或 60% 以上；大約滿 1 年起，每季可以買回；兩份到期還 100%，一份看期末指數，低於期初的 50% 就照跌幅虧，只看最後那一天。商品指南的例子是 10 年、第 1 年付固定票息，之後指數在期初的 70% 以上、長短利差大於 0 才算，到期也看期末。台灣那份是 7 年、沒有固定期、到期 100%，第二個條件是匯率。天數多半算日曆天，週末、假日用前一個營業日的收盤，付息日前幾個營業日不再看；台灣那份只數交易日。發行時的估計價值，三份說明書寫的是面額的 85%～87%，比模型用的 99% 低很多。曲線倒掛的時候利差條件不符合，2021 年底到 2023 年 10 月就有 81% 的日子是這樣（見 CMS 那一條）。驗算用文件裡的假設例子：28 倍、利差 0.1%、90 天裡 45 天符合是 1.4%，每 1,000 美元那一季拿 3.5 美元。指數加一個利率區間、有固定期也有最高票息的，是照這些寫法組起來的【推論】。實際條件以每一檔的說明書為準。</li>
     </ul>
     <h3>模型（第 ⑤ 段）怎麼算</h3>
     <ul>
@@ -464,6 +471,7 @@ ul.home-links li span{margin-left:10px}
       <li>Cap Floor：利率會變動，所以不用其他頁固定的 4%，也不用模擬：兩個因子的利率模型在格子上算，同樣的條件每次算都一樣。今天的曲線用第 ⑤ 段填的 2、10、30 年期利率湊出來（三個利率不能差超過 3 個百分點）；一個因子讓長短天期一起動、一個主要動短天期，大小由「利率一年大約動多少」換算，30 年期減 2 年期的差，波動當成它的一半。每季一步，從到期往回推：每一季的票息照第 ② 段的公式，用今天的曲線加發行機構利差折現；可買回那天付完息，剩下的票息和本金值超過 100%，就當成發行機構會買回。合理上限是一直調上限，調到這張票剛好值 99%。拆開來看：先算沒有上下限、不可買回的浮動利率債券，再依序加上下限、上限、買回權，每次差多少就是那一塊值多少。平均票息、被買回的機率用同一個模型（風險中立）往後推，是平均，不是預測。用另一套寫法重算過：票值、合理上限差不到 0.01 個百分點，被買回的機率差不到 1 個百分點，所以機率只寫整數。沒算的：利率高低不同時波動也會不同、看利率和付息差的幾天、流動性。</li>
       <li>Steepener：跟 Cap Floor 同一套兩個因子的利率模型，曲線、折現、買回的算法都一樣。不一樣的有兩個地方：長短利差的波動自己填（第 ⑤ 段的「長短利差一年大約動多少」，30 年期減 2 年期），反向浮動用利率波動的一半；主要動短天期的那個因子，偏離以後回到平均的速度是每年 0.2（Cap Floor 是 0.5），因為利差常常一偏就是好幾年，回得太快會把十年後的利差算得太集中。合理固定票息是一直調固定票息，調到這張票剛好值 99%。固定期之後的平均、多常只拿下限，只算那時候還沒被買回的。用另一套寫法重算過（另一種格子，加上亂數模擬）：票值差不到 0.01 個百分點，合理固定票息差 0.01 個百分點以內，被買回的機率差 1.2 個百分點以內，所以機率只寫整數。沒算的：Target、公式裡再減的固定數、利率高低不同時波動也會不同、看利率和付息差的幾天、流動性。</li>
       <li>CMS：跟 Steepener 同一套利率模型（長短利差的波動自己填、偏離以後回到平均的速度是每年 0.2），曲線、折現、買回的算法都一樣。不一樣的是票息：不是一季看一次，是每天看。做法是在每一季裡挑六個時間點，算每一點符合條件的機率，照權重加起來就是天數比例的平均；兩個都要的，用二元常態分布算同一天兩個都符合的機率。有固定期的一直調固定票息，調到這張票剛好值 99%，就是合理固定票息；沒有固定期的調最高票息，就是合理最高票息。平均有多少日子符合、之後的平均票息，只算那時候還沒被買回的。用另一套寫法重算過（另一種格子，加上每天抽一次的亂數模擬，每組 60,000 條走勢）：十二組條件的票值都在模擬誤差的 1.5 倍以內；符合的日子差 0.3 個百分點以內、被買回的機率差 0.6 個百分點以內，所以只寫整數。沒算的：付息日前不再看的那幾天、週末和假日沿用前一天、利率高低不同時波動也會不同、流動性。</li>
+      <li>Hybrid：利率那一半跟 CMS 同一套（曲線、長短利差的波動、折現、買回都一樣），再加一個股價指數，每季一步。指數的漲跌照第 ⑤ 段填的指數波動率，平均跟著今天的美元利率往上，再扣掉股利：股利率越高，之後的指數平均越低，而且股利你拿不到。指數和利率當成互不相關，所以同一天兩個都符合的機率，是兩個機率直接相乘；一樣在每一季裡挑六個時間點，照權重加起來就是天數比例的平均。票息看利差的，先用季初的利差算這一季最多拿多少，再乘上指數在界限以上的日子。不保本的，要扣掉你賣出的賣權：期末低於界限才有，從期初算起照跌幅虧；虧本金的機率，算的是沒被買回、期末又低於界限的。有固定期的一直調固定票息，調到這張票剛好值 99%，就是合理固定票息；沒有固定期的調最高票息，就是合理最高票息。用另外三種寫法重算過（直接積分、比較密的格子、每週看一次的亂數模擬，每組 60,000 條走勢）：十三組條件的票值差 0.03 個百分點以內、合理票息差 0.02 個百分點以內、被買回的機率差 0.5 個百分點以內，所以機率只寫整數。沒算的：指數和利率常常一起動或反著動、界限低的時候市場報的波動比較高、付息日前不再看的那幾天、週末和假日沿用前一天、流動性。</li>
       <li>機率和合理紅利只能看方向和大小，不是預測，也不是報價。</li>
     </ul>
     <h3>換新版</h3>
@@ -471,7 +479,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v1.17</td><td>2026-12-30</td><td>加 CMS（首頁表格「區間觀察配息／多資產連結商品」那一格）：其實是區間計息（Range Accrual），不看股價，每天看一次美元利率，符合條件才算 1 天，那一季的票息＝最高票息 × 符合的天數 ÷ 總天數，到期拿回 100%（看發行機構的信用）；每天看什麼有三種，用選單切換：長短利差（30 減 5、30 減 2、10 減 2 年期，在下限以上才算）、一個利率（在區間裡才算）、兩個都要（同一天兩個都符合才算）；條件是天期（2～20 年）、固定期（0～5 年）、固定票息、最高票息、每天看什麼和它的界限、發行機構可買回、不可買回期，條件下面換算每季拿多少、算一天多少錢、今天算不算；② 怎麼算、天數怎麼數、例子，③ 一天拆成數位選擇權、一季符合幾天拿幾成，可以自己填那一天的利率和天數，④ 符合的天數不同各拿多少、要幾成的日子符合才不輸固定利率，加三條走勢範例，每天看的數字和每季票息上下對照；⑤ 用利率模型算合理固定票息（沒有固定期的是合理最高票息）：票值拆成本金、固定票息、照天數算的票息、買回權，加平均有多少日子符合、平均票息、被買回的機率、同一家發行機構的固定利率；⑤ 四張表：「只改最高票息」（沒有固定期的是「只改買回」）、只改界限、「只改波動」、「曲線變陡、變平或整條移動」；範例五個，票息是模型的合理票息四捨五入到 0.01%；首頁表格的 CMS 按鈕可以點了，其他二十四頁不變。</td></tr>
+      <tbody><tr><td>v1.18</td><td>2026-12-30</td><td>加 Hybrid（首頁表格「保本型商品」和「長年期不保本」那兩格，同一頁）：股價指數加利率的區間計息，前幾年付固定票息，之後每天看指數和利率，同一天兩個都符合才算 1 天，那一季的票息＝最高票息 × 符合的天數 ÷ 總天數；每天看什麼有三種，用選單切換：指數加長短利差（30 減 2、30 減 5、10 減 2 年期）、指數加一個利率（在區間裡才算）、票息看利差（Hybrid Steepener，倍數 × 季初的利差，最低 0%、最高到上限，天數只看指數）；到期拿回多少也用選單切換：到期還 100%（看發行機構的信用），或不保本，期末指數低於期末界限就照跌幅虧；條件是天期（2～20 年）、固定期、固定票息、最高票息（票息看利差的是倍數和上限）、指數界限、利率那邊的界限、可不可以買回、不可買回期、期末界限，條件下面換算每季拿多少、算一天多少錢、今天算不算；② 怎麼算、天數怎麼數、到期拿回多少和例子，③ 一天拆成雙條件的數位選擇權、一季符合幾天拿幾成，不保本的多一張期末指數的圖和拆解；④ 符合的天數不同各拿多少、要幾成的日子符合才不輸固定利率，不保本的多一張期末指數不同賺賠多少的表，加三條走勢範例；⑤ 用利率模型再加上指數算合理固定票息（沒有固定期的是合理最高票息）：票值拆成本金、賣權、固定票息、照天數算的票息、買回權，加平均有多少日子符合、平均票息、被買回的機率、到期虧本金的機率；⑤ 四張表：「只改到期拿回多少」、「拿掉一個條件」（票息看利差的是「只改指數界限」）、「只改指數波動率」、「市場一動，這張票值多少」；範例五個，固定票息是模型的合理固定票息四捨五入到 0.01%；首頁表格的兩個 Hybrid 按鈕可以點了，其他二十五頁不變。</td></tr>
+      <tr><td>v1.17</td><td>2026-12-30</td><td>加 CMS（首頁表格「區間觀察配息／多資產連結商品」那一格）：其實是區間計息（Range Accrual），不看股價，每天看一次美元利率，符合條件才算 1 天，那一季的票息＝最高票息 × 符合的天數 ÷ 總天數，到期拿回 100%（看發行機構的信用）；每天看什麼有三種，用選單切換：長短利差（30 減 5、30 減 2、10 減 2 年期，在下限以上才算）、一個利率（在區間裡才算）、兩個都要（同一天兩個都符合才算）；條件是天期（2～20 年）、固定期（0～5 年）、固定票息、最高票息、每天看什麼和它的界限、發行機構可買回、不可買回期，條件下面換算每季拿多少、算一天多少錢、今天算不算；② 怎麼算、天數怎麼數、例子，③ 一天拆成數位選擇權、一季符合幾天拿幾成，可以自己填那一天的利率和天數，④ 符合的天數不同各拿多少、要幾成的日子符合才不輸固定利率，加三條走勢範例，每天看的數字和每季票息上下對照；⑤ 用利率模型算合理固定票息（沒有固定期的是合理最高票息）：票值拆成本金、固定票息、照天數算的票息、買回權，加平均有多少日子符合、平均票息、被買回的機率、同一家發行機構的固定利率；⑤ 四張表：「只改最高票息」（沒有固定期的是「只改買回」）、只改界限、「只改波動」、「曲線變陡、變平或整條移動」；範例五個，票息是模型的合理票息四捨五入到 0.01%；首頁表格的 CMS 按鈕可以點了，其他二十四頁不變。</td></tr>
       <tr><td>v1.16</td><td>2026-12-30</td><td>加 Steepener（首頁表格「保本型商品」那一格）：不看股價，看美元利率，前 1～5 年付固定票息，之後每季票息＝倍數 ×（長天期 − 短天期利率），最少拿下限、最多拿上限，到期拿回 100%（看發行機構的信用）；固定期之後看什麼有兩種，用選單切換：長短利差（30 減 2、30 減 5、10 減 2 年期），和反向浮動（倍數 ×（固定數 − 參考利率），利率越低拿得越多）；條件是天期（2～20 年）、固定期、固定票息、倍數、長短利差或固定數和參考利率、哪天看利率、下限 Floor、上限 Cap、發行機構可買回、不可買回期，累計票息目標 Target 只顯示「沒有」；② 固定期拿多少、三段票息和例子，③ 拆成浮動票息、買進的下限、賣出的上限，④ 利差或利率一直不變時各拿多少、會不會被買回、平均一年多少，加三條走勢範例；⑤ 用利率模型算合理固定票息：票值拆成本金、固定票息、浮動票息、買回權，加固定期之後的平均票息、多常只拿下限、被買回的機率、同一家發行機構的固定利率票息；⑤ 四張表：「只改固定期」「只改倍數」（反向浮動是「只改下限」）「只改波動」「曲線變陡、變平或整條移動」；範例五個（10NC2、10 年不可買回、20NC5、反向浮動 10NC1 和 5NC1），固定票息是模型的合理固定票息四捨五入到 0.01%；首頁表格的 Steepener 按鈕可以點了，其他二十三頁不變。</td></tr>
       <tr><td>v1.15</td><td>2026-12-30</td><td>加 Cap Floor（首頁表格「連結利率設有上下限商品」那一格）：不看股價，看美元的 2、5、10、30 年期固定天期交換利率，每季票息＝倍數 × 參考利率，最少拿下限、最多拿上限，到期拿回 100%（看發行機構的信用）；條件是天期（1～15 年）、倍數、參考利率、哪天看利率（期末或期初）、下限 Floor、上限 Cap、發行機構可買回、不可買回期，條件下面換算一年最少、最多拿多少，和照今天的利率落在哪一段；② 三段票息和例子，③ 拆成浮動票息、買進的下限、賣出的上限，④ 利率一直不變時各拿多少、會不會被買回，加三條走勢範例；⑤ 用利率模型算合理上限：票值拆成浮動利率債券、下限、上限、買回權，加平均票息、被買回的機率、同一家發行機構的固定利率票息，和「只改下限」「只改波動」「利率整條移動」三張表；範例五個（1 年、2 年不可買回、2NC1、3NC1、5NC1），上限是模型的合理上限四捨五入到 0.01%；首頁表格的 Cap Floor 按鈕可以點了，其他二十二頁不變。</td></tr>
       <tr><td>v1.14</td><td>2026-12-29</td><td>8 頁照詢價單的欄位改條件的名稱、順序和公式；Twin Win 照詢價單的條件重做：每幾個月看一次能不能提前出場，出場拿本金加票息，條件是天期、提前出場價觀察頻率 Call Frequency、提前出場價 Call Barrier、提前出場票息 Conditional Coupon、票息算法（年化或一次固定）、下限價類型 Barrier Type（AKI 每個交易日看收盤、EKI 只看期末）、執行價 Strike、下限價 Knock-In Barrier，拿掉上漲參與率和下跌參與率（都是 100%）；Twin Win 的 ②～⑤ 也重做：提前出場和到期各拿多少、拆成債券＋買權＋向下失效賣權 − 向下生效賣權、五條走勢範例、六種結果的機率、模型合理提前出場票息（年化和一次固定都列）、「只改波動率」的表；Booster 多了漲幅起算點 Lower Call Strike、有沒有封頂 Cap、漲幅封頂點 Upper Call Strike、最低拿回 PPN Level（有的話付現金、不交股），可以給封頂點問參與率，或給參與率問封頂點，票值改用 98%；FCN with Upside 多了漲幅起算點、漲幅什麼時候付（提前出場、到期都付，或只有到期付），拿掉上漲參與率、漲幅上限和記憶式配息，票值改用 98%；保本FLN與QIS 多了最低收益 Min Coupon（跟參與率 × 漲幅取大的）；Funding Note 可以選每年、每半年、每季付息，不可買回期滿後每個付息日都可以買回；Accumulator、Decumulator 多了交割頻率（每月、每 2 週）和前 4 週的保證期，Accumulator 再多不看提前終止的期間 Non-Call Periods；KO ELN 可以選只看收盤或連續看（盤中碰到就算）；Stepdown FCN、Stepdown Snowball 的每期調降移到提前出場價觀察頻率後面，英文照詢價單改成 KO Step；用手機看時，每一頁的範例按鈕會換行，不再左右超出畫面；這 8 頁以前在這台電腦存的條件會換成新的預設；算法 payoff.js 0.18（除了 Twin Win，沒用到新條件時跟 0.17 逐位一樣）。</td></tr>
@@ -502,7 +511,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.17 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.18 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「圖卡生成」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照一家銀行的範本產品說明書（Super Bull、Shooting UP）；FCN 沿用組合器的結構設定。
@@ -2223,7 +2232,7 @@ const SPChart = (function () {
       g.push(`<text x="${F.ml - 6}" y="${n2(F.sy(y) + 3.5)}" text-anchor="end" class="tk">${esc(o.yFmt ? o.yFmt(y) : `${y}%`)}</text>`);
     }
     for (let i = 0; i <= nx; i++) {
-      const x = o.x0 + i * o.xStep, t = `${o.xFmt ? o.xFmt(x) : x}`, end = o.xFit && i === nx && t.length > 4;   // xFit：最右邊的字太長（0.75%）時靠右對齊圖的邊，不會被切掉
+      const x = o.x0 + i * o.xStep, t = `${o.xFmt ? o.xFmt(x) : x}`, end = o.xFit && i === nx && (t.length > 4 || /^\d{3}%$/.test(t));   // xFit：最右邊的字太長（0.75%、200%）時靠右對齊圖的邊，不會被切掉
       g.push(`<text x="${end ? F.W - 1 : n2(F.sx(x))}" y="${F.H - F.mb + 15}" text-anchor="${end ? 'end' : 'middle'}" class="tk">${esc(t)}</text>`);
     }
     g.push(`<line x1="${F.ml}" x2="${F.W - F.mr}" y1="${F.H - F.mb}" y2="${F.H - F.mb}" class="base"/>`);
@@ -2375,11 +2384,12 @@ const SPEduHome = (function () {
   //  v1.13 加 CLN：表格裡只有一格，「信用連結商品」、任何時點；
   //  v1.15 加 Cap Floor：表格裡只有一格，「連結利率設有上下限商品」、升息時點；
   //  v1.16 加 Steepener：表格裡只有一格，「保本型商品」、升息時點；
-  //  v1.17 加 CMS：表格裡只有一格，「區間觀察配息／多資產連結商品」、任何時點）
+  //  v1.17 加 CMS：表格裡只有一格，「區間觀察配息／多資產連結商品」、任何時點；
+  //  v1.18 加 Hybrid：表格裡有兩格（「保本型商品」升息時點、「長年期不保本」任何時點），兩格都連到同一頁）
   const LINKS = { 'Regular FCN': 'FCN', 'Super Bull': 'SB', 'Shooting Up': 'SU', 'Stepdown FCN': 'SD', 'Regular BEN': 'BEN', 'Lookback BEN': 'LB', DRA: 'DRA',
     'Bullish Shark-Fin': 'SFU', 'Bearish Shark-Fin': 'SFD', 'Twin Win': 'TW', 'Recovery DCN': 'RD', 'FCN with Upside': 'FU', 'Bullet FCN': 'BF',
     'Stepdown Snowball': 'SS', Booster: 'BO', 'Digital PGN': 'DP', Accumulator: 'AQ', Decumulator: 'DQ', 'KO ELN': 'KE', '保本FLN與QIS': 'FQ', 'Funding Note': 'FN', CLN: 'CL',
-    'Cap Floor': 'CF', Steepener: 'ST', CMS: 'CMS' };
+    'Cap Floor': 'CF', Steepener: 'ST', CMS: 'CMS', Hybrid: 'HY' };
   // 分頁 → 名稱：最上面選單、各頁標題、沒有表格時的連結都用這個，字眼跟首頁表格一樣（2026-12-23 定案）
   const NAMES = Object.fromEntries(Object.entries(LINKS).map(([name, tab]) => [tab, name]));
   const nameOf = (tab) => NAMES[tab] || tab;
@@ -2411,6 +2421,7 @@ const SPEduHome = (function () {
     ['CF', '看利率：每季票息＝倍數 × 參考利率，最少拿下限、最多拿上限；到期還 100%（看發行機構信用）。可買回的，利率低、下限在保護你的時候最容易被買回。'],
     ['ST', '看利率曲線：頭幾年拿固定票息，之後每季票息＝倍數 × 長短天期的利率差（或固定數減利率），最少拿下限、最多拿上限；到期還 100%（看發行機構信用）。可買回的，票息高的時候最容易被買回，曲線倒掛時可能很久只拿下限。'],
     ['CMS', '區間計息：每天看一次長短天期的利率差（或一個利率、或兩個都看），符合條件的天數越多，那一季的票息越高，一天都不符合就沒有利息；頭幾年可以先拿固定票息；到期還 100%（看發行機構信用）。可買回的，天天符合的時候最容易被買回。'],
+    ['HY', '區間計息，每天看兩樣：股價指數沒有跌破界限、利率條件也符合，那天才算；算的天數越多，那一季的票息越高；頭幾年可以先拿固定票息。到期還 100%（看發行機構信用），或看期末指數，跌破界限就照跌幅虧。可買回的，兩邊都好的時候最容易被買回。'],
   ];
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const strs = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
@@ -2536,6 +2547,10 @@ if (typeof module !== 'undefined') module.exports = SPEduHome;
 //   三種用 raType 切換：長短利差在下限以上（spr）、一個利率在區間裡（one）、同一天兩個都符合（dual）；改種類時整組換成那一種的第一個範例，跟 Steepener 一樣。每季付息、到期 100%、買回的規則都跟 Steepener 一樣；
 //   ③ 的情境有三格（rtScene）：黃色線 s（那一天的長短利差，一個利率時是利率）、raS2（那一天的利率，兩個都要才用得到）、raDays（這一季 91 天裡有幾天符合）；都不影響 ⑤；
 //   p＝{ years, tenor（月）, fixY, fixC, type, cpn（最高票息）, obs（條件，一個或兩個 { long, short, lo, hi }）, call, nc }，直接餵得進 SPRates 的 raTerms、raRate、raDay、raFlows、raModel。
+// Hybrid（HY，isHy；欄位 hy 開頭）：股價指數加利率的區間計息。前幾年（hyFixY）付固定票息，之後每天看指數（期初的 hyIdx % 以上）和利率，兩個都符合才算 1 天；
+//   三種用 hyType 切換：指數＋長短利差（dual）、指數＋一個利率的區間（one）、票息看利差而天數看指數（mul，Hybrid Steepener：倍數 × 利差，每季開始前看一次，最低 0、最高 hyCap，固定期最少 1 年）；改種類時整組換成那一種的第一個範例；
+//   到期（hyProt）還 100%（full），或看期末指數（bar：低於期初的 hyBar % 就照跌幅虧）。③ 的情境有四格：黃色線 s（那一天的利差或利率；mul 是那一季開始前的利差）、hyX（那一天的指數，mul 用不到）、hyDays（這一季 91 天裡有幾天符合）、hyEnd（期末指數，不保本才有）；用不到的由 offScene 給；都不影響 ⑤；
+//   ⑤ 比 CMS 多指數波動率 hyVol、股利率 hyDiv。p＝{ years, tenor（月）, fixY, fixC, type（'day' 或 'mul'）, cpn、obs（day）或 mult、cap、long、short（mul）, idx, bar（還 100% 是 null）, call, nc }，直接餵得進 SPRates 的 hyTerms、hyDay、hyRate、hyFlows、hyModel。
 const SPEduCore = (function (P) {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2557,14 +2572,18 @@ const SPEduCore = (function (P) {
   const isCf = (k) => k === 'CF';
   const isSt = (k) => k === 'ST';
   const isRa = (k) => k === 'CMS';
-  const isRt = (k) => isCf(k) || isSt(k) || isRa(k);    // 用利率模型的頁（之後的利率類商品加在這裡）
-  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE、FQ、FN、CL；利率類（CF、ST、CMS）用 rates.js
+  const isHy = (k) => k === 'HY';
+  const isRt = (k) => isCf(k) || isSt(k) || isRa(k) || isHy(k);    // 用利率模型的頁（之後的利率類商品加在這裡）
+  const kindOf = (k) => (k === 'SD' || k === 'FU' || k === 'BF' || k === 'SS' ? 'FCN' : k === 'LB' || k === 'RD' || k === 'BO' ? 'BEN' : isSf(k) ? 'SF' : isAq(k) ? 'ACC' : k);   // 共用算法 payoff.js 認得 SB、SU、FCN、BEN、DRA、SF、TW、DP、ACC、KE、FQ、FN、CL；利率類（CF、ST、CMS、HY）用 rates.js
 
   // ---------- 範例按鈕（示意數字）
   // Steepener 五個範例共用的格子（30 年減 2 年、固定數 9%、10 年期、期末看利率；三個利率跟 Cap Floor 一樣是 2026 年 12 月底的大概水準），各自寫的蓋過去
   const stV = (o) => Object.assign({ stYears: 10, stFixY: 1, stFixC: 0, stType: 'spr', stMult: 1, stPair: '30-2', stK: 9, stRef: '10', stFix: 'arr', stFloor: 0, stCap: 10, stCall: 'yes', stNc: 1, rtS2: 4.7, rtS10: 4.65, rtS30: 4.8, rtVol: 100, rtVolS: 50, fnSpread: 0.5 }, o);
   // CMS 五個範例共用的格子（30 年減 5 年 ≥ 0%、10 年期 0%～5.5%），各自寫的蓋過去；用不到的格子放另一種的常見數字
   const raV = (o) => Object.assign({ raYears: 10, raFixY: 2, raFixC: 0, raCpn: 6, raType: 'spr', raPair: '30-5', raMin: 0, raRef: '10', raLo: 0, raHi: 5.5, raCall: 'yes', raNc: 1, rtS2: 4.7, rtS10: 4.65, rtS30: 4.8, rtVol: 100, rtVolS: 50, fnSpread: 0.5 }, o);
+  // Hybrid 五個範例共用的格子（指數 ≥ 70%、30 年減 2 年 ≥ 0%、10 年期 0%～5.5%、30 倍、上限 10%、期末界限 70%），各自寫的蓋過去；用不到的格子放另一種的常見數字
+  const hyV = (o) => Object.assign({ hyYears: 10, hyFixY: 2, hyFixC: 0, hyType: 'dual', hyCpn: 8, hyMult: 30, hyCap: 10, hyIdx: 70, hyPair: '30-2', hyMin: 0, hyRef: '10', hyLo: 0, hyHi: 5.5, hyCall: 'yes', hyNc: 1, hyProt: 'full', hyBar: 70,
+    rtS2: 4.7, rtS10: 4.65, rtS30: 4.8, rtVol: 100, rtVolS: 50, hyVol: 20, hyDiv: 1.3, fnSpread: 0.5 }, o);
   const PRESETS = {
     SB: [
       { label: '2 個月、執行價 90%（示意）', v: { tenor: 2, acFreq: 1, ko: 100, coupon: 5, strike: 90, vol: 60, nUnder: '1', corr: 60 } },
@@ -2757,6 +2776,15 @@ const SPEduCore = (function (P) {
       { label: '看一個利率：5 年（5NC1）、沒有固定期、10 年期 3.5%～5.5%：最高票息 9.99%', v: raV({ raType: 'one', raYears: 5, raFixY: 0, raFixC: 8.47, raCpn: 9.99, raLo: 3.5 }) },   // 8.47 平常看不到：固定期改成 1 年時才出現，是那樣算的合理固定票息
       { label: '兩個都要：10 年、前 2 年固定（10NC2）、最高 8%、30 年減 2 年 ≥ 0%、10 年期 0%～5.5%：固定票息 11.23%', v: raV({ raType: 'dual', raFixC: 11.23, raCpn: 8, raPair: '30-2', raNc: 2 }) },
     ],
+    // Hybrid：固定票息是第 ⑤ 段同一套模型（票值 99%、指數波動率 20%、股利率 1.3%）算出來的合理固定票息四捨五入到 0.01%（10.4284% → 10.43、12.8415% → 12.84、14.5102% → 14.51、12.3249% → 12.32、12.9628% → 12.96；設計文件第三節）。
+    // 第一、二個和第四、五個都只差到期拿回多少：不保本換到比較高的固定票息。改種類時整組換成那一種的第一個（switchTo）
+    HY: [
+      { label: '10 年、前 2 年固定（10NC1）、最高 8%、指數 ≥ 70% 而且 30 年減 2 年 ≥ 0%、到期 100%：固定票息 10.43%', v: hyV({ hyFixC: 10.43 }) },
+      { label: '同樣條件、不保本（期末界限 70%）：固定票息 12.84%', v: hyV({ hyFixC: 12.84, hyProt: 'bar' }) },
+      { label: '指數＋一個利率：7 年、第 1 年固定（7NC1）、最高 8%、指數 ≥ 80% 而且 10 年期 0%～5.5%、到期 100%：固定票息 14.51%', v: hyV({ hyType: 'one', hyYears: 7, hyFixY: 1, hyFixC: 14.51, hyIdx: 80, hyBar: 80 }) },
+      { label: '票息看利差、天數看指數：20 年、前 2 年固定（20NC2）、30 倍 × 30 年減 2 年、最高 10%、指數 ≥ 50%、到期 100%：固定票息 12.32%', v: hyV({ hyType: 'mul', hyYears: 20, hyFixC: 12.32, hyIdx: 50, hyNc: 2, hyBar: 50 }) },
+      { label: '同樣條件、不保本（期末界限 50%）：固定票息 12.96%', v: hyV({ hyType: 'mul', hyYears: 20, hyFixC: 12.96, hyIdx: 50, hyNc: 2, hyProt: 'bar', hyBar: 50 }) },
+    ],
   };
 
   // ---------- 條件：順序照詢價單（Regular FCN 照 FCN 報價單、加配息頻率；Super Bull、Shooting Up 照各自的報價單）
@@ -2809,16 +2837,21 @@ const SPEduCore = (function (P) {
     // CMS：照詢價單的順序（天期、票息：前幾年固定／之後最高票息 × n/N／每季付、條件、發行機構可買回），最後是到期保本；天數怎麼數詢價單沒有這一欄，放在條件後面。
     // 長短利差用不到參考利率和區間，一個利率用不到長短利差；沒有固定期用不到固定票息；不可買回期只有可以買回時用得到（offFields）
     CMS: ['raYears', 'raFixY', 'raFixC', 'raCpn', 'raPay', 'raType', 'raPair', 'raMin', 'raRef', 'raLo', 'raHi', 'raObs', 'raCall', 'raNc', 'raProt'],
+    // Hybrid：詢價單沒有這一張，照 CMS、Steepener 的順序（天期、前幾年固定、每天看什麼、之後的票息、每季付、指數和利率的界限、天數怎麼數、買回），最後是到期拿回多少和期末界限。
+    // 三種各有用不到的格子，還有沒有固定期、不可買回、到期 100% 時用不到的（offFields）
+    HY: ['hyYears', 'hyFixY', 'hyFixC', 'hyType', 'hyCpn', 'hyMult', 'hyCap', 'hyPay', 'hyIdx', 'hyPair', 'hyMin', 'hyRef', 'hyLo', 'hyHi', 'hyObs', 'hyCall', 'hyNc', 'hyProt', 'hyBar'],
   };
   const MC_FIELDS = ['vol', 'nUnder', 'corr'];          // 第 ⑤ 段的模型設定（不是詢價單的欄位）
   // 鯊魚鰭、Accumulator／Decumulator 只連結一檔：沒有檔數、相關係數；KO ELN 跟一般頁一樣（1～3 檔，預設 1 檔）；
   // 保本FLN與QIS 也只連一檔，多一格指數扣減（連結量化策略指數時，模型的標的每年扣「利率 ＋ 扣減」）；
   // Funding Note 沒有連結標的（沒有波動率、檔數、相關係數），只有發行機構利差（折現時利率多加這麼多）；
   // CLN 也沒有連結標的：參考實體信用利差、市場回收率假設（這兩個換算成出事機率）、發行機構利差；
-  // 利率類：今天的 2、10、30 年期利率（湊出整條曲線）、利率一年大約動多少、發行機構利差；Steepener、CMS 多一格長短利差一年大約動多少
-  const mcFieldsOf = (k) => (isSt(k) || isRa(k) ? ['rtS2', 'rtS10', 'rtS30', 'rtVol', 'rtVolS', 'fnSpread'] : isRt(k) ? ['rtS2', 'rtS10', 'rtS30', 'rtVol', 'fnSpread'] : isCl(k) ? ['clS', 'clRec', 'fnSpread'] : isFn(k) ? ['fnSpread'] : isFq(k) ? ['vol', 'fqDec'] : isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
-  // ③ 除了黃色線（s）以外的情境欄位：CLN 多一格信用事件決定日在第幾個月（③、④ 都用；不是商品條件，也不是 ⑤ 的模型設定）；CMS 多兩格（那一天的利率、這一季有幾天符合，只有 ③ 用）；其他頁沒有
-  const sceneFieldsOf = (k) => (isCl(k) ? ['clTau'] : isRa(k) ? ['raS2', 'raDays'] : []);
+  // 利率類：今天的 2、10、30 年期利率（湊出整條曲線）、利率一年大約動多少、發行機構利差；Steepener、CMS 多一格長短利差一年大約動多少，Hybrid 再多指數的波動率和股利率
+  const mcFieldsOf = (k) => (isHy(k) ? ['rtS2', 'rtS10', 'rtS30', 'rtVol', 'rtVolS', 'hyVol', 'hyDiv', 'fnSpread'] : isSt(k) || isRa(k) ? ['rtS2', 'rtS10', 'rtS30', 'rtVol', 'rtVolS', 'fnSpread'] : isRt(k) ? ['rtS2', 'rtS10', 'rtS30', 'rtVol', 'fnSpread'] : isCl(k) ? ['clS', 'clRec', 'fnSpread'] : isFn(k) ? ['fnSpread'] : isFq(k) ? ['vol', 'fqDec'] : isSf(k) || isAq(k) ? ['vol'] : MC_FIELDS);
+  // ③ 除了黃色線（s）以外的情境欄位：CLN 多一格信用事件決定日在第幾個月（③、④ 都用；不是商品條件，也不是 ⑤ 的模型設定）；CMS 多兩格（那一天的利率、這一季有幾天符合，只有 ③ 用）；Hybrid 多三格（那一天的指數、這一季有幾天符合、期末的指數）；其他頁沒有
+  const sceneFieldsOf = (k) => (isCl(k) ? ['clTau'] : isRa(k) ? ['raS2', 'raDays'] : isHy(k) ? ['hyX', 'hyDays', 'hyEnd'] : []);
+  // 上面那幾格照目前的條件用不到、要藏起來的：CMS 兩個都要才有第二個數字；Hybrid 票息看利差的那一種不看那一天的指數，到期 100% 不看期末的指數
+  const offScene = (k, v) => (isRa(k) ? (v.raType === 'dual' ? [] : ['raS2']) : isHy(k) ? (v.hyType === 'mul' ? ['hyX'] : []).concat(v.hyProt === 'bar' ? [] : ['hyEnd']) : []);
   // 鯊魚鰭 ⑤「只改波動率」：合理參與率照波動率由低到高排好傳進來，回傳形狀（up 一直升、down 一直降、dip 先降後升、mixed 其他）
   // 和最低點在第幾個（一樣低取第一個）；前後差 1e-9 以內當一樣。障礙價離期初很遠時很少碰得到，參與率可能先降後升，說明要照形狀寫
   function sweepShape(fs) {
@@ -2984,12 +3017,39 @@ const SPEduCore = (function (P) {
     // CMS ③ 的情境（不是商品條件）：那一天的參考利率（兩個都要才用得到，標題照 ① 選的幾年期寫）；這一季有幾天符合（一季當 91 天）
     raS2: { label: '那一天的參考利率', min: 0, max: 15, step: 0.01 },
     raDays: { label: '這一季有幾天符合', min: 0, max: 91, step: 1 },
+    // Hybrid：天期、固定期（票息看利差的那一種最少 1 年）、固定票息、利率條件、買回的範圍跟 CMS 一樣；倍數 0.5～100（看過的公開文件是 28、50 倍）、票息上限 0.01～30；指數界限、期末界限 30～100（期初的 %，整數）；到期拿回是選單；付息、天數怎麼數固定
+    hyYears: { name: () => nm('天期', 'Tenor', '年'), min: 2, max: 20, step: 1 },
+    hyFixY: { name: () => nm('固定期', 'Fixed Period', '年'), min: 0, max: 5, step: 1, maxKey: 'hyYears', minBy: { HY: (v) => (v.hyType === 'mul' ? 1 : 0) } },
+    hyFixC: { name: () => nm('固定票息', 'Fixed Coupon', '每年 %'), min: 0, max: 40, step: 0.01 },
+    hyType: { name: () => nm('每天看什麼', 'Condition'), opts: [['dual', '指數＋長短利差 Index + CMS Spread'], ['one', '指數＋一個利率 Index + Single Rate'], ['mul', '票息看利差、天數看指數 Hybrid Steepener']] },
+    hyCpn: { name: () => nm('最高票息', 'Coupon × n/N', '每年 %'), min: 0.01, max: 30, step: 0.01 },
+    hyMult: { name: () => nm('倍數', 'Multiplier', '倍'), min: 0.5, max: 100, step: 0.01 },
+    hyCap: { name: () => nm('票息上限', 'Cap', '每年 %'), min: 0.01, max: 30, step: 0.01 },
+    hyPay: { name: () => nm('付息', 'Coupon Payment'), fixed: '每季付一次 Quarterly' },
+    hyIdx: { name: () => nm('指數界限', 'Index Barrier', '期初的 %'), min: 30, max: 100, step: 1 },
+    hyPair: { name: () => nm('長短利差', 'CMS Spread'), opts: [['30-2', '30 年期 − 2 年期 USD CMS'], ['30-5', '30 年期 − 5 年期 USD CMS'], ['10-2', '10 年期 − 2 年期 USD CMS']] },
+    hyMin: { name: () => nm('利差下限', 'Lower Bound', '每年 %'), min: -2, max: 3, step: 0.01 },
+    hyRef: { name: () => nm('參考利率', 'Reference Rate'), def: '10', opts: [['2', '2 年期 USD CMS'], ['5', '5 年期 USD CMS'], ['10', '10 年期 USD CMS'], ['30', '30 年期 USD CMS']] },
+    hyLo: { name: () => nm('區間下限', 'Range Low', '每年 %'), min: 0, max: 10, step: 0.01 },
+    hyHi: { name: () => nm('區間上限', 'Range High', '每年 %'), min: 0.01, max: 15, step: 0.01, minKey: 'hyLo', minOff: 0.01 },
+    hyObs: { name: () => nm('天數怎麼數', 'Day Count'), fixed: '每個日曆天，假日用前一個營業日' },
+    hyCall: { name: () => nm('發行機構可買回', 'Call Feature'), opts: [['no', '不可買回 NA'], ['yes', '可買回 Callable']] },
+    hyNc: { name: () => nm('不可買回期', 'NC x 3M', '年'), min: 1, max: 19, step: 1, maxKey: 'hyYears' },
+    hyProt: { name: () => nm('到期拿回', 'Maturity Payoff'), opts: [['full', '100%（看發行機構的信用）'], ['bar', '看期末指數，不保本 At Risk']] },
+    hyBar: { name: () => nm('期末界限', 'Final Barrier', '期初的 %'), min: 30, max: 100, step: 1 },
+    // Hybrid ③ 的情境（不是商品條件）：那一天、期末那天的指數（期初＝100%，0～200）；這一季有幾天符合（一季當 91 天）
+    hyX: { label: '那一天的指數（期初＝100%）', min: 0, max: 200, step: 1 },
+    hyDays: { label: '這一季有幾天符合', min: 0, max: 91, step: 1 },
+    hyEnd: { label: '期末的指數（期初＝100%）', min: 0, max: 200, step: 1 },
+    // Hybrid ⑤ 多的兩格：指數一年大約動多少（年化波動率）、一年配多少股利
+    hyVol: { label: '指數波動率（年化 %）', min: 5, max: 60, step: 1 },
+    hyDiv: { label: '指數股利率（每年 %）', min: 0, max: 8, step: 0.01 },
     // 利率類 ⑤ 的模型設定：今天的 2、10、30 年期利率（三個最多差 3 個百分點，差太多畫面會說）、利率一年大約動多少（10 年期，bp）；發行機構利差共用 fnSpread
     rtS2: { label: '2 年期利率（每年 %）', min: 0.5, max: 10, step: 0.01 },
     rtS10: { label: '10 年期利率（每年 %）', min: 0.5, max: 10, step: 0.01 },
     rtS30: { label: '30 年期利率（每年 %）', min: 0.5, max: 10, step: 0.01 },
     rtVol: { label: '利率一年大約動多少（bp）', min: 10, max: 300, step: 1 },
-    rtVolS: { label: '長短利差一年大約動多少（bp）', min: 5, max: 200, step: 1 },   // 30 年減 2 年；Steepener、CMS 才有。跟利率波動差太多時，模型只能用做得出來的最小或最大，畫面會說
+    rtVolS: { label: '長短利差一年大約動多少（bp）', min: 5, max: 200, step: 1 },   // 30 年減 2 年；Steepener、CMS、Hybrid 才有。跟利率波動差太多時，模型只能用做得出來的最小或最大，畫面會說
     leverage: { name: () => nm('參與率', 'Call Leverage', '%'), min: 100, max: 300, step: 10 },
     ki: { name: (k) => nm('下限價', isFu(k) ? 'KI Barrier' : 'KI', '%'), min: 30, max: 100, step: 1 },
     kiFreq: { name: (k) => (isFu(k) ? nm('下限價類型', 'Barrier Type') : nm('下限價觀察頻率', 'KI Freq')), opts: P.KI_FREQS.map((x) => [x, x]) },
@@ -3009,9 +3069,9 @@ const SPEduCore = (function (P) {
     clRec: { label: '市場回收率假設（%）', min: 0, max: 80, step: 1 },
     // ③ 的黃色線：一般是期末價 40～160%（每格 1）；Funding Note、CLN 沒有期末價：Funding Note 是利率 R 0～10%（每格 0.01，stepBy 只有 FN），CLN 是最終價格 0～100%（每格照舊是 1）；
     // Booster 到 200%（封頂點 160% 時才看得到平的那一段）；Cap Floor 是參考利率 0～15%（每格 0.01）；
-    // Steepener、CMS 看種類（寫成函式，吃目前的條件）：長短利差 −3～5%、利率（反向浮動、一個利率）0～15%（每格 0.01）
-    s: { min: 40, max: 160, step: 1, minBy: { FN: 0, CL: 0, CF: 0, ST: (v) => (v.stType === 'inv' ? 0 : -3), CMS: (v) => (v.raType === 'one' ? 0 : -3) }, maxBy: { FN: 10, CL: 100, BO: 200, CF: 15, ST: (v) => (v.stType === 'inv' ? 15 : 5), CMS: (v) => (v.raType === 'one' ? 15 : 5) },
-      stepBy: { FN: 0.01, CF: 0.01, ST: 0.01, CMS: 0.01 } },
+    // Steepener、CMS、Hybrid 看種類（寫成函式，吃目前的條件）：長短利差 −3～5%、利率（反向浮動、一個利率）0～15%（每格 0.01）
+    s: { min: 40, max: 160, step: 1, minBy: { FN: 0, CL: 0, CF: 0, ST: (v) => (v.stType === 'inv' ? 0 : -3), CMS: (v) => (v.raType === 'one' ? 0 : -3), HY: (v) => (v.hyType === 'one' ? 0 : -3) }, maxBy: { FN: 10, CL: 100, BO: 200, CF: 15, ST: (v) => (v.stType === 'inv' ? 15 : 5), CMS: (v) => (v.raType === 'one' ? 15 : 5), HY: (v) => (v.hyType === 'one' ? 15 : 5) },
+      stepBy: { FN: 0.01, CF: 0.01, ST: 0.01, CMS: 0.01, HY: 0.01 } },
   };
   function labelText(k, key) {
     const d = DEF[key];
@@ -3020,7 +3080,7 @@ const SPEduCore = (function (P) {
     return `${zh} ${en}${unit ? `（${unit}）` : ''}`;
   }
 
-  // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy、maxBy 照商品改下限、上限（可以是吃目前條件的函式：Steepener、CMS 的黃色線；Regular BEN 天期最短 1 個月；KO ELN 天期 1～6 個月；保本FLN與QIS 波動率 2～40%）；
+  // ---------- 範圍：DYNAMIC 最多到天期 − 1；minBy、maxBy 照商品改下限、上限（可以是吃目前條件的函式：Steepener、CMS、Hybrid 的黃色線、Hybrid 的固定期；Regular BEN 天期最短 1 個月；KO ELN 天期 1～6 個月；保本FLN與QIS 波動率 2～40%）；
   // minKey 的下限是另一個條件 ＋ minOff（另一個條件先照它的範圍改好；minOff 沒寫就是 0：紅利門檻 ≥ 執行價；Booster 的漲幅封頂點寫 1：最低是漲幅起算點 ＋ 1；Cap Floor 的上限寫 0.01）；maxKey 的上限是另一個條件 − maxOff（另一個條件先照它的範圍改好）：
   // maxOff 沒寫就是 1（Funding Note 不可買回期 ≤ 天期 − 1），CLN 的信用事件決定日寫 0（最多到天期那個月），Twin Win 的下限價也寫 0（最多到執行價）；
   // 單位不一樣時寫 maxDiv：另一個條件先除以它、無條件進位再減（CLN 的天期是月、不可買回期是年：36 個月 → 最多 2 年），最少是自己的 min
@@ -3067,17 +3127,19 @@ const SPEduCore = (function (P) {
     ST: (v) => (v.stType === 'inv' ? ['stPair'] : ['stK', 'stRef']).concat(v.stCall === 'yes' ? [] : ['stNc']),   // 長短利差用不到固定數、參考利率；反向浮動用不到長短利差那一格；不可買回用不到不可買回期
     // CMS：沒有固定期用不到固定票息；長短利差用不到參考利率和區間；一個利率用不到長短利差和它的下限；不可買回用不到不可買回期
     CMS: (v) => (v.raFixY ? [] : ['raFixC']).concat(v.raType === 'spr' ? ['raRef', 'raLo', 'raHi'] : v.raType === 'one' ? ['raPair', 'raMin'] : [], v.raCall === 'yes' ? [] : ['raNc']),
+    // Hybrid：三種各有用不到的格子（票息看利差的那一種，利率那邊只看利差是多少，沒有界限）；沒有固定期用不到固定票息；不可買回用不到不可買回期；到期 100% 用不到期末界限
+    HY: (v) => (v.hyFixY ? [] : ['hyFixC']).concat(v.hyType === 'mul' ? ['hyCpn', 'hyMin', 'hyRef', 'hyLo', 'hyHi'] : ['hyMult', 'hyCap'].concat(v.hyType === 'one' ? ['hyPair', 'hyMin'] : ['hyRef', 'hyLo', 'hyHi']), v.hyCall === 'yes' ? [] : ['hyNc'], v.hyProt === 'bar' ? [] : ['hyBar']),
   };
   const offFields = (k, v) => (OFF[k] && v ? OFF[k](v) : []);
-  // 利率類 ③ 的黃色線一開始放哪裡（每年 %）。Cap Floor 3%（在範例的下限以下）、Steepener 的利差 −0.25%（倒掛一點）、反向浮動的利率 7%：都看得到下限補了多少；CMS 放今天的水準（30 減 5 年 0.2%、10 年期 4.65%、30 減 2 年 0.1%）
-  const rtS = (k, v) => (isSt(k) ? (v.stType === 'inv' ? 7 : -0.25) : isRa(k) ? { spr: 0.2, one: 4.65, dual: 0.1 }[v.raType] : 3);
-  // ③ 一開始的整組情境：黃色線；CMS 再加那一天的利率（今天的 10 年期）、一季裡符合的天數（91 天裡的 60 天）
-  const rtScene = (k, v) => Object.assign({ s: rtS(k, v) }, isRa(k) ? { raS2: 4.65, raDays: 60 } : {});
+  // 利率類 ③ 的黃色線一開始放哪裡（每年 %）。Cap Floor 3%（在範例的下限以下）、Steepener 的利差 −0.25%（倒掛一點）、反向浮動的利率 7%：都看得到下限補了多少；CMS、Hybrid 放今天的水準（30 減 5 年 0.2%、10 年期 4.65%、30 減 2 年 0.1%）
+  const rtS = (k, v) => (isSt(k) ? (v.stType === 'inv' ? 7 : -0.25) : isRa(k) ? { spr: 0.2, one: 4.65, dual: 0.1 }[v.raType] : isHy(k) ? (v.hyType === 'one' ? 4.65 : 0.1) : 3);
+  // ③ 一開始的整組情境：黃色線；CMS 再加那一天的利率（今天的 10 年期）、一季裡符合的天數（91 天裡的 60 天）；Hybrid 再加那一天的指數（100＝期初）、天數、期末的指數（45：兩個不保本的範例都看得到虧多少）
+  const rtScene = (k, v) => Object.assign({ s: rtS(k, v) }, isRa(k) ? { raS2: 4.65, raDays: 60 } : isHy(k) ? { hyX: 100, hyDays: 60, hyEnd: 45 } : {});
   // 有好幾種、條件差很多的頁：哪一格是種類
-  const TYPE = { ST: 'stType', CMS: 'raType' };
-  // 整組換條件（按範例、改種類）時要換掉什麼：一般就是那組條件，黃色線不動；Steepener、CMS 換了種類，黃色線的單位也換了，所以一起換到那一種的預設
+  const TYPE = { ST: 'stType', CMS: 'raType', HY: 'hyType' };
+  // 整組換條件（按範例、改種類）時要換掉什麼：一般就是那組條件，黃色線不動；Steepener、CMS、Hybrid 換了種類，黃色線的單位也換了，所以一起換到那一種的預設
   const loadCond = (k, now, v) => (TYPE[k] && now[TYPE[k]] !== v[TYPE[k]] ? Object.assign({ s: rtS(k, v) }, v) : v);
-  // 改這一格要不要整組換掉：Steepener、CMS 改種類時，換成那一種的第一個範例（每一種的數字差很多，留著舊的沒有意義）；其他都回 null
+  // 改這一格要不要整組換掉：Steepener、CMS、Hybrid 改種類時，換成那一種的第一個範例（每一種的數字差很多，留著舊的沒有意義）；其他都回 null
   const switchTo = (k, key, val, now) => (TYPE[k] === key && val !== now[key] ? PRESETS[k].find((x) => x.v[key] === val).v : null);
 
   // ---------- 畫面的條件 → 算法要的參數（比例）
@@ -3140,6 +3202,13 @@ const SPEduCore = (function (P) {
     if (isRa(k)) {
       const call = v.raCall === 'yes', [long, short] = v.raPair.split('-').map(Number), spr = { long, short, lo: v.raMin / 100, hi: null }, one = { long: +v.raRef, short: null, lo: v.raLo / 100, hi: v.raHi / 100 };
       return { years: v.raYears, tenor: 12 * v.raYears, fixY: v.raFixY, fixC: v.raFixY ? v.raFixC / 100 : 0, type: v.raType, cpn: v.raCpn / 100, obs: v.raType === 'spr' ? [spr] : v.raType === 'one' ? [one] : [spr, one], call, nc: call ? v.raNc : null };
+    }
+    // Hybrid：type 是 'day'（最高票息 × 天數，obs 是利率那個條件）或 'mul'（倍數 × 利差、上限）；idx、bar 是期初的比例，到期 100% 時 bar 是 null；其他跟 CMS 一樣（③ 的情境、⑤ 的設定不在這裡）
+    if (isHy(k)) {
+      const call = v.hyCall === 'yes', [long, short] = v.hyPair.split('-').map(Number), mul = v.hyType === 'mul';
+      const obs = v.hyType === 'one' ? { long: +v.hyRef, short: null, lo: v.hyLo / 100, hi: v.hyHi / 100 } : { long, short, lo: v.hyMin / 100, hi: null };
+      return Object.assign({ years: v.hyYears, tenor: 12 * v.hyYears, fixY: v.hyFixY, fixC: v.hyFixY ? v.hyFixC / 100 : 0, type: mul ? 'mul' : 'day' }, mul ? { mult: v.hyMult, cap: v.hyCap / 100, long, short } : { cpn: v.hyCpn / 100, obs },
+        { idx: v.hyIdx / 100, bar: v.hyProt === 'bar' ? v.hyBar / 100 : null, call, nc: call ? v.hyNc : null });
     }
     if (isDp(k)) return { prot: v.prot / 100, bar: v.dpBar / 100, coupon: v.dpCpn, low: v.dpLow, tenor: v.tenor, strike: 1 };   // strike 只是讓共用的畫圖程式有值（跟鯊魚鰭一樣）
     if (isTw(k)) return { tenor: v.tenor, obsMonths: obsMonths(k, v), ko: v.ko / 100, coupon: v.twCpn, couponFlat: v.twCpnType === 'flat', strike: v.strike / 100, ki: v.twKi / 100,
@@ -3669,6 +3738,37 @@ const SPEduCore = (function (P) {
     raNc: { mean: '發行以後頭幾年，發行機構不能買回；期滿那天就是第一次可以買回，之後每 3 個月（跟著付息日）一次。不可買回期可以比固定期短：那樣固定票息還沒付完，就可能被買回。', fill: '填年數，NC1Y 填 1；至少比天期少 1 年。' },
     raProt: { mean: '到期（或被買回）拿回面額的 100%，要發行機構到時候還得出錢；這是發行機構的無擔保債務，沒有存款保險。提早賣掉拿的是市價：天期長，利率上升、曲線變平或發行機構信用變差時，可能比 100% 低很多。', fill: '固定 100%，不用填。' },
   };
+  // Hybrid：用公開說明書的寫法（指數和利率同一天都要符合、期末界限），自己的話寫；不寫銀行、指數公司的名字
+  GLOSS.HY = {
+    hyYears: { mean: '從發行日起算幾年到期；可買回的，可能在到期前就被發行機構買回。天期越長，指數或利率越可能有一段時間不符合，好幾季沒有利息；中途賣掉的市價也動得越多。', fill: '填年數，例如 7、10、20。' },
+    hyFixY: { mean: '頭幾年的票息固定，跟指數、利率無關，每天看到什麼都一樣拿。詢價單寫成 Y1–Y2、Y3+：前 2 年固定，第 3 年起照天數算；也有一開始就照天數算的，那就沒有固定期。固定期比不可買回期長的，中間可能被買回，固定票息不保證拿滿。',
+      fill: '填年數，沒有固定期填 0。票息看利差的那一種最少 1 年。' },
+    hyFixC: { mean: '固定期每季拿「面額 × 固定票息 ÷ 4」。通常是上手報的數字：其他條件先談好，問固定票息可以給多少。數字很高，但只付頭幾年，不是整張票的報酬，要跟後面照天數算的幾年一起看（第 ④ 段的「平均一年」）。',
+      fill: '填每年的比例；範例按鈕帶的是第 ⑤ 段模型算的。' },
+    hyType: { mean: '每天同時看股價指數和利率，同一天兩個都符合才算 1 天，只符合一個算 0。利率那邊有兩種：長短利差，或一個利率的區間。第三種是票息跟著利差走（倍數 × 利差），每天只看指數：利差要大、指數也要撐住，才拿得多。',
+      fill: '照條款的 Condition 選。改種類時，條件會整組換成那一種的第一個範例。第二個條件是匯率的，這頁沒有做。' },
+    hyCpn: { mean: '一季裡每一天兩個條件都符合時的票息，是最多能拿的，不是會拿到的。實際的票息＝最高票息 × n ÷ N：N 是那一季的總天數，n 是兩個都符合的天數。指數和利率各走各的時候，比只看一個難拿很多。',
+      fill: '詢價單寫 8% x (n/N) 填 8。沒有固定期的，要問上手的就是這個數字。' },
+    hyMult: { mean: '每季開始前看一次利差，先乘倍數，再比上限。利差通常很小，所以倍數很大（看過的公開文件是 28 倍、50 倍）：30 倍時，利差 0.2% 算成 6%。倍數越高，利差只要多一點就碰到上限，少一點就沒有利息。', fill: '例如 30 x (CMS30Y − CMS2Y) 填 30。' },
+    hyCap: { mean: '倍數 × 利差最多算到這裡：利差變大，超過的部分拿不到，等於賣給發行機構。最低 0%：利差是 0 或負的那一季，指數天天符合也沒有利息。碰到上限、指數又天天符合的時候，最容易被買回。', fill: '填每年的比例，例如 Cap 10% 填 10。' },
+    hyPay: { mean: '每季付一次：固定期每次拿「面額 × 固定票息 ÷ 4」，之後拿「面額 × 那一季的票息 ÷ 4」。付息用 30/360，每季都當 90 天；算符合的天數時數的是實際的日曆天，兩個不一樣。', fill: '固定每季，不用填。' },
+    hyIdx: { mean: '指數的收盤在期初的這個比例以上（剛好等於也算），那一天的指數條件才算符合。期初是發行時定的水準，之後不會重設。界限越低，越不容易跌破，換到的票息也越低。看的是指數本身，不含股利。', fill: '條款寫 Index ≥ 70% of Initial Level 填 70。' },
+    hyPair: { mean: '長天期利率減短天期利率，都用 USD CMS（美元的固定天期交換利率，每天公布）。平常長天期比較高，利差是正的；短天期比較高叫曲線倒掛，利差是負的。指數＋長短利差是每天看；票息看利差的那一種，是每季開始前看一次。',
+      fill: '照條款選，例如 CMS30Y − CMS2Y 選 30 年期 − 2 年期。' },
+    hyMin: { mean: '利差在這個數字以上（剛好等於也算），那一天的利率條件才算符合。常見是 0%：曲線沒有倒掛就算。下限越高，算的天數越少，票息就要給得越高。', fill: '條款寫 CMS30Y − CMS2Y ≥ 0% 填 0；可以填負的。' },
+    hyRef: { mean: 'USD CMS 是美元的「固定天期交換利率」（Constant Maturity Swap）：拿浮動利率換固定利率時，市場上約定的固定利率，每天公布，例如 10 年期就是換 10 年的水準。' +
+      '這裡只拿來當參考，不是真的去做交換；跟同天期的美國公債殖利率接近，但不是同一個數字。', fill: '照條款選，例如 USD CMS 10Y 選 10 年期。' },
+    hyLo: { mean: '利率在下限以上、上限以下（剛好等於也算），那一天的利率條件才算符合。常見從 0% 開始：只要利率不是負的就過得了，等於只看上限。區間越窄，算的天數越少，票息就要給得越高。', fill: '例如 0% ≤ 10Y ≤ 5.5%，下限填 0。' },
+    hyHi: { mean: '利率漲過上限的日子不算。利率漲很多時，可能連續好幾季沒有利息，這張票的市價也跟著跌；利率急漲的時候股市也可能跌，兩個條件一起不符合。', fill: '例如 0% ≤ 10Y ≤ 5.5% 填 5.5；要比下限高。' },
+    hyObs: { mean: '每個日曆天都算一天，一季大約 90～92 天。週末、假日沿用前一個營業日的收盤，所以星期五不符合，通常一次少 3 天。付息日前幾個營業日不再看，沿用最後看的那一天。也有只數交易日的條款。', fill: '要看條款表。這頁都用日曆天，一季當 91 天。' },
+    hyCall: { mean: '發行機構可以在約定的日子，用面額的 100% 把整檔買回，之後就不再付票息；投資人不能要求買回。它挑對自己有利的時候：指數高、利率條件也常常符合，票息付得多就買回；兩邊都不好的時候就留著，你拿得少，又抱最久。',
+      fill: '詢價單寫 NC1Y x 3M 選「可買回」。' },
+    hyNc: { mean: '發行以後頭幾年，發行機構不能買回；期滿那天就是第一次可以買回，之後每 3 個月（跟著付息日）一次。不可買回期可以比固定期短：那樣固定票息還沒付完，就可能被買回。', fill: '填年數，NC1Y 填 1；至少比天期少 1 年。' },
+    hyProt: { mean: '100%：到期（或被買回）拿回面額，要發行機構到時候還得出錢，看的是它的信用。看期末指數：不保本，指數跌破期末界限就照跌幅虧，換來比較高的票息；在台灣只能賣給專業投資人。兩種提早賣掉都是拿市價，可能比 100% 低很多。',
+      fill: '到期寫 100% 的選第一個，有 Final Barrier 的選第二個。' },
+    hyBar: { mean: '只看期末那一天的收盤：在期初的這個比例以上，拿回 100%；低於它，就從期初算起，跌多少虧多少，最多虧光。例如界限 70%：期末 70% 拿回 100%，期末 69% 只拿回 69%。中間跌破過、期末漲回來就沒事。常跟指數界限一樣，但不一定。',
+      fill: '條款寫 Final Barrier 70% of Initial Level 填 70。' },
+  };
   function glossaryHTML(k) {
     const rows = FIELDS[k].map((f) => {
       const { zh, en, unit } = DEF[f].name(k), g = GLOSS[k][f];
@@ -3683,7 +3783,7 @@ const SPEduCore = (function (P) {
   const rep = (x, n) => Array.from({ length: Math.max(0, n) }, () => x);
   const below = (p, x) => Math.min(x, p.ko * 100 - 3);   // 觀察日之前停在 KO 下面
   const PATHS = {
-    CF: [], ST: [], CMS: [],                              // 利率類沒有股價的走勢（④ 的利率走勢在 edu_rates.js、edu_steep.js、edu_range.js）
+    CF: [], ST: [], CMS: [], HY: [],                              // 利率類沒有股價的走勢（④ 的利率走勢在 edu_rates.js、edu_steep.js、edu_range.js、edu_hybrid.js）
     SB: [
       { t: '第 1 個觀察日就漲過 KO', f: (T, p) => { const m = p.obsMonths[0], hi = p.ko * 100 + 3; return rep(below(p, 97), m - 1).concat([hi], lin(hi, 112, T - m)); } },
       { t: '前面沒漲回來，後面才漲', f: (T) => (T >= 3 ? [96, 94].concat(lin(94, 104, T - 2)) : [96, 106]) },
@@ -4238,23 +4338,24 @@ const SPEduCore = (function (P) {
     }
     return lines.map(({ y, label, role }) => ({ y, label, role })).sort((a, b) => labelW(b.label) - labelW(a.label));
   }
-  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, isCl, clCallable, isCf, isSt, isRa, isRt, cfCallable, rtS, rtScene, loadCond, switchTo, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sceneFieldsOf, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, savedOk, reofferOf, offFields, koSchedule, params, guarUnused, obsText, fieldHTML, GLOSS, glossaryHTML,
+  return { esc, fcnLike, isBen, isDra, isSf, isTw, isFu, isBf, isSs, isBo, isDp, isAq, isKe, isFq, isFn, isCl, clCallable, isCf, isSt, isRa, isHy, isRt, cfCallable, rtS, rtScene, loadCond, switchTo, kindOf, PRESETS, FIELDS, MC_FIELDS, mcFieldsOf, sceneFieldsOf, offScene, sweepShape, DYNAMIC, DEF, labelText, rangeText, clamp, savedOk, reofferOf, offFields, koSchedule, params, guarUnused, obsText, fieldHTML, GLOSS, glossaryHTML,
     examplePaths, couponDelay, placeLabels, twRefs };
 })(typeof SPPayoff !== 'undefined' ? SPPayoff : require('./payoff.js'));
 
 if (typeof module !== 'undefined') module.exports = SPEduCore;
 </script>
-<script>// 利率連結商品共用的利率模型（教學頁用，組合器沒有用到）。純函式，Node 也能跑（tests/rates.test.mjs、tests/range.test.mjs；獨立對照 tests/rates_ref.py、tests/range_ref.py）。
+<script>// 利率連結商品共用的利率模型（教學頁用，組合器沒有用到）。純函式，Node 也能跑（tests/rates.test.mjs、tests/range.test.mjs、tests/hybrid.test.mjs；獨立對照 tests/rates_ref.py、tests/range_ref.py、tests/hybrid_ref.py）。
 // 這裡的利率、波動、票息都是比例（4.70% 寫 0.047，100bp 寫 0.01），畫面自己換算。
 //
 // 模型：短利 r＝φ(t)＋x＋y，兩個因子互不相關：dx＝−a·x·dt＋σ·dW₁（慢，長短天期一起動）、dy＝−b·y·dt＋η·dW₂（快，主要動短天期）。
 //   今天的曲線：Nelson-Siegel，剛好對到 2、10、30 年交換利率（每年付息）。
-//   σ、η：由「10 年利率一年的波動」和「30 年減 2 年利差一年的波動」換算。a＝0.03；b 是 0.5，Steepener、CMS 用 0.2（o.kb 可以另外指定）。
+//   σ、η：由「10 年利率一年的波動」和「30 年減 2 年利差一年的波動」換算。a＝0.03；b 是 0.5，Steepener、CMS、Hybrid 用 0.2（o.kb 可以另外指定）。
 //   定價：每季一步，在 (x, y) 的格子上從到期往回推（用下一個付息日的遠期測度，沒有抽樣誤差）；買回權＝每個可買回日付完息後，剩下的價值高過 100% 就買回。
-// 商品：上下限浮動 Cap Floor（cf 開頭）、Steepener（st 開頭：頭幾年固定，之後看長短利差或反向浮動）、CMS 區間計息（ra 開頭：頭幾年固定，之後每天看一次，符合條件的天數比例 × 最高票息）。
+// 商品：上下限浮動 Cap Floor（cf 開頭）、Steepener（st 開頭：頭幾年固定，之後看長短利差或反向浮動）、CMS 區間計息（ra 開頭：頭幾年固定，之後每天看一次，符合條件的天數比例 × 最高票息）、
+//   股價指數加利率 Hybrid（hy 開頭：跟 CMS 一樣，但是還要指數也符合；到期可以改成看期末指數）。
 const SPRates = (function () {
   'use strict';
-  const VERSION = '0.3';               // 0.2 加 Steepener（長短利差、反向浮動），0.3 加 CMS 區間計息；前面商品的數字不變
+  const VERSION = '0.4';               // 0.2 加 Steepener（長短利差、反向浮動），0.3 加 CMS 區間計息，0.4 加 Hybrid（指數加利率）；前面商品的數字不變
   const KA = 0.03, KB = 0.5;           // 兩個因子每年往回拉的速度
   const KB_SPREAD = 0.2;               // 看長短利差的商品：第二個因子拉回得慢一點，十年後利差的分布才夠寬（0.5 會把利差變大當成很快就回去）
   const TAU = 3;                       // Nelson-Siegel 的形狀（年）
@@ -4330,11 +4431,14 @@ const SPRates = (function () {
   function grid(m, years) {
     const sd = (k, t) => Math.sqrt((1 - Math.exp(-2 * k * t)) / (2 * k));
     const axis = (n, k, s) => { const w = WIDE * s * sd(k, years); return Float64Array.from({ length: n }, (_, i) => w * (2 * i / (n - 1) - 1)); };
-    const nx = Math.max(NX, 2 * Math.ceil(WIDE * sd(KA, years) / sd(KA, DT) / 1.05) + 1), ny = NY, size = nx * ny;
-    const x = axis(nx, KA, m.sig), y = axis(ny, m.kb, m.eta), S = new Map();
+    const nx = Math.max(NX, 2 * Math.ceil(WIDE * sd(KA, years) / sd(KA, DT) / 1.05) + 1), ny = NY;
+    const x = axis(nx, KA, m.sig), y = axis(ny, m.kb, m.eta);
+    return Object.assign(sheet(m, x, y), { n: Math.round(years / DT), F: [kernel(x, KA, m.sig, true), kernel(y, m.kb, m.eta, true)], Q: [kernel(x, KA, m.sig, false), kernel(y, m.kb, m.eta, false)] });
+  }
+  function sheet(m, x, y) {            // 兩個因子的平面：每一格的折現因子、交換利率
+    const nx = x.length, ny = y.length, size = nx * ny, S = new Map();
     const ex = (T) => ({ x: x.map((z) => Math.exp(-load(KA, T) * z)), y: y.map((z) => Math.exp(-load(m.kb, T) * z)) }), E = [ex(DT)];   // E[0]＝一季、E[n]＝n 年
-    const g = { m, n: Math.round(years / DT), nx, ny, x, y, at: (i, j) => i * ny + j, mid: (nx >> 1) * ny + (ny >> 1),
-      F: [kernel(x, KA, m.sig, true), kernel(y, m.kb, m.eta, true)], Q: [kernel(x, KA, m.sig, false), kernel(y, m.kb, m.eta, false)],
+    return { m, nx, ny, x, y, at: (i, j) => i * ny + j, mid: (nx >> 1) * ny + (ny >> 1),
       each(f) { const v = new Float64Array(size); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) v[i * ny + j] = f(x[i], y[j]); return v; },
       row(v) { return Float64Array.from({ length: nx }, (_, i) => v[i * ny + (ny >> 1)]); },   // y＝0 那一排（只有長短天期一起動）
       disc(i) {                        // 第 i 季初的一季折現因子
@@ -4345,7 +4449,6 @@ const SPRates = (function () {
         for (let k = 1; k <= n; k++) { const e = E[k] || (E[k] = ex(k)), A = Math.exp(m.logA(t, t + k)); for (let p = 0; p < nx; p++) { const c = A * e.x[p]; for (let q = 0; q < ny; q++) a[p * ny + q] += v[p * ny + q] = c * e.y[q]; } }
         for (let k = 0; k < size; k++) v[k] = (1 - v[k]) / a[k];
         S.set(key, v); return v; } };
-    return g;
   }
   function back(g, W) {                // 期望值往回一季：先 y 再 x
     const [X, Y] = g.F, { nx, ny } = g, t = new Float64Array(nx * ny), v = new Float64Array(nx * ny);
@@ -4504,18 +4607,17 @@ const SPRates = (function () {
   const stFlows = (o, path, calledAt) => { const t = stTerms(o); return flows(t, (S, i) => (i <= 4 * t.fixY ? { rate: t.fixC, which: 'fix' } : stRate(t, S)), path, calledAt); };
   // 長天期利率停在今天的水準、利差是 S（只有短天期動）時會不會被買回：y 的每一格各找出長天期利率不變的 x（牛頓法），做成「利差 → 剩下的價值」的對照表再內插；比格子還遠的用最邊邊那一格
   function callSpreadAt(g, W, t) {
-    const m = g.m, L0 = m.par(t.long), h = g.x[1] - g.x[0], T = {};
-    const make = (i) => {
-      const a = [], S = [], V = []; for (let k = 1; k <= t.long; k++) a.push([Math.exp(m.logA(i * DT, i * DT + k)), load(KA, k), load(m.kb, k)]);
-      for (let q = g.ny - 1; q >= 0; q--) {            // y 由大到小：短天期利率由高到低，利差由小到大
-        const two = (x) => { let s = 0, p = 1, sh = 0; for (let k = 0; k < t.long; k++) { p = a[k][0] * Math.exp(-a[k][1] * x - a[k][2] * g.y[q]); s += p; if (k + 1 === t.short) sh = (1 - p) / s; } return [(1 - p) / s, sh]; };   // 長、短天期利率
-        let x = 0; for (let k = 0; k < 40; k++) { const f = two(x)[0], d = (f - L0) * 1e-6 / (two(x + 1e-6)[0] - f); x -= d; if (!(Math.abs(d) > 1e-12)) break; }
-        const u = (x - g.x[0]) / h, c = Math.min(g.nx - 2, Math.floor(u)), w = u - c; if (!(u >= 0 && u <= g.nx - 1)) continue;
-        S.push(L0 - two(x)[1]); V.push(W[i][g.at(c, q)] * (1 - w) + W[i][g.at(c + 1, q)] * w);
-      }
-      return [S, V];
-    };
+    const T = {}, make = (i) => { const S = [], V = []; for (const { q, u, z } of steady(g, i, t)) { const c = Math.min(g.nx - 2, Math.floor(u)), w = u - c; S.push(z); V.push(W[i][g.at(c, q)] * (1 - w) + W[i][g.at(c + 1, q)] * w); } return [S, V]; };
     return (i, S) => (W[i] ? along(...(T[i] || (T[i] = make(i))), S) > 1 : false);
+  }
+  function steady(g, i, t) {           // 第 i 季末、長天期利率停在今天水準的那一條線：每一個 y（第 q 格）對應到 x 的第 u 格（有小數）、那裡的利差 z（由小到大）；走出格子的不要
+    const m = g.m, L0 = m.par(t.long), h = g.x[1] - g.x[0], a = [], out = []; for (let k = 1; k <= t.long; k++) a.push([Math.exp(m.logA(i * DT, i * DT + k)), load(KA, k), load(m.kb, k)]);
+    for (let q = g.ny - 1; q >= 0; q--) {              // y 由大到小：短天期利率由高到低，利差由小到大
+      const two = (x) => { let s = 0, p = 1, sh = 0; for (let k = 0; k < t.long; k++) { p = a[k][0] * Math.exp(-a[k][1] * x - a[k][2] * g.y[q]); s += p; if (k + 1 === t.short) sh = (1 - p) / s; } return [(1 - p) / s, sh]; };   // 長、短天期利率
+      let x = 0; for (let k = 0; k < 40; k++) { const f = two(x)[0], d = (f - L0) * 1e-6 / (two(x + 1e-6)[0] - f); x -= d; if (!(Math.abs(d) > 1e-12)) break; }
+      const u = (x - g.x[0]) / h; if (u >= 0 && u <= g.nx - 1) out.push({ q, u, z: L0 - two(x)[1] });
+    }
+    return out;
   }
   // 模型。o：曲線、vol、volS、s、reoffer（跟 cfModel 一樣）＋ stTerms 的條件；want 只挑要的（value 一定有）
   //   value 票值；parts 四塊：本金、前幾年的固定票息、之後的浮動票息、買回權（value＝principal＋fixed＋float−call）；
@@ -4555,20 +4657,20 @@ const SPRates = (function () {
   // ---------- 區間計息（首頁表格的 CMS）：頭 fixY 年固定票息 fixC（可以沒有），之後每天看一次，符合條件的天數 n ÷ 總天數 N × 最高票息 cpn
   //   obs：一個或兩個條件 { long, short, lo, hi }：看的數是長天期 − 短天期利率（short 是 null 就是只看一個利率），lo ≤ 它 ≤ hi 才算（null＝那一邊沒有界限）；兩個條件要同一天都符合
   function raTerms(o) {
-    const t = span(o), refs = (x) => REFS.includes(x);
+    const t = span(o);
     if (!(Number.isInteger(o.fixY) && o.fixY >= 0 && o.fixY < o.years)) err('固定期要是 0 年以上、比天期短的整數');
     if (o.fixY > 0 && !(ok(o.fixC) && o.fixC >= 0)) err('固定票息要是 0 以上的數字');
     if (!(ok(o.cpn) && o.cpn > 0)) err('最高票息要大於 0');
     if (!(Array.isArray(o.obs) && (o.obs.length === 1 || o.obs.length === 2))) err('條件要有一個或兩個');
-    const obs = o.obs.map((q) => {
-      const c = { long: q.long, short: q.short == null ? null : q.short, lo: q.lo == null ? null : q.lo, hi: q.hi == null ? null : q.hi };
-      if (!refs(c.long) || (c.short !== null && !refs(c.short))) err(`利率只有 ${REFS.join('、')} 年期`);
-      if (c.short !== null && c.long <= c.short) err('長天期要比短天期長');
-      if ((c.lo === null && c.hi === null) || [c.lo, c.hi].some((x) => x !== null && !ok(x))) err('條件至少要有一個界限，而且要是數字');
-      if (c.lo !== null && c.hi !== null && c.lo > c.hi) err('區間下限不能比上限高');
-      return c;
-    });
-    return Object.assign(t, { fixY: o.fixY, fixC: o.fixY ? o.fixC : 0, cpn: o.cpn, obs });
+    return Object.assign(t, { fixY: o.fixY, fixC: o.fixY ? o.fixC : 0, cpn: o.cpn, obs: o.obs.map(obsOf) });
+  }
+  function obsOf(q) {                  // 一個利率條件：補齊沒填的、檢查
+    const c = { long: q.long, short: q.short == null ? null : q.short, lo: q.lo == null ? null : q.lo, hi: q.hi == null ? null : q.hi }, refs = (x) => REFS.includes(x);
+    if (!refs(c.long) || (c.short !== null && !refs(c.short))) err(`利率只有 ${REFS.join('、')} 年期`);
+    if (c.short !== null && c.long <= c.short) err('長天期要比短天期長');
+    if ((c.lo === null && c.hi === null) || [c.lo, c.hi].some((x) => x !== null && !ok(x))) err('條件至少要有一個界限，而且要是數字');
+    if (c.lo !== null && c.hi !== null && c.lo > c.hi) err('區間下限不能比上限高');
+    return c;
   }
   const raRate = (o, share) => o.cpn * share;      // 這一季符合條件的比例（n ÷ N）→ 年票息
   const inside = (c, x) => (c.lo === null || x >= c.lo - 1e-12) && (c.hi === null || x <= c.hi + 1e-12);
@@ -4695,7 +4797,215 @@ const SPRates = (function () {
     return r;
   }
 
-  return { VERSION, DT, REFS, MAX_YEARS, curve, model, grid, run, solve, fixedNote, cfTerms, cfRate, cfFlows, cfModel, stTerms, stRate, stFlows, stModel, raTerms, raRate, raDay, raSpan, raShare, raFlows, raModel, norm2 };
+  // ---------- 股價指數加利率的區間計息（首頁表格的 Hybrid）：頭 fixY 年固定票息 fixC（可以沒有），之後每季的票息＝水準 × 符合條件的天數 n ÷ 總天數 N；到期還 100%，或看期末指數
+  //   type 'day'：水準固定是最高票息 cpn；一天要算，指數 ≥ 期初的 idx 倍、利率條件 obs（跟 ra 的一個條件一樣）要同一天都符合
+  //   type 'mul'（Hybrid Steepener）：水準＝倍數 mult ×（long − short 年期利率），每季開始前看一次，最低 0、最高 cap；一天要算只看指數
+  //   bar：期末界限（期初的倍數；null＝到期還 100%）。期末指數低於它，拿回 期末 ÷ 期初。idx、obs 給 null＝拿掉那個條件（只給比較的表用）
+  function hyTerms(o) {
+    const t = span(o), mul = o.type === 'mul', own = (x) => (x == null ? null : x), idx = own(o.idx), bar = own(o.bar), part = (x) => x === null || (ok(x) && x > 0 && x <= 1);
+    if (!mul && o.type !== 'day') err('種類要是最高票息固定（day）或看長短利差（mul）');
+    if (!(Number.isInteger(o.fixY) && o.fixY >= (mul ? 1 : 0) && o.fixY < o.years)) err(`固定期要是 ${mul ? 1 : 0} 年以上、比天期短的整數`);
+    if (o.fixY > 0 && !(ok(o.fixC) && o.fixC >= 0)) err('固定票息要是 0 以上的數字');
+    if (!part(idx)) err('指數界限要在期初的 0～100% 之間'); if (!part(bar)) err('期末界限要在期初的 0～100% 之間');
+    Object.assign(t, { fixY: o.fixY, fixC: o.fixY ? o.fixC : 0, type: o.type, idx, bar });
+    if (!mul) { if (!(ok(o.cpn) && o.cpn > 0)) err('最高票息要大於 0'); return Object.assign(t, { cpn: o.cpn, obs: o.obs == null ? null : obsOf(o.obs) }); }
+    if (!(ok(o.mult) && o.mult > 0)) err('倍數要大於 0'); if (!(ok(o.cap) && o.cap > 0)) err('票息上限要大於 0');
+    if (!(REFS.includes(o.long) && REFS.includes(o.short))) err(`長短天期利率只有 ${REFS.join('、')} 年期`); if (o.long <= o.short) err('長天期要比短天期長');
+    return Object.assign(t, { mult: o.mult, cap: o.cap, long: o.long, short: o.short });
+  }
+  const hyLevel = (o, S) => { if (o.type !== 'mul') return { rate: o.cpn, which: 'flat' }; const z = o.mult * S; return z <= 1e-12 ? { rate: 0, which: 'zero' } : z >= o.cap - 1e-12 ? { rate: o.cap, which: 'cap' } : { rate: z, which: 'mid' }; };   // 天天都算時的年票息；S＝利差（只有 mul 用到）
+  const hyRate = (o, share, S) => hyLevel(o, S).rate * share;                     // 這一季的年票息
+  const FREE = { lo: null, hi: null }, hyConds = (o) => [{ lo: o.idx == null ? null : o.idx, hi: null }].concat(o.type === 'mul' ? [] : [o.obs || FREE]);
+  function hyDay(o, x) { const hit = hyConds(o).map((c, k) => inside(c, x[k])), all = hit.every(Boolean); return { ok: hit, in: all, rate: all ? hyLevel(o, x[1]).rate : 0 }; }   // x＝[那天的指數 ÷ 期初, 那天的利率或利差（mul 是季初看的利差）]
+  const hyEnd = (o, x) => (o.bar == null || x >= o.bar - 1e-12 ? 1 : x);          // 到期拿回多少本金；x＝期末 ÷ 期初
+  const hySpan = (o, a, b) => { const g = raSpan({ obs: hyConds(o) }, a, b); return g && g[1] - g[0] > 1e-12 ? g : null; };   // 一季裡從 a 走直線到 b，從哪裡到哪裡算（0～1，沒有就 null）
+  // 一段走勢：path[i]＝第 i 季末的 [指數 ÷ 期初, 利率或利差]，path[0] 是今天。principal 拿回的本金、all 利息加本金的損益、allAvg 平均一年
+  function hyFlows(o, path, calledAt) {
+    const t = hyTerms(o), n = 4 * t.years; if (!Array.isArray(path) || path.length < n + 1 || !path.every((x) => Array.isArray(x) && x.length === 2 && x.every(ok))) err(`走勢要有 ${n + 1} 點，每一點是指數和利率兩個數`);
+    const r = total(t, (i) => {
+      if (i <= 4 * t.fixY) return { share: null, rate: t.fixC, which: 'fix' };
+      const g = hySpan(t, path[i - 1], path[i]), share = g ? g[1] - g[0] : 0, S = path[i - 1][1], L = hyLevel(t, S); return { S, share, rate: L.rate * share, which: L.which === 'zero' ? 'zero' : share <= 0 ? 'none' : share >= 1 ? 'all' : 'some' };
+    }, calledAt);
+    r.principal = r.called ? 1 : hyEnd(t, path[r.end][0]); r.all = r.interest + r.principal - 1; r.allAvg = r.all / (r.end * DT); return r;
+  }
+
+  // 三個方向的格子：利率兩個因子 × 指數的布朗運動 w（跟利率互不相關）。索引 k＝（x 第 i 格 × ny ＋ y 第 j 格）× nw ＋ w 第 l 格
+  //   格距＝一季標準差的 √3 倍，下一季只到最近的三格，平均和變異數都準（三個方向都用密的格子會太慢）
+  const HY_WIDE = 4.5;                 // 左右各 4.5 個標準差
+  function tri(z, mu, sd) {            // 每一格下一季的平均是 mu(z)、標準差 sd：最近那格 c，和左、中、右的機率 p
+    const n = z.length, h = z[1] - z[0], c = new Int32Array(n), p = new Float64Array(3 * n), v = sd * sd / (h * h);
+    for (let i = 0; i < n; i++) { const u = (mu(z[i]) - z[0]) / h, k = c[i] = Math.min(n - 2, Math.max(1, Math.round(u))), a = u - k; p[3 * i] = (v + a * a - a) / 2; p[3 * i + 1] = 1 - v - a * a; p[3 * i + 2] = (v + a * a + a) / 2; }
+    return { c, p };
+  }
+  function cube(m, years) {
+    const sd = (k, t) => Math.sqrt((1 - Math.exp(-2 * k * t)) / (2 * k)), axis = (all, one) => { const h = Math.sqrt(3) * one, c = Math.ceil(HY_WIDE * all / h); return Float64Array.from({ length: 2 * c + 1 }, (_, i) => (i - c) * h); };
+    const x = axis(m.sig * sd(KA, years), m.sig * sd(KA, DT)), y = axis(m.eta * sd(m.kb, years), m.eta * sd(m.kb, DT)), w = axis(Math.sqrt(years), Math.sqrt(DT));
+    const step = (z, k, s, on) => tri(z, (a) => a * Math.exp(-k * DT) - (on ? s * s / (k * k) * (1 - Math.exp(-k * DT)) - s * s / (2 * k * k) * (1 - Math.exp(-2 * k * DT)) : 0), s * sd(k, DT));   // on＝用下一個付息日的遠期測度（折現用）；不然是風險中立測度（算機率用）
+    const g = sheet(m, x, y), nw = w.length, size = g.nx * g.ny * nw;
+    return Object.assign(g, { n: Math.round(years / DT), w, nw, size, mid3: g.mid * nw + (nw >> 1), F: [step(x, KA, m.sig, true), step(y, m.kb, m.eta, true)], Q: [step(x, KA, m.sig, false), step(y, m.kb, m.eta, false)], K: tri(w, (a) => a, Math.sqrt(DT)), tmp: [new Float64Array(size), new Float64Array(size)], look: {}, unit: { key: '', U: [] } });
+  }
+  function back3(g, V, out) {          // 期望值往回一季：w、y、x
+    const { nx, ny, nw, size, K, F: [X, Y], tmp: [a, b] } = g, N = ny * nw;
+    for (let r = 0; r < size; r += nw) for (let l = 0; l < nw; l++) { const k = r + K.c[l], z = 3 * l; a[r + l] = K.p[z] * V[k - 1] + K.p[z + 1] * V[k] + K.p[z + 2] * V[k + 1]; }
+    for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { const A = (p * ny + q) * nw, B = (p * ny + Y.c[q]) * nw, d = Y.p[3 * q], e = Y.p[3 * q + 1], f = Y.p[3 * q + 2]; for (let l = 0; l < nw; l++) b[A + l] = d * a[B - nw + l] + e * a[B + l] + f * a[B + nw + l]; }
+    for (let p = 0; p < nx; p++) { const A = p * N, B = X.c[p] * N, d = X.p[3 * p], e = X.p[3 * p + 1], f = X.p[3 * p + 2]; for (let l = 0; l < N; l++) out[A + l] = d * b[B - N + l] + e * b[B + l] + f * b[B + N + l]; }
+    return out;
+  }
+  function fwd3(g, P, out) {           // 機率往後一季（風險中立測度）
+    const { nx, ny, nw, size, K, Q: [X, Y], tmp: [a, b] } = g, N = ny * nw; a.fill(0); b.fill(0); out.fill(0);
+    for (let r = 0; r < size; r += nw) for (let l = 0; l < nw; l++) { const v = P[r + l], k = r + K.c[l], z = 3 * l; if (v) { a[k - 1] += v * K.p[z]; a[k] += v * K.p[z + 1]; a[k + 1] += v * K.p[z + 2]; } }
+    for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { const A = (p * ny + q) * nw; for (let j = 0; j < 3; j++) { const d = Y.p[3 * q + j], B = (p * ny + Y.c[q] + j - 1) * nw; for (let l = 0; l < nw; l++) b[B + l] += d * a[A + l]; } }
+    for (let p = 0; p < nx; p++) for (let j = 0; j < 3; j++) { const d = X.p[3 * p + j], A = p * N, B = (X.c[p] + j - 1) * N; for (let l = 0; l < N; l++) out[B + l] += d * b[A + l]; }
+    return out;
+  }
+  const STEPS = G6.map(([v, w]) => ({ f: v * v, g: 2 * v * w }));                 // 一季裡看幾個時間點（f 佔一季多少、g 權重），越靠近季初越密
+  // 界限會落在兩格中間，只看格子上那一點會忽大忽小，所以每一格都取附近一整格的平均，再扣掉取平均多出來的那一點（二次、四次的差）。
+  //   第一季例外：今天就站在那一格上，直接算那一點
+  const D2 = 1 / 24, D4 = 3 / 640, dens = (z) => 0.3989422804014327 * Math.exp(-0.5 * z * z), G1 = (z) => z * norm(z) + dens(z), G2 = (z) => ((z * z + 1) * norm(z) + z * dens(z)) / 2;   // G1、G2：常態累積機率的一次、二次積分
+  const line = (f, z0, h, n, flat) => {                                           // 一個方向：f(z) 是那一格的平均
+    if (flat) return Float64Array.from({ length: n }, (_, i) => f(z0 + i * h)); const v = Array.from({ length: n + 4 }, (_, i) => f(z0 + (i - 2) * h));
+    return Float64Array.from({ length: n }, (_, i) => { const [a, b, c, d, e] = v.slice(i, i + 5); return c - D2 * (d - 2 * c + b) + D4 * (a - 4 * b + 6 * c - 4 * d + e); });
+  };
+  function trim(g, v) {                // 兩個方向：最邊邊的不扣
+    const { nx, ny } = g, N = nx * ny, d = (u, r) => { const o = new Float64Array(N), x = r === ny; for (let k = 0; k < N; k++) if (x ? k >= ny && k < N - ny : k % ny > 0 && k % ny < ny - 1) o[k] = u[k + r] - 2 * u[k] + u[k - r]; return o; };
+    const X = d(v, ny), Y = d(v, 1), XX = d(X, ny), YY = d(Y, 1), XY = d(X, 1); return v.map((z, k) => z - D2 * (X[k] + Y[k]) + D4 * (XX[k] + YY[k]) + D2 * D2 * XY[k]);
+  }
+  const seen = (g, i, c) => { const a = g.cms(i, c.long); if (c.short === null) return a; const b = g.cms(i, c.short); return a.map((z, k) => z - b[k]); };   // 第 i 季末每一格看到的利率或利差
+  function slopes(g, a) {              // 平面上一個數 a 往兩個方向的斜率、彎度，和一格有多寬（big 變得多的那個方向、small 另一個方向）
+    const { nx, ny, x, y } = g, hx = x[1] - x[0], hy = y[1] - y[0], N = nx * ny, r = { gx: new Float64Array(N), gy: new Float64Array(N), cx: new Float64Array(N), cy: new Float64Array(N), up: new Float64Array(N), big: new Float64Array(N), small: new Float64Array(N) };
+    for (let p = 0, k = 0; p < nx; p++) for (let q = 0; q < ny; q++, k++) {
+      const u = Math.min(nx - 2, Math.max(1, p)) * ny + q, v = p * ny + Math.min(ny - 2, Math.max(1, q));                // 最邊邊的用旁邊那一格的彎度
+      r.gx[k] = (a[p < nx - 1 ? k + ny : k] - a[p > 0 ? k - ny : k]) / (hx * (p > 0 && p < nx - 1 ? 2 : 1)); r.gy[k] = (a[q < ny - 1 ? k + 1 : k] - a[q > 0 ? k - 1 : k]) / (hy * (q > 0 && q < ny - 1 ? 2 : 1));
+      r.cx[k] = (a[u + ny] - 2 * a[u] + a[u - ny]) / (2 * hx * hx); r.cy[k] = (a[v + 1] - 2 * a[v] + a[v - 1]) / (2 * hy * hy); r.up[k] = (r.cx[k] * hx * hx + r.cy[k] * hy * hy) / 12;   // up：這一格的平均比中間那一點高多少
+      const A = Math.abs(r.gx[k]) * hx, B = Math.abs(r.gy[k]) * hy; r.big[k] = Math.max(A, B); r.small[k] = Math.min(A, B);
+    }
+    return r;
+  }
+  // 平均 mu、標準差 s 的常態分布，mu 再往兩邊各散 w ÷ 2：不超過 L 的機率；超過 K 的部分平均多少
+  const under = (L, mu, s, w) => (L === Infinity ? 1 : L === -Infinity ? 0 : w < 0.02 * s ? norm((L - mu) / s) : s / w * (G1((L - mu + w / 2) / s) - G1((L - mu - w / 2) / s)));
+  const above = (K, mu, s, w) => (w < 0.02 * s ? s * G1((mu - K) / s) : s * s / w * (G2((mu - K + w / 2) / s) - G2((mu - K - w / 2) / s)));
+  // 第 i 季的每個時間點，利率條件符合的機率（平面上每一格一個數）。站在季初往後看：平均＝頭尾兩個格子內插＋兩個方向的斜率＋彎的那一點，變動是常態分布
+  function rateLook(g, i, c) {
+    const id = [i, c.long, c.short, c.lo, c.hi].join('/'); if (g.look[id]) return g.look[id];
+    const { m, nx, ny, x, y } = g, a = seen(g, i - 1, c), b = seen(g, i, c), r = slopes(g, a), lo = c.lo === null ? -Infinity : c.lo, hi = c.hi === null ? Infinity : c.hi, wide = i > 1;
+    const move = (k, s, z, u) => { const e = Math.exp(-k * u), sh = s * s / (k * k) * (1 - e) - s * s / (2 * k * k) * (Math.exp(-k * (DT - u)) - Math.exp(-k * (DT + u))); return { d: z.map((v) => v * (e - 1) - sh), v: s * s * (1 - e * e) / (2 * k) }; };   // 過了 u 年，一個因子平均移到哪、變異數多少（季末付款日的遠期測度）
+    return (g.look[id] = STEPS.map(({ f }) => {
+      const X = move(KA, m.sig, x, DT * f), Y = move(m.kb, m.eta, y, DT * f), out = new Float64Array(nx * ny);
+      for (let p = 0, k = 0; p < nx; p++) for (let q = 0; q < ny; q++, k++) {
+        const dx = X.d[p], dy = Y.d[q], mu = a[k] + (b[k] - a[k]) * f + r.gx[k] * dx + r.gy[k] * dy + r.cx[k] * (X.v + dx * dx) + r.cy[k] * (Y.v + dy * dy) + (wide ? r.up[k] : 0);
+        const s = Math.sqrt(r.gx[k] * r.gx[k] * X.v + r.gy[k] * r.gy[k] * Y.v + (wide ? r.small[k] * r.small[k] / 12 : 0)), w = wide ? r.big[k] : 0; out[k] = under(hi, mu, s, w) - under(lo, mu, s, w);
+      }
+      return wide ? trim(g, out) : out;
+    }));
+  }
+  // Hybrid Steepener 第 i 季的票息水準（季初看的利差 × 倍數，0～上限），和利差 ≤ 0 的比例
+  function levelLook(g, i, t) {
+    const a = seen(g, i - 1, t), r = slopes(g, a); if (i === 1) return { rate: a.map((S) => hyLevel(t, S).rate), low: a.map((S) => (S <= 0 ? 1 : 0)) };
+    const f = (make) => trim(g, a.map((S, k) => make(S + r.up[k], Math.max(1e-7, r.small[k] / Math.sqrt(12)), r.big[k]))), K = t.cap / t.mult;
+    return { rate: f((mu, s, w) => t.mult * (above(0, mu, s, w) - above(K, mu, s, w))), low: f((mu, s, w) => under(0, mu, s, w)) };
+  }
+  // 指數：ln（指數 ÷ 期初）＝ mid(t) ＋ 波動率 × w。over(i, 界限)：站在第 i 季初，每個時間點指數在界限以上的機率；end()：站在最後一季初，[拿回本金的期望值, 跌破期末界限的機率, 平均虧多少 × 機率]
+  function indexOf(g, o) {
+    const { w, nw } = g, h = w[1] - w[0], T = g.n * DT, mid = (t) => Math.log(o.x0) - Math.log(g.m.P(t)) - o.dv * t - o.iv * o.iv * t / 2;
+    const last = (mu, sd) => { const d = (Math.log(o.bar) - mu) / sd, e = Math.exp(mu + sd * sd / 2) * norm(d - sd); return [1 - norm(d) + e, norm(d), norm(d) - e]; };
+    return { mid,
+      over(i, b) { return STEPS.map(({ f }) => { const t = (i - 1 + f) * DT, c = (mid(t) - Math.log(b)) / o.iv, sd = Math.sqrt(f * DT); return line((z) => under(z + c, 0, sd, i > 1 ? h : 0), w[0], h, nw, i === 1); }); },
+      end() { if (o.bar === null) return [new Float64Array(nw).fill(1), new Float64Array(nw), new Float64Array(nw)]; const M = 8, sd = o.iv * Math.sqrt(DT); return [0, 1, 2].map((j) => line((z) => { let s = 0; for (let k = 0; k < M; k++) s += last(mid(T) + o.iv * (z + h * ((k + 0.5) / M - 0.5)), sd)[j]; return s / M; }, w[0], h, nw)); },
+      today() { return o.bar === null ? [1, 0, 0] : last(mid(T), o.iv * Math.sqrt(T)); } };      // 從今天直接看到到期（公式）
+  }
+  // 固定期之後每一季的票息（day：最高票息的幾倍；mul：就是年票息）；跟票息高低、到期本金無關，條件一樣就不用重算。mul 另外給天數比例 share、利差 ≤ 0 的比例 low
+  function unitsOf(g, t, ix, id) {
+    if (g.unit.key === id) return g.unit;
+    const { nw } = g, N = g.nx * g.ny, U = g.unit.U, share = [], low = [], one = new Float64Array(N).fill(1); g.unit = { key: id, U, share, low };
+    for (let i = 4 * t.fixY + 1; i <= g.n; i++) {
+      const out = U[i] || (U[i] = new Float64Array(g.size)), A = t.idx === null ? null : ix.over(i, t.idx); out.fill(0);
+      const put = (P, c, a) => { for (let k = 0; k < N; k++) { const z = c * P[k], r = k * nw; if (z) for (let l = 0; l < nw; l++) out[r + l] += a ? z * a[l] : z; } };   // 平面 × 指數，兩邊獨立所以直接相乘
+      if (t.type === 'mul') { const L = levelLook(g, i, t), days = Float64Array.from({ length: nw }, (_, l) => (A ? STEPS.reduce((s, z, j) => s + z.g * A[j][l], 0) : 1)); put(L.rate, 1, days); share[i] = days; low[i] = L.low; }
+      else if (t.obs) { const P = rateLook(g, i, t.obs); STEPS.forEach((s, j) => put(P[j], s.g, A && A[j])); }
+      else if (A) STEPS.forEach((s, j) => put(one, s.g, A[j])); else put(one, 1, null);
+    }
+    return g.unit;
+  }
+  // 第 i 季末、指數是 X、利率或利差是 S 時會不會被買回（W[i]＝那一天剩下的價值，整個格子；pos(i, X)＝指數在 w 的第幾格）。格子比較疏，所以用平滑的內插；比格子還遠的用最邊邊的
+  function callCubeAt(g, W, c, pos) {
+    const { nx, ny, nw } = g, T = {}, C = {};
+    const four = (u, n) => { const z = Math.min(n - 1, Math.max(0, u)), k = Math.min(n - 2, Math.floor(z)), e = z - k, w = [-e * (1 - e) * (1 - e) / 2, (2 - 5 * e * e + 3 * e * e * e) / 2, e * (1 + 4 * e - 3 * e * e) / 2, -e * e * (1 - e) / 2]; return w.map((v, j) => [Math.min(n - 1, Math.max(0, k + j - 1)), v]); };   // 前後四格的權重
+    const smooth = (z, V, S) => {      // 照順序的點（z 由小到大）連成平滑的線，不會多出轉彎
+      const n = z.length; if (S <= z[0]) return V[0]; if (S >= z[n - 1]) return V[n - 1]; let k = 0; while (z[k + 1] < S) k++;
+      const d = (j) => (V[j + 1] - V[j]) / (z[j + 1] - z[j]), at = (j) => { if (j === 0 || j === n - 1) return d(Math.min(j, n - 2)); const p = d(j - 1), q = d(j); return p * q <= 0 ? 0 : 2 * p * q / (p + q); };
+      const h = z[k + 1] - z[k], u = (S - z[k]) / h, v = 1 - u; return V[k] * v * v * (1 + 2 * u) + V[k + 1] * u * u * (3 - 2 * u) + h * (at(k) * u * v * v - at(k + 1) * u * u * v);
+    };
+    const line = (i) => (!c ? [{ q: ny >> 1, u: nx >> 1, z: 0 }] : c.short === null ? Array.from(g.row(g.cms(i, c.long)), (z, p) => ({ q: ny >> 1, u: p, z })) : steady(g, i, c)).map(({ q, u, z }) => ({ z, x: four(u, nx).map(([p, v]) => [(p * ny + q) * nw, v]) }));   // 看一個利率：長短天期一起動（y＝0）
+    return (i, [X, S]) => {
+      if (!W[i]) return false; const L = T[i] || (T[i] = line(i)), id = `${i}/${X}`;
+      const V = C[id] || (C[id] = L.map(({ x }) => { let s = 0; for (const [l, b] of four(pos(i, X), nw)) for (const [r, a] of x) s += a * b * W[i][r + l]; return s; }));
+      return (V.length > 1 ? smooth(L.map((a) => a.z), V, S) : V[0]) > 1;
+    };
+  }
+  // 模型。o：曲線、vol、volS、s、reoffer（跟 cfModel 一樣）、iv 指數波動率、dv 指數股利率（沒給就是 0）、x0 今天的指數 ÷ 期初（沒給就是 1）＋ hyTerms 的條件；want 只挑要的（value 一定有）
+  //   指數照今天的曲線減股利率往前走，波動率固定，跟利率互不相關。keep（選填，一個空物件）：曲線、波動、天期一樣的幾次計算共用利率那一半，比較快，答案一樣
+  //   value 票值；parts 五塊：本金、期末界限值多少（投資人賣出的保護）、前幾年的固定票息、之後照天數算的票息、買回權（value＝principal−put＋fixed＋range−call）；s0 今天的 [指數 ÷ 期初, 利率或利差]；
+  //   fair、fairWhy、callProb、callBy、avgCpn、life、late 跟 raModel 一樣（late.share 天數比例；mul 多一個 late.low：利差 ≤ 0、天天都算也是 0 的季佔多少）；loss { prob 走到到期而且跌破期末界限的機率, avg 那時候平均虧多少 }；
+  //   callAt(i, [指數 ÷ 期初, 利率或利差])：第 i 季末會不會被買回（看一個利率＝長短天期一起動；看利差＝長天期停在今天的水準、只有短天期動）
+  function hyModel(o, keep) {
+    const t = hyTerms(o), s = spreadOf(o), target = o.reoffer == null ? 0.99 : o.reoffer, want = o.want || ['parts', 'fair', 'stats'], mul = t.type === 'mul', cond = mul ? { long: t.long, short: t.short } : t.obs;
+    const dv = o.dv == null ? 0 : o.dv, x0 = o.x0 == null ? 1 : o.x0, kb = o.kb == null ? KB_SPREAD : o.kb;
+    if (!(ok(o.iv) && o.iv > 0 && o.iv <= 2)) err('指數波動率要大於 0（最多 200%）'); if (!(ok(dv) && dv >= 0)) err('指數股利率要是 0 以上的數字'); if (!(ok(x0) && x0 > 0)) err('今天的指數要大於 0');
+    const id = [o.s2, o.s10, o.s30, o.vol, o.volS, kb, t.years].join('/'), g = (keep && keep[id]) || cube(model(Object.assign({}, o, { kb })), t.years), m = g.m, { nx, ny, nw, size } = g; if (keep) keep[id] = g;
+    const F = 4 * t.fixY, can = t.nc === null ? null : (i) => i >= 4 * t.nc, ix = indexOf(g, { iv: o.iv, dv, x0, bar: t.bar }), fin = ix.end(), sp = Math.exp(-s * DT);
+    const un = unitsOf(g, t, ix, JSON.stringify([t.type, F, t.idx, t.obs, t.mult, t.cap, t.long, t.short, o.iv, dv, x0])), top = mul ? 1 : t.cpn;
+    // 從到期往回推。fc 固定票息、c 最高票息（mul 是 1）；hit、full 記下每個可買回日哪幾格被買回、買回前的價值；stop、from 跟 run 一樣
+    const val = (fc, c, call, more) => {
+      const q = more || {}; let V = q.from ? q.from.V.slice() : new Float64Array(size), E = new Float64Array(size);
+      for (let i = q.from ? q.from.i : g.n; i > (q.stop || 0); i--) {
+        if (i === g.n) for (let k = 0; k < size; k++) E[k] = fin[0][k % nw];
+        else {
+          if (call && can && can(i)) { if (q.full) q.full[i] = V.slice(); const h = q.hit ? (q.hit[i] = new Uint8Array(size)) : null; for (let k = 0; k < size; k++) if (V[k] > 1) { V[k] = 1; if (h) h[k] = 1; } }
+          back3(g, V, E);
+        }
+        const D = g.disc(i - 1), U = i > F ? un.U[i] : null;
+        for (let j = 0, k = 0; j < nx * ny; j++) { const d = D[j] * sp; for (let l = 0; l < nw; l++, k++) E[k] = d * (E[k] + DT * (U ? c * U[k] : fc)); }
+        [V, E] = [E, V];
+      }
+      return q.stop ? V : V[g.mid3];
+    };
+    const df = (i) => m.P(i * DT) * Math.exp(-s * i * DT), stats = want.includes('stats'), ask = want.includes('callAt'), hit = [], full = []; let ann = 0; for (let i = 1; i <= F; i++) ann += df(i) * DT;
+    const r = { value: val(t.fixC, top, true, { hit: stats ? hit : null, full: ask ? full : null }), volS: m.volS, s0: [x0, cond ? m.par(cond.long) - (cond.short === null ? 0 : m.par(cond.short)) : null] };
+    if (stats) {
+      // 每一格的數字先夾在 0～最高之間：取附近平均時（trim）界限旁邊會多扣一點，平常兩邊互相抵銷；但被買回的都在界限的同一邊時，另一邊就沒得抵，會算出 101%、負的平均
+      const cut = (x, hi) => (x < 0 ? 0 : x > hi ? hi : x), most = mul ? t.cap : 1;
+      let p = new Float64Array(size), z = new Float64Array(size), live = 0, all = 0, l2 = 0, t2 = 0, d2 = 0, w2 = 0, bad = 0, hurt = 0; p[g.mid3] = 1; r.callBy = new Array(t.years).fill(0);
+      for (let i = 1; i <= g.n; i++) {
+        let a = 0; for (let k = 0; k < size; k++) a += p[k]; live += a;
+        if (i <= F) all += a * t.fixC;
+        else {
+          const U = un.U[i]; let c = 0; for (let k = 0; k < size; k++) c += p[k] * cut(U[k], most); all += c * top; t2 += c * top; l2 += a;
+          if (mul) { const S = un.share[i], L = un.low[i]; for (let j = 0, k = 0; j < nx * ny; j++) for (let l = 0; l < nw; l++, k++) { d2 += p[k] * cut(S[l], 1); w2 += p[k] * cut(L[j], 1); } } else d2 += c;
+        }
+        if (i === g.n) for (let k = 0; k < size; k++) { bad += p[k] * fin[1][k % nw]; hurt += p[k] * fin[2][k % nw]; }
+        fwd3(g, p, z); [p, z] = [z, p];
+        if (hit[i]) { const h = hit[i]; let c = 0; for (let k = 0; k < size; k++) if (h[k]) { c += p[k]; p[k] = 0; } r.callBy[Math.ceil(i * DT) - 1] += c; }
+      }
+      Object.assign(r, { callProb: r.callBy.reduce((a, b) => a + b, 0), avgCpn: all / live, life: live * DT, late: l2 > 1e-9 ? { avg: t2 / l2, life: l2 * DT, share: d2 / l2 } : { avg: null, life: 0, share: null }, loss: { prob: t.bar === null ? 0 : bad, avg: t.bar === null || !(bad > 1e-12) ? 0 : hurt / bad } });
+      if (mul) r.late.low = l2 > 1e-9 ? w2 / l2 : null;
+    }
+    if (ask) r.callAt = callCubeAt(g, full, cond, (i, X) => ((Math.log(X) - ix.mid(i * DT)) / o.iv - g.w[0]) / (g.w[1] - g.w[0]));
+    const principal = df(g.n), put = principal * (1 - ix.today()[0]), fixed = t.fixC * ann;
+    if (want.includes('parts')) { const c = can ? val(t.fixC, top, false) : r.value; r.parts = { principal, put, fixed, range: c - principal + put - fixed, call: c - r.value }; }
+    if (want.includes('fair')) {
+      r.fairWhy = null;
+      if (F && (!can || 4 * t.nc >= F)) r.fair = t.fixC + (target - r.value) / ann;                  // 固定期內不會被買回：票值跟固定票息成正比，一次算出來
+      else if (!F && !can) r.fair = t.cpn * (target - principal + put) / (r.value - principal + put);  // 沒有固定期、不可買回：票值跟最高票息成正比
+      else {
+        const from = F ? { i: F, V: val(0, top, true, { stop: F }) } : null, f = F ? (c) => val(c, top, true, { from }) - target : (c) => val(0, c, true) - target;   // 固定期之後的那一段跟固定票息無關，只算一次
+        if (f(0) > 0) r.fair = -1; else { let lo = 0, hi = 0.05; while (hi < 1 && f(hi) < 0) { lo = hi; hi *= 2; } r.fair = f(hi) < 0 ? Infinity : solve(f, lo, hi, 2e-7); }
+      }
+      if (r.fair < 0) { r.fair = null; r.fairWhy = 'over'; } else if (!(r.fair <= 1)) { r.fair = null; r.fairWhy = 'short'; }
+    }
+    return r;
+  }
+
+  return { VERSION, DT, REFS, MAX_YEARS, curve, model, grid, run, solve, fixedNote, cfTerms, cfRate, cfFlows, cfModel, stTerms, stRate, stFlows, stModel, raTerms, raRate, raDay, raSpan, raShare, raFlows, raModel, hyTerms, hyLevel, hyRate, hyDay, hyEnd, hySpan, hyFlows, hyModel, norm2 };
 })();
 if (typeof module !== 'undefined') module.exports = SPRates;
 </script>
@@ -4792,6 +5102,45 @@ const SPEduRates = (function (R, E, C) {
     return o;
   }
   const axisPct = (y) => `${String(r2(y)).replace('-', '−')}%`;
+  const stepOf = (a, b, list, n) => list.find((x) => Math.ceil(b / x - 1e-9) - Math.floor(a / x + 1e-9) <= n) || list[list.length - 1];   // 刻度一格多大：從 list 裡挑第一個讓 a～b 不超過 n 格的
+  const axisOf = (a, b, m) => { const s = stepOf(a, b, [0.25, 0.5, 1, 2, 5, 10, 20], m), y0 = Math.floor(a / s + 1e-9) * s; return { y0, y1: Math.max(Math.ceil(b / s - 1e-9) * s, y0 + s), yStep: s }; };
+  // 圓點旁的字放哪裡：階梯線的直的那一段也要躲，左右都放不下就放在正上方、偏一點的地方。o 是給 SPChart.payoff 的設定（圖 520 寬）
+  function beside(q, fs, o) {
+    const pw = 506 - o.ml, ph = o.h - 52, X = (x) => o.ml + (x - o.x0) / (o.x1 - o.x0) * pw, Y = (y) => 14 + (o.y1 - y) / (o.y1 - o.y0) * ph, x = X(q.x), y = Y(q.y), w = wide(q.text);
+    const zs = Array.from({ length: 121 }, (_, i) => o.x0 + (o.x1 - o.x0) * i / 120).concat((o.breaks || []).flatMap((b) => [b - 1e-7, b])).filter((z) => z >= o.x0 && z <= o.x1).sort((a, b) => a - b), lines = fs.map((f) => zs.map((z) => [X(z), Y(f(z))]));
+    const mid = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9, 0.15, 0.85], at = [[0, 9, -9], [1, -9, -9], [0, 9, 19], [1, -9, 19]].concat([12, 24, 40, 56, 72, 88, 104, 130, 160, 190, 205, 220, 235].flatMap((d) => [[0, 9, -d], [1, -9, -d], [0, 9, d + 10], [1, -9, d + 10]].concat(mid.flatMap((k) => [[k, 0, -d], [k, 0, d + 10]]))));   // [字的幾成在圓點左邊, 往右, 往下]
+    const c = pick(at.map(([k, dx, dy]) => ({ dx: r2(dx - k * w), dy, box: [x + dx - k * w - 2, y + dy - 12, x + dx + (1 - k) * w + 2, y + dy + 4] })), lines, (o.vlines || []).map((v) => headBox(v, X)), [o.ml + 1, 1, 518, 14 + ph - 1]);
+    return { dx: c.dx, dy: c.dy, anchor: 'start' };
+  }
+  // 一天的平面圖（兩個條件同一天都要符合）：橫軸、縱軸各一個數，有底色的那塊兩個都符合。字一個一個放，後面的躲開前面的：圓點旁的字、縱軸的界限、「算」「不算」
+  // q：{ X（橫軸 { x0, x1, xStep }）, edge（橫軸的下限）, mark（那條線上面的字）, x、y（這一天）, t（縱軸，ticks 的結果）, y0、y1（有底色的那塊的下緣、上緣）, hs（縱軸的界限 [[y, 字]]）, day（{ ok, in }）, color, xLabel, yName（縱軸是什麼，寫在左上角）, xFmt, h }
+  function plane(q) {
+    const { X, t, day, x: s, y: r } = q, H = q.h || 300, mt = 28, z = { x0: q.edge, x1: X.x1, y0: q.y0, y1: q.y1, color: q.color };
+    const pw = 506 - t.ml, ph = H - mt - 38, sx = (x) => t.ml + (x - X.x0) / (X.x1 - X.x0) * pw, sy = (y) => mt + (t.y1 - y) / (t.y1 - t.y0) * ph, vs = heads([{ x: q.edge, label: q.mark }], X.x1, t.ml, X.x0);
+    const across = (y) => [[t.ml, sy(y)], [506, sy(y)]], up = (x) => [[sx(x), mt], [sx(x), mt + ph]], lines = [up(s), up(q.edge), across(r)].concat(q.hs.map(([y]) => across(y))), all = [t.ml + 1, mt + 1, 518, mt + ph], taken = [];   // 下面到橫軸為止，再下去是刻度
+    // maybe：沒有空位就不寫，圖例和圓點旁的字已經講了
+    const put = (text, list, lim, z1 = 1, maybe = false) => { const w = wide(text, z1), [bad, g] = best(list.map(([x, y, a]) => ({ x, y, a, box: [(a === 'end' ? x - w : a === 'middle' ? x - w / 2 : x) - 2, y - 11, (a === 'end' ? x : a === 'middle' ? x + w / 2 : x + w) + 2, y + 4] })), lines, taken, lim); if (maybe && bad) return null; taken.push(g.box); return g; };
+    const spots = [[9, -9], [-9, -9, 'end'], [9, 19], [-9, 19, 'end'], [9, -24], [-9, -24, 'end'], [9, 34], [-9, 34, 'end'], [9, -40], [-9, -40, 'end'], [9, 50], [-9, 50, 'end'], [9, -56], [-9, -56, 'end'], [9, 66], [-9, 66, 'end']].map(([dx, dy, a]) => [sx(s) + dx, sy(r) + dy, a || 'start']);
+    const long = `${day.in ? '兩個都符合' : day.ok.some(Boolean) ? '只符合一個' : '兩個都不符合'} → ${day.in ? '算' : '不算'}`, fit = put(long, spots, all, 1, true), near = fit ? long : day.in ? '算' : '不算', g = fit || put(near, spots, all);   // 寫不下就只寫算不算，原因在圖下面那行
+    const grid = (a, b, u, w) => [0.5, 0.3, 0.7, 0.15, 0.85, 0.05, 0.95].flatMap((i) => [0.5, 0.25, 0.75, 0.1, 0.9, 0.38, 0.62].map((j) => [a + (b - a) * j, u + (w - u) * i + 4, 'middle'])), back = (c) => ({ x: X.x0 + (c.x - t.ml) / pw * (X.x1 - X.x0), y: t.y1 - (c.y - mt) / ph * (t.y1 - t.y0), anchor: c.a }), texts = [];
+    for (const [y, text] of q.hs) { const c = put(text, [0.99, 0.02, 0.8, 0.2, 0.6, 0.4].flatMap((f) => [-4, 12].map((dy) => [t.ml + pw * f, sy(y) + dy, f > 0.5 ? 'end' : 'start'])), all, 0.95); texts.push(Object.assign(back(c), { text, cls: 'tk' })); }
+    const in0 = [Math.max(sx(q.edge), t.ml), sy(q.y1), 506, sy(q.y0)];
+    if (in0[2] - in0[0] > 70 && in0[3] - in0[1] > 20) { const c = put('這塊才算', grid(in0[0], in0[2], in0[1], in0[3]), in0, 1, true); if (c) texts.push(Object.assign(back(c), { text: '這塊才算', color: q.color })); }
+    const left = [t.ml, mt, sx(q.edge), mt + ph]; if (left[2] - left[0] > 60) { const c = put('這邊不算', grid(left[0], left[2], left[1], left[3]), left, 1, true); if (c) texts.push(Object.assign(back(c), { text: '這邊不算', color: RAW })); }
+    return C.area(Object.assign({ x0: X.x0, x1: X.x1, xStep: X.xStep, xLabel: q.xLabel, xFmt: q.xFmt, xFit: true, yFmt: axisPct, h: H, mt, zone: z, vlines: vs, hlines: q.hs.map(([y]) => y), cross: { x: s, y: r }, texts: [{ x: X.x0, y: t.y1, dx: 4 - t.ml, dy: 11 - mt, anchor: 'start', cls: 'tk', text: q.yName }].concat(texts),
+      points: [{ x: s, y: r, text: near, dx: r2(g.x - sx(s)), dy: r2(g.y - sy(r)), anchor: g.a, color: q.color }] }, t));
+  }
+  // 一條走勢切成一段一段：算的日子（主色）、不算的日子（灰色）；被買回以後畫淡的。path[i] 是第 i 季末那幾個數，spans(i) 是第 i 季裡從哪裡到哪裡算（0～1，沒有就 null）；每個數回傳一組線
+  function runsOf(path, spans, end, A) {
+    const n = path.length - 1, segs = [], push = (a, b, on) => { if (b - a < 1e-9) return; const faint = end < n && a >= end - 1e-9, l = segs[segs.length - 1]; if (l && l.on === on && l.faint === faint) l.b = b; else segs.push({ a: l ? l.b : a, b, on, faint }); };
+    for (let i = 1; i <= n; i++) { const s = spans(i); if (!s) { push(i - 1, i, false); continue; } push(i - 1, i - 1 + s[0], false); push(i - 1 + s[0], i - 1 + s[1], true); push(i - 1 + s[1], i, false); }
+    if (segs.length) segs[segs.length - 1].b = n;
+    const at = (t, j) => { const q = Math.min(n - 1, Math.floor(t)); return path[q][j] + (path[q + 1][j] - path[q][j]) * (t - q); };
+    return path[0].map((_, j) => segs.map((g) => { const xs = [g.a]; for (let q = Math.floor(g.a + 1e-9) + 1; q < g.b - 1e-9; q++) xs.push(q); xs.push(g.b); return { pts: xs.map((x) => [x, at(x, j)]), on: g.on, color: g.on ? A : RAW, width: g.on ? 2.8 : 1.8, faint: g.faint }; }));
+  }
+  // 每天看的利率條件（{ long, short（一個利率是 null）, lo, hi（沒有上限是 null）}）怎麼寫：名稱、代號（利差 S、一個利率 R）、條款上的寫法、條件（S ≥ 0%；0% ≤ R ≤ 5.5%）、在裡面、在哪一邊的外面
+  const isRate = (c) => c.short === null, nameOf = (c) => (isRate(c) ? `${c.long} 年期利率` : `${c.long} 年減 ${c.short} 年利差`), symOf = (c) => (isRate(c) ? 'R' : 'S'), cmsOf = (c) => `USD CMS ${c.long}Y${isRate(c) ? '' : ` − ${c.short}Y`}`;
+  const ruleOf = (c) => (c.hi === null ? `${symOf(c)} ≥ ${pct(c.lo)}` : `${pct(c.lo)} ≤ ${symOf(c)} ≤ ${pct(c.hi)}`), zoneOf = (c) => (c.hi === null ? `在 ${pct(c.lo)} 以上` : `在 ${pct(c.lo)}～${pct(c.hi)} 之間`), offOf = (c, x) => (x < c.lo ? `比 ${pct(c.lo)} 低` : `比 ${pct(c.hi)} 高`);
   const table = (cls, head, rows, id) => `<div class="tw"><table class="t${cls ? ` ${cls}` : ''}"${id ? ` id="${id}"` : ''}>${thead(head)}<tbody>${rows}</tbody></table></div>`;
   const thead = (xs) => `<thead><tr>${xs.map((x) => `<th>${x}</th>`).join('')}</tr></thead>`;
   const td = (x, cls) => `<td${cls ? ` class="${cls}"` : ''}>${x}</td>`;
@@ -4806,7 +5155,7 @@ const SPEduRates = (function (R, E, C) {
   }
 
   // ---------- 骨架。會因商品不同的字由 PAGES[k].text(v) 給：intro 開頭一段、hint ① 的說明、cut ③ 的標題、split ③ 的說明、s 黃色線的名稱、range 黃色線可以填多少、
-  // scen／path ④ 的兩個小標、fair ⑤ 的標題、vol ⑤ 的波動怎麼看；標題不是這個寫法的（CMS）另外給：ch ③ 兩張圖的標題、srow ③ 的輸入框、four ④ 的標題、held／walk ④ 的兩個小標
+  // scen／path ④ 的兩個小標、fair ⑤ 的標題、vol ⑤ 的波動怎麼看；標題不是這個寫法的（CMS）另外給：ch ③ 兩張圖的標題、srow ③ 的輸入框、four ④ 的標題、held／walk ④ 的兩個小標；more3 ③ 兩張圖下面、more4 ④ 那張表下面多的格子（Hybrid 不保本時才有東西）
   const PAGES = {};
   function section(k, v, name) {
     const field = (f) => E.fieldHTML(k, f, v[f], v), T = PAGES[k].text(v), ch = T.ch || ['這一季的票息（每年 %）', '拆成浮動票息、下限、上限'];
@@ -4820,12 +5169,12 @@ const SPEduRates = (function (R, E, C) {
 <div class="card rt-p"><h2>② 報酬函數</h2><div class="fx" id="${k}-fx"></div></div>
 <div class="card rt-p"><h2>③ ${T.cut}</h2>
   <p class="hint">${T.split}</p>
-  <div class="charts2"><div><h3>${ch[0]}</h3><div id="${k}-ch1"></div></div><div><h3>${ch[1]}</h3><div id="${k}-ch2"></div></div></div>
+  <div class="charts2"><div><h3>${ch[0]}</h3><div id="${k}-ch1"></div></div><div><h3>${ch[1]}</h3><div id="${k}-ch2"></div></div></div>${T.more3 || ''}
   ${T.srow || `<div class="srow no-print"><label for="${k}-s">${T.s}（黃色線）</label><input class="v num" id="${k}-s" value="${v.s}" inputmode="decimal" data-k="${k}" data-key="s" title="${E.rangeText('s', v, k)}"><span class="hint">%（每年，${T.range}）</span></div>`}
   <div class="tw"><table class="t lt" id="${k}-legs"></table></div>
   <div class="explain" id="${k}-explain"></div></div>
 <div class="card flow rt-p"><h2>④ ${T.four || '利率不同，各拿多少'}</h2>
-  <h3>${T.held || `如果${T.scen}從現在到結束都一樣（每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>
+  <h3>${T.held || `如果${T.scen}從現在到結束都一樣（每張面額 10,000 美元）`}</h3><div class="tw"><table class="t sc" id="${k}-scen"></table></div><p class="hint" id="${k}-scen-note"></p>${T.more4 || ''}
   <h3>${T.walk || `走勢範例（${T.path}，都是每年 %）`}</h3><div class="paths" id="${k}-paths"></div></div>
 <div class="card rt-p"><h2>⑤ ${T.fair}（教學用模型）</h2>
   <div class="grid params">${E.mcFieldsOf(k).map(field).join('')}</div>
@@ -4866,8 +5215,11 @@ const SPEduRates = (function (R, E, C) {
   const cents = (y) => Math.round(y * 1e4), got = (a) => a.filter((r) => r.y != null);
   const dir = (a) => { const y = got(a).map((r) => cents(r.y)), d = y.length ? y[y.length - 1] - y[0] : 0; return !d ? 0 : y.every((q, i) => !i || (q - y[i - 1]) * d >= 0) ? Math.sign(d) : 2; };   // 1 越來越高、-1 越來越低、0 都一樣（或算不出兩個）、2 會轉彎
   const word = (y) => (y ? `${y > 0 ? '漲' : '跌'} ${pts(y / 1e4)}` : '不變');              // y 是幾個 0.01%
+  const trend = (a) => { const y = got(a).map((r) => cents(r.y)), d = y.length ? y[y.length - 1] - y[0] : 0; return Math.abs(d) <= 2 ? 0 : y.every((q, i) => !i || (q - y[i - 1]) * Math.sign(d) >= -2) ? Math.sign(d) : 2; };   // 跟 dir 一樣，差 0.02 個百分點以內當成一樣
+  const gapEnd = (x) => (/[\w%]$/.test(x) ? `${x} ` : x), live = (a) => got(a).filter((r) => r.m.late.share !== null), ends = (a) => { const g = live(a); return g.length > 1 ? [g[0], g[g.length - 1]] : null; };   // 數字、% 後面接中文要空一格；算得出「符合的日子」的第一列和最後一列（r.m 是模型的結果）
 
-  const KIT = { R, E, C, esc, FACE, RAW, BUY, SELL, CALL, pct, p4, pc2, chance, usd, r2, pts, span, uniq, ticks, heads, headBox, spot, words, wide, pick, best, axisPct, table, thead, td, legend, piece, rates, market, today, callDays, endOf, callText, split, mainTable, failed, mini, cents, got, dir, word };
+  const KIT = { R, E, C, esc, FACE, RAW, BUY, SELL, CALL, pct, p4, pc2, chance, usd, r2, pts, span, uniq, ticks, heads, headBox, spot, words, wide, pick, best, axisPct, table, thead, td, legend, piece, rates, market, today, callDays, endOf, callText, split, mainTable, failed, mini, cents, got, dir, word,
+    stepOf, axisOf, beside, plane, runsOf, isRate, nameOf, symOf, cmsOf, ruleOf, zoneOf, offOf, trend, gapEnd, live, ends };
   const add = (k, make) => { PAGES[k] = make(KIT); };
 
   // ---------- Cap Floor：①～④ 共用的小東西
@@ -5323,14 +5675,11 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
 (function (lib) {
   'use strict';
   lib.add('CMS', (kit) => {
-    const { R, E, C, RAW, BUY, SELL, CALL, pct, p4, pc2, chance, usd, r2, pts, span, uniq, ticks, heads, headBox, wide, pick, best, axisPct, thead, td, legend, piece, rates, market, callDays, endOf, callText, split, mainTable, failed, mini, cents, got, word } = kit;
+    const { R, E, C, RAW, CALL, pct, p4, pc2, chance, usd, r2, pts, span, uniq, ticks, heads, stepOf, axisOf, beside, plane, runsOf, axisPct, thead, td, legend, piece, rates, market, callDays, endOf, callText, split, mainTable, failed, mini, cents, got, word, isRate, nameOf, symOf: sym, cmsOf: cms, ruleOf: rule, zoneOf: zone, offOf: off, trend, gapEnd, live, ends } = kit;
     const ND = 91;                                   // 一季當 91 天（實際 90～92 天）
 
     // ---------- ①～④ 共用的小東西
-    const isRate = (c) => c.short === null, two = (p) => p.obs.length === 2, first = (p) => (p.fixY === 1 ? '第 1 年' : `前 ${p.fixY} 年`);
-    const nameOf = (c) => (isRate(c) ? `${c.long} 年期利率` : `${c.long} 年減 ${c.short} 年利差`), sym = (c) => (isRate(c) ? 'R' : 'S'), cms = (c) => `USD CMS ${c.long}Y${isRate(c) ? '' : ` − ${c.short}Y`}`;
-    const rule = (c) => (c.hi === null ? `${sym(c)} ≥ ${pct(c.lo)}` : `${pct(c.lo)} ≤ ${sym(c)} ≤ ${pct(c.hi)}`);                       // S ≥ 0%；0% ≤ R ≤ 5.5%
-    const zone = (c) => (c.hi === null ? `在 ${pct(c.lo)} 以上` : `在 ${pct(c.lo)}～${pct(c.hi)} 之間`), off = (c, x) => (x < c.lo ? `比 ${pct(c.lo)} 低` : `比 ${pct(c.hi)} 高`);
+    const two = (p) => p.obs.length === 2, first = (p) => (p.fixY === 1 ? '第 1 年' : `前 ${p.fixY} 年`);
     const same = (p, x) => `同一家發行機構 ${p.years} 年期的固定利率 ${pct(x)}`;
     const sumTo = (p, c, end) => { const a = Math.min(end, 4 * p.fixY); return (p.fixC * a + c * (end - a)) / 4; };                      // 拿到第 end 季末的利息合計（固定期之後每一季都是 c）
     // 今天看的那幾個數、同一家發行機構同天期的固定利率（都四捨五入到 0.01%）；三個利率湊不出曲線時只有 why
@@ -5376,18 +5725,9 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
     }
 
     // ③ 左圖：一天。一個數時是「算或不算」的階梯線；兩個都要時是平面圖（橫軸 S、縱軸 R，有底色的那塊兩個都符合）。右圖：一季，天數 → 票息，虛線是同天期的固定利率
-    const stepOf = (a, b, list, n) => list.find((x) => Math.ceil(b / x - 1e-9) - Math.floor(a / x + 1e-9) <= n) || list[list.length - 1];
     function axisX(c, s) {                           // 兩邊「不算」的地方要留得夠寬，字才放得下
       const lo = r2(c.lo * 100), hi = c.hi === null ? null : r2(c.hi * 100), w = hi === null ? 0 : 0.35 * (hi - lo), a = hi === null ? Math.min(lo - 1, s - 0.1) : Math.max(0, Math.min(lo - Math.max(1, w), s - 0.1)), b = hi === null ? Math.max(lo + 1, s + 0.1) : Math.max(hi + Math.max(1.5, w), s + 0.1), xStep = stepOf(a, b, [0.25, 0.5, 1, 2, 5, 10], 8);
       return { lo, hi, x0: Math.floor(a / xStep + 1e-9) * xStep, x1: Math.ceil(b / xStep - 1e-9) * xStep, xStep };
-    }
-    // 圓點旁的字放哪裡：階梯線的直的那一段也要躲，左右都放不下就放在正上方、偏一點的地方。o 是給 SPChart.payoff 的設定（圖 520 寬）
-    function beside(q, fs, o) {
-      const pw = 506 - o.ml, ph = o.h - 52, X = (x) => o.ml + (x - o.x0) / (o.x1 - o.x0) * pw, Y = (y) => 14 + (o.y1 - y) / (o.y1 - o.y0) * ph, x = X(q.x), y = Y(q.y), w = wide(q.text);
-      const zs = Array.from({ length: 121 }, (_, i) => o.x0 + (o.x1 - o.x0) * i / 120).concat((o.breaks || []).flatMap((b) => [b - 1e-7, b])).filter((z) => z >= o.x0 && z <= o.x1).sort((a, b) => a - b), lines = fs.map((f) => zs.map((z) => [X(z), Y(f(z))]));
-      const mid = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9, 0.15, 0.85], at = [[0, 9, -9], [1, -9, -9], [0, 9, 19], [1, -9, 19]].concat([12, 24, 40, 56, 72, 88, 104, 130, 160, 190, 205, 220, 235].flatMap((d) => [[0, 9, -d], [1, -9, -d], [0, 9, d + 10], [1, -9, d + 10]].concat(mid.flatMap((k) => [[k, 0, -d], [k, 0, d + 10]]))));   // [字的幾成在圓點左邊, 往右, 往下]
-      const c = pick(at.map(([k, dx, dy]) => ({ dx: r2(dx - k * w), dy, box: [x + dx - k * w - 2, y + dy - 12, x + dx + (1 - k) * w + 2, y + dy + 4] })), lines, (o.vlines || []).map((v) => headBox(v, X)), [o.ml + 1, 1, 518, 14 + ph - 1]);
-      return { dx: c.dx, dy: c.dy, anchor: 'start' };
     }
     function dayLine(v, p, day, A) {
       const c = p.obs[0], s = v.s, { lo, hi, x0, x1, xStep } = axisX(c, s), f = (x) => R.raDay(p, [x / 100]).rate * 100, t = ticks(0, p.cpn * 115), marks = [[lo, '下限'], [hi, '上限']].filter(([x]) => x !== null && x > x0 + 1e-9);
@@ -5395,21 +5735,10 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
       const at = { x: s, y: day.rate * 100, text: `${sym(c)} ＝ ${pct(s / 100)}：${day.in ? `算，${pct(p.cpn)}` : '不算'}`, color: A };
       return C.payoff(Object.assign(o, { points: [Object.assign(at, beside(at, [f], o))], series: [{ f, color: A, width: 2.8 }] }));
     }
-    function dayArea(v, p, day, A) {
-      const c = p.obs[0], k = p.obs[1], s = v.s, r = v.raS2, X = axisX(c, s), lo = r2(k.lo * 100), hi = r2(k.hi * 100), t = ticks(0, Math.max(hi + 1.5, r + 0.5)), H = 300, mt = 28, z = { x0: X.lo, x1: X.x1, y0: lo, y1: hi, color: A };
-      const pw = 506 - t.ml, ph = H - mt - 38, sx = (x) => t.ml + (x - X.x0) / (X.x1 - X.x0) * pw, sy = (y) => mt + (t.y1 - y) / (t.y1 - t.y0) * ph, hs = [hi].concat(lo > 0 ? lo : []), vs = heads([{ x: X.lo, label: `S 下限 ${pct(c.lo)}` }], X.x1, t.ml, X.x0);
-      const across = (y) => [[t.ml, sy(y)], [506, sy(y)]], up = (x) => [[sx(x), mt], [sx(x), mt + ph]], lines = [up(s), up(X.lo), across(r)].concat(hs.map(across)), all = [t.ml + 1, mt + 1, 518, mt + ph], taken = [];   // 下面到橫軸為止，再下去是刻度
-      // 字一個一個放，後面的躲開前面的：圓點旁的字、R 的上下限、「算」「不算」（maybe：沒有空位就不寫，圖例和圓點旁的字已經講了）
-      const put = (text, list, lim, z1 = 1, maybe = false) => { const w = wide(text, z1), [bad, q] = best(list.map(([x, y, a]) => ({ x, y, a, box: [(a === 'end' ? x - w : a === 'middle' ? x - w / 2 : x) - 2, y - 11, (a === 'end' ? x : a === 'middle' ? x + w / 2 : x + w) + 2, y + 4] })), lines, taken, lim); if (maybe && bad) return null; taken.push(q.box); return q; };
-      const spots = [[9, -9], [-9, -9, 'end'], [9, 19], [-9, 19, 'end'], [9, -24], [-9, -24, 'end'], [9, 34], [-9, 34, 'end'], [9, -40], [-9, -40, 'end'], [9, 50], [-9, 50, 'end'], [9, -56], [-9, -56, 'end'], [9, 66], [-9, 66, 'end']].map(([dx, dy, a]) => [sx(s) + dx, sy(r) + dy, a || 'start']);
-      const long = `${day.in ? '兩個都符合' : day.ok.some(Boolean) ? '只符合一個' : '兩個都不符合'} → ${day.in ? '算' : '不算'}`, fit = put(long, spots, all, 1, true), near = fit ? long : day.in ? '算' : '不算', g = fit || put(near, spots, all);   // 寫不下就只寫算不算，原因在圖下面那行
-      const grid = (a, b, u, w) => [0.5, 0.3, 0.7, 0.15, 0.85, 0.05, 0.95].flatMap((i) => [0.5, 0.25, 0.75, 0.1, 0.9, 0.38, 0.62].map((j) => [a + (b - a) * j, u + (w - u) * i + 4, 'middle'])), back = (q) => ({ x: X.x0 + (q.x - t.ml) / pw * (X.x1 - X.x0), y: t.y1 - (q.y - mt) / ph * (t.y1 - t.y0), anchor: q.a }), texts = [];
-      for (const [y, w] of hs.map((x, i) => [x, i ? '下限' : '上限'])) { const text = `R ${w} ${pct(y / 100)}`, q = put(text, [0.99, 0.02, 0.8, 0.2, 0.6, 0.4].flatMap((f) => [-4, 12].map((dy) => [t.ml + pw * f, sy(y) + dy, f > 0.5 ? 'end' : 'start'])), all, 0.95); texts.push(Object.assign(back(q), { text, cls: 'tk' })); }
-      const in0 = [Math.max(sx(X.lo), t.ml), sy(hi), 506, sy(lo)];
-      if (in0[2] - in0[0] > 70 && in0[3] - in0[1] > 20) { const q = put('這塊才算', grid(in0[0], in0[2], in0[1], in0[3]), in0, 1, true); if (q) texts.push(Object.assign(back(q), { text: '這塊才算', color: A })); }
-      const left = [t.ml, mt, sx(X.lo), mt + ph]; if (left[2] - left[0] > 60) { const q = put('這邊不算', grid(left[0], left[2], left[1], left[3]), left, 1, true); if (q) texts.push(Object.assign(back(q), { text: '這邊不算', color: RAW })); }
-      return C.area(Object.assign({ x0: X.x0, x1: X.x1, xStep: X.xStep, xLabel: `那一天的 ${nameOf(c)} S（每年 %）`, xFmt: axisPct, xFit: true, yFmt: axisPct, h: H, mt, zone: z, vlines: vs, hlines: hs, cross: { x: s, y: r }, texts: [{ x: X.x0, y: t.y1, dx: 4 - t.ml, dy: 11 - mt, anchor: 'start', cls: 'tk', text: `縱軸：那一天的 ${nameOf(k)} R（每年 %）` }].concat(texts),
-        points: [{ x: s, y: r, text: near, dx: r2(g.x - sx(s)), dy: r2(g.y - sy(r)), anchor: g.a, color: A }] }, t));
+    function dayArea(v, p, day, A) {                  // 橫軸 S、縱軸 R
+      const c = p.obs[0], k = p.obs[1], X = axisX(c, v.s), lo = r2(k.lo * 100), hi = r2(k.hi * 100);
+      return plane({ X, edge: X.lo, mark: `S 下限 ${pct(c.lo)}`, x: v.s, y: v.raS2, t: ticks(0, Math.max(hi + 1.5, v.raS2 + 0.5)), y0: lo, y1: hi, hs: [[hi, `R 上限 ${pct(k.hi)}`]].concat(lo > 0 ? [[lo, `R 下限 ${pct(k.lo)}`]] : []), day, color: A,
+        xLabel: `那一天的 ${nameOf(c)} S（每年 %）`, yName: `縱軸：那一天的 ${nameOf(k)} R（每年 %）`, xFmt: axisPct });
     }
     function charts(v, p, t, A) {
       const xs = two(p) ? [v.s / 100, v.raS2 / 100] : [v.s / 100], day = R.raDay(p, xs), n = v.raDays, rate = R.raRate(p, n / ND), top = pct(p.cpn), k = p.obs[p.obs.length - 1], hasTop = k.hi !== null, c = p.obs[0];
@@ -5477,24 +5806,14 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
       if (isRate(c)) { const r = one(c, S0[0]); return [join(...r.in), join(...r.mid), join(...r.up)]; }
       const s = spr(c, S0[0]); return [join(...s.up), join(...s.mid), join(...s.down)];
     }
-    // 一條走勢切成一段一段：算的日子（主色）、不算的日子（灰色）；固定期不用看，一律灰的；被買回以後畫淡的
-    function runsOf(p, path, end, A) {
-      const n = 4 * p.years, F = 4 * p.fixY, segs = [], ratio = (q) => path[q].map((x) => x / 100);
-      const push = (a, b, on) => { if (b - a < 1e-9) return; const faint = end < n && a >= end - 1e-9, l = segs[segs.length - 1]; if (l && l.on === on && l.faint === faint) l.b = b; else segs.push({ a: l ? l.b : a, b, on, faint }); };
-      for (let i = 1; i <= n; i++) { const s = i <= F ? null : R.raSpan(p, ratio(i - 1), ratio(i)); if (!s) { push(i - 1, i, false); continue; } push(i - 1, i - 1 + s[0], false); push(i - 1 + s[0], i - 1 + s[1], true); push(i - 1 + s[1], i, false); }
-      if (segs.length) segs[segs.length - 1].b = n;
-      const at = (t, j) => { const q = Math.min(n - 1, Math.floor(t)); return path[q][j] + (path[q + 1][j] - path[q][j]) * (t - q); };
-      return p.obs.map((_, j) => segs.map((g) => { const xs = [g.a]; for (let q = Math.floor(g.a + 1e-9) + 1; q < g.b - 1e-9; q++) xs.push(q); xs.push(g.b); return { pts: xs.map((x) => [x, at(x, j)]), on: g.on, color: g.on ? A : RAW, width: g.on ? 2.8 : 1.8, faint: g.faint }; }));
-    }
     function paths(p, t, callAt, A) {
       if (t.why) return `<p class="hint">${t.why}，畫不出走勢。</p>`;
       const n = 4 * p.years, F = 4 * p.fixY, few = p.years <= 3, gap = p.years <= 8 ? 1 : p.years <= 15 ? 3 : 5, k = p.obs.length, S0 = t.xs.map((x) => r2(x * 100));
-      const runs = pathsOf(p, S0).map(([title, path]) => { const ratio = path.map((x) => x.map((y) => y / 100)), end = endOf(p, callAt, (q) => ratio[q]); return { title, path, end, f: R.raFlows(p, ratio, end < n ? end : undefined), runs: runsOf(p, path, end, A) }; });
-      const axis = (a, b, m) => { const s = stepOf(a, b, [0.25, 0.5, 1, 2, 5, 10, 20], m), y0 = Math.floor(a / s + 1e-9) * s; return { y0, y1: Math.max(Math.ceil(b / s - 1e-9) * s, y0 + s), yStep: s }; };
+      const runs = pathsOf(p, S0).map(([title, path]) => { const ratio = path.map((x) => x.map((y) => y / 100)), end = endOf(p, callAt, (q) => ratio[q]); return { title, path, end, f: R.raFlows(p, ratio, end < n ? end : undefined), runs: runsOf(path, (i) => (i <= F ? null : R.raSpan(p, ratio[i - 1], ratio[i])), end, A) }; });
       const ax = p.obs.map((c, j) => {                 // 每一格的刻度三張圖一起訂；上限比走到的地方高很多時不畫，免得線被壓扁
         const ys = runs.flatMap((u) => u.path.map((x) => x[j])).concat(c.lo * 100), top = Math.max(...ys); if (c.hi !== null && c.hi * 100 <= top * 1.3 + 1) ys.push(c.hi * 100);
-        return axis(Math.min(...ys), Math.max(...ys), 4);
-      }), pay = axis(0, Math.max(p.fixY ? p.fixC : 0, p.cpn) * 100, 3);
+        return axisOf(Math.min(...ys), Math.max(...ys), 4);
+      }), pay = axisOf(0, Math.max(p.fixY ? p.fixC : 0, p.cpn) * 100, 3);
       const title2 = `每季票息：${p.fixY ? `固定期 ${pct(p.fixC)}，之後` : ''}最高 ${pct(p.cpn)} × 天數比例`;
       const draw = (u) => {
         const called = u.end < n, last = u.f.rows[u.f.rows.length - 1].rate * 100;
@@ -5580,8 +5899,6 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
       }
 
       // 每張表下面的話，方向照算出來的數字寫；合理票息差 0.02 個百分點以內當成一樣
-      const trend = (a) => { const y = got(a).map((r) => cents(r.y)), d = y.length ? y[y.length - 1] - y[0] : 0; return Math.abs(d) <= 2 ? 0 : y.every((q, i) => !i || (q - y[i - 1]) * Math.sign(d) >= -2) ? Math.sign(d) : 2; };
-      const gapEnd = (x) => (/[\w%]$/.test(x) ? `${x} ` : x), live = (a) => got(a).filter((r) => r.m.late.share !== null), ends = (a) => { const g = live(a); return g.length > 1 ? [g[0], g[g.length - 1]] : null; };   // 數字、% 後面接中文要空一格
       const daysOf = (a, w, unit) => { const e = ends(a); return !e ? '' : `${w}從 ${gapEnd(unit(e[0].x))}變成 ${unit(e[1].x)}，符合的日子${shareOf(e[0].m) === shareOf(e[1].m) ? `都是${shareOf(e[0].m)}` : `從${gapEnd(shareOf(e[0].m))}變成${shareOf(e[1].m)}`}。`; };
       // 只改最高票息：這頁最想講的事。最高票息越高越容易被買回，留下來的多半是不算的日子，所以平均沒有跟著變高
       let n1 = '';
@@ -5658,6 +5975,341 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
   });
 })(typeof SPEduRates !== 'undefined' ? SPEduRates : require('./edu_rates.js'));
 </script>
+<script>// Hybrid 的教學頁畫面（代號 HY，v1.18）：股價指數加利率的區間計息。前幾年付固定票息，之後照天數算票息，有三種：
+//   指數＋長短利差 dual、指數＋一個利率 one：同一天，指數在界限以上、利差（利率）也在範圍裡，才算 1 天；那一季的票息＝最高票息 × 天數 ÷ 總天數
+//   票息看利差、天數看指數 mul（Hybrid Steepener）：每季開始前看長短利差，決定這一季最多拿多少（倍數 × 利差，最低 0%、最高到上限）；天數只看指數
+//   到期還 100%，或看期末指數（bar：低於期末界限就照跌幅虧）
+// 純函式。圖上的字怎麼擺、表格這些工具在 edu_rates.js（add 時給的 KIT）；規則、走勢、模型在 rates.js（hyLevel、hyRate、hyDay、hyEnd、hySpan、hyFlows、hyModel）；條件在 edu_core.js；圖在 spchart.js（③ 看一天是 area，④ 的走勢是 stack）。
+// 畫面上 S 是長短利差、R 是一個利率，單位都是 %；指數是期初的幾 %。程式裡都是比例（指數 1＝期初，利率 0.002＝0.2%）。
+(function (lib) {
+  'use strict';
+  lib.add('HY', (kit) => {
+    const { R, E, C, RAW, CALL, pct, p4, pc2, chance, usd, r2, pts, span, uniq, ticks, heads, stepOf, axisOf, beside, plane, runsOf, axisPct, thead, td, legend, piece, rates, market, callDays, endOf, callText, split, mainTable, failed, mini, cents, got, word, isRate, nameOf, symOf: sym, cmsOf: cms, ruleOf: rule, trend, gapEnd, live, ends } = kit;
+    const ND = 91;                                   // 一季當 91 天（實際 90～92 天）
+
+    // ---------- ①～④ 共用的小東西
+    const isMul = (p) => p.type === 'mul', top = (p) => (isMul(p) ? p.cap : p.cpn), first = (p) => (p.fixY === 1 ? '第 1 年' : `前 ${p.fixY} 年`);
+    const refOf = (p) => (isMul(p) ? { long: p.long, short: p.short, lo: 0, hi: null } : p.obs), kind = (p) => (isRate(refOf(p)) ? '利率' : '利差');      // 第二個條件看的利率；mul 是季初的利差（0% 以下沒有票息）
+    const same = (p, x) => `同一家發行機構 ${p.years} 年期的固定利率 ${pct(x)}`;
+    const sumTo = (p, c, end) => { const a = Math.min(end, 4 * p.fixY); return (p.fixC * a + c * (end - a)) / 4; };                                       // 拿到第 end 季末的利息合計（固定期之後每一季都是 c）
+    const say = (p, S) => { const x = p.mult * S; return x <= 1e-12 ? '利差在 0% 以下，這一季沒有票息' : `${p.mult} × ${p4(S)} ＝ ${p4(x)}${x > p.cap + 1e-12 ? `，超過上限，只算 ${pct(p.cap)}` : ''}`; };   // mul：季初的利差怎麼變成這一季的最高票息
+    const signed = (x) => { const y = Math.round(x * 1e6) / 1e6; return y > 0 ? `+${usd(y)}` : y < 0 ? `−${usd(-y)}` : '0.00'; };
+    // 今天的利差（利率）、同一家發行機構同天期的固定利率（都四捨五入到 0.01%）；三個利率湊不出曲線時只有 why
+    function todayOf(v, p) {
+      const r = (x) => Math.round(x * 1e4) / 1e4, q = refOf(p);
+      try { const c = R.curve(rates(v)); return { S: r(c.par(q.long) - (isRate(q) ? 0 : c.par(q.short))), c0: r(R.fixedNote(c, p.years, v.fnSpread / 100).fair(0.99)) }; } catch (e) { return { why: `第 ⑤ 段的利率設定算不出今天的曲線：${e.message}` }; }
+    }
+
+    function ann(p, t) {
+      const d = p.nc === null ? null : callDays(p), q = nameOf(refOf(p)); let now = `${t.why}。`;
+      if (!t.why) {
+        const g = R.hyDay(p, [1, t.S]);
+        now = `照第 ⑤ 段的設定，${isMul(p) ? `今天的 ${q}是 ${pct(t.S)}：${say(p, t.S)}` : `今天的指數是期初的 100%（符合）、${q}是 ${pct(t.S)}（${g.ok[1] ? '符合' : '不符合'}）：${g.in ? '兩個都符合，今天算' : '有一個不符合，今天不算'}`}。`;
+      }
+      return `每 10,000 美元面額：${p.fixY ? `${first(p)}每季拿 ${usd(p.fixC / 4)} 美元（固定票息 ${pct(p.fixC)}）；之後` : ''}一季 0～${usd(top(p) / 4)} 美元` +
+        (isMul(p) ? `（一年最多 ${pct(p.cap)}：先看季初的利差，再看有幾天指數在界限以上）。` : `（每天都符合是 ${pct(p.cpn)}，一天都不符合是 0%），算一天約 ${usd(p.cpn / 4 / ND)} 美元。`) + now +
+        (d ? `可買回：滿 ${p.nc} 年起每 3 個月一次，到期前共 ${d.n} 次（${d.t}）。` : '不可買回：發行機構不能提早還。') +
+        (p.bar === null ? '到期拿回 100%（看發行機構的信用）。' : `到期不保本：期末指數在期初的 ${pct(p.bar)} 以上拿回 100%，低於它就照跌幅虧。`);
+    }
+
+    // ② 報酬函數：固定期、（季初看利差）、每天看什麼、票息、天數怎麼數、買回、到期、提醒；例子：天數不同（mul 是利差和天數不同）各拿多少
+    function fx(p) {
+      const c = refOf(p), m = isMul(p), rate = isRate(c), d = p.nc === null ? null : callDays(p), T = pct(top(p)), I = pct(p.idx), row = (h, x) => `<div class="h">${h}</div><div>${x}</div>`, tip = (x) => `<div class="hint" style="margin-top:4px">${x}</div>`, after = p.fixY ? '固定期過後，' : '';
+      const what = rate ? `R ＝ <b>${c.long} 年期利率</b>（${cms(c)}，美元的 ${c.long} 年期固定天期交換利率）。` : `S ＝ <b>${c.long} 年期利率 − ${c.short} 年期利率</b>（${cms(c)}，都是美元的固定天期交換利率）；平常長天期比較高，S 是正的，短天期比較高叫曲線倒掛，S 是負的。`;
+      const count = 'n 是這一季符合的天數，N 是這一季總共幾天。票息是每年的 %，每季付一次：每季拿 ＝ 面額 × 票息 ÷ 4。';
+      let h = p.fixY ? row('固定期', `第 ${p.fixY === 1 ? '1 年' : `1～${p.fixY} 年`}（前 ${4 * p.fixY} 季）：每季拿 ＝ 面額 × ${pct(p.fixC)} ÷ 4 ＝ ${usd(p.fixC / 4)} 美元（每 10,000 美元面額），跟指數、利率無關。${d && p.nc < p.fixY ? `滿 ${p.nc} 年就可以買回，不保證拿滿。` : ''}`) : '';
+      if (m) {
+        const K = p4(p.cap / p.mult);
+        h += row('每季開始前看利差', `${after}每一季開始前看一次 S，決定這一季最多拿多少。${what}<br>${piece([['0%', 'S ≤ 0%'], [`${p.mult} × S`, `0% ＜ S ＜ ${K}`], [`${T}（上限）`, `S ≥ ${K}`]])}${tip(`碰到上限的 S：${T} ÷ ${p.mult} ＝ ${K}。通常在這一季開始前 2 個營業日決定，季中利差再變也不影響這一季。`)}`);
+        h += row('每天看什麼', `${after}每天看一次<b>股價指數的收盤</b>（期初＝100%）。<br>${piece([['算 1 天', `指數 ≥ 期初的 ${I}`], ['不算', `指數 ＜ 期初的 ${I}`]])}${tip('剛好等於也算。只管有沒有在界限以上，漲多少都一樣。')}`);
+        h += row('之後每季票息', `<b>這一季的最高票息 × n ÷ N</b>${tip(count)}`);
+      } else {
+        h += row('每天看什麼', `${after}每天看兩個數：<b>股價指數的收盤</b>（期初＝100%），和 ${what}<br>${piece([['算 1 天', `指數 ≥ 期初的 ${I} 而且 ${rule(c)}`], ['不算', '只符合一個，或兩個都不符合']])}${tip('同一天兩個都要符合，那天才算 1 天。剛好等於也算。指數只管有沒有在界限以上，漲多少都一樣。')}`);
+        h += row(`${p.fixY ? '之後' : ''}每季票息`, `<b>最高票息 × 符合的天數 ÷ 總天數 ＝ ${T} × n ÷ N</b>${tip(count)}`);
+      }
+      h += row('天數怎麼數', '每個日曆天都算一天，一季大約 90～92 天（這頁當 91 天）。週末、假日用前一個營業日的數字，所以星期五不符合，通常一次少 3 天。付息日前最後幾個營業日不再看，沿用最後看的那一天；也有只數交易日的。實際照條款表。');
+      h += row('發行機構買回', d ? `滿 ${p.nc} 年起，每 3 個月的付息日（${d.t}，共 ${d.n} 次），發行機構可以用面額的 100% 全部買回，那一季的票息照付，之後就沒有了；投資人不能要求買回。指數和${kind(p)}都好、天天算的時候最容易被買回；兩邊都不好的時候通常不會，這時候你抱最久、拿得最少。`
+        : '不可買回：發行機構不能提早還，投資人也不能要求提早拿回，要拿到最後（或照當時的市價賣掉）。');
+      h += row('到期', p.bar === null ? '拿回 <b>100%</b> ＋ 最後一季的票息，跟指數漲跌無關（看發行機構的信用）。'
+        : `拿回多少本金，只看期末那一天的指數收盤：<br>${piece([['100%', `期末指數 ≥ 期初的 ${pct(p.bar)}`], ['期末 ÷ 期初', `期末指數 ＜ 期初的 ${pct(p.bar)}`]])}${tip(`剛好等於也算，中間跌破過沒關係。低於界限是從 100% 開始虧，不是只虧低於界限的那一點：期末 ${pct(p.bar - 0.01)}，就只拿回 ${pct(p.bar - 0.01)}。最後一季的票息另外付。${d ? '被買回的話拿回 100%，不看指數。' : ''}`)}`);
+      const li = [];
+      if (p.fixC > 0) li.push(`<b>${pct(p.fixC)} 只付${first(p)}</b>，不是整張票的報酬：之後照天數算，看第 ④ 段的「平均一年」和第 ⑤ 段的平均票息。`); else if (!p.fixY) li.push(`<b>最高票息 ${T} 是最多能拿的</b>，不是會拿到的：每天兩個都符合才有，看第 ⑤ 段的平均票息。`);
+      li.push(`${m ? '曲線倒掛的那幾季，指數天天符合也沒有利息；指數低於界限的日子，利差再大也不算' : `同一天只要有一個不符合就是 0：指數低於界限，或${rate ? '利率跑出區間' : `利差低於 ${pct(c.lo)}${c.lo ? '' : '（曲線倒掛）'}`}，發生一樣就不算`}。可能好幾季沒有利息${d ? '，這種時候發行機構也不會急著買回' : ''}。`);
+      li.push('指數漲再多也只拿票息，沒有指數的漲幅，也沒有股利。');
+      if (p.bar !== null) li.push(`<b>不保本</b>：期末跌破界限，本金照跌幅虧，指數歸零就是最多虧光。前面拿再多年的票息，也是看最後那一天。在台灣，不保本的境外結構型商品只能賣給專業投資人。`);
+      li.push(`${p.bar === null ? `還 100% 只在到期${d ? '（或被買回那天）' : ''}，而且` : '付不付得出來，還要'}看發行機構的信用；天期長，提早賣照市價，常常低於 100%。`);
+      if (d) li.push('再投資風險：被買回多半在天天算、票息高的時候，拿回的錢很難再放到一樣高的利率。');
+      li.push('不上市、流動性差；美元商品換回新臺幣有匯率風險。第二個條件也有用匯率的，或看好幾個指數裡最差的那一個，這頁沒有做。');
+      h += row('提醒', `<ul>${li.map((x) => `<li>${x}</li>`).join('')}</ul>`);
+      const one = (S, n) => { const x = R.hyRate(p, n / ND, S); return `${m ? `S ＝ ${pct(S, 4)}、` : ''}${n} 天 → ${p4(x)}${m && n === ND ? (S <= 0 ? '（倒掛）' : R.hyLevel(p, S).rate >= p.cap - 1e-12 ? '（碰到上限）' : '') : ''}：${usd(x / 4)} 美元`; };
+      let ex;
+      if (m) {                                       // 三個利差：碰到上限的、在中間的、倒掛的；中間那個再看天數少的時候
+        const K = p.cap / p.mult * 100, list = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20], hi = list.find((x) => x >= K * 1.2) || K, lo = [...list].reverse().find((x) => x <= K * 0.7) || K / 2; ex = [[hi, 91], [lo, 91], [lo, 68], [lo, 23], [-0.5, 91]].map(([s, n]) => one(s / 100, n));
+      } else ex = [91, 68, 45, 23, 0].map((n) => one(0, n));
+      return `${h}<div class="ex">例（每 10,000 美元面額${p.fixY ? '、固定期之後的一季' : '、一季'} 91 天，${m ? 'S 是季初的利差，天數是指數符合的日子' : '看有幾天兩個都符合'}）：${ex.join('｜')}。</div>`;
+    }
+
+    // ③ 左圖：看一天，橫軸指數、縱軸利差（利率），有底色的那塊兩個都符合；mul 是季初的利差 → 這一季的最高票息。右圖：一季，天數 → 票息，虛線是同天期的固定利率。不保本的再加一張：期末指數 → 拿回多少本金
+    const xAxis = (a, b, list) => { const st = stepOf(a, b, list, 8); return { x0: Math.floor(a / st + 1e-9) * st, x1: Math.ceil(b / st - 1e-9) * st, xStep: st }; };
+    function dayArea(v, p, day, A) {
+      const c = refOf(p), lo = r2(c.lo * 100), hi = c.hi === null ? null : r2(c.hi * 100), i = r2(p.idx * 100), s = v.s, X = xAxis(Math.max(0, Math.min(i - 30, v.hyX)), Math.max(130, v.hyX), [10, 20, 50]), t = hi === null ? ticks(Math.min(lo - 1, s - 0.1), Math.max(lo + 1, s + 0.1)) : ticks(0, Math.max(hi + 1.5, s + 0.5)), q = sym(c);
+      return plane({ X, edge: i, mark: `指數界限 ${pct(p.idx)}`, x: v.hyX, y: s, t, y0: lo, y1: hi === null ? t.y1 : hi, hs: hi === null ? [[lo, `${q} 下限 ${pct(c.lo)}`]] : [[hi, `${q} 上限 ${pct(c.hi)}`]].concat(lo > 0 ? [[lo, `${q} 下限 ${pct(c.lo)}`]] : []), day, color: A,
+        xLabel: '那一天的指數（期初＝100%）', yName: `縱軸：那一天的 ${nameOf(c)} ${q}（每年 %）`, xFmt: axisPct });
+    }
+    function levelLine(v, p, A) {
+      const K = p.cap / p.mult * 100, s = v.s, pad = Math.max(0.1, 0.75 * K), X = xAxis(Math.min(-pad, s - 0.02), Math.max(K + pad, s + 0.02), [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 50]), t = ticks(0, p.cap * 115), f = (x) => R.hyLevel(p, x / 100).rate * 100, y = f(s);
+      const o = Object.assign({ xLabel: `季初的 ${nameOf(refOf(p))} S（每年 %）`, xFmt: axisPct, xFit: true, yFmt: axisPct, cursor: s, h: 300, breaks: [0, K] }, X, t, { vlines: heads([{ x: 0, label: '0%' }, { x: K, label: `碰到上限 ${p4(K / 100)}` }], X.x1, t.ml, X.x0) }), at = { x: s, y, text: `S ＝ ${pct(s / 100)} → ${p4(y / 100)}`, color: A };
+      return C.payoff(Object.assign(o, { points: [Object.assign(at, beside(at, [f], o))], series: [{ f, color: A, width: 2.8 }] }));
+    }
+    function endPart(v, p, A) {                       // 不保本：期末指數 → 拿回多少本金，拆成本金和賣出的賣權
+      const z = v.hyEnd, B = r2(p.bar * 100), X = xAxis(0, Math.max(130, z), [10, 20, 50]), f = (x) => R.hyEnd(p, x / 100) * 100, own = (x) => x, back = R.hyEnd(p, z / 100), t = { y0: 0, y1: X.x1, yStep: X.xStep, ml: 46 };
+      const o = Object.assign({ xLabel: '期末指數（期初＝100%）', xFmt: axisPct, xFit: true, yFmt: axisPct, cursor: z, h: 300, breaks: [B] }, X, t, { vlines: heads([{ x: B, label: `期末界限 ${pct(p.bar)}` }], X.x1, t.ml, 0) }), at = { x: z, y: back * 100, text: `期末 ${z}% → 拿回 ${pct(back)}`, color: A };
+      const svg = C.payoff(Object.assign(o, { points: [Object.assign(at, beside(at, [f, own], o))], series: [{ f: own, color: RAW, width: 1.6, dash: '5 4' }, { f, color: A, width: 2.8 }] })), put = z / 100 < p.bar - 1e-12 ? z / 100 - 1 : 0, sum = 1 + put, low = pct(p.bar - 0.01);
+      const tr = (cls, x) => `<tr${cls ? ` class="${cls}"` : ''}>${td(x[0])}${td(x[1], 'f')}${td(x[2], 'num')}</tr>`;
+      return `<div><h3>到期：看期末指數，拿回多少本金</h3>${legend([[A, '拿回多少本金（面額的 %）'], [RAW, '指數本身（不含股利）', true]])}${svg}<p class="hint">期末 ${pct(p.bar)} 拿回 100%，${low} 就只拿回 ${low}：差 1 個百分點，拿回的少 ${pct(1 - p.bar + 0.01)}。界限以上指數漲多少都是 100%。</p></div>` +
+        `<div><h3>拆成本金和賣出的賣權</h3><div class="tw"><table class="t lt">${thead(['部位', '怎麼算（面額的 %）', `期末 ${z}%`])}<tbody>${tr('', ['本金', '', '100%'])}${tr('', ['賣出賣權（低於界限才出現，從 100% 開始虧）', `期末 ＜ ${pct(p.bar)} → 期末 − 100%`, put ? `−${pct(-put)}` : '0%'])}` +
+        `${tr('sum', ['合計：拿回多少本金', '', pct(sum)])}${tr('chk', ['對照：② 的規則', '', `${pct(back)} ${Math.abs(sum - back) < 1e-12 ? '✓ 一樣' : '✗ 不一樣'}`])}${tr('', ['拿回多少（每 10,000 美元面額）', '10,000 × 合計', `${usd(sum)} 美元`])}</tbody></table></div></div>`;
+    }
+    function charts(v, p, t, A) {
+      const m = isMul(p), c = refOf(p), q = sym(c), S = v.s / 100, X = v.hyX / 100, n = v.hyDays, T = pct(top(p)), day = R.hyDay(p, [X, S]), lv = m ? R.hyLevel(p, S).rate : p.cpn, rate = R.hyRate(p, n / ND, S), I = pct(p.idx), L = m ? p4(lv) : T;
+      const ch1 = m ? levelLine(v, p, A) : dayArea(v, p, day, A), okT = (x) => (x ? '符合' : '不符合');
+      const told = m ? `S ＝ ${pct(S)}：${say(p, S)}${lv > 0 ? `，這一季最多拿 ${p4(lv)}` : ''}。` : `指數 ${pct(X)}（${okT(day.ok[0])}）、${q} ＝ ${pct(S)}（${okT(day.ok[1])}）：這一天${day.in ? '算 1 天' : '不算'}。`;
+      // 右圖：要幾天，那一季的票息才不輸固定利率
+      const line = !t.why && t.c0 > 0, need = line && lv > 0 ? Math.ceil(ND * t.c0 / lv - 1e-9) : null, can = need !== null && need <= ND, a = ticks(0, Math.max(top(p), line ? t.c0 : 0) * 115), f = (x) => R.hyRate(p, x / ND, S) * 100, flat = () => t.c0 * 100, at = { x: n, y: rate * 100, text: `${n} 天 → ${p4(rate)}`, color: A };
+      const o = Object.assign({ x0: 0, x1: ND, xStep: 13, xLabel: `這一季${m ? '指數' : ''}符合的天數 n（共 91 天）`, xFmt: (x) => `${x}`, yFmt: axisPct, h: 300 }, a, { vlines: can ? heads([{ x: need, label: `要 ${need} 天` }], ND, a.ml, 0) : [] });
+      const ch2 = C.payoff(Object.assign(o, { points: [Object.assign(at, beside(at, line ? [f, flat] : [f], o))], series: (line ? [{ f: flat, color: RAW, width: 1.6, dash: '5 4' }] : []).concat({ f, color: A, width: 2.8 }) }));
+      // 拆解：day 是買「兩個都在下限以上」、賣「超過上限」的雙條件數位選擇權；mul 是買一個利差買權、賣一個利差買權；再接天數和錢
+      const tr = (cls, z) => `<tr${cls ? ` class="${cls}"` : ''}>${td(z[0])}${td(z[1], 'f')}${td(z[2], 'num')}</tr>`; let legs;
+      if (m) {
+        const b = Math.max(0, p.mult * S), s = Math.max(0, p.mult * S - p.cap), sum = b - s;
+        legs = `${thead(['部位', '怎麼算（每年 %）', `S ＝ ${pct(S)}、${n} 天`])}<tbody>${tr('', ['買進利差買權（從 0% 開始）', `max(0, ${p.mult} × S)`, b ? p4(b) : '0%'])}${tr('', [`賣出利差買權（從 ${p4(p.cap / p.mult)} 開始，超過上限的還回去）`, `−max(0, ${p.mult} × S − ${T})`, s > 1e-12 ? `−${p4(s)}` : '0%'])}` +
+          `${tr('sum', ['合計：這一季的最高票息', '', p4(sum)])}${tr('chk', ['對照：② 的規則', '', `${p4(lv)} ${Math.abs(sum - lv) < 1e-12 ? '✓ 一樣' : '✗ 不一樣'}`])}${tr('', [`這一季的票息（91 天裡 ${n} 天指數符合）`, `合計 × ${n} ÷ 91`, p4(rate)])}`;
+      } else {
+        const has = c.hi !== null, base = `指數 ≥ ${I} 而且 ${q}`, b = day.ok[0] && S >= c.lo - 1e-12 ? p.cpn : 0, s = has && b && !day.in ? p.cpn : 0, sum = b - s;
+        legs = `${thead(['部位', '怎麼算（每年 %）', `指數 ${pct(X)}、${q} ＝ ${pct(S)}、${n} 天`])}<tbody>${tr('', [`買進雙條件數位選擇權（兩個都在下限以上就有 ${T}）`, `${base} ≥ ${pct(c.lo)} → ${T}`, b ? T : '0%'])}${has ? tr('', ['賣出雙條件數位選擇權（利率超過上限，剛好抵掉）', `${base} ＞ ${pct(c.hi)} → −${T}`, s ? `−${T}` : '0%']) : ''}` +
+          `${tr('sum', ['合計：這一天算多少', '', pct(sum)])}${tr('chk', ['對照：② 的規則', '', `${pct(day.rate)} ${Math.abs(sum - day.rate) < 1e-12 ? '✓ 一樣' : '✗ 不一樣'}`])}${tr('', ['這一天是多少錢（每 10,000 美元面額，一季 91 天）', '10,000 × 合計 ÷ 4 ÷ 91', `${usd(sum / 4 / ND)} 美元`])}${tr('', [`這一季的票息（91 天裡 ${n} 天符合）`, `${T} × ${n} ÷ 91`, p4(rate)])}`;
+      }
+      legs += `${tr('', ['這一季拿多少（每 10,000 美元面額）', '10,000 × 票息 ÷ 4', `${usd(rate / 4)} 美元`])}</tbody>`;
+      const rest = p.years - p.fixY, when = p.fixY ? `固定期之後的 ${rest} 年` : `${rest} 年`, li = [];
+      if (m) li.push(`${when}一共 ${4 * rest} 季。每一季先看利差決定最多拿多少：等於買一個利差買權、再賣一個，所以最低 0%、最高 ${T}。`, '再照天數打折：每一天都是一個「有或沒有」的數位選擇權（Digital Option），指數在界限以上才有。兩個是相乘的：利差 0% 以下，天天符合也是 0；指數一天都不符合，利差再大也是 0。');
+      else li.push(`${when}大約有 ${Math.round(rest * 365).toLocaleString('en-US')} 天，每一天都是${c.hi === null ? '一個' : '一買一賣兩個'}「有或沒有」的數位選擇權（Digital Option）：同一天兩個都符合，約 ${usd(p.cpn / 4 / ND)} 美元，不然就是 0。`, '要兩個都符合，比只看一個難，算的日子比較少，所以這種選擇權比較便宜；省下來的錢換成比較高的票息。');
+      li.push('這些日子不是各走各的：今天不符合，明天多半也不符合。所以常常整季都算，或整季都不算，不會剛好落在中間。');
+      const s1 = m && line ? Math.ceil(t.c0 / p.mult * 1e4 - 1e-9) / 1e4 : null;
+      li.push(t.why ? `${t.why}，所以沒有畫固定利率那條線。` : !line ? `現在填的利率很低，${same(p, t.c0)}，不到 0：這一季一天都不符合也不輸它，所以沒有畫固定利率那條線。`
+        : m ? (t.c0 <= p.cap ? `指數天天符合的話，S 要在 ${pct(s1)} 以上，那一季才不輸${same(p, t.c0)}。` : `碰到上限也只有 ${T}，比${same(p, t.c0)} 低，要靠固定期的票息補。`)
+          : can ? `一季要 ${need} 天以上符合，才不輸${same(p, t.c0)}。` : `${ND} 天都符合也只有 ${T}，比${same(p, t.c0)} 低${p.fixY ? '，要靠固定期的票息補' : ''}。`);
+      if (p.bar !== null) li.push(`到期不保本，等於你還賣了一個賣權（Put）：期末低於 ${pct(p.bar)}，拿回的本金從 100% 直接掉到不到 ${pct(p.bar)}。收到的權利金換成比較高的票息，多多少看第 ⑤ 段。`);
+      if (p.nc !== null) li.push('可買回的，還多賣一個買回權：發行機構可以在約定的日子用 100% 買回。它看的是之後的利率和指數，不是一天或一季，畫不進這幾張圖；值多少看第 ⑤ 段。');
+      return {
+        ch1: `${legend(m ? [[A, `這一季的最高票息：${p.mult} × S，最低 0%、最高 ${T}`]] : [[A, '兩個都符合，這一天算', 'a'], ['#c9a227', '黃色十字：這一天']])}${ch1}<p class="hint">${told}</p>`,
+        ch2: `${legend([[A, lv > 0 ? `這一季的票息：${L} × n ÷ 91` : '這一季的票息：利差在 0% 以下，幾天都是 0%']].concat(line ? [[RAW, same(p, t.c0), true]] : []))}${ch2}<p class="hint">${n} 天${m ? '指數' : ''}符合：${L} × ${n} ÷ 91 ＝ ${p4(rate)}，這一季拿 ${usd(rate / 4)} 美元（每 10,000 美元面額）。</p>`,
+        ch3: p.bar === null ? '' : endPart(v, p, A), legs, explain: `<ul>${li.map((x) => `<li>${x}</li>`).join('')}</ul>`,
+      };
+    }
+
+    // ④ 固定期之後每一季符合的天數都一樣多（mul：季初的利差都是 ③ 填的）：各拿多少；上面先列提早被買回的情形
+    function scen(v, p, t) {
+      const n = 4 * p.years, F = 4 * p.fixY, can = p.nc !== null, m = isMul(p), S = v.s / 100, lv = m ? R.hyLevel(p, S).rate : p.cpn, T = top(p), all = m ? '利差碰到上限、天天符合' : '每天都符合', u = v.hyDays / ND, nw = (x) => `<span style="white-space:nowrap">${x}</span><wbr>`, sum = (c, end) => sumTo(p, c, end), unit = p.fixY ? '（美元，含固定期）' : '（美元）', mark = `<span class="hint">（③ 填的 ${v.hyDays} 天）</span>`;
+      const early = (end) => {
+        const fix = F > 0 && end <= F, g = sum(T, end);
+        return [`${fix ? '' : `${all}，`}滿 ${end / 4} 年就被買回${fix ? (end < F ? '（還在固定期）' : '（固定期剛滿）') : ''}`, fix ? '還沒開始' : pct(T), fix ? '—' : usd(T / 4), span(end), usd(g), pc2(g / end * 4)];
+      };
+      const hold = (name, c) => { const g = sum(c, n); return [name, p4(c), usd(c / 4)].concat(can ? span(n) : [], usd(g), pc2(g / p.years)); };
+      const line = (xs, key) => `<tr${key ? ' class="key"' : ''}>${xs.map((x, i) => td(x, i ? 'num' : '')).join('')}</tr>`, ers = !can ? [] : 4 * p.nc < F ? [4 * p.nc, F] : [4 * p.nc];
+      const head = [p.fixY ? `${nw('固定期之後，')}${nw('每一季')}符合的日子` : `${nw('每一季')}符合的日子`, '票息<wbr>（每年）', '每季拿多少<wbr>（美元）'].concat(can ? ['拿多久', `利息合計<wbr>${unit}`] : `拿滿 ${p.years} 年<wbr>利息合計<wbr>${unit}`, '平均一年');
+      const rows = lv > 0 ? [...new Set([1, 0.75, 0.5, 0.25, 0, u])].sort((a, b) => b - a).map((x) => line(hold(`${Math.round(x * 100)}% 的日子${x === u ? mark : ''}`, lv * x), x === u)) : [line(hold(`利差在 0% 以下，幾天符合都一樣${mark}`, 0), true)];
+      const html = `${thead(head)}<tbody>${ers.map((x) => line(early(x))).join('')}${m && lv < p.cap ? line(hold(all, p.cap)) : ''}${rows.join('')}</tbody>`;
+      let note = can ? `最上面${ers.length > 1 ? '兩' : '一'}列是提早被買回：要不要買回由發行機構決定，票息高、付這張票比重新借錢還貴的時候最可能，機率看第 ⑤ 段。` : `不可買回：一定拿滿 ${p.years} 年${p.bar === null ? '，到期另外拿回本金 10,000 美元' : ''}。`;
+      if (m) note += `下面幾列當每一季開始前的利差都是 ${pct(S)}（③ 填的）。`;
+      const none = pc2(sum(0, n) / p.years);
+      if (lv <= 0) note += `利差在 0% 以下，指數天天符合也沒有利息，拿滿 ${p.years} 年平均一年是 ${none}${p.fixY ? '，都是固定期拿的' : ''}。`;
+      else if (t.why) note += `${t.why}，所以算不出要有幾成的日子符合，才不輸固定利率。`;
+      else {
+        const be = (t.c0 * p.years - p.fixC * p.fixY) / (lv * (p.years - p.fixY));
+        note += be > 1 ? `就算每天都符合，拿滿 ${p.years} 年平均一年也只有 ${pc2(sum(lv, n) / p.years)}，比${same(p, t.c0)} 低。` : be <= 0 ? `一天都不符合，拿滿 ${p.years} 年平均一年也有 ${none}，不比${same(p, t.c0)} 低。`
+          : `拿滿 ${p.years} 年的話，${p.fixY ? '固定期之後' : ''}要有 ${pct(Math.ceil(be * 1000 - 1e-9) / 1000, 1)} 的日子符合，平均才不輸${same(p, t.c0)}；一天都不符合，平均一年是 ${none}。`;
+      }
+      return { scen: html, 'scen-note': `${note}實際每一季的天數會不一樣，看下面的走勢。`, end: p.bar === null ? '' : endRows(v, p, lv * u, sum) };
+    }
+    // ④ 不保本的第二張表：利息照 ③ 的天數、抱到到期，期末指數不同，連本帶利各賺賠多少
+    function endRows(v, p, c, sum) {
+      const n = 4 * p.years, B = r2(p.bar * 100), I = sum(c, n), z = v.hyEnd, line = (xs, key) => `<tr${key ? ' class="key"' : ''}>${xs.map((x, i) => td(x, i ? 'num' : '')).join('')}</tr>`;
+      const rows = [...new Set([120, 100, B, B - 1, 50, 0, z])].sort((a, b) => b - a).map((x) => {
+        const b = R.hyEnd(p, x / 100), g = I + b - 1, tag = [x === B ? '剛好在界限' : '', x === B - 1 ? '低 1 個百分點' : '', x === z ? '③ 填的' : ''].filter(Boolean);
+        return line([`${x}%${tag.length ? `<span class="hint">（${tag.join('、')}）</span>` : ''}`, pct(b), usd(b), usd(I), signed(g), pc2(g / p.years).replace('-', '−')], x === z);
+      });
+      const be = 1 - I, lost = be <= 0 ? '這組條件的利息合計超過本金，期末指數歸零也沒有賠' : be >= p.bar ? '只要跌破界限，連利息算進去也是賠的' : `期末大約跌到 ${pct(Math.floor(be * 1000 + 1e-9) / 1000, 1)} 以下，連利息算進去才是賠的`;
+      return `<h3>${p.nc === null ? '' : '沒被買回，'}抱到到期：期末指數不同，連本帶利賺賠多少（每張面額 10,000 美元）</h3><div class="tw"><table class="t sc">${thead(['期末指數<wbr>（期初＝100%）', '拿回本金', '本金<wbr>（美元）', '利息合計<wbr>（美元）', '連本帶利賺賠<wbr>（美元）', '平均一年'])}<tbody>${rows.join('')}</tbody></table></div>` +
+        `<p class="hint">利息照${isMul(p) ? ' ③ 填的利差、' : ''}每一季 ${v.hyDays} 天符合算${p.fixY ? '（含固定期）' : ''}。${lost}。跌破界限的那一下：期末從 ${pct(p.bar)} 變成 ${pct(p.bar - 0.01)}，拿回的本金從 100% 掉到 ${pct(p.bar - 0.01)}，少 ${usd(1 - p.bar + 0.01)} 美元。</p>`;
+    }
+
+    // ④ 的三條走勢（每季一點，中間當成直線）：兩個都好、指數好但利差（利率）常常不符合、兩個都不好。標題只寫線怎麼走，算了幾天、拿多少由下面的字照算出來的寫
+    function pathsOf(p, S0) {
+      const n = 4 * p.years, to = (a, b) => Array.from({ length: n + 1 }, (_, i) => r2(a + (b - a) * i / n)), wave = (a, m, amp, T) => Array.from({ length: n + 1 }, (_, i) => (i ? r2(m + amp * Math.sin((i - 0.5) * 2 * Math.PI / T)) : a)), clip = (x, a, b) => Math.max(a, Math.min(b, x)), c = refOf(p), a = S0, lo = c.lo * 100;
+      const up = to(100, Math.min(200, 100 + 5 * p.years)), down = to(100, Math.max(10, Math.min(p.idx, p.bar === null ? 1 : p.bar) * 100 - 15)), join = (t, x, y) => [t, x.map((q, i) => [q, y[i]])];
+      if (isRate(c)) {
+        const hi = c.hi * 100, T = r2(clip(lo + 0.3 * (hi - lo), Math.max(0, a - 2), a + 2)), near = lo > 0 && Math.abs(a - lo) < Math.abs(a - hi) ? lo : hi;
+        return [join(`指數往上，利率${T < a ? '慢慢往下' : T > a ? '慢慢往上' : '停在今天的水準'}`, up, to(a, T)), join('指數往上，但利率上下來回', up, wave(a, Math.max(0.75, clip(near, a - 2, a + 2)), 0.75, 10)), join('指數往下，利率一路往上', down, to(a, Math.min(a + 4, Math.max(a + 1, hi + 1))))];
+      }
+      const dn = r2(Math.max(a - 2.5, Math.min(a - 1, lo - 0.5)));
+      return [join('指數往上，利差也變大', up, to(a, Math.min(a + 2.5, Math.max(a + 0.5, lo + 1)))), join('指數往上，但利差上下來回', up, wave(a, clip(lo, a - 1, a + 1), 0.5, 6)), join(`指數往下，${dn >= 0 ? '利差也變小' : a < 0 ? '倒掛也越來越深' : '利差也變小，最後倒掛'}`, down, to(a, dn))];
+    }
+    function paths(p, t, callAt, A) {
+      if (t.why) return `<p class="hint">${t.why}，畫不出走勢。</p>`;
+      const n = 4 * p.years, F = 4 * p.fixY, m = isMul(p), c = refOf(p), few = p.years <= 3, gap = p.years <= 8 ? 1 : p.years <= 15 ? 3 : 5, none = { y0: 0, y1: 0 };
+      const runs = pathsOf(p, r2(t.S * 100)).map(([title, path]) => {
+        const w = path.map((x) => [x[0] / 100, x[1] / 100]), end = endOf(p, callAt, (q) => w[q]), both = runsOf(path, (i) => (i <= F ? null : R.hySpan(p, w[i - 1], w[i])), end, A);
+        return { title, path, end, f: R.hyFlows(p, w, end < n ? end : undefined), runs: m ? [both[0], runsOf(path, (i) => (i > F && R.hyLevel(p, w[i - 1][1]).rate > 0 ? [0, 1] : null), end, A)[1]] : both };   // mul：指數那一格看每天、利差那一格看季初
+      });
+      // 每一格的刻度三張圖一起訂；利率上限比走到的地方高很多時不畫，免得線被壓扁
+      const zones = [[p.idx * 100, null], [r2(c.lo * 100), c.hi === null ? null : r2(c.hi * 100)]], ax = zones.map(([lo, hi], j) => {
+        const ys = runs.flatMap((u) => u.path.map((x) => x[j])).concat(lo, j || p.bar === null ? [] : p.bar * 100), most = Math.max(...ys); if (hi !== null && hi <= most * 1.3 + 1) ys.push(hi); if (j) return axisOf(Math.min(...ys), Math.max(...ys), 4);
+        const X = ((a, b) => { const st = stepOf(a, b, [10, 20, 25, 50, 100], 4); return { y0: Math.floor(a / st + 1e-9) * st, y1: Math.ceil(b / st - 1e-9) * st, yStep: st }; })(Math.min(...ys), Math.max(...ys)); return Object.assign({}, none, X);
+      }), pay = axisOf(0, Math.max(p.fixY ? p.fixC : 0, top(p)) * 100, 3);
+      const names = [`指數（≥ 期初的 ${pct(p.idx)} 才算${p.bar === null ? '' : `；期末看 ${pct(p.bar)}`}）`, m ? `${nameOf(c)} S（季初看，大於 0% 才有票息）` : `${nameOf(c)}（${rule(c)} 才算）`], title3 = `每季票息：${p.fixY ? `固定期 ${pct(p.fixC)}，之後` : ''}${m ? ` ${p.mult} × S（最高 ${pct(p.cap)}）` : `最高 ${pct(p.cpn)} `}× 天數比例`;
+      const draw = (u) => {
+        const called = u.end < n, last = u.f.rows[u.f.rows.length - 1].rate * 100;
+        const panels = zones.map(([lo, hi], j) => Object.assign({ title: names[j], h: 72, yFmt: axisPct, zone: { y0: Math.max(ax[j].y0, lo), y1: hi === null ? ax[j].y1 : Math.min(ax[j].y1, hi), color: A }, pts: u.path.map((x, q) => [q, x[j]]), runs: u.runs[j] }, ax[j]));
+        panels.push(Object.assign({ title: title3, h: 62, yFmt: axisPct, stairs: { segs: u.f.rows.map((r) => [r.i - 1, r.i, r.rate * 100]), color: A, width: 2.4 }, dot: { x: u.end, y: last, color: called ? CALL : A } }, pay));
+        return C.stack({ tenor: n, panels, bar: p.nc === null ? null : { x0: 4 * p.nc, x1: n, color: CALL }, endAt: called ? u.end : null, endColor: CALL, xFmt: (q) => (few ? `${q * 3}` : q % (4 * gap) === 0 ? `${q / 4}` : ''), xLabel: few ? '第幾個月（0＝發行日）' : '第幾年（0＝發行日）' });
+      };
+      const out = (u) => {
+        const called = u.end < n, k = u.end - F, rows = u.f.rows.filter((r) => r.which !== 'fix'), zero = rows.filter((r) => (m ? r.which === 'zero' : r.share < 1e-9)).length, avg = k > 0 ? rows.reduce((a, r) => a + r.share, 0) / k : 0, who = m ? '指數' : '';
+        const days = k < 0 ? '還在固定期就被買回' : k === 0 ? '固定期剛滿就被買回' : `${F ? `固定期之後 ${k} 季` : `${k} 季裡`}${m ? '，' : ''}${who}${avg > 1 - 1e-9 ? '每天都符合' : avg < 1e-9 ? '一天都不符合' : `平均${chance(avg)} 的日子符合`}${m ? (zero ? (zero === k ? '，但每一季的利差都在 0% 以下，沒有票息' : `，其中 ${zero} 季利差在 0% 以下，沒有票息`) : '') : zero && avg > 1e-9 ? `，其中 ${zero} 季一天都沒有` : ''}`;
+        const z = u.path[u.end][0] / 100, b = u.f.principal, g = u.f.all;
+        const tail = called ? `拿回的 10,000 美元要再投資${isRate(c) ? `，那時候的 ${c.long} 年期利率是 ${pct(u.path[u.end][1] / 100)}` : ''}。` : p.bar === null ? '到期拿回 10,000 美元。' : b === 1 ? `期末指數 ${pct(z)}，本金拿回 100%。` : `期末指數 ${pct(z)}，低於界限 ${pct(p.bar)}，本金只拿回 ${usd(b)} 美元；連利息一共${g < 0 ? '賠' : '賺'} <b>${usd(Math.abs(g))}</b> 美元，平均一年 ${pc2(u.f.allAvg).replace('-', '−')}。`;
+        return `${called ? `滿 ${span(u.end)}被買回` : `拿滿 ${p.years} 年`}：利息合計 <b>${usd(u.f.interest)}</b> 美元，平均一年 ${pc2(u.f.avg)}；${days}。${tail}`;
+      };
+      return `<div style="grid-column:1/-1">${legend([[A, '符合的範圍', 'a'], [A, m ? '符合的日子（季）、每季票息' : '算的日子、每季票息'], [RAW, `${m ? '不符合的' : '不算的日子'}${p.fixY ? '（固定期不用看）' : ''}`]].concat(p.nc === null ? [] : [[CALL, '橫軸上的粗線：可買回的期間']]))}</div>` +
+        runs.map((u, i) => `<div class="path"><h4>${String.fromCharCode(0x2460 + i)} ${u.title}</h4>${draw(u)}<div class="out">${out(u)}</div></div>`).join('') +
+        `<p class="hint" style="grid-column:1/-1;margin:0">每一季當成從季初走直線到季末，看其中多少日子${m ? '指數在界限以上' : '兩個都符合'}。${p.nc === null ? '' : '橘色圓點是被買回，之後的線畫淡色。'}三張圖的刻度一樣，可以直接比。走勢是示意，不是預測。</p>`;
+    }
+
+    // ---------- ⑤ 模型
+    let kept = {};                                   // 同一條曲線的格子留著（打字改條件時不用重建）；換了曲線就丟掉舊的
+    const model = (v, p, more, keep) => R.hyModel(Object.assign(market(v), { iv: v.hyVol / 100, dv: v.hyDiv / 100 }, isRate(refOf(p)) ? {} : { volS: v.rtVolS / 1e4 }, p, more), keep);   // 只看一個利率時看不到利差波動那一格，用模型的預設（利率波動的一半）
+    const shareOf = (m) => (m.late.share === null ? '—' : chance(m.late.share)), avgOf = (m) => (m.late.avg === null ? '—' : pc2(m.late.avg)), what = (p) => (p.fixY ? '合理固定票息' : '合理最高票息');
+    const none = (p, why) => (why === 'over' ? (p.fixY ? '沒有（固定票息 0% 也超過 99%）' : '沒有（本金就超過 99%）') : `沒有（${p.fixY ? '固定' : '最高'}票息 100% 也不到 99%）`);
+    const lossOf = (m) => chance(m.loss.prob), hurtOf = (m) => (m.loss.avg > 0 ? `約 ${Math.round(m.loss.avg * 100)}%` : '—');
+    const neg = (x) => pc2(x).replace('-', '−');      // 利率很低時，同天期固定利率算出來可能是負的
+
+    function main(v, p, M, c0, keep) {
+      const m = isMul(p), can = p.nc !== null, bar = p.bar !== null, alive = can ? '（還沒結束的時候）' : '', q = M.parts, late = p.fixY ? '固定期之後，' : '', T = pct(top(p));
+      const bits = [['本金', q.principal]].concat(bar ? [['賣權', -q.put]] : [], p.fixY ? [['固定票息', q.fixed]] : [], [['照天數算的票息', q.range]], can ? [['買回權', -q.call]] : []), { u, T: sum } = split(bits.map((x) => x[1]), M.value, 1e4), w = (x) => `${(Math.abs(x) / 100).toFixed(2)}%`;
+      const mine = p.fixY ? `固定票息 ${pct(p.fixC)}` : `最高票息 ${pct(p.cpn)}`, empty = p.fixY ? { fixC: 0 } : { cpn: 1e-6 }, loss = `${lossOf(M)}${M.loss.avg > 0 ? `，虧的時候<wbr>平均虧掉${hurtOf(M)} 的本金` : ''}`;
+      const rows = [
+        [`${what(p)}：讓這張票值 99%`, M.fair !== null ? `<b>${pc2(M.fair)}</b>（${p.fixY ? `付${first(p)}` : '每天都符合時'}）` : M.fairWhy === 'over' ? `沒有：${p.fixY ? '固定票息 0% ' : '光是本金'}也值 ${pc2(model(v, p, Object.assign({ want: [] }, empty), keep).value)}，超過 99%${p.fixY ? '，最高票息要降一點' : ''}` : `沒有：${p.fixY ? '固定' : '最高'}票息 100% 也不到 99%，符合的日子太少`],
+        [`照第 ① 段的${mine}，這張票值多少`, `${pc2(M.value)}（投資人付 100%）`],
+        ['拆開來看', `${bits.map((x, i) => `${i ? (x[1] < 0 || x[0] === '賣權' || x[0] === '買回權' ? '− ' : '＋ ') : ''}${x[0]} ${w(u[i])}`).join(' ')} ＝ ${w(sum)}`],
+        [`${late}平均有多少日子${m ? '<wbr>指數在界限以上' : '符合'}${alive}`, M.late.avg === null ? '—（等不到那時候，都先被買回了）' : `${shareOf(M)}${m ? `；利差在 0% 以下、沒有票息的季${chance(M.late.low)}` : ''}，平均票息 ${pc2(M.late.avg)}（最高 ${T}）`],
+      ];
+      if (p.fixY) rows.push([`整段的平均票息${alive}`, pc2(M.avgCpn)]);
+      if (can) rows.push(['被買回的機率', callText(M, p)]);
+      if (bar) rows.push([`到期虧本金的機率（${can ? '沒被買回，' : ''}期末指數低於界限）`, loss]);
+      rows.push(['對照：同一家發行機構、同天期、不可買回的固定利率（每季付，也值 99%）', neg(c0)]);
+      const d = cents(M.avgCpn) - cents(c0), gap = cents(M.value) - 9900, sold = [can ? '買回權' : '', bar ? '賣權' : ''].filter(Boolean).join('和');
+      let cmp;
+      if (Math.abs(gap) > 10) cmp = `照第 ① 段的${mine}，這張票值 ${pc2(M.value)}，比 99% ${gap > 0 ? '高：條件比模型算的好，要確認是不是利率或波動填得跟市場不一樣' : '低：條件比模型算的差，票息可以再談高一點，或確認利率、波動有沒有填對'}。`;
+      else {
+        cmp = `${p.fixY ? `${p.fixC > 0 ? `${mine} 只付${first(p)}，` : ''}整段平均 ${pc2(M.avgCpn)}` : `${mine} 要每天都符合才拿得到，平均 ${pc2(M.avgCpn)}`}，${Math.abs(d) <= 5 ? `跟同天期固定利率的 ${neg(c0)} 差不多` : `比同天期固定利率的 ${neg(c0)} ${d > 0 ? '多' : '少'} ${pts(d / 1e4)}`}。`;
+        cmp += d > 5 ? `多的不代表比較划算：${can ? `很早就被買回的時候，${p.fixY ? '固定期佔得多' : '幾乎天天都算'}，平均就變高；沒被買回的時候，後面常常不算。` : ''}${sold ? `而且你多賣了${sold}，多的就是賣掉它換來的。` : '票息大多在後面才拿到，折回今天比較不值錢。'}`.replace('：而且', '：')
+          : d < -5 ? '平均少一點也值一樣多：票息大多在前面拿到，折回今天比較值錢。' : `模型裡兩種一樣好，差在${m ? '曲線陡、指數也在界限以上' : '兩個條件都符合'}的時候這張拿得多，${m ? '曲線倒掛或指數跌破界限' : '常常有一個不符合'}的時候拿得少。`;
+      }
+      if (bar) cmp += `平均票息沒有算本金：到期虧本金的機率${loss}。`;
+      const volS = isRate(refOf(p)) || Math.abs(M.volS * 1e4 - v.rtVolS) <= 0.5 ? '' : `長短利差的波動填 ${v.rtVolS}bp，跟利率波動 ${v.rtVol}bp 搭不起來，模型用最接近的 ${Math.round(M.volS * 1e4)}bp。`;
+      return mainTable(rows, [
+        `${what(p)}怎麼算：其他條件照第 ① 段，一直調${p.fixY ? '固定' : '最高'}票息，調到這張票今天剛好值 99%（銀行留 1%）。${sold ? `${sold}是你賣給發行機構的，要從價值裡扣掉，換來比較高的${p.fixY ? '固定' : '最高'}票息。` : ''}${volS}`,
+        cmp,
+        `模型把指數和利率當成互不相關，兩個各走各的；實際上會不會常常一起符合，沒有可靠的公開數字。指數波動率要填市場報的波動（同天期、不是過去的波動）；界限越低，市場報的波動通常越高，這裡只用一個數字${bar ? '，所以賣權可能算得比較便宜' : ''}。也沒算付息日前不再看的那幾天、流動性。看過的公開說明書，發行時的估計價值大約是面額的 85%～87%；銀行留得比 1% 多，報的票息就會比這裡低。數字是示意，以上手報價為準。`,
+      ]);
+    }
+
+    function* steps(v) {
+      const p = E.params('HY', v), m = isMul(p), one = isRate(refOf(p)), can = p.nc !== null, bar = p.bar !== null, fixed = p.fixY > 0, base = rates(v), bond = (S) => R.fixedNote(R.curve(S), p.years, v.fnSpread / 100), WH = what(p), key = fixed ? 'fixC' : 'cpn', keep = {}; let M;
+      try { M = model(v, p, {}, keep); } catch (e) { yield failed(e); return; }
+      const c0 = bond(base).fair(0.99);
+      yield { mc: main(v, p, M, c0, keep) };
+
+      // 前三張：每一列先算合理票息，再用它算其他的；own 給這張表後面幾欄
+      const at = (z) => { const f = model(v, p, Object.assign({ want: ['fair'] }, z), keep); return f.fair === null ? { why: f.fairWhy } : { f: f.fair, m: model(v, p, Object.assign({ want: ['stats'] }, z, { [key]: f.fair }), keep) }; }, call = (r) => (can ? [chance(r.callProb)] : []);
+      const row = (x, name, on, z, own, size) => { const g = at(z); return { x, on, y: g.m ? g.f : null, m: g.m, cells: [`${name}${on ? '（目前）' : ''}`].concat(g.m ? [pc2(g.f)].concat(own(g.m)) : [none(p, g.why)].concat(Array(size).fill('—'))) }; };
+      const t1 = [], t2 = [], t3 = [], t4 = [], extra = can ? 1 : 0, days = (r) => [shareOf(r), avgOf(r)].concat(call(r)), idx = r2(p.idx * 100), B = bar ? r2(p.bar * 100) : null;
+      for (const x of [null].concat(uniq([50, 60, 70, 80].concat(bar ? B : [])))) { t1.push(row(x, x === null ? '還 100%' : `不保本，界限 ${x}%`, x === B, { bar: x === null ? null : x / 100 }, (r) => call(r).concat(x === null ? ['—', '—'] : [lossOf(r), hurtOf(r)]), 2 + extra)); yield null; }
+      if (m) for (const x of uniq([-20, -10, 0, 10, 20].map((k) => Math.min(100, Math.max(30, idx + k))))) { t2.push(row(x, `${x}%`, x === idx, { idx: x / 100 }, days, 2 + extra)); yield null; }
+      else for (const [x, name, z] of [[0, '兩個都要', {}], [1, '只看指數', { obs: null }], [2, `只看${kind(p)}`, { idx: null }]]) { t2.push(row(x, name, x === 0, z, days, 2 + extra)); yield null; }
+      for (const x of uniq([10, 15, 20, 30, 40, v.hyVol])) { t3.push(row(x, pct(x / 100), x === v.hyVol, { iv: x / 100 }, (r) => [shareOf(r), bar ? lossOf(r) : avgOf(r)].concat(call(r)), 2 + extra)); yield null; }
+      // 第四張：指數、利率一動，照 ① 的票息值多少，旁邊是固定利率債券。變平：2 年期和 30 年期往相反方向各動一半，10 年期不動
+      const tilt = { s2: base.s2 + 0.005, s10: base.s10, s30: base.s30 - 0.005 }, up = rates(v, 0.01), down = rates(v, -0.01);
+      const moves = [['now', '不變', 1, base], ['i1.1', '指數漲 10%', 1.1, base], ['i0.9', '指數跌 10%', 0.9, base], ['i0.8', '指數跌 20%', 0.8, base], ['i0.7', '指數跌 30%', 0.7, base]].concat(one ? [['r', '利率漲 1 個百分點', 1, up], ['r-', '利率跌 1 個百分點', 1, down], ['both', '指數跌 20%，利率也漲', 0.8, up]] : [['r', '曲線變平 1 個百分點', 1, tilt], ['l', '利率整條漲 1 個百分點', 1, up], ['both', '指數跌 20%，曲線也變平', 0.8, tilt]]), other = {};
+      for (const [id, name, x0, S] of moves) {
+        let z = null; if (Math.min(S.s2, S.s10, S.s30) >= 0) try { z = model(v, p, Object.assign({ want: ['stats'], x0 }, S), S === base ? keep : S === up || S === tilt ? other : {}); } catch (e) { /* 三個利率差太多，畫不出曲線 */ }
+        const b = z && bond(S).value(c0), on = id === 'now';
+        t4.push({ id, on, name, y: z && cents(z.value), b: z && cents(b), cells: [`${name}${on ? '（目前）' : ''}`].concat(z ? [pc2(z.value), bar ? lossOf(z) : avgOf(z)].concat(call(z), pc2(b)) : Array(3 + extra).fill('—')) }); yield null;
+      }
+
+      // 每張表下面的話，方向照算出來的數字寫；合理票息差 0.02 個百分點以內當成一樣
+      const few = (a, w) => { const k = got(a).length; return k > 1 ? '' : `這幾個${w}${k ? '多半' : '都'}算不出${WH}，原因寫在表上。`; }, from = (a, b) => (a === b ? `都是${a}` : `從${gapEnd(a)}變成${b}`), nm = (r) => r.cells[0].replace('（目前）', '');
+      // 只改到期拿回多少：目前那一列（不保本）或界限最高的那一列，跟還 100% 的比
+      const a1 = t1[0], b1 = bar ? t1.find((r) => r.on) : got(t1).pop(); let n1;
+      if (a1.y === null || !b1 || b1 === a1 || b1.y == null) n1 = `${a1.y === null ? '還 100% 的' : '不保本的'}算不出${WH}，沒辦法比，原因寫在表上。`;
+      else {
+        const x = cents(b1.y) - cents(a1.y), g = got(t1.slice(1)), more = trend(g) === 1 && g.length > 1 && g[g.length - 1].m.loss.prob > g[0].m.loss.prob;
+        n1 = `跟還 100% 的比，不保本、界限 ${b1.x}% 的${WH}${x >= 0 ? '多' : '少'} ${pts(x / 1e4)}${fixed ? `，付 ${p.fixY} 年一共多拿 ${pct(x * p.fixY / 1e4)}` : '（每天都符合才拿得到）'}；換來的是到期虧本金的機率${lossOf(b1.m)}${b1.m.loss.avg > 0 ? `，虧的時候平均虧掉${hurtOf(b1.m)} 的本金` : ''}。${more ? '界限越高，票息給得越多，也越容易虧。' : ''}`;
+      }
+      const d2 = trend(t2); let n2;
+      if (m) {
+        const e = ends(t2);
+        n2 = `${few(t2, '指數界限') || (d2 === 1 ? `指數界限越高，算的日子越少，${WH}就要越高。` : d2 === -1 ? `指數界限越高，${WH}越低。` : d2 === 0 ? `這幾個指數界限換到的${WH}差不多。` : `指數界限不同，${WH}的方向會轉彎。`)}${e ? `指數界限從 ${gapEnd(nm(e[0]))}變成 ${nm(e[1])}，符合的日子${from(shareOf(e[0].m), shareOf(e[1].m))}。` : ''}`;
+      } else {
+        const tell = (r) => (r.m ? `${nm(r)}，符合的日子${shareOf(r.m)}、${WH} ${pc2(r.y)}` : `${nm(r)}，${r.cells[1]}`), g = t2.map((r) => (r.m ? r.y : null));
+        n2 = `${t2.map(tell).join('；')}。`;
+        if (g.every((x) => x !== null)) {
+          const hard = t2[1].m.late.share <= t2[2].m.late.share ? t2[1] : t2[2];
+          n2 += `${g[0] > Math.max(g[1], g[2]) + 2e-4 ? '多一個條件，算的日子更少，票息就要給得更高；票息高的那一點，是多擔一個風險換來的。' : ''}這裡把指數和利率當成互不相關：如果常常同時符合，${WH}會往比較難符合的那一個（${nm(hard)}）靠；如果常常一個符合、另一個不符合，還要再高。`;
+        }
+      }
+      const d3 = trend(t3), g3 = got(t3); let k3 = 0; while (k3 + 1 < g3.length && Math.abs(cents(g3[k3 + 1].y) - cents(g3[0].y)) <= 2) k3++;   // 前面幾列幾乎一樣就照實寫，不說「越大越高」
+      const flat3 = k3 && k3 < g3.length - 1, turn = (w) => (flat3 ? `波動率在 ${nm(g3[0])}～${nm(g3[k3])} 之間幾乎沒差，再大，${WH}就變${w}` : `波動率越大，${WH}越${w}`), e3 = ends(t3);
+      const n3 = `${few(t3, '波動率') || (d3 === 1 ? `${turn('高')}：指數比較容易跌到界限以下${bar ? '，你賣掉的賣權也比較貴' : ''}，票息要多給一點才划算。` : d3 === -1 ? `${turn('低')}：這組條件裡，指數波動大，符合的日子反而變多。` : d3 === 2 ? `${flat3 ? `波動率在 ${nm(g3[0])}～${nm(g3[k3])} 之間幾乎沒差，再大方向會轉彎` : `波動率不同，${WH}的方向會轉彎`}：符合的日子${can ? '和買回權' : ''}都會變，看哪一個影響大。` : `波動率不同，${WH}差不多。`)}` +
+        `${e3 ? `波動率從 ${gapEnd(nm(e3[0]))}變成 ${nm(e3[1])}，符合的日子${from(shareOf(e3[0].m), shareOf(e3[1].m))}${bar ? `，到期虧本金的機率${from(lossOf(e3[0].m), lossOf(e3[1].m))}` : ''}。` : ''}`;
+      const z0 = t4[0], mv = (id) => { const r = t4.find((q) => q.id === id); return r.y === null ? null : [r.y - z0.y, r.b - z0.b, r.name]; }, i8 = mv('i0.8'), r1 = mv('r'), bo = mv('both'), u1 = mv('i1.1'), d1 = mv('i0.9');
+      const said = [`指數跌 20%，這張票${word(i8[0])}，固定利率債券不變`].concat(r1 ? `${r1[2]}，這張票${word(r1[0])}，固定利率債券${word(r1[1])}` : [], bo ? `兩個一起來，這張票${word(bo[0])}` : []).join('；');
+      const n4 = `${said}。${u1[0] > 2 && d1[0] < -2 && u1[0] < -d1[0] - 2 ? `指數漲 10%，這張票只${word(u1[0])}，跌 10% 卻${word(d1[0])}：漲得少、跌得多，因為票息最多就是 ${pct(top(p))}${can ? '，天天算又容易被買回' : ''}。` : ''}${one ? '' : '變平是 2 年期漲、30 年期跌，各半個百分點（10 年期不動）。'}`;
+      const late = fixed ? '固定期之後<wbr>的平均' : '平均票息', prob = can ? ['被買回<wbr>的機率'] : [], hurt = '到期虧本金<wbr>的機率', title = (x) => `${x}，其他條件不變`;
+      yield { sweep: mini(title('只改到期拿回多少'), ['到期拿回', WH].concat(prob, hurt, '虧的時候<wbr>平均虧多少'), t1, n1) +
+        mini(title(m ? '只改指數界限' : '拿掉一個條件'), [m ? '指數界限' : '每天看什麼', WH, '符合的<wbr>日子', late].concat(prob), t2, n2) +
+        mini(title('只改指數波動率'), ['指數<wbr>波動率', WH, '符合的<wbr>日子', bar ? hurt : late].concat(prob), t3, n3) +
+        mini('市場一動，這張票值多少', ['市場', '照 ① 的票息<wbr>值多少', bar ? hurt : late].concat(prob, '固定利率<wbr>債券值多少'), t4, n4) };
+    }
+
+    // ---------- ①～④ 一次畫好。換種類、換到期拿回時跟著換的字（t-…）放在骨架有編號的格子裡，一起重畫
+    function label(v, p) {
+      const m = isMul(p), c = refOf(p), q = `${nameOf(c)} ${sym(c)}`, end = p.bar === null ? '' : '到期拿回多少本金看期末指數，在下面那兩格。';
+      return { 't-split': `${m ? `每季開始前看一次 ${q}，決定這一季最多拿多少（左圖）；之後每天看指數，數有幾天在界限以上（右圖），票息跟著天數走。` : `每天看兩個數：指數和 ${q}。左圖是一天：兩個都符合才算，只要有一個不符合就是 0。右圖是一季：數有幾天算，票息跟著天數走。`}${p.fixY ? '固定期的票息跟這些無關，不在圖裡。' : ''}${end}`,
+        't-ch1': m ? '看季初的利差：這一季最多拿多少' : '看一天：兩個都符合才算', 't-s': m ? `這一季開始前的 ${q}` : q, 't-range': E.rangeText('s', v, 'HY'), 't-held': `如果${p.fixY ? '固定期之後的每一季，' : '每一季'}${m ? `季初的利差都是 ${pct(v.s / 100)}、` : ''}符合的日子都一樣多` };
+    }
+    function now(v, A) {
+      const p = E.params('HY', v), t = todayOf(v, p); let callAt = null;
+      if (!t.why && p.nc !== null) { if (Object.keys(kept).length > 1) kept = {}; callAt = model(v, p, { want: ['callAt'] }, kept).callAt; }
+      return Object.assign({ ann: ann(p, t), fx: fx(p) }, charts(v, p, t, A), scen(v, p, t), { paths: paths(p, t, callAt, A) }, label(v, p));
+    }
+    function text(v) {
+      const L = label(v, E.params('HY', v)), slot = (k) => `<span id="HY-${k}">${L[k]}</span>`, off = E.offScene('HY', v), hint = (f) => `<span id="HY-${f}-hint">${E.rangeText(f, v, 'HY')}</span>`;
+      const box = (f, name, unit) => `<span class="sg" id="HY-g-${f}"${off.includes(f) ? ' hidden' : ''}><label for="HY-${f}">${name}</label><input class="v num" id="HY-${f}" value="${v[f]}" inputmode="${f === 's' ? 'decimal' : 'numeric'}" data-k="HY" data-key="${f}" title="${E.rangeText(f, v, 'HY')}"><span class="hint">${unit}</span></span>`;
+      return {
+        intro: 'Hybrid 是「混合型」：付多少利息，同時看股價指數和利率兩種市場。前幾年先付固定票息，之後每天看一次，指數在界限以上、長短天期的利率差（或一個利率）也在範圍裡，同一天兩個都符合才算 1 天；那一季的票息＝最高票息 × 符合的天數 ÷ 總天數。' +
+          '另一種叫 Hybrid Steepener：每季開始前先看長短天期的利率差，決定這一季最多拿多少，天數只看指數。到期可以是還 100%（看發行機構的信用），也可以是不保本：期末指數跌破界限，就照跌幅虧。可買回的，發行機構可以在約定的日子提早用 100% 買回，通常是兩邊都好、對你有利的時候。',
+        hint: '條件的順序跟 CMS、Steepener 一樣，英文是條款上的名稱，數字直接輸入。面額＝100%；票息、利率的界限都是每年 %，每季付 1/4；指數的界限是期初的幾 %。「每天看什麼」一換，整組條件會換成那一種的範例。範例按鈕的票息是第 ⑤ 段模型算的，四捨五入到 0.01%（示意，不是報價）。',
+        cut: '一天怎麼算、一季怎麼算', split: slot('t-split'), ch: [slot('t-ch1'), '看一季：算幾天，拿幾成'], more3: '\n  <div class="charts2" id="HY-ch3"></div>', more4: '<div id="HY-end"></div>',
+        srow: `<div class="srow no-print">${box('hyX', '那一天的指數', `%（期初＝100%，${hint('hyX')}）`)}${box('s', `${slot('t-s')}（黃色線）`, `%（每年，${slot('t-range')}）`)}${box('hyDays', '這一季符合的天數 n', `天（共 91 天，${hint('hyDays')}）`)}${box('hyEnd', '期末的指數', `%（期初＝100%，${hint('hyEnd')}）`)}</div>`,
+        four: '符合的天數不同，各拿多少', held: `${slot('t-held')}（每張面額 10,000 美元）`, walk: '走勢範例（上面兩格是指數和利率，最下面是每季票息）', fair: '合理票息：到期條件、天數條件、波動、市場怎麼影響',
+        vol: '「利率一年大約動多少」是 10 年期利率的波動，100bp 就是一年大約上下 1 個百分點；「長短利差一年大約動多少」是 30 年減 2 年利差的波動，只看一個利率時用不到。「指數波動率」填同天期的市場報價，20% 是示意；「指數股利率」是指數一年配多少，這張票拿不到。模型把指數和利率當成互不相關。',
+      };
+    }
+    return { text, now, steps };
+  });
+})(typeof SPEduRates !== 'undefined' ? SPEduRates : require('./edu_rates.js'));
+</script>
 <script>// 結構型商品報酬函數教學頁：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、看多型和看空型鯊魚鰭、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note、CLN 的到期公式、拆成選擇權、情境分析、波動率怎麼影響紅利。
 // 算法都在 payoff.js（SPPayoff），圖在 spchart.js（SPChart），條件、名詞解釋、走勢範例在 edu_core.js（SPEduCore）；這裡只管畫面。
 // Stepdown FCN（SD）跟 Regular FCN 共用畫面（fcnLike）；傳給算法時當成 FCN（kindOf），KO 換成每期一個值（p.koSched）。
@@ -5695,9 +6347,9 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
 // 發生信用事件：停止付息、提前結束，只拿回最終價格（或約定回收率），不保本；可買回的，發行機構在不可買回期滿以後、到期以前的付息日可以用 100% 買回。②～⑤ 全部另外寫，跟 Funding Note 一樣不走共用的 pay、activeLegs、renderLegs、examplePaths；
 // ③ 的黃色線是最終價格（state.s，0～100%），旁邊多一格信用事件決定日在第幾個月（clTau，E.sceneFieldsOf）：出事時合計拿回多少，拆成發行機構的債券和賣出信用保護；④ 各拿多少、出事時間 × 最終價格兩張表和累積拿到的錢；
 // ⑤ 的模型是 simulateSimple 的 CL（公式解：每年出事的機率固定），只改參考實體利差、只改天期兩張表（一列一個值）；狀態沒有 tenor（天期用 clTenor 月）；傳給算法就是 CL。
-// 利率類（isRt；Cap Floor＝CF v1.15、Steepener＝ST v1.16、CMS v1.17）：不看股價，看美元的固定天期交換利率。骨架、②～⑤ 都在 edu_rates.js、edu_steep.js、edu_range.js（SPEduRates，回傳 HTML 字串，用 rates.js 的利率模型），這裡只負責放進頁面（paint）、收輸入和一步一步算 ⑤；
-// 狀態沒有 tenor（天期用 cfYears、stYears、raYears 年），③ 的黃色線是參考利率或長短利差（state.s，每年 %），CMS 再加那一天的利率 raS2、這一季符合的天數 raDays（E.sceneFieldsOf）；美元利率用 ⑤ 填的三個交換利率湊成曲線，不是其他頁固定的 4%。
-const VERSION = 'v1.17';
+// 利率類（isRt；Cap Floor＝CF v1.15、Steepener＝ST v1.16、CMS v1.17、Hybrid＝HY v1.18）：看美元的固定天期交換利率，Hybrid 再加一個股價指數。骨架、②～⑤ 都在 edu_rates.js、edu_steep.js、edu_range.js、edu_hybrid.js（SPEduRates，回傳 HTML 字串，用 rates.js 的利率模型），這裡只負責放進頁面（paint）、收輸入和一步一步算 ⑤；
+// 狀態沒有 tenor（天期用 cfYears、stYears、raYears、hyYears 年），③ 的黃色線是參考利率或長短利差（state.s，每年 %），CMS 再加那一天的利率 raS2、這一季符合的天數 raDays，Hybrid 再加那一天的指數 hyX、天數 hyDays、期末的指數 hyEnd（E.sceneFieldsOf）；美元利率用 ⑤ 填的三個交換利率湊成曲線，不是其他頁固定的 4%。
+const VERSION = 'v1.18';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -5705,8 +6357,8 @@ const VERSION = 'v1.17';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LSK = 'spc.edu.v1';
   const FACE = 10000;
-  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE', 'FQ', 'FN', 'CL', 'CF', 'ST', 'CMS'];
-  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、二十五個商品、說明
+  const KINDS = ['SB', 'SU', 'FCN', 'SD', 'BEN', 'LB', 'DRA', 'SFU', 'SFD', 'TW', 'RD', 'FU', 'BF', 'SS', 'BO', 'DP', 'AQ', 'DQ', 'KE', 'FQ', 'FN', 'CL', 'CF', 'ST', 'CMS', 'HY'];
+  const TABS = ['home'].concat(KINDS, ['help']);   // 分頁：首頁、二十六個商品、說明
   const LOOK = {
     // 名稱跟首頁表格的字一樣（web/edu_home.js 的 LINKS）：Super Bull、Shooting Up、Regular FCN、Stepdown FCN、Regular BEN、Lookback BEN、DRA、Bullish Shark-Fin、Bearish Shark-Fin、Twin Win、Recovery DCN、FCN with Upside、Bullet FCN、Stepdown Snowball、Booster、Digital PGN、Accumulator、Decumulator、KO ELN、保本FLN與QIS、Funding Note、CLN
     SB: { name: SPEduHome.nameOf('SB'), accent: '#0e6b63', soft: '#dcefec' },
@@ -5742,6 +6394,8 @@ const VERSION = 'v1.17';
     ST: { accent: '#8a10b8', soft: '#f0e0f6', name: SPEduHome.nameOf('ST') },
     // CMS：寶藍，跟保本FLN與QIS 的藍、Steepener 的紫、Twin Win 的紫都分得開；白底對比 7.0、soft 底 5.7
     CMS: { accent: '#0f47e0', soft: '#e0e8fc', name: SPEduHome.nameOf('CMS') },
+    // Hybrid：深酒紅。藍、紫那一帶已經很擠（最近的兩個只差 6.5），改挑深色：跟其他二十五個主色照人眼的色差（CIEDE2000）最近的是 Bullet FCN（16.6），跟圖上固定意思的紅差 24.8；白底對比 14.8、淺底 12.1
+    HY: { accent: '#4c1410', soft: '#f7e4e1', name: SPEduHome.nameOf('HY') },
   };
   // uoc 向上失效買權、dop 向下失效賣權、touch 觸及給付（鯊魚鰭用）；dip 向下生效賣權（Twin Win 賣出的，dop 也用）；uop 向上失效賣權（Accumulator 用，uoc 也用）；doc 向下失效買權（Decumulator 用，dop 也用）
   const LEG_COLOR = { bond: '#7d8b89', call: '#2e7d32', put: '#c62828', dput: '#ef6c00', dcall: '#1565c0', uoc: '#2e7d32', dop: '#6a1b9a', touch: '#ef6c00', dip: '#c62828', doc: '#2e7d32', uop: '#c62828' };
@@ -5775,7 +6429,7 @@ const VERSION = 'v1.17';
   // Funding Note：沒有期末價，s 放 ③ 的利率 R（每年 %），預設＝第一個範例 ⑤ 的模型利率換成每年複利 e^(4% ＋ 利差) − 1，四捨五入到 0.01（利差 1% 是 5.13）；範例按鈕不改 R
   // CLN：也沒有期末價，s 放 ③ 的最終價格（面額 %），預設 40%（市場常用的回收率假設）；信用事件決定日 clTau 由範例帶；範例按鈕不改最終價格
   // 利率類：s 放 ③ 的參考利率或長短利差（每年 %，E.rtS）：Cap Floor 3%、Steepener 利差 −0.25%（反向浮動 7%），都在範例的下限那一段，看得到下限補了多少；範例按鈕不改，Steepener、CMS 換種類時才換成那一種的預設（E.loadCond）；
-  // CMS 放今天的水準（30 減 5 年 0.2%），再加那一天的利率 4.65%、91 天裡 60 天符合（整組在 E.rtScene）
+  // CMS 放今天的水準（30 減 5 年 0.2%），再加那一天的利率 4.65%、91 天裡 60 天符合；Hybrid 也是（30 減 2 年 0.1%），再加那一天的指數 100%、60 天符合、期末的指數 45%（兩個不保本的範例都看得到虧的那一段）（整組在 E.rtScene）
   function fresh() {
     const st = { tab: 'home' };
     KINDS.forEach((k) => { st[k] = Object.assign(isRt(k) ? E.rtScene(k, PRESETS[k][0].v) : isCl(k) ? { s: 40 } : isFn(k) ? { s: Math.round((Math.exp(0.04 + PRESETS.FN[0].v.fnSpread / 100) - 1) * 10000) / 100 } : isSf(k) ? { s: k === 'SFU' ? 115 : 85, kiAssume: 'no' } : isAq(k) ? { s: k === 'AQ' ? 95 : 105, kiAssume: 'no' } : isKe(k) ? { s: 70, kiAssume: 'no' } : isTw(k) ? { s: 85, kiAssume: 'no' } : isFu(k) || isBo(k) || isDp(k) || isFq(k) ? { s: 120, kiAssume: 'yes' } : { s: 80, kiAssume: 'yes' }, PRESETS[k][0].v); });
@@ -5859,7 +6513,7 @@ const VERSION = 'v1.17';
     sec.hidden = true;
     sec.style.setProperty('--accent', L.accent);
     sec.style.setProperty('--soft', L.soft);
-    if (isRt(k)) { sec.innerHTML = SPEduRates.section(k, state[k], L.name); return sec; }   // 利率類的骨架在 edu_rates.js（每一種的字和圖在 edu_rates.js、edu_steep.js、edu_range.js）
+    if (isRt(k)) { sec.innerHTML = SPEduRates.section(k, state[k], L.name); return sec; }   // 利率類的骨架在 edu_rates.js（每一種的字和圖在 edu_rates.js、edu_steep.js、edu_range.js、edu_hybrid.js）
     const presets = PRESETS[k].map((x, i) => `<button data-preset="${i}">${esc(x.label)}</button>`).join('');
     sec.innerHTML = `
 <div class="card intro"><h2>${L.name}</h2><p>${esc(INTRO[k])}</p>
@@ -9213,10 +9867,10 @@ const VERSION = 'v1.17';
     // 這時候用不到的條件藏起來（FCN with Upside 沒有下限價、Booster 沒有封頂、Funding Note 的票息種類和買回）：照 SPEduCore 的 offFields；藏起來的數字還留著，切回來照舊
     const off = E.offFields(k, state[k]);
     FIELDS[k].forEach((f) => { const el = $(`${k}-${f}`); if (el) el.closest('.f').hidden = off.includes(f); });
-    if (isRt(k)) {                                   // Steepener、CMS：黃色線可以填的範圍跟著種類（利差可以是負的）；反向浮動、只看一個利率時用不到長短利差的波動；CMS 兩個都要時 ③ 才有第二個數字
+    if (isRt(k)) {                                   // Steepener、CMS、Hybrid：黃色線可以填的範圍跟著種類（利差可以是負的）；反向浮動、只看一個利率時用不到長短利差的波動；③ 這時候用不到的格子也藏起來（E.offScene）
       $(`${k}-s`).title = E.rangeText('s', state[k], k);
-      const w = $(`${k}-rtVolS`); if (w) w.closest('.f').hidden = state[k].stType === 'inv' || state[k].raType === 'one';
-      const g = $(`${k}-g-raS2`); if (g) g.hidden = state[k].raType !== 'dual';
+      const w = $(`${k}-rtVolS`); if (w) w.closest('.f').hidden = state[k].stType === 'inv' || state[k].raType === 'one' || state[k].hyType === 'one';
+      const gone = E.offScene(k, state[k]); E.sceneFieldsOf(k).forEach((f) => { const g = $(`${k}-g-${f}`); if (g) g.hidden = gone.includes(f); });
     }
     const corrF = $(`${k}-corr`);
     if (corrF) corrF.closest('.f').hidden = state[k].nUnder === '1';
@@ -9228,7 +9882,7 @@ const VERSION = 'v1.17';
     // CLN：選約定回收率才有約定回收率那格；可買回、天期超過 12 個月才有不可買回期那格（藏起來的數字還留著，切回來照舊）
     if (isCl(k)) [['clFix', state[k].clSettle !== 'fixed'], ['clNc', !clCallable(state[k])]].forEach(([f, h]) => { const el = $(`${k}-${f}`); if (el) el.closest('.f').hidden = h; });
     if (isCl(k)) { const a = $(`${k}-ann`); if (a) a.textContent = clAnn(p, state[k]); }   // CLN：每期拿多少、合計多少、出事拿多少（可買回再加哪幾天可以買回）
-    // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價；CLN 的決定日看天期，旁邊的範圍文字也一起改，CMS ③ 的另外兩格也是）
+    // 輸入框的提示跟著其他條件變（觀察月份、回顧期間看天期；紅利門檻看執行價；CLN 的決定日看天期，旁邊的範圍文字也一起改，CMS、Hybrid ③ 的另外幾格也是）
     E.sceneFieldsOf(k).forEach((f) => { const r = $(`${k}-${f}-hint`); if (r) r.textContent = E.rangeText(f, state[k], k); });
     FIELDS[k].concat(E.sceneFieldsOf(k)).forEach((f) => { const el = $(`${k}-${f}`); if (el && el.tagName === 'INPUT') el.title = E.rangeText(f, state[k], k); });
     if (!opts.cursorOnly) scheduleMC(k);
@@ -9302,12 +9956,12 @@ const VERSION = 'v1.17';
     if (key === 'kiAssume') { state[k].kiAssume = el.value === 'no' ? 'no' : 'yes'; render(k, { cursorOnly: true }); save(); return; }
     const c = clamp(key, el.value, state[k], k);
     if (c === null) return;                        // 打到一半（空白、負號）先不動
-    const swap = E.switchTo(k, key, c, state[k]);     // Steepener：「固定期之後看什麼」、CMS：「每天看什麼」一換，整組條件換成那一種的第一個範例（兩種的數字差很多，沿用會變成沒有意義的組合）
+    const swap = E.switchTo(k, key, c, state[k]);     // Steepener：「固定期之後看什麼」、CMS、Hybrid：「每天看什麼」一換，整組條件換成那一種的第一個範例（每一種的數字差很多，沿用會變成沒有意義的組合）
     if (swap) { Object.assign(state[k], E.loadCond(k, state[k], swap)); syncInputs(k); render(k); save(); return; }
     const prev = state[k][key];
     // CLN：天期改短，決定日、不可買回期要跟著縮。還在打字時（要打 60，會先經過 6）先不改天期，離開輸入框才改，不然決定日 20 會先被縮成 6，打完 60 也回不來
-    // Cap Floor、Steepener、CMS 也一樣：天期改短，不可買回期（和固定期）要縮；下限改得比上限高，上限要跟著提高
-    const deps = { clTenor: ['clTau', 'clNc'], cfYears: ['cfNc'], cfFloor: ['cfCap'], stYears: ['stFixY', 'stNc'], stFloor: ['stCap'], raYears: ['raFixY', 'raNc'], raLo: ['raHi'] }[key];
+    // Cap Floor、Steepener、CMS、Hybrid 也一樣：天期改短，不可買回期（和固定期）要縮；下限改得比上限高，上限要跟著提高
+    const deps = { clTenor: ['clTau', 'clNc'], cfYears: ['cfNc'], cfFloor: ['cfCap'], stYears: ['stFixY', 'stNc'], stFloor: ['stCap'], raYears: ['raFixY', 'raNc'], raLo: ['raHi'], hyYears: ['hyFixY', 'hyNc'], hyLo: ['hyHi'] }[key];
     if (deps && e.type !== 'change' && deps.some((d) => clamp(d, state[k][d], Object.assign({}, state[k], { [key]: c }), k) !== state[k][d])) return;
     // 打字時，打的字剛好是範圍內的數字才算；離開輸入框（change）時照範圍改好
     if (el.tagName === 'SELECT' || e.type === 'change' || String(c) === el.value.trim()) state[k][key] = c; else return;
@@ -9334,8 +9988,8 @@ const VERSION = 'v1.17';
       state[k].fnNc = clamp('fnNc', state[k].fnNc, state[k], k) || 1;
       const x = $(`${k}-fnNc`); if (x) x.value = state[k].fnNc;
     }
-    if (deps) deps.forEach((d) => {                  // CLN：決定日最晚是到期那個月、不可買回期要比天期短；Cap Floor、Steepener、CMS：不可買回期（和固定期）要比天期短、上限要比下限高。輸入框也跟著改
-      const z = clamp(d, state[k][d], state[k], k); state[k][d] = z === null ? 1 : z;   // CMS 的固定期可以是 0
+    if (deps) deps.forEach((d) => {                  // CLN：決定日最晚是到期那個月、不可買回期要比天期短；Cap Floor、Steepener、CMS、Hybrid：不可買回期（和固定期）要比天期短、上限要比下限高。輸入框也跟著改
+      const z = clamp(d, state[k][d], state[k], k); state[k][d] = z === null ? 1 : z;   // CMS、Hybrid 的固定期可以是 0
       const x = $(`${k}-${d}`); if (x) x.value = state[k][d];
     });
     if ((key === 'strike' || key === 'boLow') && 'boUp' in state[k]) ['boLow', 'boUp'].forEach((d) => {   // Booster：漲幅起算點不能比執行價低、封頂點最少比起算點高 1，照順序改好，輸入框也跟著改
@@ -9348,7 +10002,7 @@ const VERSION = 'v1.17';
       const x = $(`${k}-dpCpn`); if (x) x.value = state[k].dpCpn;
     }
     if (e.type === 'change') el.value = state[k][key];
-    render(k, { cursorOnly: key === 's' || E.sceneFieldsOf(k).includes(key) });   // ③ 的黃色線、CLN 的決定日、CMS 的另外兩格：⑤ 用不到，不用重算
+    render(k, { cursorOnly: key === 's' || E.sceneFieldsOf(k).includes(key) });   // ③ 的黃色線、CLN 的決定日、CMS、Hybrid 的另外幾格：⑤ 用不到，不用重算
     save();
   }
 
@@ -9374,7 +10028,7 @@ const VERSION = 'v1.17';
     }));
     $('home-body').innerHTML = homeHTML();
     KINDS.forEach(syncInputs);
-    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#FQ／#FN／#CL／#CF／#ST／#CMS／#help 可以直接開那一頁
+    const h = location.hash.slice(1);                // 網址後面加 #SB／#SU／#FCN／#SD／#BEN／#LB／#DRA／#SFU／#SFD／#TW／#RD／#FU／#BF／#SS／#BO／#DP／#AQ／#DQ／#KE／#FQ／#FN／#CL／#CF／#ST／#CMS／#HY／#help 可以直接開那一頁
     showTab(TABS.includes(h) ? h : 'home');         // 打開一律先到首頁；網址有 #SB 這類就到那一頁
     window.addEventListener('hashchange', () => { const x = location.hash.slice(1) || 'home'; if (TABS.includes(x) && x !== state.tab) showTab(x); });
   }
