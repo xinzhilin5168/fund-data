@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com/xinzhilin5168/fund-data/ https://xinzhilin5168.github.io/fund-data/">
-<meta name="spc-app" content="edu v1.20">
-<title>結構型商品報酬函數教學 v1.20</title>
+<meta name="spc-app" content="edu v1.21">
+<title>結構型商品報酬函數教學 v1.21</title>
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light;--teal:#1f4e5f;--blue:#2f6f97;--pale:#d9e6f2;--line:#ccd6de;--ink:#1c2a33;--mute:#566570;--field:#fff8e1;--edge:#94803f;--red:#b3261e;--green:#e2efda;--bg:#f2f5f7}
@@ -228,6 +228,9 @@ table.t.mini th,table.t.mini td{padding:2px 8px;line-height:1.35}   /* Accumulat
   #tab-AQ #AQ-sweep td:first-child,#tab-DQ #DQ-sweep td:first-child,#tab-KE #KE-sweep td:first-child{word-break:normal}
   .card:not(.rt-p) .mcgrid>div>.tw table.t:not(.kvt) td:first-child{min-width:4.3em}
   #DP-scen td:nth-child(2){min-width:calc(2em + 8px)}   /* Digital PGN ④「結果」那一欄：至少兩個字寬，不會一個字一行 */
+  #CF-scen td:nth-child(5),#ST-scen td:nth-child(4),#CMS-scen td:nth-child(4),#HY-scen td:nth-child(4),#CF-scen td:nth-child(4),#ST-scen td:nth-child(3){min-width:calc(2em + 8px)}   /* 利率類四頁 ④「拿多久」「會不會被買回」也是 */
+  #AQ-scen td:nth-child(2),#DQ-scen td:nth-child(2){min-width:calc(2em + 8px)}   /* Decumulator 在 360 寬的「什麼時候提前終止」 */
+  #tab-AQ table.mini th:nth-child(2),#tab-DQ table.mini th:nth-child(2){white-space:nowrap}   /* 交割表的「份數」不拆成兩行 */
   table.t.mini th,table.t.mini td{padding:2px 4px}#tab-AQ table.mini th,#tab-DQ table.mini th,#tab-AQ table.mini td:first-child,#tab-DQ table.mini td:first-child{word-break:normal}
 }
 @media screen{.mcgrid .hint+h3{margin-top:16px}}
@@ -344,11 +347,11 @@ ul.home-links li span{margin-left:10px}
   .foot{display:none}   /* 這一行印在每張紙的頁尾（edu.html 的 @page），網頁最下面那行就不印，不會為了它多印一張紙 */
 }
 </style>
-<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.20　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-center{content:"模型數字只供了解方向和大小，不是預測，也不是報價";font:400 7pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
+<style>@page{size:A4;margin:11mm 10mm 14mm;@bottom-left{content:"結構型商品報酬函數教學 v1.21　第 " counter(page) " 頁，共 " counter(pages) " 頁";font:400 7.5pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-center{content:"模型數字只供了解方向和大小，不是預測，也不是報價";font:400 7pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#566570;vertical-align:top}@bottom-right{content:"僅供教育訓練使用 請勿外流";font:700 8pt "Microsoft JhengHei","PingFang TC",sans-serif;color:#c00000;vertical-align:top}}@page home{size:A4 landscape}</style>
 </head>
 <body>
 <header class="bar">
-  <h1>結構型商品報酬函數教學<span class="ver">v1.20</span></h1>
+  <h1>結構型商品報酬函數教學<span class="ver">v1.21</span></h1>
   <nav aria-label="分頁">
     <button data-tab="home">首頁</button>
     <div class="dd">
@@ -514,7 +517,8 @@ ul.home-links li span{margin-left:10px}
     <h3>版本</h3>
     <div class="tw"><table class="t ver-table">
       <thead><tr><th>版本</th><th>日期</th><th>內容</th></tr></thead>
-      <tbody><tr><td>v1.20</td><td>2026-12-30</td><td>Digital PGN 照詢價單重做，沒有加新商品；條件照詢價單的順序和名稱：天期、執行價 Put Strike（新的）、紅利門檻 Coupon Barrier（以前叫觸發價）、紅利 Bonus Coupon（以前叫達標收益）、保本比例 PPN Level；保底收益詢價單沒有這一欄，留著可以自己填，不用就填 0；到期保本 100% 的算法和數字都不變，這時執行價填多少都沒有影響；保本比例低於 100% 的改成：期末在紅利門檻以上拿 100% ＋ 紅利，在執行價和紅利門檻中間拿回本金，低於執行價照跌幅虧、付現金，最少拿保本比例（以前是沒到門檻就直接拿保本比例，紅利也加在保本比例上面）；③ 保本比例低於 100% 時多賣出、買進各一個賣權，圖上標出從哪裡開始拿保本比例；④ 情境表多執行價、從哪裡開始拿保本比例兩列，走勢範例改成六條；⑤ 多低於執行價的機率和平均拿回多少、賣權收到的錢，和「保本比例 100% 時合理紅利是多少」的對照，只改波動率的說明照算出來的形狀寫；範例四個：到期保本 5.6%、保底 2% 的 4.6%、部分保本 95% 的 14.8%（2 檔）、部分保本 90% 執行價 90% 的 15%（2 檔）；以前在這台電腦存的 Digital PGN 條件會換成新的預設；算法 payoff.js 0.19（其他商品跟 0.18 逐位一樣）；保本FLN與QIS 只改一句對照的用詞，其他二十四頁不變。</td></tr>
+      <tbody><tr><td>v1.21</td><td>2026-12-31</td><td>舊頁小修，沒有加新商品；Cap Floor、Steepener、CMS、Hybrid 第 ④ 段的表，手機上「拿多久」「會不會被買回」不會再一個字一行；Accumulator、Decumulator 第 ④ 段的交割表，手機上「份數」不會再拆成兩行；Booster 第 ⑤ 段的對照改寫成「比上面多」「比上面少」；所有條件、算法和數字都不變</td></tr>
+      <tr><td>v1.20</td><td>2026-12-30</td><td>Digital PGN 照詢價單重做，沒有加新商品；條件照詢價單的順序和名稱：天期、執行價 Put Strike（新的）、紅利門檻 Coupon Barrier（以前叫觸發價）、紅利 Bonus Coupon（以前叫達標收益）、保本比例 PPN Level；保底收益詢價單沒有這一欄，留著可以自己填，不用就填 0；到期保本 100% 的算法和數字都不變，這時執行價填多少都沒有影響；保本比例低於 100% 的改成：期末在紅利門檻以上拿 100% ＋ 紅利，在執行價和紅利門檻中間拿回本金，低於執行價照跌幅虧、付現金，最少拿保本比例（以前是沒到門檻就直接拿保本比例，紅利也加在保本比例上面）；③ 保本比例低於 100% 時多賣出、買進各一個賣權，圖上標出從哪裡開始拿保本比例；④ 情境表多執行價、從哪裡開始拿保本比例兩列，走勢範例改成六條；⑤ 多低於執行價的機率和平均拿回多少、賣權收到的錢，和「保本比例 100% 時合理紅利是多少」的對照，只改波動率的說明照算出來的形狀寫；範例四個：到期保本 5.6%、保底 2% 的 4.6%、部分保本 95% 的 14.8%（2 檔）、部分保本 90% 執行價 90% 的 15%（2 檔）；以前在這台電腦存的 Digital PGN 條件會換成新的預設；算法 payoff.js 0.19（其他商品跟 0.18 逐位一樣）；保本FLN與QIS 只改一句對照的用詞，其他二十四頁不變。</td></tr>
       <tr><td>v1.19</td><td>2026-12-30</td><td>舊頁小修，沒有加新商品：Funding Note 可買回的，第 ⑤ 段改用利率會變動的模型算合理票息（以前利率固定不變，算不出買回權值多少），多一格「利率一年大約動多少」，主表列出不可買回的合理票息、兩個差多少、被買回的機率、平均拿幾年，加三張小表（只改利率波動、不可買回期、發行機構利差）；Funding Note 可買回的四個範例，票息改用模型的合理票息：10NC1 6.07%、20NC3 6.27%、零息 14NC3 6.38%、2NC1 每季付 4.68%，第 ③ 段左圖多一條虛線，是利率之後還會動時的價值；每一頁的圖：標籤互相避開、也避開線，不會跑到圖外；下限價低於 45% 時，第 ③ 段的圖改從 20% 畫起（以前低於 40% 的下限價會畫到圖外）；第 ⑤ 段的表在電腦和手機上都看得到完整的字（以前「提前出場」那一列太長會被切掉）；Super Bull、Shooting UP、鯊魚鰭第 ⑤ 段：拿得到收益的機率不到 0.1% 時寫「—」，不給也值超過 99% 時寫「0% 以下」（以前會寫成負好幾百 %），「只改波動率」下面的說明照算出來的數字寫，建議只列真的有用的；手機上第 ④ 段的表可以換行，還是太寬要左右捲的，第一欄會留在左邊；手機上的名詞解釋改成一個條件一段，不再三欄擠在一起；Steepener 第 ⑤ 段多說明長短利差的波動搭不起來時用多少，和曲線變陡變平、利率高低哪個影響比較大；列印：「模型數字只供了解方向和大小，不是預測，也不是報價」放進每張紙的頁尾，有幾頁因此少印一張；其他頁的條件、算法和數字都不變。</td></tr>
       <tr><td>v1.18</td><td>2026-12-30</td><td>加 Hybrid（首頁表格「保本型商品」和「長年期不保本」那兩格，同一頁）：股價指數加利率的區間計息，前幾年付固定票息，之後每天看指數和利率，同一天兩個都符合才算 1 天，那一季的票息＝最高票息 × 符合的天數 ÷ 總天數；每天看什麼有三種，用選單切換：指數加長短利差（30 減 2、30 減 5、10 減 2 年期）、指數加一個利率（在區間裡才算）、票息看利差（Hybrid Steepener，倍數 × 季初的利差，最低 0%、最高到上限，天數只看指數）；到期拿回多少也用選單切換：到期還 100%（看發行機構的信用），或不保本，期末指數低於期末界限就照跌幅虧；條件是天期（2～20 年）、固定期、固定票息、最高票息（票息看利差的是倍數和上限）、指數界限、利率那邊的界限、可不可以買回、不可買回期、期末界限，條件下面換算每季拿多少、算一天多少錢、今天算不算；② 怎麼算、天數怎麼數、到期拿回多少和例子，③ 一天拆成雙條件的數位選擇權、一季符合幾天拿幾成，不保本的多一張期末指數的圖和拆解；④ 符合的天數不同各拿多少、要幾成的日子符合才不輸固定利率，不保本的多一張期末指數不同賺賠多少的表，加三條走勢範例；⑤ 用利率模型再加上指數算合理固定票息（沒有固定期的是合理最高票息）：票值拆成本金、賣權、固定票息、照天數算的票息、買回權，加平均有多少日子符合、平均票息、被買回的機率、到期虧本金的機率；⑤ 四張表：「只改到期拿回多少」、「拿掉一個條件」（票息看利差的是「只改指數界限」）、「只改指數波動率」、「市場一動，這張票值多少」；範例五個，固定票息是模型的合理固定票息四捨五入到 0.01%；首頁表格的兩個 Hybrid 按鈕可以點了，其他二十五頁不變。</td></tr>
       <tr><td>v1.17</td><td>2026-12-30</td><td>加 CMS（首頁表格「區間觀察配息／多資產連結商品」那一格）：其實是區間計息（Range Accrual），不看股價，每天看一次美元利率，符合條件才算 1 天，那一季的票息＝最高票息 × 符合的天數 ÷ 總天數，到期拿回 100%（看發行機構的信用）；每天看什麼有三種，用選單切換：長短利差（30 減 5、30 減 2、10 減 2 年期，在下限以上才算）、一個利率（在區間裡才算）、兩個都要（同一天兩個都符合才算）；條件是天期（2～20 年）、固定期（0～5 年）、固定票息、最高票息、每天看什麼和它的界限、發行機構可買回、不可買回期，條件下面換算每季拿多少、算一天多少錢、今天算不算；② 怎麼算、天數怎麼數、例子，③ 一天拆成數位選擇權、一季符合幾天拿幾成，可以自己填那一天的利率和天數，④ 符合的天數不同各拿多少、要幾成的日子符合才不輸固定利率，加三條走勢範例，每天看的數字和每季票息上下對照；⑤ 用利率模型算合理固定票息（沒有固定期的是合理最高票息）：票值拆成本金、固定票息、照天數算的票息、買回權，加平均有多少日子符合、平均票息、被買回的機率、同一家發行機構的固定利率；⑤ 四張表：「只改最高票息」（沒有固定期的是「只改買回」）、只改界限、「只改波動」、「曲線變陡、變平或整條移動」；範例五個，票息是模型的合理票息四捨五入到 0.01%；首頁表格的 CMS 按鈕可以點了，其他二十四頁不變。</td></tr>
@@ -548,7 +552,7 @@ ul.home-links li span{margin-left:10px}
   </div>
 </section>
 
-<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.20 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
+<p class="foot"><b class="edu">僅供教育訓練使用 請勿外流</b> · 結構型商品報酬函數教學 v1.21 · 模型數字只供了解方向和大小，不是預測，也不是報價</p>
 </div>
 <script id="payoff">// 結構型商品報酬函數：共用算法（組合器「圖卡生成」分頁和報酬函數教學頁都用這一份；純函式，不碰畫面）。
 // 到期公式照一家銀行的範本產品說明書（Super Bull、Shooting UP）；FCN 沿用組合器的結構設定。
@@ -6532,7 +6536,7 @@ if (typeof module !== 'undefined') module.exports = SPEduRates;
 // ⑤ 的模型是 simulateSimple 的 CL（公式解：每年出事的機率固定），只改參考實體利差、只改天期兩張表（一列一個值）；狀態沒有 tenor（天期用 clTenor 月）；傳給算法就是 CL。
 // 利率類（isRt；Cap Floor＝CF v1.15、Steepener＝ST v1.16、CMS v1.17、Hybrid＝HY v1.18）：看美元的固定天期交換利率，Hybrid 再加一個股價指數。骨架、②～⑤ 都在 edu_rates.js、edu_steep.js、edu_range.js、edu_hybrid.js（SPEduRates，回傳 HTML 字串，用 rates.js 的利率模型），這裡只負責放進頁面（paint）、收輸入和一步一步算 ⑤；
 // 狀態沒有 tenor（天期用 cfYears、stYears、raYears、hyYears 年），③ 的黃色線是參考利率或長短利差（state.s，每年 %），CMS 再加那一天的利率 raS2、這一季符合的天數 raDays，Hybrid 再加那一天的指數 hyX、天數 hyDays、期末的指數 hyEnd（E.sceneFieldsOf）；美元利率用 ⑤ 填的三個交換利率湊成曲線，不是其他頁固定的 4%。
-const VERSION = 'v1.20';
+const VERSION = 'v1.21';
 (function () {
   'use strict';
   const P = SPPayoff, C = SPChart;
@@ -9351,7 +9355,7 @@ const VERSION = 'v1.20';
     const { K, L, U, R, F, on, cap } = boT(p), v = state[k], [r, t, g, z] = res.rows, V = ro(k), many = +v.nUnder > 1;
     const some = (q, w) => `${pp(q)}${q >= 0.0005 ? w : ''}`;               // 機率四捨五入是 0% 時，後面的平均沒有意義，不寫
     const top = { ok: () => pct(t.fairTop, 1), free: () => `不用封頂（不封頂也不到 ${V}）`, none: () => `做不出來（不給漲幅就值 ${V} 以上，或參與率是 0%）` }[t.topState]();
-    const vs = (x) => { if (!boOk(x) || !boOk(r)) return ''; const d = ssTenths(x.fairPart, r.fairPart); return d === 0 ? '（跟照 ① 的一樣）' : `（比照 ① 的${d > 0 ? '多' : '少'} ${Math.abs(d) / 10} 個百分點）`; };
+    const vs = (x) => { if (!boOk(x) || !boOk(r)) return ''; const d = ssTenths(x.fairPart, r.fairPart); return d === 0 ? '（跟上面一樣）' : `（比上面${d > 0 ? '多' : '少'} ${Math.abs(d) / 10} 個百分點）`; };
     const rows = [[`期末低於執行價 ${K}%：${F > 0 ? '付現金' : '交股'}`, some(r.pShares, F === 100 ? '（都拿最低拿回 100%，不虧）' : `（平均虧 ${pp(r.avgLoss)}${F > 0 ? `；其中拿最低拿回 ${F}% 的 ${pp(r.pFloor)}` : ''}）`)]];
     if (K < L) rows.push([`在執行價和起算點 ${L}% 中間：只拿回本金`, pp(r.pPar)]);
     rows.push([`漲過起算點 ${L}%：${on ? `拿 100% ＋ ${R}% × 漲過的部分` : '參與率 0%，只拿回本金'}`, some(r.pUp, cap ? `（其中碰到封頂點 ${U}% 的 ${pp(r.pCap)}）` : '')],
