@@ -1,24 +1,16 @@
 {
  "combiner": {
-  "version": "v0.11",
+  "version": "v0.12",
   "date": "2026-12-31",
   "path": "sp/app/combiner.html",
-  "size": 627893,
-  "sha256": "9568c97719dc1db7bd5886f3b4aa67730561c46c83a8ba975ad2bfc4a112263c",
+  "size": 656920,
+  "sha256": "7e7a59d63cb06a14eb1f96f65ba3d51f95f876a044b1c7c602e4ecbc570c923c",
   "notes": [
-   "v0.11：「詢價檔生成」的 FCN、DRA (DAC)、Stepdown FCN 改成三選二：先選「你想求什麼？」，另外兩個填數字",
-   "v0.11：Regular BEN、Recovery DCN 選 Put Strike、Bonus Coupon、UF",
-   "v0.11：郵件詢價原本的「要上手報價的」也改叫「你想求什麼？」",
-   "v0.11：FCN 求 Strike 時沒有模型估算",
-   "v0.11：以前存的條件會自動換過來",
-   "v0.10：「詢價檔生成」的連結標的加快選方案：七巨頭、蝙蝠俠、AI 五層蛋糕、太空、軍工，打勾就加進去",
-   "v0.10：不同方案的同一檔會一起打勾，自選方案照舊可以自己打代號",
-   "v0.10：數字條件可以填區間（例如天期 1～12 個月），跟標的一起排列組合，不合理的搭配自動略過",
-   "v0.10：FCN 和 DRA (DAC)、Stepdown FCN 的天期可以填 1 個月",
-   "v0.9：「詢價檔生成」加 7 種郵件詢價：FCN with Upside、Lookback BEN、Digital PGN、Booster、Twin Win、兩種鯊魚鰭",
-   "v0.9：選單改成一種報酬函數一個連結，首頁的 DRA、Recovery DCN 也可以點了",
-   "v0.9：DRA 和 DAC 是同一種，畫面上改寫成 DRA (DAC)，匯出的檔案照範本寫 DAC",
-   "v0.9：STEPDOWN FCN 改寫成 Stepdown FCN，每期調降的英文改成 KO Step，跟詢價單一樣。"
+   "「圖卡生成」換成標的介紹圖卡，原本的條件圖卡拿掉",
+   "第 1 頁有條件、到期或出場會拿到什麼、價位試算和主要風險",
+   "每檔標的有簡介、52 週高低、波動率和近一年走勢圖，圖上標出場、執行、下限三條線",
+   "1～2 檔 1 頁、3～4 檔 2 頁、5 檔 3 頁，一頁下載一張圖片",
+   "可以自己加每檔的重點"
   ]
  },
  "edu": {
